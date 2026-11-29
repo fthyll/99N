@@ -3800,9 +3800,9 @@
                     "medium": "https://api-assets.clashofclans.com/badges/200/Mi6LpnesESvJgSwCTWVKw9qzEjazVwCHda_P17RF4w0.png"
                 }
             },
-            "attackCount": 6,
+            "attackCount": 14,
             "districtCount": 5,
-            "districtsDestroyed": 1,
+            "districtsDestroyed": 4,
             "districts": [
                 {
                     "id": 70000000,
@@ -3817,29 +3817,97 @@
                     "id": 70000001,
                     "name": "Barbarian Camp",
                     "districtHallLevel": 3,
-                    "destructionPercent": 0,
-                    "stars": 0,
-                    "attackCount": 0,
-                    "totalLooted": 0
+                    "destructionPercent": 100,
+                    "stars": 3,
+                    "attackCount": 4,
+                    "totalLooted": 6615,
+                    "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#QGCY2008J",
+                                "name": "Lin Khant Naung"
+                            },
+                            "destructionPercent": 100,
+                            "stars": 3
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#QGCY2008J",
+                                "name": "Lin Khant Naung"
+                            },
+                            "destructionPercent": 92,
+                            "stars": 2
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#88LVY8L0Y",
+                                "name": "min thuya aung"
+                            },
+                            "destructionPercent": 79,
+                            "stars": 2
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#88LVY8L0Y",
+                                "name": "min thuya aung"
+                            },
+                            "destructionPercent": 38,
+                            "stars": 0
+                        }
+                    ]
                 },
                 {
                     "id": 70000002,
                     "name": "Wizard Valley",
                     "districtHallLevel": 2,
-                    "destructionPercent": 0,
-                    "stars": 0,
-                    "attackCount": 0,
-                    "totalLooted": 0
+                    "destructionPercent": 100,
+                    "stars": 3,
+                    "attackCount": 3,
+                    "totalLooted": 5310,
+                    "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#88LVY8L0Y",
+                                "name": "min thuya aung"
+                            },
+                            "destructionPercent": 100,
+                            "stars": 3
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#88LVY8L0Y",
+                                "name": "min thuya aung"
+                            },
+                            "destructionPercent": 75,
+                            "stars": 2
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#88LVY8L0Y",
+                                "name": "min thuya aung"
+                            },
+                            "destructionPercent": 38,
+                            "stars": 0
+                        }
+                    ]
                 },
                 {
                     "id": 70000003,
                     "name": "Balloon Lagoon",
                     "districtHallLevel": 2,
-                    "destructionPercent": 68,
-                    "stars": 2,
-                    "attackCount": 3,
-                    "totalLooted": 3695,
+                    "destructionPercent": 100,
+                    "stars": 3,
+                    "attackCount": 4,
+                    "totalLooted": 6338,
                     "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#88LVY8L0Y",
+                                "name": "min thuya aung"
+                            },
+                            "destructionPercent": 100,
+                            "stars": 3
+                        },
                         {
                             "attacker": {
                                 "tag": "#GCQR2G09L",
