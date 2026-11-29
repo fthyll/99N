@@ -153,6 +153,11 @@
             "clanStars": 44,
             "opponentStars": 17,
             "state": "inWar"
+        },
+        "20261128T235923.000Z": {
+            "clanStars": 41,
+            "opponentStars": 5,
+            "state": "inWar"
         }
     }
 }
