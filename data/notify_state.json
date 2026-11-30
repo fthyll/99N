@@ -157,7 +157,7 @@
         "20261128T235923.000Z": {
             "clanStars": 60,
             "opponentStars": 60,
-            "state": "inWar"
+            "state": "warEnded"
         }
     }
 }

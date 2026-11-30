@@ -1,6 +1,39 @@
 {
     "items": [
         {
+            "result": "tie",
+            "endTime": "20261129T235923.000Z",
+            "teamSize": 20,
+            "attacksPerMember": 2,
+            "battleModifier": "none",
+            "clan": {
+                "tag": "#2J0YP2LQL",
+                "name": "99N",
+                "badgeUrls": {
+                    "small": "https://api-assets.clashofclans.com/badges/70/TmW0w0n-zLrniskCbtfIMhCdqC8gfo_sLMvU6wiljzM.png",
+                    "large": "https://api-assets.clashofclans.com/badges/512/TmW0w0n-zLrniskCbtfIMhCdqC8gfo_sLMvU6wiljzM.png",
+                    "medium": "https://api-assets.clashofclans.com/badges/200/TmW0w0n-zLrniskCbtfIMhCdqC8gfo_sLMvU6wiljzM.png"
+                },
+                "clanLevel": 4,
+                "attacks": 26,
+                "stars": 60,
+                "destructionPercentage": 100.0,
+                "expEarned": 167
+            },
+            "opponent": {
+                "tag": "#2QVPJGCP8",
+                "name": "\u26a1IRAN_WAR\u26a1",
+                "badgeUrls": {
+                    "small": "https://api-assets.clashofclans.com/badges/70/jDH0Cezr2ydSpJDR7DY5jRWNN0XcuoZ0SACBquh9ZKo.png",
+                    "large": "https://api-assets.clashofclans.com/badges/512/jDH0Cezr2ydSpJDR7DY5jRWNN0XcuoZ0SACBquh9ZKo.png",
+                    "medium": "https://api-assets.clashofclans.com/badges/200/jDH0Cezr2ydSpJDR7DY5jRWNN0XcuoZ0SACBquh9ZKo.png"
+                },
+                "clanLevel": 7,
+                "stars": 60,
+                "destructionPercentage": 100.0
+            }
+        },
+        {
             "result": "win",
             "endTime": "20261127T231714.000Z",
             "teamSize": 15,
