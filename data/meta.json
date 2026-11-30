@@ -1,5 +1,5 @@
 {
-    "fetchedAt": "2026-11-29T17:31:26.532036Z",
+    "fetchedAt": "2026-11-30T22:11:58.213599Z",
     "goldpass": {
         "startTime": "20261101T080000.000Z",
         "endTime": "20261201T080000.000Z"
@@ -15,15 +15,15 @@
             "name": "Silver League I"
         },
         "capitalLeague": {
-            "id": 85000007,
-            "name": "Gold League III"
+            "id": 85000008,
+            "name": "Gold League II"
         }
     },
     "cwl": {
         "state": "notInSeason"
     },
     "rankings": {
-        "fetchedAt": "2026-11-29T17:31:27.039213Z",
+        "fetchedAt": "2026-11-30T22:11:58.979973Z",
         "available": true
     }
 }
