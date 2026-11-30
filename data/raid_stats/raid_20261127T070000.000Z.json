@@ -3,7 +3,7 @@
     "startTime": "20261127T070000.000Z",
     "endTime": "20261130T070000.000Z",
     "capitalTotalLoot": 509559,
-    "raidsCompleted": 16,
+    "raidsCompleted": 17,
     "totalAttacks": 269,
     "enemyDistrictsDestroyed": 87,
     "offensiveReward": 0,
@@ -3800,18 +3800,44 @@
                     "medium": "https://api-assets.clashofclans.com/badges/200/Mi6LpnesESvJgSwCTWVKw9qzEjazVwCHda_P17RF4w0.png"
                 }
             },
-            "attackCount": 14,
+            "attackCount": 17,
             "districtCount": 5,
-            "districtsDestroyed": 4,
+            "districtsDestroyed": 5,
             "districts": [
                 {
                     "id": 70000000,
                     "name": "Capital Peak",
                     "districtHallLevel": 5,
-                    "destructionPercent": 0,
-                    "stars": 0,
-                    "attackCount": 0,
-                    "totalLooted": 0
+                    "destructionPercent": 100,
+                    "stars": 3,
+                    "attackCount": 3,
+                    "totalLooted": 6960,
+                    "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#QGCY2008J",
+                                "name": "Lin Khant Naung"
+                            },
+                            "destructionPercent": 100,
+                            "stars": 3
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#QGCY2008J",
+                                "name": "Lin Khant Naung"
+                            },
+                            "destructionPercent": 66,
+                            "stars": 2
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#QGCY2008J",
+                                "name": "Lin Khant Naung"
+                            },
+                            "destructionPercent": 50,
+                            "stars": 1
+                        }
+                    ]
                 },
                 {
                     "id": 70000001,
