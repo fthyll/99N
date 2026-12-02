@@ -1,8 +1,8 @@
 {
-    "fetchedAt": "2026-12-02T02:21:25.000540Z",
+    "fetchedAt": "2026-12-02T06:41:38.823378Z",
     "goldpass": {
-        "startTime": "20261101T080000.000Z",
-        "endTime": "20261201T080000.000Z"
+        "startTime": "20261201T080000.000Z",
+        "endTime": "20270101T080000.000Z"
     },
     "countryRank": {
         "locationId": 32000006,
@@ -236,7 +236,7 @@
         ]
     },
     "rankings": {
-        "fetchedAt": "2026-11-30T22:11:58.979973Z",
+        "fetchedAt": "2026-12-02T06:41:43.982955Z",
         "available": true
     }
 }
