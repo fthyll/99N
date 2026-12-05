@@ -2,9 +2,9 @@
     "state": "ongoing",
     "startTime": "20261204T070000.000Z",
     "endTime": "20261207T070000.000Z",
-    "capitalTotalLoot": 55707,
+    "capitalTotalLoot": 58287,
     "raidsCompleted": 1,
-    "totalAttacks": 27,
+    "totalAttacks": 30,
     "enemyDistrictsDestroyed": 10,
     "offensiveReward": 0,
     "defensiveReward": 0,
@@ -20,10 +20,10 @@
         {
             "tag": "#GP0JP0QUY",
             "name": "BALENCIAGAx99N",
-            "attacks": 3,
+            "attacks": 6,
             "attackLimit": 5,
             "bonusAttackLimit": 1,
-            "capitalResourcesLooted": 6459
+            "capitalResourcesLooted": 9039
         },
         {
             "tag": "#GRL99YJ8J",
@@ -254,7 +254,7 @@
                     "medium": "https://api-assets.clashofclans.com/badges/200/ecJNkz5JScbs28egkqRF1e0A9jnod3VmL3nxdTKqdpM.png"
                 }
             },
-            "attackCount": 12,
+            "attackCount": 15,
             "districtCount": 6,
             "districtsDestroyed": 5,
             "districts": [
@@ -262,10 +262,36 @@
                     "id": 70000000,
                     "name": "Capital Peak",
                     "districtHallLevel": 6,
-                    "destructionPercent": 0,
+                    "destructionPercent": 41,
                     "stars": 0,
-                    "attackCount": 0,
-                    "totalLooted": 0
+                    "attackCount": 3,
+                    "totalLooted": 2580,
+                    "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#GP0JP0QUY",
+                                "name": "BALENCIAGAx99N"
+                            },
+                            "destructionPercent": 41,
+                            "stars": 0
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#GP0JP0QUY",
+                                "name": "BALENCIAGAx99N"
+                            },
+                            "destructionPercent": 35,
+                            "stars": 0
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#GP0JP0QUY",
+                                "name": "BALENCIAGAx99N"
+                            },
+                            "destructionPercent": 31,
+                            "stars": 0
+                        }
+                    ]
                 },
                 {
                     "id": 70000001,
