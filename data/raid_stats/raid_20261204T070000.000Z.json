@@ -2,9 +2,9 @@
     "state": "ongoing",
     "startTime": "20261204T070000.000Z",
     "endTime": "20261207T070000.000Z",
-    "capitalTotalLoot": 352420,
+    "capitalTotalLoot": 354030,
     "raidsCompleted": 10,
-    "totalAttacks": 180,
+    "totalAttacks": 181,
     "enemyDistrictsDestroyed": 61,
     "offensiveReward": 0,
     "defensiveReward": 0,
@@ -136,6 +136,14 @@
             "attackLimit": 5,
             "bonusAttackLimit": 1,
             "capitalResourcesLooted": 12171
+        },
+        {
+            "tag": "#GG0V0JUG2",
+            "name": "OBITx99N",
+            "attacks": 1,
+            "attackLimit": 5,
+            "bonusAttackLimit": 0,
+            "capitalResourcesLooted": 1610
         },
         {
             "tag": "#GRL2VC9YJ",
@@ -2379,7 +2387,7 @@
                     "medium": "https://api-assets.clashofclans.com/badges/200/ZUoa33UAW9MY-1DMxP0Cp4mDWKY-k_R3hgdsYeHwhdI.png"
                 }
             },
-            "attackCount": 15,
+            "attackCount": 16,
             "districtCount": 5,
             "districtsDestroyed": 4,
             "districts": [
@@ -2387,11 +2395,19 @@
                     "id": 70000000,
                     "name": "Capital Peak",
                     "districtHallLevel": 5,
-                    "destructionPercent": 14,
+                    "destructionPercent": 25,
                     "stars": 0,
-                    "attackCount": 1,
-                    "totalLooted": 800,
+                    "attackCount": 2,
+                    "totalLooted": 2410,
                     "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#GG0V0JUG2",
+                                "name": "OBITx99N"
+                            },
+                            "destructionPercent": 25,
+                            "stars": 0
+                        },
                         {
                             "attacker": {
                                 "tag": "#GJP2GLC99",
