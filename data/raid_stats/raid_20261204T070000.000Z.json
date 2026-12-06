@@ -2,10 +2,10 @@
     "state": "ongoing",
     "startTime": "20261204T070000.000Z",
     "endTime": "20261207T070000.000Z",
-    "capitalTotalLoot": 403015,
+    "capitalTotalLoot": 414067,
     "raidsCompleted": 12,
-    "totalAttacks": 205,
-    "enemyDistrictsDestroyed": 70,
+    "totalAttacks": 213,
+    "enemyDistrictsDestroyed": 72,
     "offensiveReward": 0,
     "defensiveReward": 0,
     "members": [
@@ -16,6 +16,14 @@
             "attackLimit": 5,
             "bonusAttackLimit": 1,
             "capitalResourcesLooted": 11775
+        },
+        {
+            "tag": "#G0GCCPGUR",
+            "name": "ZEUSx99N",
+            "attacks": 3,
+            "attackLimit": 5,
+            "bonusAttackLimit": 1,
+            "capitalResourcesLooted": 4999
         },
         {
             "tag": "#G8YQ9PVCR",
@@ -268,10 +276,10 @@
         {
             "tag": "#99C2U8QUP",
             "name": "lexus",
-            "attacks": 1,
+            "attacks": 6,
             "attackLimit": 5,
-            "bonusAttackLimit": 0,
-            "capitalResourcesLooted": 1255
+            "bonusAttackLimit": 1,
+            "capitalResourcesLooted": 7308
         },
         {
             "tag": "#GYYRQPPLQ",
@@ -2854,9 +2862,9 @@
                     "medium": "https://api-assets.clashofclans.com/badges/200/ye6xXflh8eRy0alyAeTX0BQ0BMeZzORHitC9Ac6Tito.png"
                 }
             },
-            "attackCount": 5,
+            "attackCount": 13,
             "districtCount": 6,
-            "districtsDestroyed": 2,
+            "districtsDestroyed": 4,
             "districts": [
                 {
                     "id": 70000000,
@@ -2871,29 +2879,97 @@
                     "id": 70000001,
                     "name": "Barbarian Camp",
                     "districtHallLevel": 3,
-                    "destructionPercent": 0,
+                    "destructionPercent": 22,
                     "stars": 0,
-                    "attackCount": 0,
-                    "totalLooted": 0
+                    "attackCount": 1,
+                    "totalLooted": 960,
+                    "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#G0GCCPGUR",
+                                "name": "ZEUSx99N"
+                            },
+                            "destructionPercent": 22,
+                            "stars": 0
+                        }
+                    ]
                 },
                 {
                     "id": 70000002,
                     "name": "Wizard Valley",
                     "districtHallLevel": 2,
-                    "destructionPercent": 0,
-                    "stars": 0,
-                    "attackCount": 0,
-                    "totalLooted": 0
+                    "destructionPercent": 100,
+                    "stars": 3,
+                    "attackCount": 3,
+                    "totalLooted": 5184,
+                    "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#G0GCCPGUR",
+                                "name": "ZEUSx99N"
+                            },
+                            "destructionPercent": 100,
+                            "stars": 3
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#G0GCCPGUR",
+                                "name": "ZEUSx99N"
+                            },
+                            "destructionPercent": 63,
+                            "stars": 2
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#99C2U8QUP",
+                                "name": "lexus"
+                            },
+                            "destructionPercent": 24,
+                            "stars": 0
+                        }
+                    ]
                 },
                 {
                     "id": 70000003,
                     "name": "Balloon Lagoon",
                     "districtHallLevel": 2,
-                    "destructionPercent": 24,
-                    "stars": 0,
-                    "attackCount": 1,
-                    "totalLooted": 1255,
+                    "destructionPercent": 100,
+                    "stars": 3,
+                    "attackCount": 5,
+                    "totalLooted": 6163,
                     "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#99C2U8QUP",
+                                "name": "lexus"
+                            },
+                            "destructionPercent": 100,
+                            "stars": 3
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#99C2U8QUP",
+                                "name": "lexus"
+                            },
+                            "destructionPercent": 51,
+                            "stars": 1
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#99C2U8QUP",
+                                "name": "lexus"
+                            },
+                            "destructionPercent": 37,
+                            "stars": 0
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#99C2U8QUP",
+                                "name": "lexus"
+                            },
+                            "destructionPercent": 33,
+                            "stars": 0
+                        },
                         {
                             "attacker": {
                                 "tag": "#99C2U8QUP",
