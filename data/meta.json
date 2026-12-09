@@ -1,5 +1,5 @@
 {
-    "fetchedAt": "2026-12-08T21:15:18.586102Z",
+    "fetchedAt": "2026-12-09T17:57:07.040518Z",
     "goldpass": {
         "startTime": "20261201T080000.000Z",
         "endTime": "20270101T080000.000Z"
@@ -20,7 +20,7 @@
         }
     },
     "cwl": {
-        "state": "inWar",
+        "state": "ended",
         "season": "2026-12-01",
         "standings": [
             {
