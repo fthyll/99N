@@ -1,5 +1,5 @@
 {
-    "fetchedAt": "2026-12-09T17:57:07.040518Z",
+    "fetchedAt": "2026-12-09T23:58:04.454131Z",
     "goldpass": {
         "startTime": "20261201T080000.000Z",
         "endTime": "20270101T080000.000Z"
@@ -11,8 +11,8 @@
         "scanned": 200,
         "trophies": 0,
         "warLeague": {
-            "id": 48000006,
-            "name": "Silver League I"
+            "id": 48000005,
+            "name": "Silver League II"
         },
         "capitalLeague": {
             "id": 85000009,
@@ -236,7 +236,7 @@
         ]
     },
     "rankings": {
-        "fetchedAt": "2026-12-08T21:15:24.584116Z",
+        "fetchedAt": "2026-12-09T23:58:10.583933Z",
         "available": true
     }
 }
