@@ -1,0 +1,319 @@
+{
+    "state": "inWar",
+    "teamSize": 20,
+    "attacksPerMember": 2,
+    "battleModifier": "none",
+    "preparationStartTime": "20261210T011436.000Z",
+    "startTime": "20261211T001436.000Z",
+    "endTime": "20261212T001436.000Z",
+    "clan": {
+        "tag": "#2J0YP2LQL",
+        "name": "99N",
+        "badgeUrls": {
+            "small": "https://api-assets.clashofclans.com/badges/70/m-dt_ZdatWXO3lKi9bpLA7d8P6fhU5Y1Nj3Wx_mQ4L0.png",
+            "large": "https://api-assets.clashofclans.com/badges/512/m-dt_ZdatWXO3lKi9bpLA7d8P6fhU5Y1Nj3Wx_mQ4L0.png",
+            "medium": "https://api-assets.clashofclans.com/badges/200/m-dt_ZdatWXO3lKi9bpLA7d8P6fhU5Y1Nj3Wx_mQ4L0.png"
+        },
+        "clanLevel": 5,
+        "attacks": 0,
+        "stars": 0,
+        "destructionPercentage": 0.0,
+        "members": [
+            {
+                "tag": "#GQRCUR98U",
+                "name": "VICTORIAx99N",
+                "townhallLevel": 11,
+                "mapPosition": 10,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#GQJULVGV2",
+                "name": "HERMESx99N",
+                "townhallLevel": 10,
+                "mapPosition": 11,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#GQRLCCUYC",
+                "name": "DIORx99N",
+                "townhallLevel": 11,
+                "mapPosition": 8,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#GQC2R8QCY",
+                "name": "BUGGATIx99N",
+                "townhallLevel": 9,
+                "mapPosition": 18,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#GG2PL2P9V",
+                "name": "CAPELLAx99N",
+                "townhallLevel": 9,
+                "mapPosition": 20,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#Q0RP9LCR8",
+                "name": "Bitt",
+                "townhallLevel": 10,
+                "mapPosition": 15,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#GQCQRGRJU",
+                "name": "CEYx99N",
+                "townhallLevel": 10,
+                "mapPosition": 14,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#9090VYJLJ",
+                "name": "VEYx99N",
+                "townhallLevel": 17,
+                "mapPosition": 2,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#GQCYYGRC0",
+                "name": "YSLx99N",
+                "townhallLevel": 10,
+                "mapPosition": 12,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#PU9C0L2VY",
+                "name": "R I P C U R L",
+                "townhallLevel": 13,
+                "mapPosition": 5,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#LVCJJ2QGC",
+                "name": "Pikiii",
+                "townhallLevel": 15,
+                "mapPosition": 3,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#GG0V0JUG2",
+                "name": "OBITx99N",
+                "townhallLevel": 11,
+                "mapPosition": 9,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#GRR89LVYR",
+                "name": "CARTIERx99N",
+                "townhallLevel": 9,
+                "mapPosition": 19,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#GJPQ0QYYL",
+                "name": "ATHENAx99N",
+                "townhallLevel": 9,
+                "mapPosition": 16,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#GYLPLPVC2",
+                "name": "JOYx99N",
+                "townhallLevel": 10,
+                "mapPosition": 13,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#88GLRP9LQ",
+                "name": "NOBIT",
+                "townhallLevel": 18,
+                "mapPosition": 1,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#GP8QPYUUQ",
+                "name": "FLOBAMORAx99N",
+                "townhallLevel": 9,
+                "mapPosition": 17,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#99C2U8QUP",
+                "name": "lexus",
+                "townhallLevel": 13,
+                "mapPosition": 6,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#GYYRQPPLQ",
+                "name": "MOYx99N",
+                "townhallLevel": 11,
+                "mapPosition": 7,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#LRL09G0QJ",
+                "name": "Ridoy",
+                "townhallLevel": 15,
+                "mapPosition": 4,
+                "opponentAttacks": 0
+            }
+        ]
+    },
+    "opponent": {
+        "tag": "#2QPPQ2V8Q",
+        "name": "\u26a1\ufe0f \u2728\ufe0f \u26a1\ufe0f \u2728\ufe0f \u26a1\ufe0f",
+        "badgeUrls": {
+            "small": "https://api-assets.clashofclans.com/badges/70/I8we-LqZafK7py1EUYSDZTiq-OEyeD05mEobDJJ6ytI.png",
+            "large": "https://api-assets.clashofclans.com/badges/512/I8we-LqZafK7py1EUYSDZTiq-OEyeD05mEobDJJ6ytI.png",
+            "medium": "https://api-assets.clashofclans.com/badges/200/I8we-LqZafK7py1EUYSDZTiq-OEyeD05mEobDJJ6ytI.png"
+        },
+        "clanLevel": 13,
+        "attacks": 0,
+        "stars": 0,
+        "destructionPercentage": 0.0,
+        "members": [
+            {
+                "tag": "#QY9GVR0GR",
+                "name": "\u00a4\u00a4\u00a4",
+                "townhallLevel": 9,
+                "mapPosition": 14,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#QL2Y0UQQY",
+                "name": "Unknown",
+                "townhallLevel": 9,
+                "mapPosition": 16,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#QRCJR92RJ",
+                "name": "xPersonalGodx",
+                "townhallLevel": 8,
+                "mapPosition": 20,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#QUPUYGC22",
+                "name": "\u2764\ufe0f",
+                "townhallLevel": 9,
+                "mapPosition": 17,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#QUP2LVC0J",
+                "name": "\u25cf\u25cf\u25cf",
+                "townhallLevel": 9,
+                "mapPosition": 15,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#QYY9LYUJ9",
+                "name": "XMoonLightXDemo",
+                "townhallLevel": 9,
+                "mapPosition": 18,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#G2VG9QRPL",
+                "name": "\u00a5\u2667Darkness\u2667\u00a5",
+                "townhallLevel": 10,
+                "mapPosition": 11,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#2QVYU2UL9",
+                "name": "\u2606Midnight\u2606",
+                "townhallLevel": 14,
+                "mapPosition": 5,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#QL9UJCQ08",
+                "name": "MoonLightQueen",
+                "townhallLevel": 8,
+                "mapPosition": 19,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#8GV2J2QL0",
+                "name": "\u00a5\u25c7Midnight\u25c7\u00a5",
+                "townhallLevel": 16,
+                "mapPosition": 2,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#QYGLPJ2P0",
+                "name": "XMoonLightXKing",
+                "townhallLevel": 10,
+                "mapPosition": 12,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#G2QQPJ92L",
+                "name": "xForbiddenSouls",
+                "townhallLevel": 10,
+                "mapPosition": 13,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#JG8000GL",
+                "name": "\u00a5\u2664Darkness\u2664\u00a5",
+                "townhallLevel": 15,
+                "mapPosition": 3,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#YGY92YJ0L",
+                "name": "\u2606\u2606\u2606Midnight\u2606\u2606\u2606",
+                "townhallLevel": 11,
+                "mapPosition": 7,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#QRGV8CVQL",
+                "name": "\u2661\u2661\u2661\u2661\u2661\u2661\u2661\u2661\u2661\u2661\u2661\u2661\u2661\u2661\u2661",
+                "townhallLevel": 11,
+                "mapPosition": 10,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#9LGLPGV2J",
+                "name": "\u2606\u2606\u2606\u2606\u2606\u2606\u2606",
+                "townhallLevel": 11,
+                "mapPosition": 8,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#9URRUCGQP",
+                "name": "\u00bf?\u2606\u2606\u2606?\u00bf",
+                "townhallLevel": 12,
+                "mapPosition": 6,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#2LVV2P89V",
+                "name": "\u00a5\u2606Midnight\u2606\u00a5",
+                "townhallLevel": 19,
+                "mapPosition": 1,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#QL999Q0VP",
+                "name": "\u2606\u2606\u2606\u2606\u2606\u2605\u2606",
+                "townhallLevel": 11,
+                "mapPosition": 9,
+                "opponentAttacks": 0
+            },
+            {
+                "tag": "#929UCG8CG",
+                "name": "\u00a5\u2606Midnight\u2606\u00a5",
+                "townhallLevel": 14,
+                "mapPosition": 4,
+                "opponentAttacks": 0
+            }
+        ]
+    }
+}
