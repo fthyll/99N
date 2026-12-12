@@ -1,6 +1,39 @@
 {
     "items": [
         {
+            "result": "win",
+            "endTime": "20261212T010513.000Z",
+            "teamSize": 20,
+            "attacksPerMember": 2,
+            "battleModifier": "none",
+            "clan": {
+                "tag": "#2J0YP2LQL",
+                "name": "99N",
+                "badgeUrls": {
+                    "small": "https://api-assets.clashofclans.com/badges/70/m-dt_ZdatWXO3lKi9bpLA7d8P6fhU5Y1Nj3Wx_mQ4L0.png",
+                    "large": "https://api-assets.clashofclans.com/badges/512/m-dt_ZdatWXO3lKi9bpLA7d8P6fhU5Y1Nj3Wx_mQ4L0.png",
+                    "medium": "https://api-assets.clashofclans.com/badges/200/m-dt_ZdatWXO3lKi9bpLA7d8P6fhU5Y1Nj3Wx_mQ4L0.png"
+                },
+                "clanLevel": 5,
+                "attacks": 26,
+                "stars": 59,
+                "destructionPercentage": 98.1,
+                "expEarned": 240
+            },
+            "opponent": {
+                "tag": "#2QPPQ2V8Q",
+                "name": "\u26a1\ufe0f \u2728\ufe0f \u26a1\ufe0f \u2728\ufe0f \u26a1\ufe0f",
+                "badgeUrls": {
+                    "small": "https://api-assets.clashofclans.com/badges/70/I8we-LqZafK7py1EUYSDZTiq-OEyeD05mEobDJJ6ytI.png",
+                    "large": "https://api-assets.clashofclans.com/badges/512/I8we-LqZafK7py1EUYSDZTiq-OEyeD05mEobDJJ6ytI.png",
+                    "medium": "https://api-assets.clashofclans.com/badges/200/I8we-LqZafK7py1EUYSDZTiq-OEyeD05mEobDJJ6ytI.png"
+                },
+                "clanLevel": 13,
+                "stars": 57,
+                "destructionPercentage": 95.6
+            }
+        },
+        {
             "result": "tie",
             "endTime": "20261209T093640.000Z",
             "teamSize": 30,
