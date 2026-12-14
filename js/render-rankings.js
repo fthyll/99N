@@ -20,7 +20,7 @@ export function renderRankings(snapshot, type, scope, limit = 50) {
     const group = snapshot?.rankings?.[type]?.[scope];
     if (!group) {
         if (toggle) toggle.hidden = true;
-        host.innerHTML = '<p class="py-10 text-center text-sm text-gray-500">Leaderboard data has not been archived yet. It appears after the next successful daily API sync.</p>';
+        host.innerHTML = '<p class="py-10 text-center text-sm t-mute">Leaderboard data has not been archived yet. It appears after the next successful daily API sync.</p>';
         return;
     }
     const rows = group.items || [];
@@ -30,7 +30,7 @@ export function renderRankings(snapshot, type, scope, limit = 50) {
     const stamp = group.fetchedAt ? new Date(group.fetchedAt).toLocaleString() : 'Unknown';
     if (freshness) freshness.textContent = `${group.locationName || scope} · ${rows.length} entries · synced ${stamp}${stale}`;
     if (!rows.length) {
-        host.innerHTML = '<p class="py-10 text-center text-sm text-gray-500">The API returned no ranking entries for this category and location.</p>';
+        host.innerHTML = '<p class="py-10 text-center text-sm t-mute">The API returned no ranking entries for this category and location.</p>';
         return;
     }
     const visibleRows = rows.slice(0, limit);
@@ -43,6 +43,6 @@ export function renderRankings(snapshot, type, scope, limit = 50) {
         const clanName = row.clan?.name || '';
         const level = row.clanLevel ? ` · Lv ${row.clanLevel}` : '';
         const members = row.members ? ` · ${row.members} members` : '';
-        return `<tr><td class="font-mono">${format(row.rank)}</td><td class="font-semibold">${esc(row.name || '—')}<small class="block text-gray-500 font-mono">${esc(row.tag || '')}</small></td><td>${esc(clanName)}${esc(level)}${esc(members)}</td><td class="font-mono">${valueFor(row, type)}</td><td>${esc(movement)}</td></tr>`;
-    }).join('')}</tbody></table>${rows.length > visibleRows.length ? `<p class="text-xs text-gray-500 mt-2">Showing ${visibleRows.length} of ${rows.length} cached entries.</p>` : ''}`;
+        return `<tr><td class="font-mono">${format(row.rank)}</td><td class="font-semibold">${esc(row.name || '—')}<small class="block t-mute font-mono">${esc(row.tag || '')}</small></td><td>${esc(clanName)}${esc(level)}${esc(members)}</td><td class="font-mono">${valueFor(row, type)}</td><td>${esc(movement)}</td></tr>`;
+    }).join('')}</tbody></table>${rows.length > visibleRows.length ? `<p class="text-xs t-mute mt-2">Showing ${visibleRows.length} of ${rows.length} cached entries.</p>` : ''}`;
 }
