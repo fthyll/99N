@@ -3,7 +3,7 @@ import { renderCwlPanel } from './cwl.js';
 export function renderAbout(clanData, meta = null) {
     const container = document.getElementById('aboutContent'); if (!container || !clanData) return;
     const labelsHtml = (clanData.labels || []).map(l => `<div class="flex items-center gap-1.5 bg-card px-2 py-1 rounded border b-edge"><img src="${esc(l.iconUrls.small)}" class="w-3.5 h-3.5"><span class="text-[8px] md:text-[9px] font-bold t-soft uppercase">${esc(l.name)}</span></div>`).join('');
-    container.innerHTML = `<div class="panel p-4 md:p-6 space-y-6 md:space-y-8">
+    container.innerHTML = `<div class="panel p-4 md:p-6 stack">
         <div class="panel-head">
             <h2>Overview</h2>
             <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
