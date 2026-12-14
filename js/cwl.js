@@ -35,14 +35,14 @@ const badge = (row) => row.badgeUrls?.small
 
 const rowHtml = (row) => `
     <div class="flex items-center gap-2 py-1.5 px-2 rounded ${row.isUs ? 'bg-raise border border-gold/40' : ''}">
-        <span class="text-[9px] font-mono text-gray-500 w-4 text-right">${row.position}</span>
+        <span class="text-[9px] font-mono t-mute w-4 text-right">${row.position}</span>
         ${badge(row)}
-        <span class="text-[10px] font-bold truncate flex-1 ${row.isUs ? 'gold' : 'text-gray-300'}">${esc(row.name)}</span>
-        ${row.townHallLevels?.length ? `<span class="text-[8px] text-gray-500 font-mono">TH${Math.max(...row.townHallLevels)}</span>` : ''}
+        <span class="text-[10px] font-bold truncate flex-1 ${row.isUs ? 'gold' : 't-ink'}">${esc(row.name)}</span>
+        ${row.townHallLevels?.length ? `<span class="text-[8px] t-mute font-mono">TH${Math.max(...row.townHallLevels)}</span>` : ''}
         <span class="text-[10px] font-mono text-green-500 w-6 text-right">${row.wins || 0}</span>
-        <span class="text-[10px] font-mono text-gray-400 w-5 text-right">${row.draws || 0}</span>
+        <span class="text-[10px] font-mono t-soft w-5 text-right">${row.draws || 0}</span>
         <span class="text-[10px] font-mono text-red-500 w-5 text-right">${row.losses || 0}</span>
-        <span class="text-[10px] font-mono text-gray-400 w-8 text-right">${points(row)}</span>
+        <span class="text-[10px] font-mono t-soft w-8 text-right">${points(row)}</span>
     </div>`;
 
 /**
@@ -64,7 +64,7 @@ export function renderCwlPanel(cwl, clanTag) {
                 <p class="stat-label">Season</p>
                 <p class="stat-value text-white text-[11px] md:text-xs">${failed ? 'Lookup failed' : 'Not in a season'}</p>
             </div>
-            <p class="text-[10px] text-gray-500 mt-3 leading-relaxed">
+            <p class="text-[10px] t-mute mt-3 leading-relaxed">
                 ${failed
                     ? `The league group could not be read (HTTP ${esc(String(cwl.httpStatus || '?'))}). This is a scraper fault, not a quiet season.`
                     : '99N is between war league seasons. The group and table reappear here as soon as a season opens.'}
@@ -105,10 +105,10 @@ export function renderCwlPanel(cwl, clanTag) {
             <div class="text-center p-2 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Record</p><p class="text-white font-bold text-[11px] md:text-xs">${me.wins || 0}-${me.draws || 0}-${me.losses || 0}</p></div>
             <div class="text-center p-2 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Points</p><p class="text-white font-bold text-[11px] md:text-xs">${points(me)}</p></div>
         </div>` : ''}
-        <div class="flex items-center gap-2 py-1 px-2 text-[8px] font-bold uppercase text-gray-500 border-b border-gray-800">
+        <div class="flex items-center gap-2 py-1 px-2 text-[8px] font-bold uppercase t-mute border-b b-edge">
             <span class="w-4"></span><span class="w-5"></span><span class="flex-1">Clan</span>
             <span class="w-6 text-right">W</span><span class="w-5 text-right">D</span><span class="w-5 text-right">L</span><span class="w-8 text-right pr-0">Pts</span>
         </div>
         <div class="max-h-56 overflow-y-auto pr-1">${rows.map(rowHtml).join('')}</div>
-        ${played === 0 ? '<p class="text-[10px] text-gray-500 italic mt-2">No war decided yet this season.</p>' : ''}`;
+        ${played === 0 ? '<p class="text-[10px] t-mute italic mt-2">No war decided yet this season.</p>' : ''}`;
 }
