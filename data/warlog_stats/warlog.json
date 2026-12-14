@@ -2,6 +2,39 @@
     "items": [
         {
             "result": "win",
+            "endTime": "20261214T010504.000Z",
+            "teamSize": 20,
+            "attacksPerMember": 2,
+            "battleModifier": "none",
+            "clan": {
+                "tag": "#2J0YP2LQL",
+                "name": "99N",
+                "badgeUrls": {
+                    "small": "https://api-assets.clashofclans.com/badges/70/m-dt_ZdatWXO3lKi9bpLA7d8P6fhU5Y1Nj3Wx_mQ4L0.png",
+                    "large": "https://api-assets.clashofclans.com/badges/512/m-dt_ZdatWXO3lKi9bpLA7d8P6fhU5Y1Nj3Wx_mQ4L0.png",
+                    "medium": "https://api-assets.clashofclans.com/badges/200/m-dt_ZdatWXO3lKi9bpLA7d8P6fhU5Y1Nj3Wx_mQ4L0.png"
+                },
+                "clanLevel": 5,
+                "attacks": 28,
+                "stars": 59,
+                "destructionPercentage": 99.5,
+                "expEarned": 257
+            },
+            "opponent": {
+                "tag": "#2RGL8JG88",
+                "name": "peaky blinders",
+                "badgeUrls": {
+                    "small": "https://api-assets.clashofclans.com/badges/70/9Zd7pOVtQ-iXrdKbW5THXl-em1SdT-JnVgIY91JgEUo.png",
+                    "large": "https://api-assets.clashofclans.com/badges/512/9Zd7pOVtQ-iXrdKbW5THXl-em1SdT-JnVgIY91JgEUo.png",
+                    "medium": "https://api-assets.clashofclans.com/badges/200/9Zd7pOVtQ-iXrdKbW5THXl-em1SdT-JnVgIY91JgEUo.png"
+                },
+                "clanLevel": 6,
+                "stars": 37,
+                "destructionPercentage": 68.5
+            }
+        },
+        {
+            "result": "win",
             "endTime": "20261212T010513.000Z",
             "teamSize": 20,
             "attacksPerMember": 2,
