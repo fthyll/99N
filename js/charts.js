@@ -9,10 +9,16 @@ import { resolveStatsRange } from './statsrange.js';
 // day/night. Triplet vars need rgb(); --ink etc. are ready-made colors.
 const tok = (n) => {
     const v = getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    // Triplet ("57 47 36") needs rgb(); a finished colour is passed through.
+    // --muted/--ink alias other tokens, so the computed value can already be
+    // rgb(...) — wrapping that again yields rgb(rgb(...)), which Chart.js
+    // silently drops and the axis falls back to its default grey.
+    if (/^(rgb|hsl|#|color\()/i.test(v)) return v;
     return v.includes(' ') ? `rgb(${v})` : v;
 };
 const chartTheme = () => ({
-    gold: tok('--gold'), line: tok('--g800'), tick: tok('--muted'), name: tok('--g300'),
+    gold: tok('--gold'), goldFill: tok('--gold-fill'),
+    line: tok('--g800'), tick: tok('--muted'), name: tok('--g300'),
     bar3: tok('--bar3'), bar2: tok('--bar2'), bar1: tok('--bar1'), bar0: tok('--bar0'),
 });
 
@@ -102,7 +108,7 @@ function renderStarsTrend(warHistory) {
                 label: 'Stars Won (%)',
                 data: data,
                 borderColor: th.gold,
-                backgroundColor: 'rgba(224, 189, 99, 0.10)',
+                backgroundColor: th.goldFill,
                 fill: true,
                 tension: 0.4
             }]

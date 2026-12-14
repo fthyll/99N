@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="66" viewBox="0 0 104 66" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="ember" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+  <stop stop-color="#ff8e26"/><stop offset=".4" stop-color="#ffb94e"/><stop offset=".72" stop-color="#ffe18a"/><stop offset="1" stop-color="#ffdb80"/>
+ </linearGradient>
+ <linearGradient id="fade" x2="0%" y2="100%">
+  <stop offset=".54" stop-color="white"/><stop offset=".96" stop-color="black"/>
+ </linearGradient>
+ <mask id="root" maskUnits="userSpaceOnUse" x="0" y="0" width="104" height="66"><rect width="104" height="66" fill="url(#fade)"/></mask>
+</defs>
+<g mask="url(#root)"><path fill="url(#ember)" d="M4 43 C7 34 12 33 12 22 C15 23 15 29 19 30 C23 25 18 19 24 12 C24 18 27 21 30 21 C39 17 35 10 41 4 C41 14 47 16 48 24 C52 27 58 20 59 13 C66 19 60 25 67 27 C72 27 74 19 76 16 C77 21 76 28 80 29 C83 30 86 24 87 21 C88 28 86 32 91 34 C94 35 95 32 96 30 C97 35 99 41 99 44 Q53 63 4 49 Z"></path>
+ <path fill="#fff2ad" opacity=".85" d="M8 47Q14 42 16 33Q19 38 23 36Q27 33 27 26Q33 35 38 29Q43 24 42 17Q49 25 48 31Q54 40 61 23Q65 34 69 34Q74 34 77 26Q78 35 84 36Q88 36 90 31Q92 39 96 44Q52 62 8 49Z"/>
+</g></svg>

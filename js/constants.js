@@ -28,6 +28,10 @@ export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
 // Generates the local path for Town Hall images
 export const getTHImage = (lv) => `assets/Town_Hall${lv}.webp`;
 
+// Fan Kit crest plate: the fallback behind a Town Hall icon. A missing TH level
+// then degrades to the generic crest instead of a broken <img>.
+export const TH_FALLBACK = 'assets/village/army-crest.webp';
+
 /**
  * Parses Clash of Clans ISO-style UTC date strings.
  * Format: 20260415T020302.000Z

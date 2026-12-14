@@ -6,7 +6,7 @@ export function renderAbout(clanData, meta = null) {
     container.innerHTML = `<div class="panel p-4 md:p-6 space-y-6 md:space-y-8">
         <div class="flex items-center gap-3">
             <h2 class="display text-base md:text-lg font-semibold uppercase">Overview</h2>
-            <button onclick="window.syncData()" class="sync-btn text-gray-600 hover:text-gold transition-all" title="Reload data (refreshed every 15 min by GitHub Actions)">
+            <button onclick="window.syncData()" class="sync-btn text-gray-600 hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
             </button>
         </div>

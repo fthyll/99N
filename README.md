@@ -239,6 +239,7 @@ npm run check                  # syntax checks for frontend modules
 node js/assets.test.mjs        # TH1–TH19 asset paths and WebP headers
 node js/item-icons.test.mjs    # profile item icons: pack coverage, WebP headers, escaping
 node js/fonts.test.mjs         # Clash WOFF2 faces, glyph coverage, profile tile sizing
+node js/village-assets.test.mjs # Fan Kit art: files exist, no hotlinks, provenance recorded
 node js/render-regression.test.mjs # real TH19 renders, dates, war-card click handler
 node js/xss.test.mjs            # 27 checks: weaponised names render inert in every view
 node js/warmerge.test.mjs       # 16 checks: warlog pairing, in-place promotion, no duplicates

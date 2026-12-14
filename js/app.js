@@ -126,13 +126,24 @@ let currentRaidIndex = 0;
 /**
  * UI View Controllers
  */
+/**
+ * The active tab is the only one that owns its section. `aria-current="page"`
+ * is what a screen reader announces; the .active class is only paint. Both are
+ * set here so they can never disagree.
+ */
+function markActiveTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+        const on = b === tab;
+        b.classList.toggle('active', on);
+        if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+}
+
 function switchView(viewId, updateHash = true) {
     document.querySelectorAll('[id^="section-"]').forEach(s => s.classList.add('hidden-section'));
     const target = document.getElementById(`section-${viewId}`);
     if (target) target.classList.remove('hidden-section');
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    const activeTab = document.getElementById(`tab-${viewId}`);
-    if (activeTab) activeTab.classList.add('active');
+    markActiveTab(document.getElementById(`tab-${viewId}`));
     if (updateHash) window.location.hash = viewId;
 }
 
@@ -289,20 +300,13 @@ window.syncData = async () => {
 
 function preRoute() {
     const hash = window.location.hash.replace('#', '');
-    const tabAbout = document.getElementById('tab-about');
-    const tabMembers = document.getElementById('tab-members');
-    const tabWar = document.getElementById('tab-war');
-    const tabStats = document.getElementById('tab-stats');
-    const tabRaids = document.getElementById('tab-raids');
-    const tabRankings = document.getElementById('tab-rankings');
-    if (!tabAbout || !tabMembers || !tabWar || !tabStats || !tabRaids) return;
-    [tabAbout, tabMembers, tabWar, tabStats, tabRaids, tabRankings].forEach(t => t?.classList.remove('active'));
-    if (!hash || hash === 'about') tabAbout.classList.add('active');
-    else if (hash === 'members') tabMembers.classList.add('active');
-    else if (hash.startsWith('war')) tabWar.classList.add('active');
-    else if (hash === 'stats') tabStats.classList.add('active');
-    else if (hash === 'rankings') tabRankings?.classList.add('active');
-    else if (hash.startsWith('raids')) tabRaids.classList.add('active');
+    const names = ['about', 'members', 'war', 'stats', 'raids', 'rankings'];
+    if (!document.getElementById('tab-about')) return;
+    let target = 'about';
+    if (hash.startsWith('war')) target = 'war';
+    else if (hash.startsWith('raids')) target = 'raids';
+    else if (names.includes(hash)) target = hash;
+    markActiveTab(document.getElementById(`tab-${target}`));
 }
 
 async function init() {
