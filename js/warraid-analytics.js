@@ -78,7 +78,7 @@ export function renderWarRaidAnalytics(wars, raids) {
     if (warHost) {
         const summaries = summarizeWars(wars);
         if (!summaries.length) {
-            warHost.innerHTML = '<p class="text-sm text-gray-500">No finished wars with attack snapshots are archived.</p>';
+            warHost.innerHTML = '<p class="text-sm t-mute">No finished wars with attack snapshots are archived.</p>';
         } else {
             const results = summaries.reduce((counts, war) => ({ ...counts, [war.result]: counts[war.result] + 1 }), { win: 0, loss: 0, draw: 0 });
             const used = summaries.reduce((sum, war) => sum + war.attacksUsed, 0);
@@ -95,19 +95,19 @@ export function renderWarRaidAnalytics(wars, raids) {
                 }
             }
             const top = [...players.values()].sort((a, b) => b.stars - a.stars || b.attacks - a.attacks || a.name.localeCompare(b.name))[0];
-            warHost.innerHTML = `<div class="warraid-stats">${stat('Finished wars', fmt(summaries.length), `${results.win} wins · ${results.loss} losses · ${results.draw} draws`)}${stat('Win rate', winRate == null ? '—' : pct(winRate), 'Draws excluded')}${stat('Attack use', possible ? pct(used / possible) : '—', `${fmt(used)} of ${fmt(possible)} available attacks`)}${stat('Top war stars', top ? `${esc(top.name)} · ${fmt(top.stars)}★` : '—', top ? `${fmt(top.attacks)} attacks across ${fmt(top.wars)} wars` : 'No attack records')}</div><p class="text-xs text-gray-500 mt-2">Only ended wars with archived member attacks are included. Warlog-only summaries and partial wars are excluded.</p>`;
+            warHost.innerHTML = `<div class="warraid-stats">${stat('Finished wars', fmt(summaries.length), `${results.win} wins · ${results.loss} losses · ${results.draw} draws`)}${stat('Win rate', winRate == null ? '—' : pct(winRate), 'Draws excluded')}${stat('Attack use', possible ? pct(used / possible) : '—', `${fmt(used)} of ${fmt(possible)} available attacks`)}${stat('Top war stars', top ? `${esc(top.name)} · ${fmt(top.stars)}★` : '—', top ? `${fmt(top.attacks)} attacks across ${fmt(top.wars)} wars` : 'No attack records')}</div><p class="text-xs t-mute mt-2">Only ended wars with archived member attacks are included. Warlog-only summaries and partial wars are excluded.</p>`;
         }
     }
     if (raidHost) {
         const summaries = summarizeRaids(raids);
         if (!summaries.length) {
-            raidHost.innerHTML = '<p class="text-sm text-gray-500">No raid snapshots are archived.</p>';
+            raidHost.innerHTML = '<p class="text-sm t-mute">No raid snapshots are archived.</p>';
         } else {
             const used = summaries.reduce((sum, raid) => sum + raid.attacksUsed, 0);
             const possible = summaries.reduce((sum, raid) => sum + raid.attacksPossible, 0);
             const destroyed = summaries.reduce((sum, raid) => sum + raid.districtsDestroyed, 0);
             const loot = summaries.reduce((sum, raid) => sum + raid.totalLoot, 0);
-            raidHost.innerHTML = `<div class="warraid-stats">${stat('Raid weekends', fmt(summaries.length), `${fmt(summaries[0].participants)} participants in the newest snapshot`)}${stat('Attack completion', possible ? pct(used / possible) : '—', `${fmt(used)} of ${fmt(possible)} attacks for listed participants`)}${stat('Districts per attack', used ? (destroyed / used).toFixed(2) : '—', `${fmt(destroyed)} districts across archived raids`)}${stat('Capital gold looted', fmt(loot), 'Sum of archived raid-season snapshots')}</div><p class="text-xs text-gray-500 mt-2">Raid snapshots use API totals; available attacks count only members listed as participants.</p>`;
+            raidHost.innerHTML = `<div class="warraid-stats">${stat('Raid weekends', fmt(summaries.length), `${fmt(summaries[0].participants)} participants in the newest snapshot`)}${stat('Attack completion', possible ? pct(used / possible) : '—', `${fmt(used)} of ${fmt(possible)} attacks for listed participants`)}${stat('Districts per attack', used ? (destroyed / used).toFixed(2) : '—', `${fmt(destroyed)} districts across archived raids`)}${stat('Capital gold looted', fmt(loot), 'Sum of archived raid-season snapshots')}</div><p class="text-xs t-mute mt-2">Raid snapshots use API totals; available attacks count only members listed as participants.</p>`;
         }
     }
 }
