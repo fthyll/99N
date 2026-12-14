@@ -114,8 +114,8 @@
                 <div class="panel p-3 md:p-6">
                     <!-- Shared Members Header -->
                     <div class="flex flex-col lg:flex-row lg:flex-wrap justify-between items-start lg:items-center gap-y-4 mb-6 px-1">
-                        <div class="flex items-center gap-3">
-                            <h2 id="memberTitle" class="display text-base md:text-lg font-semibold uppercase">Members</h2>
+                        <div class="panel-head">
+                            <h2 id="memberTitle">Members</h2>
                             <span id="memberCount" class="text-[9px] md:text-[10px] font-mono t-mute">0 / 50</span>
                             <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
@@ -179,8 +179,8 @@
                 <div class="panel p-3 md:p-6">
                     <!-- Shared War Header -->
                     <div id="warMainHeader" class="flex flex-col lg:flex-row lg:flex-wrap justify-between items-start lg:items-center gap-y-4 mb-6 px-1">
-                        <div class="flex items-center gap-3">
-                            <h2 class="display text-base md:text-lg font-semibold uppercase">Wars</h2>
+                        <div class="panel-head">
+                            <h2>Wars</h2>
                             <span id="warCount" class="text-[9px] md:text-[10px] font-mono t-mute">0 / 0</span>
                             <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
@@ -224,8 +224,8 @@
                         <button id="backToWarList" class="mb-4 text-xs gold hover:underline flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" /></svg> Go Back</button>
                         
                         <div id="warDetailHeader" class="flex flex-col lg:flex-row lg:flex-wrap justify-between items-start lg:items-center gap-y-4 mb-6 px-1">
-                            <div class="flex items-center gap-3">
-                                <h2 class="display text-base md:text-lg font-semibold uppercase whitespace-nowrap">War Details</h2>
+                            <div class="panel-head">
+                                <h2>War Details</h2>
                                 <button id="syncDetailBtn" onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                                 </button>
@@ -257,8 +257,8 @@
                 <div class="panel p-3 md:p-6">
                     <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
                         <div class="min-w-0">
-                            <div class="flex items-center gap-3">
-                                <h2 class="display text-base md:text-lg font-semibold uppercase">Leaderboards</h2>
+                            <div class="panel-head">
+                                <h2>Leaderboards</h2>
                                 <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)" aria-label="Reload dashboard data">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                                 </button>
@@ -285,8 +285,8 @@
                 <div class="panel p-3 md:p-6">
                     <!-- Shared Stats Header -->
                     <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-y-4 mb-6 px-1">
-                        <div class="flex items-center gap-3">
-                            <h2 class="display text-base md:text-lg font-semibold uppercase whitespace-nowrap">Stats</h2>
+                        <div class="panel-head">
+                            <h2>Stats</h2>
                             <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                             </button>
@@ -380,8 +380,8 @@
             <div id="section-raids" class="hidden-section">
                 <div class="panel p-3 md:p-6">
                     <div class="flex flex-col lg:flex-row lg:flex-wrap justify-between items-start lg:items-center gap-y-4 mb-6 px-1">
-                        <div class="flex items-center gap-3">
-                            <h2 class="display text-base md:text-lg font-semibold uppercase whitespace-nowrap">Raids</h2>
+                        <div class="panel-head">
+                            <h2>Raids</h2>
                             <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                             </button>

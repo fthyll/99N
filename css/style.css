@@ -679,6 +679,28 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 @media (max-width: 360px) { #playerProfileDialog { width: calc(100vw - 12px); } }
 .profile-panel .profile-table-wrap { overscroll-behavior-inline: contain; }
 .profile-panel :focus-visible { outline-offset: 3px; }
+/* ============ Semantic text/border roles ============ */
+/* 171 kelas gray ad-hoc (text-gray-300..900 dst.) berasal dari skin navy lama.
+   Enam role ini satu-satunya cara baru untuk mewarnai teks/garis:
+  .t-ink   = judul/angka       -> rgb(var(--g300))
+  .t-soft  = body text         -> rgb(var(--g400))
+  .t-mute  = caption 10px      -> rgb(var(--ink-note))
+  .t-dim   = placeholder/disabled -> rgb(var(--g600))
+  .b-line  = border panel      -> rgb(var(--s-line))
+  .b-edge  = border inset/kartu -> rgb(var(--paper-edge)) */
+.t-ink  { color: rgb(var(--g300)) !important; }
+.t-soft { color: rgb(var(--g400)) !important; }
+.t-mute { color: rgb(var(--ink-note)) !important; }
+.t-dim  { color: rgb(var(--g600)) !important; }
+.b-line { border-color: rgb(var(--s-line)) !important; }
+.b-edge { border-color: rgb(var(--paper-edge)) !important; }
+
+/* ============ Panel header — satu pola, semua section ============ */
+.panel-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 4px; flex-wrap: wrap; }
+.panel-head h2 { font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: rgb(var(--g300)); text-shadow: var(--outline-tight); }
+/* Vertical rhythm: sections stack with one consistent gap. */
+.stack > * + * { margin-top: 18px; }
+@media (min-width: 768px) { .stack > * + * { margin-top: 24px; } }
 #rankingsFreshness { overflow-wrap: anywhere; }
 .member-profile-trigger { white-space: nowrap; touch-action: manipulation; }
 .warraid-stats { align-items: stretch; }
