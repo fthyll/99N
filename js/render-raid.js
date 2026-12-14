@@ -47,7 +47,7 @@ function updateSortHeaders(table) {
 export function renderRaidSummary(raidData, membersLookup = []) {
     const tableBody = document.getElementById('raidSummaryTableBody');
     if (!tableBody) return;
-    if (!raidData || !raidData.members) { tableBody.innerHTML = `<tr><td colspan="6" class="p-10 text-center text-gray-600 italic">No raid data available.</td></tr>`; return; }
+    if (!raidData || !raidData.members) { tableBody.innerHTML = `<tr><td colspan="6" class="p-10 text-center t-dim italic">No raid data available.</td></tr>`; return; }
 
     updateSortHeaders('summary');
 
@@ -92,7 +92,7 @@ export function renderRaidSummary(raidData, membersLookup = []) {
         const thLevel = mInfo?.townHallLevel || mInfo?.townhallLevel || 1;
 
         return `
-            <tr class="border-b border-gray-800/50 hover:bg-inset transition-colors">
+            <tr class="border-b b-edge/50 hover:bg-inset transition-colors">
                 <td class="p-3">
                     <div class="flex items-center gap-3">
                         <img src="${getTHImage(thLevel)}" class="w-8 h-8">
@@ -102,10 +102,10 @@ export function renderRaidSummary(raidData, membersLookup = []) {
                         </div>
                     </div>
                 </td>
-                <td class="p-3 text-center text-gray-400 font-mono">${member.attacks}/${totalPossible}</td>
+                <td class="p-3 text-center t-soft font-mono">${member.attacks}/${totalPossible}</td>
                 <td class="p-3 text-center gold font-bold">${(member.capitalResourcesLooted || 0).toLocaleString()}</td>
                 <td class="p-3 text-center text-white font-bold">${member.stars}</td>
-                <td class="p-3 text-center text-gray-400">${member.damage}%</td>
+                <td class="p-3 text-center t-soft">${member.damage}%</td>
                 <td class="p-3 text-center text-gold font-bold">${member.avgStars.toFixed(2)}</td>
             </tr>`;
     }).join('');
@@ -138,11 +138,11 @@ export function renderRaidAttacks(raidData) {
     });
 
     tableBody.innerHTML = log.map(r => `
-        <tr class="border-b border-gray-800/50 hover:bg-inset transition-colors">
-            <td class="p-3 text-gray-500 font-mono">#${r.index}</td>
+        <tr class="border-b b-edge/50 hover:bg-inset transition-colors">
+            <td class="p-3 t-mute font-mono">#${r.index}</td>
             <td class="p-3"><div class="flex items-center gap-2"><img src="${esc(r.defender.badgeUrls.small)}" class="w-5 h-5"><span class="font-bold text-white">${esc(r.defender.name)}</span></div></td>
             <td class="p-3 text-center"><span class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase ${r.status === 'Defeated' ? 'bg-green-500/10 text-green-500' : 'bg-yellow-500/10 text-yellow-500'}">${r.status}</span></td>
-            <td class="p-3 text-center text-gray-400">${r.attackCount}</td>
+            <td class="p-3 text-center t-soft">${r.attackCount}</td>
             <td class="p-3 text-center text-gold font-bold">${r.districtsDestroyed} / ${r.districtCount}</td>
         </tr>`).join('');
 }
@@ -174,11 +174,11 @@ export function renderRaidDefenses(raidData) {
     });
 
     tableBody.innerHTML = log.map(r => `
-        <tr class="border-b border-gray-800/50 hover:bg-inset transition-colors">
-            <td class="p-3 text-gray-500 font-mono">#${r.index}</td>
+        <tr class="border-b b-edge/50 hover:bg-inset transition-colors">
+            <td class="p-3 t-mute font-mono">#${r.index}</td>
             <td class="p-3"><div class="flex items-center gap-2"><img src="${esc(r.attacker.badgeUrls.small)}" class="w-5 h-5"><span class="font-bold text-white">${esc(r.attacker.name)}</span></div></td>
             <td class="p-3 text-center"><span class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase ${r.status === 'Defeated' ? 'bg-red-500/10 text-red-500' : 'bg-yellow-500/10 text-yellow-500'}">${r.status}</span></td>
-            <td class="p-3 text-center text-gray-400">${r.attackCount}</td>
+            <td class="p-3 text-center t-soft">${r.attackCount}</td>
             <td class="p-3 text-center text-red-400 font-bold">${r.districtsDestroyed} / ${r.districtCount}</td>
         </tr>`).join('');
 }
@@ -199,7 +199,7 @@ export function renderRaidAttendance(raids, roster = []) {
     if (!summaryEl) return;
 
     if (!latest || !Array.isArray(latest.members) || !latest.members.length) {
-        summaryEl.innerHTML = `<p class="col-span-full p-6 text-center text-gray-600 italic text-xs">No raid weekend archived yet.</p>`;
+        summaryEl.innerHTML = `<p class="col-span-full p-6 text-center t-dim italic text-xs">No raid weekend archived yet.</p>`;
         ['raidAbsentList', 'raidIncompleteList', 'raidWorstAbsentees'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.innerHTML = '';
@@ -230,8 +230,8 @@ export function renderRaidAttendance(raids, roster = []) {
     }
 
     const statCard = (label, value, tone = '') => `
-        <div class="bg-gray-900/40 border border-gray-800 rounded-lg p-3">
-            <p class="text-[9px] font-bold uppercase tracking-widest text-gray-500">${esc(label)}</p>
+        <div class="bg-inset border b-edge rounded-lg p-3">
+            <p class="text-[9px] font-bold uppercase tracking-widest t-mute">${esc(label)}</p>
             <p class="text-lg font-bold ${tone || 'text-white'}">${esc(value)}</p>
         </div>`;
 
@@ -242,7 +242,7 @@ export function renderRaidAttendance(raids, roster = []) {
     summaryEl.innerHTML = [
         statCard('Raided', `${latestPart.participants} / ${roster.length || '?'}`, 'gold'),
         statCard('Missed (active acct)', `${split.neglected.length}`, split.neglected.length > 0 ? 'text-red-400' : ''),
-        statCard('Inactive accts', `${split.dormant.length}`, 'text-gray-500'),
+        statCard('Inactive accts', `${split.dormant.length}`, 't-mute'),
         statCard('Attacks left unused', `${latestPart.incomplete.length}`, latestPart.incomplete.length > 0 ? 'text-yellow-500' : ''),
         statCard('Attendance', `${attendancePct}%`),
         summary
@@ -263,10 +263,10 @@ export function renderRaidAttendance(raids, roster = []) {
     }
 
     const absentRow = (m, tone) => `
-        <div class="flex items-center gap-2 bg-gray-900/40 border border-gray-800 rounded-lg px-2.5 py-1.5">
+        <div class="flex items-center gap-2 bg-inset border b-edge rounded-lg px-2.5 py-1.5">
             <img src="${getTHImage(m.townHallLevel)}" class="w-5 h-5 object-contain ${tone || ''}">
-            <span class="text-[11px] font-bold ${tone ? 'text-gray-500' : 'text-white'} truncate">${esc(m.name)}</span>
-            <span class="ml-auto text-[9px] uppercase tracking-wider text-gray-500">${tone ? 'inactive' : `TH${m.townHallLevel || '?'}`}</span>
+            <span class="text-[11px] font-bold ${tone ? 't-mute' : 'text-white'} truncate">${esc(m.name)}</span>
+            <span class="ml-auto text-[9px] uppercase tracking-wider t-mute">${tone ? 'inactive' : `TH${m.townHallLevel || '?'}`}</span>
         </div>`;
 
     const absentList = document.getElementById('raidAbsentList');
@@ -277,7 +277,7 @@ export function renderRaidAttendance(raids, roster = []) {
             blocks.push(split.neglected.map(m => absentRow(m)).join(''));
         }
         if (split.dormant.length) {
-            blocks.push(`<p class="text-[9px] font-bold uppercase tracking-widest text-gray-600 mt-3 mb-1">Dormant accounts, not raiding (${split.dormant.length})</p>`);
+            blocks.push(`<p class="text-[9px] font-bold uppercase tracking-widest t-dim mt-3 mb-1">Dormant accounts, not raiding (${split.dormant.length})</p>`);
             blocks.push(split.dormant.map(m => absentRow(m, 'opacity-60')).join(''));
         }
         absentList.innerHTML = blocks.length
@@ -293,10 +293,10 @@ export function renderRaidAttendance(raids, roster = []) {
         incompleteList.innerHTML = latestPart.incomplete.length === 0
             ? `<p class="text-[11px] text-green-500 italic">Every participant used all attacks.</p>`
             : latestPart.incomplete.map(m => `
-                <div class="flex items-center gap-2 bg-gray-900/40 border border-gray-800 rounded-lg px-2.5 py-1.5">
+                <div class="flex items-center gap-2 bg-inset border b-edge rounded-lg px-2.5 py-1.5">
                     <span class="text-[11px] font-bold text-white truncate">${esc(m.name)}</span>
                     <span class="ml-auto text-[10px] font-mono text-yellow-500">${m.attacks}/${m.allowance}</span>
-                    <span class="text-[9px] text-gray-500">${m.attacksRemaining} left</span>
+                    <span class="text-[9px] t-mute">${m.attacksRemaining} left</span>
                 </div>`).join('');
     }
 
@@ -308,7 +308,7 @@ export function renderRaidAttendance(raids, roster = []) {
         worstEl.innerHTML = worst.length === 0
             ? `<p class="text-[11px] text-green-500 italic">No active member has missed a weekend.</p>`
             : worst.map(m => `
-                <div class="flex items-center gap-2 bg-gray-900/40 border border-gray-800 rounded-lg px-2.5 py-1.5">
+                <div class="flex items-center gap-2 bg-inset border b-edge rounded-lg px-2.5 py-1.5">
                     <span class="text-[11px] font-bold text-white truncate">${esc(m.name)}</span>
                     <span class="ml-auto text-[10px] text-red-400 font-bold">${m.missed}×</span>
                 </div>`).join('');
