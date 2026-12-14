@@ -394,6 +394,11 @@ html[data-theme="day"] body::after {
     .content { padding: 24px 32px 56px; }
 }
 
+/* Mobile content gutter: tighter until desktop layout kicks in. */
+@media (max-width: 1023px) {
+    .content { padding: 16px 16px 48px; }
+}
+
 /* Theme toggle: only the actionable icon shows */
 .theme-toggle {
     position: absolute; right: 4px; top: 4px;

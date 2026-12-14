@@ -55,6 +55,7 @@ export function renderAtkSmall(atk, infoMap, isDefense = false, memberTH = "?", 
                 </div>
                 <div class="flex items-center gap-2">
                     <div class="flex-1 bg-inset h-1 rounded-full overflow-hidden">
+                        // ponytail: width-bar butuh transition-all (width + warna animasi bersama).
                         <div class="${bgColorClass} h-full transition-all duration-500" style="width: ${pct}%"></div>
                     </div>
                     <span class="text-[9px] font-black ${colorClass} min-w-[30px] text-right">${pct}%</span>
@@ -432,10 +433,10 @@ export function renderWarDetail(warData, history = []) {
         <div class="flex flex-col gap-1 w-full lg:w-1/3 pr-0 lg:pr-2 mb-2 lg:mb-0">
             <span class="text-[9px] font-bold t-mute uppercase pl-1">Side</span>
             <div class="flex items-center gap-1.5 w-full">
-                <button id="toggleClan" class="flex flex-1 items-center justify-center gap-1.5 px-2 py-1 rounded-lg border ${currentWarFilters.selectedClan === 'clan' ? 'border-gold bg-gold/10 text-gold' : 'b-edge t-mute hover:b-edge'} transition-all h-8 min-w-0">
+                <button id="toggleClan" class="flex flex-1 items-center justify-center gap-1.5 px-2 py-1 rounded-lg border ${currentWarFilters.selectedClan === 'clan' ? 'border-gold bg-gold/10 text-gold' : 'b-edge t-mute hover:b-edge'} transition-colors h-8 min-w-0">
                     <img src="${esc(warData.clan.badgeUrls.small)}" class="w-4 h-4 shrink-0"><span class="text-[9px] font-bold uppercase truncate">${esc(warData.clan.name)}</span>
                 </button>
-                <button id="toggleOpponent" class="flex flex-1 items-center justify-center gap-1.5 px-2 py-1 rounded-lg border ${currentWarFilters.selectedClan === 'opponent' ? 'border-gold bg-gold/10 text-gold' : 'b-edge t-mute hover:b-edge'} transition-all h-8 min-w-0">
+                <button id="toggleOpponent" class="flex flex-1 items-center justify-center gap-1.5 px-2 py-1 rounded-lg border ${currentWarFilters.selectedClan === 'opponent' ? 'border-gold bg-gold/10 text-gold' : 'b-edge t-mute hover:b-edge'} transition-colors h-8 min-w-0">
                     <img src="${esc(warData.opponent.badgeUrls.small)}" class="w-4 h-4 shrink-0"><span class="text-[9px] font-bold uppercase truncate">${esc(warData.opponent.name)}</span>
                 </button>
             </div>
