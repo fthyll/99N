@@ -701,6 +701,10 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 /* Vertical rhythm: sections stack with one consistent gap. */
 .stack > * + * { margin-top: 18px; }
 @media (min-width: 768px) { .stack > * + * { margin-top: 24px; } }
+
+/* ============ Empty/error state — satu pola, semua host ============ */
+.empty-state { padding: 28px 16px; text-align: center; color: rgb(var(--ink-note)); font-size: 11px; }
+.empty-state strong { display: block; color: rgb(var(--g400)); margin-bottom: 4px; }
 #rankingsFreshness { overflow-wrap: anywhere; }
 .member-profile-trigger { white-space: nowrap; touch-action: manipulation; }
 .warraid-stats { align-items: stretch; }

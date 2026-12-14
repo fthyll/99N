@@ -298,6 +298,10 @@ window.syncData = async () => {
     }
 };
 
+function emptyState(label) {
+    return `<div class="empty-state"><strong>Data unavailable</strong>Could not load ${label}. <button class="btn-reset" onclick="window.syncData()">Retry</button></div>`;
+}
+
 function preRoute() {
     const hash = window.location.hash.replace('#', '');
     const names = ['about', 'members', 'war', 'stats', 'raids', 'rankings'];
@@ -319,7 +323,7 @@ async function init() {
         renderAbout(latestClanData, clanMeta);
         bindAboutPageEvents();
         updateHeader(clanData.name, clanData.badgeUrls?.medium || clanData.badgeUrls?.small);
-    } catch (e) { console.error("Could not load latest clan data.", e); }
+    } catch (e) { console.error("Could not load latest clan data.", e); const h = document.getElementById("aboutContent"); if (h) h.innerHTML = emptyState("overview"); }
 
     try {
         const memberIndex = await fetchMembersIndex();
@@ -377,7 +381,7 @@ async function init() {
         updateDisplay();
         if (latestClanData) { const g = document.querySelector('#aboutContent .kpi-grid'); g?.remove(); renderKpis(latestClanData); }
         setupWarHistoryPickers();
-    } catch (e) { console.error("Could not load war history.", e); }
+    } catch (e) { console.error("Could not load war history.", e); const h = document.getElementById("warHistoryList"); if (h && !h.children.length) h.innerHTML = emptyState("war history"); }
 
     try {
         const raidIndex = await fetchRaidIndex();
@@ -393,7 +397,7 @@ async function init() {
         renderWarRaidAnalytics(fullWarHistory, fullRaidHistory);
         setupRaidCalendar();
         handleInitialRoute();
-    } catch (e) { console.error("Could not load raid history.", e); handleInitialRoute(); }
+    } catch (e) { console.error("Could not load raid history.", e); const h = document.getElementById("raidSummaryContent"); if (h && !h.children.length) h.innerHTML = emptyState("raid history"); handleInitialRoute(); }
 }
 
 function setupRaidCalendar() {
