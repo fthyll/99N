@@ -116,14 +116,14 @@
                     <div class="flex flex-col lg:flex-row lg:flex-wrap justify-between items-start lg:items-center gap-y-4 mb-6 px-1">
                         <div class="flex items-center gap-3">
                             <h2 id="memberTitle" class="display text-base md:text-lg font-semibold uppercase">Members</h2>
-                            <span id="memberCount" class="text-[9px] md:text-[10px] font-mono text-gray-500">0 / 50</span>
-                            <button onclick="window.syncData()" class="sync-btn text-gray-600 hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
+                            <span id="memberCount" class="text-[9px] md:text-[10px] font-mono t-mute">0 / 50</span>
+                            <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                             </button>
                         </div>                    
                         <!-- Sub-tabs Row (Mobile: 2nd, Desktop: bottom) -->
                         <div class="w-full order-2 lg:order-3 lg:mt-2">
-                            <div class="member-role-filters flex items-center gap-2 p-1 bg-inset rounded-lg border border-gray-800 w-fit">
+                            <div class="member-role-filters flex items-center gap-2 p-1 bg-inset rounded-lg border b-edge w-fit">
                                 <button data-role="all" class="sub-tab-btn active">All</button>
                                 <button data-role="leader" class="sub-tab-btn uppercase">Leader</button>
                                 <button data-role="coLeader" class="sub-tab-btn uppercase">Co-Leader</button>
@@ -135,11 +135,11 @@
                         <!-- Header Controls (Mobile: 3rd, Desktop: top-right) -->
                         <div class="flex flex-row items-end gap-2 lg:gap-4 lg:ml-auto order-3 lg:order-2">
                             <div class="flex flex-col gap-1">
-                                <span class="text-[9px] font-bold text-gray-500 uppercase pl-1">Date</span>
+                                <span class="text-[9px] font-bold t-mute uppercase pl-1">Date</span>
                                 <input type="text" id="memberDate" class="control-base w-24 sm:w-32 font-mono text-center" placeholder="Select...">
                             </div>
                             <div class="flex flex-col gap-1">
-                                <span class="text-[9px] font-bold text-gray-500 uppercase pl-1">Sort</span>
+                                <span class="text-[9px] font-bold t-mute uppercase pl-1">Sort</span>
                                 <select id="sortBy" class="control-base h-8 w-28 sm:min-w-[140px]">
                                     <option value="league" selected>League + Trophies</option>
                                     <option value="trophies">Trophies Only</option>
@@ -181,8 +181,8 @@
                     <div id="warMainHeader" class="flex flex-col lg:flex-row lg:flex-wrap justify-between items-start lg:items-center gap-y-4 mb-6 px-1">
                         <div class="flex items-center gap-3">
                             <h2 class="display text-base md:text-lg font-semibold uppercase">Wars</h2>
-                            <span id="warCount" class="text-[9px] md:text-[10px] font-mono text-gray-500">0 / 0</span>
-                            <button onclick="window.syncData()" class="sync-btn text-gray-600 hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
+                            <span id="warCount" class="text-[9px] md:text-[10px] font-mono t-mute">0 / 0</span>
+                            <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                             </button>
                         </div>
@@ -192,10 +192,10 @@
                             <!-- Controls for History -->
                             <div id="warHistoryControls" class="flex flex-row items-end gap-2 sm:gap-3">
                                 <div class="flex flex-col gap-1">
-                                    <span class="text-[9px] font-bold text-gray-500 uppercase pl-1">Date Range</span>
+                                    <span class="text-[9px] font-bold t-mute uppercase pl-1">Date Range</span>
                                     <div class="flex items-center gap-1">
                                         <input type="text" id="warStartDate" class="control-base w-20 sm:w-32 font-mono text-center" placeholder="Start Date">
-                                        <span class="text-gray-600 text-[10px]">-</span>
+                                        <span class="t-dim text-[10px]">-</span>
                                         <input type="text" id="warEndDate" class="control-base w-20 sm:w-32 font-mono text-center" placeholder="End Date">
                                     </div>
                                 </div>
@@ -205,7 +205,7 @@
 
                         <!-- Sub-tabs Row (Mobile: 2nd, Desktop: bottom) -->
                         <div class="w-full order-2 lg:order-3 lg:mt-2">
-                            <div class="flex items-center gap-2 p-1 bg-inset rounded-lg border border-gray-800 w-fit">
+                            <div class="flex items-center gap-2 p-1 bg-inset rounded-lg border b-edge w-fit">
                                 <button data-war-filter="all" class="sub-tab-btn active">All</button>
                                 <button data-war-filter="victory" class="sub-tab-btn uppercase">Victory</button>
                                 <button data-war-filter="loss" class="sub-tab-btn uppercase">Defeat</button>
@@ -226,7 +226,7 @@
                         <div id="warDetailHeader" class="flex flex-col lg:flex-row lg:flex-wrap justify-between items-start lg:items-center gap-y-4 mb-6 px-1">
                             <div class="flex items-center gap-3">
                                 <h2 class="display text-base md:text-lg font-semibold uppercase whitespace-nowrap">War Details</h2>
-                                <button id="syncDetailBtn" onclick="window.syncData()" class="sync-btn text-gray-600 hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
+                                <button id="syncDetailBtn" onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                                 </button>
                             </div>
@@ -234,7 +234,7 @@
                             <!-- Sub-navigation row -->
                             <div class="w-full order-2 lg:order-3 lg:mt-2">
                                 <div class="flex flex-col lg:flex-row lg:items-center gap-4 w-full">
-                                    <div id="warDetailToggles" class="flex items-center gap-2 p-1 bg-inset rounded-lg border border-gray-800 w-fit shrink-0"></div>
+                                    <div id="warDetailToggles" class="flex items-center gap-2 p-1 bg-inset rounded-lg border b-edge w-fit shrink-0"></div>
                                     <div id="warMetrics" class="flex flex-wrap lg:flex-nowrap items-center gap-2 flex-1"></div>
                                 </div>
                             </div>
@@ -244,7 +244,7 @@
                         <div id="warDetailSummaryCard" class="my-6"></div>
                         
                         <!-- Dynamic Controls Container (Clan Toggle, Filters, Reset) -->
-                        <div id="warDetailControls" class="flex flex-col lg:flex-row lg:flex-wrap items-start lg:items-center gap-4 mb-6 p-4 bg-inset rounded-xl border border-gray-800"></div>
+                        <div id="warDetailControls" class="flex flex-col lg:flex-row lg:flex-wrap items-start lg:items-center gap-4 mb-6 p-4 bg-inset rounded-xl border b-edge"></div>
 
                         <!-- Attacks/Map container -->
                         <div id="warResults" class="space-y-4 mt-8"></div>
@@ -259,12 +259,12 @@
                         <div class="min-w-0">
                             <div class="flex items-center gap-3">
                                 <h2 class="display text-base md:text-lg font-semibold uppercase">Leaderboards</h2>
-                                <button onclick="window.syncData()" class="sync-btn text-gray-600 hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)" aria-label="Reload dashboard data">
+                                <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)" aria-label="Reload dashboard data">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                                 </button>
                             </div>
-                            <p id="rankingFreshness" class="text-xs text-gray-500 mt-1">Cached from the daily API sync.</p>
-                            <button type="button" id="rankingWindowToggle" class="text-xs text-gray-500 underline underline-offset-2 hover:text-gold" aria-expanded="false" aria-controls="rankingsTable">See 200-entry preview</button>
+                            <p id="rankingFreshness" class="text-xs t-mute mt-1">Cached from the daily API sync.</p>
+                            <button type="button" id="rankingWindowToggle" class="text-xs t-mute underline underline-offset-2 hover:text-gold" aria-expanded="false" aria-controls="rankingsTable">See 200-entry preview</button>
                         </div>
                         <div class="flex flex-wrap gap-2">
                             <label class="stat-label">Ranking<select id="rankingType" class="control-base mt-1">
@@ -287,7 +287,7 @@
                     <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-y-4 mb-6 px-1">
                         <div class="flex items-center gap-3">
                             <h2 class="display text-base md:text-lg font-semibold uppercase whitespace-nowrap">Stats</h2>
-                            <button onclick="window.syncData()" class="sync-btn text-gray-600 hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
+                            <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                             </button>
                         </div>
@@ -295,7 +295,7 @@
                         <!-- Header Controls -->
                         <div class="flex flex-row items-end gap-2 lg:gap-4 lg:ml-auto">
                             <div class="flex flex-col gap-1">
-                                <span class="text-[9px] font-bold text-gray-500 uppercase pl-1">Time Range</span>
+                                <span class="text-[9px] font-bold t-mute uppercase pl-1">Time Range</span>
                                 <select id="statsTimeRange" class="control-base h-8 w-32">
                                     <option value="month">This Month</option>
                                     <option value="week">This Week</option>
@@ -308,20 +308,20 @@
                     <p id="statsRangeNote" class="hidden-section text-[10px] text-yellow-500/90 mb-4 tracking-wide"></p>
 
                     <div class="space-y-8">
-                        <div class="bg-inset p-4 rounded-xl border border-gray-800">
-                            <h3 class="text-[10px] font-bold text-gray-500 uppercase mb-4 tracking-widest">War Stars Achieved (%)</h3>
+                        <div class="bg-inset p-4 rounded-xl border b-edge">
+                            <h3 class="text-[10px] font-bold t-mute uppercase mb-4 tracking-widest">War Stars Achieved (%)</h3>
                             <div id="starsTrendContainer" style="height: 180px;">
                                 <canvas id="starsTrendChart" role="img" aria-label="Line chart of war stars won as a percentage of the stars available, per war. The same figures are in the table below the chart."></canvas>
                             </div>
                             <div id="starsTrendData" class="sr-only"></div>
                         </div>
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                            <div class="bg-inset p-4 rounded-xl border border-gray-800">
-                                <h3 class="text-[10px] font-bold text-gray-500 uppercase mb-4 tracking-widest">Stars Earned Breakdown</h3>
+                            <div class="bg-inset p-4 rounded-xl border b-edge">
+                                <h3 class="text-[10px] font-bold t-mute uppercase mb-4 tracking-widest">Stars Earned Breakdown</h3>
                                 <div id="topPerformersContainer" class="overflow-x-auto"></div>
                             </div>
-                            <div class="bg-inset p-4 rounded-xl border border-gray-800">
-                                <h3 class="text-[10px] font-bold text-gray-500 uppercase mb-4 tracking-widest">Stars Conversion Rates</h3>
+                            <div class="bg-inset p-4 rounded-xl border b-edge">
+                                <h3 class="text-[10px] font-bold t-mute uppercase mb-4 tracking-widest">Stars Conversion Rates</h3>
                                 <div id="efficiencyContainer">
                                     <canvas id="efficiencyChart" role="img" aria-label="Stacked bar chart of each attacker's star conversion: 3-star, 2-star, 1-star and failed attack percentages. The same figures are in the table below the chart."></canvas>
                                 </div>
@@ -333,43 +333,43 @@
                              Two different questions, kept apart on purpose — the raid
                              payload only lists participants, so "did not raid at all"
                              can only be answered by comparing against the roster. -->
-                        <div class="bg-inset p-4 rounded-xl border border-gray-800">
+                        <div class="bg-inset p-4 rounded-xl border b-edge">
                             <div class="flex flex-wrap items-center gap-3 mb-4">
-                                <h3 class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Raid Attendance</h3>
-                                <span id="raidAttendanceWeekend" class="text-[9px] font-bold text-gray-600 uppercase tracking-widest"></span>
+                                <h3 class="text-[10px] font-bold t-mute uppercase tracking-widest">Raid Attendance</h3>
+                                <span id="raidAttendanceWeekend" class="text-[9px] font-bold t-dim uppercase tracking-widest"></span>
                             </div>
 
                             <div id="raidAttendanceSummary" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></div>
 
                             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
                                 <div>
-                                    <p class="text-[9px] font-bold uppercase tracking-widest text-gray-500 mb-2">
+                                    <p class="text-[9px] font-bold uppercase tracking-widest t-mute mb-2">
                                         Did not raid at all <span id="raidAbsentCount" class="gold"></span>
                                     </p>
                                     <div id="raidAbsentList" class="space-y-1.5 max-h-64 overflow-y-auto pr-1"></div>
                                 </div>
                                 <div>
-                                    <p class="text-[9px] font-bold uppercase tracking-widest text-gray-500 mb-2">
+                                    <p class="text-[9px] font-bold uppercase tracking-widest t-mute mb-2">
                                         Attacks left unused <span id="raidIncompleteCount" class="gold"></span>
                                     </p>
                                     <div id="raidIncompleteList" class="space-y-1.5 max-h-64 overflow-y-auto pr-1"></div>
                                 </div>
                                 <div>
-                                    <p class="text-[9px] font-bold uppercase tracking-widest text-gray-500 mb-2">Most weekends missed</p>
+                                    <p class="text-[9px] font-bold uppercase tracking-widest t-mute mb-2">Most weekends missed</p>
                                     <div id="raidWorstAbsentees" class="space-y-1.5"></div>
                                 </div>
                             </div>
 
-                            <p id="raidAttendanceNote" class="text-[10px] text-gray-600 italic mt-4"></p>
+                            <p id="raidAttendanceNote" class="text-[10px] t-dim italic mt-4"></p>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                        <section class="bg-inset p-4 rounded-xl border border-gray-800">
-                            <h3 class="text-[10px] font-bold text-gray-500 uppercase mb-4 tracking-widest">War archive analytics</h3>
+                        <section class="bg-inset p-4 rounded-xl border b-edge">
+                            <h3 class="text-[10px] font-bold t-mute uppercase mb-4 tracking-widest">War archive analytics</h3>
                             <div id="warAnalytics" aria-live="polite"></div>
                         </section>
-                        <section class="bg-inset p-4 rounded-xl border border-gray-800">
-                            <h3 class="text-[10px] font-bold text-gray-500 uppercase mb-4 tracking-widest">Raid archive analytics</h3>
+                        <section class="bg-inset p-4 rounded-xl border b-edge">
+                            <h3 class="text-[10px] font-bold t-mute uppercase mb-4 tracking-widest">Raid archive analytics</h3>
                             <div id="raidAnalytics" aria-live="polite"></div>
                         </section>
                     </div>
@@ -382,14 +382,14 @@
                     <div class="flex flex-col lg:flex-row lg:flex-wrap justify-between items-start lg:items-center gap-y-4 mb-6 px-1">
                         <div class="flex items-center gap-3">
                             <h2 class="display text-base md:text-lg font-semibold uppercase whitespace-nowrap">Raids</h2>
-                            <button onclick="window.syncData()" class="sync-btn text-gray-600 hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
+                            <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                             </button>
                         </div>
                         
                         <div class="flex flex-row items-end gap-2 lg:gap-4 lg:ml-auto order-3 lg:order-2">
                             <div class="flex flex-col gap-1">
-                                <span class="text-[9px] font-bold text-gray-500 uppercase pl-1">Date</span>
+                                <span class="text-[9px] font-bold t-mute uppercase pl-1">Date</span>
                                 <input type="text" id="raidWeekendCalendar" class="control-base h-8 w-32 sm:w-40 font-mono text-center" placeholder="Select Date...">
                             </div>
                             <button id="resetRaidSort" class="btn-reset h-8">Reset</button>
@@ -397,7 +397,7 @@
 
 
                         <div class="w-full order-2 lg:order-3 lg:mt-2">
-                            <div class="flex items-center gap-2 p-1 bg-inset rounded-lg border border-gray-800 w-fit">
+                            <div class="flex items-center gap-2 p-1 bg-inset rounded-lg border b-edge w-fit">
                                 <button id="raid-subtab-summary" class="sub-tab-btn active">Summary</button>
                                 <button id="raid-subtab-attacks" class="sub-tab-btn uppercase">Attacks</button>
                                 <button id="raid-subtab-defenses" class="sub-tab-btn uppercase">Defenses</button>
@@ -410,7 +410,7 @@
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
-                                    <tr class="bg-inset text-[10px] font-bold text-gray-500 uppercase tracking-widest border-b border-gray-800">
+                                    <tr class="bg-inset text-[10px] font-bold t-mute uppercase tracking-widest border-b b-edge">
                                         <th class="p-3 cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="name" data-table="summary">
                                             <div class="flex items-center">
                                                 Player
@@ -469,7 +469,7 @@
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
-                                    <tr class="bg-inset text-[10px] font-bold text-gray-500 uppercase tracking-widest border-b border-gray-800">
+                                    <tr class="bg-inset text-[10px] font-bold t-mute uppercase tracking-widest border-b b-edge">
                                                                             <th class="p-3 cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="index" data-table="attacks">
                                         <div class="flex items-center">Raid # <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg></div>
                                     </th>
@@ -498,7 +498,7 @@
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
-                                    <tr class="bg-inset text-[10px] font-bold text-gray-500 uppercase tracking-widest border-b border-gray-800">
+                                    <tr class="bg-inset text-[10px] font-bold t-mute uppercase tracking-widest border-b b-edge">
                                                                             <th class="p-3 cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="index" data-table="defenses">
                                         <div class="flex items-center">Raid # <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg></div>
                                     </th>
