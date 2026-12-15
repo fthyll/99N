@@ -176,6 +176,11 @@
             "clanStars": 53,
             "opponentStars": 20,
             "state": "inWar"
+        },
+        "20261215T122131.000Z": {
+            "clanStars": 0,
+            "opponentStars": 29,
+            "state": "inWar"
         }
     }
 }
