@@ -971,10 +971,6 @@ body .text-gold, body .hover\:text-gold:hover { color: rgb(var(--gold-ink)); }
 .panel .bg-pink-500\/10 { background-color: rgb(var(--elixir) / .12); }
 .panel .bg-purple-500\/10 { background-color: rgb(var(--dark-elixir) / .12); }
 .panel .bg-emerald-500\/10 { background-color: rgb(var(--gems) / .12); }
-.panel .text-gray-600, #playerProfileDialog .text-gray-600 { color: rgb(var(--ink-note)); }
-.panel .text-gray-500, #playerProfileDialog .text-gray-500 { color: rgb(var(--ink-note)); }
-.panel .text-gray-400, #playerProfileDialog .text-gray-400 { color: rgb(var(--ink-note)); }
-.panel .text-gray-300, #playerProfileDialog .text-gray-300 { color: rgb(var(--note-dim)); }
 
 /* Recessed slots (charts, analytics tables) — the inverse of the ladder: the
    light sits on the bottom lip and the shadow on the top, which is what makes
@@ -995,7 +991,6 @@ body .text-gold, body .hover\:text-gold:hover { color: rgb(var(--gold-ink)); }
         inset -2px 0 rgb(var(--shade) / .12),
         inset 0 -2px rgb(var(--glint) / .55);
 }
-.panel .bg-inset .text-gray-500,
 .panel .bg-inset .text-\[10px\] { color: rgb(var(--note-dim)); }
 
 /* Prevent table text wrapping on mobile */
@@ -1018,8 +1013,6 @@ table th, table td { white-space: nowrap; }
     box-shadow: inset 0 1px rgb(var(--glint) / .35);
 }
 .profile-table tbody tr:last-child td { border-bottom: none; }
-.profile-table td small.text-gray-500,
-.profile-table td .text-gray-500 { color: rgb(var(--ink-note)); }
 /* One clan cell in row 2 rendered larger/bolder than its siblings because the
    cell markup is bare text with no class. Pin the type scale so every clan
    reads the same regardless of what the API returns. */
@@ -1071,8 +1064,7 @@ table th, table td { white-space: nowrap; }
 .panel .text-\[10px\],
 .panel .text-\[11px\],
 .panel .stat-label, .panel .stat-value,
-.panel .kpi-label, .panel .kpi-sub,
-.panel .text-gray-500 {
+.panel .kpi-label, .panel .kpi-sub {
     text-shadow: var(--press);
 }
 

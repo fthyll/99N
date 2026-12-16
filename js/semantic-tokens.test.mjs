@@ -13,3 +13,9 @@ test('no new gray-* classes outside the allowlist', () => {
     assert.ok(!/text-gray-\d|border-gray-\d|bg-gray-\d/.test(src), `${f} still uses gray-* classes`);
   }
 });
+test('css/style.css has no live gray-* selectors (comments only)', () => {
+  // strip block comments, then any remaining gray-* token is a live selector
+  const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.ok(!/text-gray-\d|border-gray-\d|bg-gray-\d/.test(stripped),
+    'style.css still carries gray-* selectors');
+});
