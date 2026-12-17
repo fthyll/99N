@@ -540,7 +540,7 @@
                 "name": "GUCCIx99N",
                 "townhallLevel": 9,
                 "mapPosition": 27,
-                "opponentAttacks": 1,
+                "opponentAttacks": 2,
                 "bestOpponentAttack": {
                     "attackerTag": "#R9YCLUCLV",
                     "defenderTag": "#GG0PPPC9L",
@@ -555,7 +555,7 @@
                 "name": "REGISx99N",
                 "townhallLevel": 8,
                 "mapPosition": 30,
-                "opponentAttacks": 3,
+                "opponentAttacks": 4,
                 "bestOpponentAttack": {
                     "attackerTag": "#LY98YU8V9",
                     "defenderTag": "#GJ08CPY2U",
@@ -796,7 +796,7 @@
             "medium": "https://api-assets.clashofclans.com/badges/200/DKFuMeQ3izMbRoFn23U5DJg-EHDJZ8b5We6nasMDBSE.png"
         },
         "clanLevel": 4,
-        "attacks": 38,
+        "attacks": 40,
         "stars": 90,
         "destructionPercentage": 100.0,
         "members": [
@@ -1250,6 +1250,14 @@
                         "destructionPercentage": 100,
                         "order": 38,
                         "duration": 79
+                    },
+                    {
+                        "attackerTag": "#R9YCLUCLV",
+                        "defenderTag": "#GJ08CPY2U",
+                        "stars": 3,
+                        "destructionPercentage": 100,
+                        "order": 74,
+                        "duration": 78
                     }
                 ],
                 "opponentAttacks": 1,
@@ -1495,6 +1503,16 @@
                 "name": "vuhay",
                 "townhallLevel": 8,
                 "mapPosition": 28,
+                "attacks": [
+                    {
+                        "attackerTag": "#GRPYLRL09",
+                        "defenderTag": "#GG0PPPC9L",
+                        "stars": 2,
+                        "destructionPercentage": 59,
+                        "order": 75,
+                        "duration": 53
+                    }
+                ],
                 "opponentAttacks": 1,
                 "bestOpponentAttack": {
                     "attackerTag": "#G0V8LUY98",
