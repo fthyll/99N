@@ -2,10 +2,10 @@
     "state": "ongoing",
     "startTime": "20261218T070000.000Z",
     "endTime": "20261221T070000.000Z",
-    "capitalTotalLoot": 48079,
+    "capitalTotalLoot": 58634,
     "raidsCompleted": 1,
-    "totalAttacks": 24,
-    "enemyDistrictsDestroyed": 8,
+    "totalAttacks": 30,
+    "enemyDistrictsDestroyed": 10,
     "offensiveReward": 0,
     "defensiveReward": 0,
     "members": [
@@ -16,6 +16,14 @@
             "attackLimit": 5,
             "bonusAttackLimit": 1,
             "capitalResourcesLooted": 13114
+        },
+        {
+            "tag": "#9090VYJLJ",
+            "name": "VEYx99N",
+            "attacks": 6,
+            "attackLimit": 5,
+            "bonusAttackLimit": 1,
+            "capitalResourcesLooted": 10555
         },
         {
             "tag": "#GRL99YJ8J",
@@ -297,9 +305,9 @@
                     "medium": "https://api-assets.clashofclans.com/badges/200/doqYGMEyrE_Ga_-NCdJ0HpOx1FiiY7vG7ZRs57Y_AKs.png"
                 }
             },
-            "attackCount": 4,
+            "attackCount": 10,
             "districtCount": 6,
-            "districtsDestroyed": 2,
+            "districtsDestroyed": 4,
             "districts": [
                 {
                     "id": 70000000,
@@ -314,29 +322,81 @@
                     "id": 70000001,
                     "name": "Barbarian Camp",
                     "districtHallLevel": 3,
-                    "destructionPercent": 0,
+                    "destructionPercent": 33,
                     "stars": 0,
-                    "attackCount": 0,
-                    "totalLooted": 0
+                    "attackCount": 1,
+                    "totalLooted": 2005,
+                    "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#9090VYJLJ",
+                                "name": "VEYx99N"
+                            },
+                            "destructionPercent": 33,
+                            "stars": 0
+                        }
+                    ]
                 },
                 {
                     "id": 70000002,
                     "name": "Wizard Valley",
                     "districtHallLevel": 2,
-                    "destructionPercent": 0,
-                    "stars": 0,
-                    "attackCount": 0,
-                    "totalLooted": 0
+                    "destructionPercent": 100,
+                    "stars": 3,
+                    "attackCount": 3,
+                    "totalLooted": 5201,
+                    "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#9090VYJLJ",
+                                "name": "VEYx99N"
+                            },
+                            "destructionPercent": 100,
+                            "stars": 3
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#9090VYJLJ",
+                                "name": "VEYx99N"
+                            },
+                            "destructionPercent": 79,
+                            "stars": 1
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#9090VYJLJ",
+                                "name": "VEYx99N"
+                            },
+                            "destructionPercent": 46,
+                            "stars": 0
+                        }
+                    ]
                 },
                 {
                     "id": 70000003,
                     "name": "Balloon Lagoon",
                     "districtHallLevel": 2,
-                    "destructionPercent": 48,
-                    "stars": 0,
-                    "attackCount": 1,
-                    "totalLooted": 2765,
+                    "destructionPercent": 100,
+                    "stars": 3,
+                    "attackCount": 3,
+                    "totalLooted": 6114,
                     "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#9090VYJLJ",
+                                "name": "VEYx99N"
+                            },
+                            "destructionPercent": 100,
+                            "stars": 3
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#9090VYJLJ",
+                                "name": "VEYx99N"
+                            },
+                            "destructionPercent": 73,
+                            "stars": 1
+                        },
                         {
                             "attacker": {
                                 "tag": "#GRL99YJ8J",
@@ -396,5 +456,94 @@
             ]
         }
     ],
-    "defenseLog": []
+    "defenseLog": [
+        {
+            "attacker": {
+                "tag": "#2J28V802U",
+                "name": "420",
+                "level": 8,
+                "badgeUrls": {
+                    "small": "https://api-assets.clashofclans.com/badges/70/416TQuPrDUjK1jj0PaKm48kNMEsGoy36gMnC3pfOoUg.png",
+                    "large": "https://api-assets.clashofclans.com/badges/512/416TQuPrDUjK1jj0PaKm48kNMEsGoy36gMnC3pfOoUg.png",
+                    "medium": "https://api-assets.clashofclans.com/badges/200/416TQuPrDUjK1jj0PaKm48kNMEsGoy36gMnC3pfOoUg.png"
+                }
+            },
+            "attackCount": 3,
+            "districtCount": 5,
+            "districtsDestroyed": 1,
+            "districts": [
+                {
+                    "id": 70000000,
+                    "name": "Capital Peak",
+                    "districtHallLevel": 5,
+                    "destructionPercent": 0,
+                    "stars": 0,
+                    "attackCount": 0,
+                    "totalLooted": 0
+                },
+                {
+                    "id": 70000001,
+                    "name": "Barbarian Camp",
+                    "districtHallLevel": 3,
+                    "destructionPercent": 0,
+                    "stars": 0,
+                    "attackCount": 0,
+                    "totalLooted": 0
+                },
+                {
+                    "id": 70000002,
+                    "name": "Wizard Valley",
+                    "districtHallLevel": 2,
+                    "destructionPercent": 0,
+                    "stars": 0,
+                    "attackCount": 0,
+                    "totalLooted": 0
+                },
+                {
+                    "id": 70000003,
+                    "name": "Balloon Lagoon",
+                    "districtHallLevel": 2,
+                    "destructionPercent": 100,
+                    "stars": 3,
+                    "attackCount": 3,
+                    "totalLooted": 6320,
+                    "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#R0V0CG99Y",
+                                "name": "DOOMSTER"
+                            },
+                            "destructionPercent": 100,
+                            "stars": 3
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#R0V0CG99Y",
+                                "name": "DOOMSTER"
+                            },
+                            "destructionPercent": 66,
+                            "stars": 2
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#R0V0CG99Y",
+                                "name": "DOOMSTER"
+                            },
+                            "destructionPercent": 35,
+                            "stars": 0
+                        }
+                    ]
+                },
+                {
+                    "id": 70000004,
+                    "name": "Builder's Workshop",
+                    "districtHallLevel": 1,
+                    "destructionPercent": 0,
+                    "stars": 0,
+                    "attackCount": 0,
+                    "totalLooted": 0
+                }
+            ]
+        }
+    ]
 }
