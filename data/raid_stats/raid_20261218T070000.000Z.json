@@ -3,7 +3,7 @@
     "startTime": "20261218T070000.000Z",
     "endTime": "20261221T070000.000Z",
     "capitalTotalLoot": 58634,
-    "raidsCompleted": 1,
+    "raidsCompleted": 2,
     "totalAttacks": 30,
     "enemyDistrictsDestroyed": 10,
     "offensiveReward": 0,
@@ -468,28 +468,70 @@
                     "medium": "https://api-assets.clashofclans.com/badges/200/416TQuPrDUjK1jj0PaKm48kNMEsGoy36gMnC3pfOoUg.png"
                 }
             },
-            "attackCount": 9,
+            "attackCount": 14,
             "districtCount": 5,
-            "districtsDestroyed": 3,
+            "districtsDestroyed": 5,
             "districts": [
                 {
                     "id": 70000000,
                     "name": "Capital Peak",
                     "districtHallLevel": 5,
-                    "destructionPercent": 0,
-                    "stars": 0,
-                    "attackCount": 0,
-                    "totalLooted": 0
+                    "destructionPercent": 100,
+                    "stars": 3,
+                    "attackCount": 4,
+                    "totalLooted": 7312,
+                    "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#Q0GJ8GLP",
+                                "name": "jeke"
+                            },
+                            "destructionPercent": 100,
+                            "stars": 3
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#Q0GJ8GLP",
+                                "name": "jeke"
+                            },
+                            "destructionPercent": 93,
+                            "stars": 2
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#Q0GJ8GLP",
+                                "name": "jeke"
+                            },
+                            "destructionPercent": 64,
+                            "stars": 1
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#Q0GJ8GLP",
+                                "name": "jeke"
+                            },
+                            "destructionPercent": 39,
+                            "stars": 0
+                        }
+                    ]
                 },
                 {
                     "id": 70000001,
                     "name": "Barbarian Camp",
                     "districtHallLevel": 3,
-                    "destructionPercent": 79,
-                    "stars": 2,
-                    "attackCount": 2,
-                    "totalLooted": 4480,
+                    "destructionPercent": 100,
+                    "stars": 3,
+                    "attackCount": 3,
+                    "totalLooted": 6770,
                     "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#Q0GJ8GLP",
+                                "name": "jeke"
+                            },
+                            "destructionPercent": 100,
+                            "stars": 3
+                        },
                         {
                             "attacker": {
                                 "tag": "#LGRRJY88J",
