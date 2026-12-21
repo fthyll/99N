@@ -468,9 +468,9 @@
                     "medium": "https://api-assets.clashofclans.com/badges/200/416TQuPrDUjK1jj0PaKm48kNMEsGoy36gMnC3pfOoUg.png"
                 }
             },
-            "attackCount": 3,
+            "attackCount": 9,
             "districtCount": 5,
-            "districtsDestroyed": 1,
+            "districtsDestroyed": 3,
             "districts": [
                 {
                     "id": 70000000,
@@ -485,19 +485,55 @@
                     "id": 70000001,
                     "name": "Barbarian Camp",
                     "districtHallLevel": 3,
-                    "destructionPercent": 0,
-                    "stars": 0,
-                    "attackCount": 0,
-                    "totalLooted": 0
+                    "destructionPercent": 79,
+                    "stars": 2,
+                    "attackCount": 2,
+                    "totalLooted": 4480,
+                    "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#LGRRJY88J",
+                                "name": "damdam278"
+                            },
+                            "destructionPercent": 79,
+                            "stars": 2
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#LGRRJY88J",
+                                "name": "damdam278"
+                            },
+                            "destructionPercent": 33,
+                            "stars": 0
+                        }
+                    ]
                 },
                 {
                     "id": 70000002,
                     "name": "Wizard Valley",
                     "districtHallLevel": 2,
-                    "destructionPercent": 0,
-                    "stars": 0,
-                    "attackCount": 0,
-                    "totalLooted": 0
+                    "destructionPercent": 100,
+                    "stars": 3,
+                    "attackCount": 2,
+                    "totalLooted": 5076,
+                    "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#LGRRJY88J",
+                                "name": "damdam278"
+                            },
+                            "destructionPercent": 100,
+                            "stars": 3
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#LGRRJY88J",
+                                "name": "damdam278"
+                            },
+                            "destructionPercent": 50,
+                            "stars": 1
+                        }
+                    ]
                 },
                 {
                     "id": 70000003,
@@ -538,10 +574,28 @@
                     "id": 70000004,
                     "name": "Builder's Workshop",
                     "districtHallLevel": 1,
-                    "destructionPercent": 0,
-                    "stars": 0,
-                    "attackCount": 0,
-                    "totalLooted": 0
+                    "destructionPercent": 100,
+                    "stars": 3,
+                    "attackCount": 2,
+                    "totalLooted": 5287,
+                    "attacks": [
+                        {
+                            "attacker": {
+                                "tag": "#LGRRJY88J",
+                                "name": "damdam278"
+                            },
+                            "destructionPercent": 100,
+                            "stars": 3
+                        },
+                        {
+                            "attacker": {
+                                "tag": "#LGRRJY88J",
+                                "name": "damdam278"
+                            },
+                            "destructionPercent": 61,
+                            "stars": 2
+                        }
+                    ]
                 }
             ]
         }
