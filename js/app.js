@@ -43,6 +43,8 @@ import { renderWarRaidAnalytics } from './warraid-analytics.js';
 import { CLAN_BADGE } from './clan-assets.js';
 import { thSpread } from './th-spread.js';
 import { osTheme } from './theme.js';
+import { renderWarOverview } from './render-war.js';
+import { matchesWarQuery } from './war-history.js';
 
 // Data-freshness indicator (spec §10): the chip tracks whichever pipeline
 // synced last — the daily clan job (meta.fetchedAt) or the 15m war/raid
@@ -581,6 +583,7 @@ async function handleMemberDateChange(dateValue, shouldFetch = true) {
 function filterWarHistory() {
     const startVal = document.getElementById('warStartDate')?.value.replace(/-/g, '') || '';
     const endVal = document.getElementById('warEndDate')?.value.replace(/-/g, '') || '';
+    const query = document.getElementById('warSearch')?.value || '';
     let filtered = fullWarHistory.filter(w => {
         const warDate = w.startTime.substring(0, 8);
         if (startVal && warDate < startVal) return false;
@@ -606,10 +609,12 @@ function filterWarHistory() {
             if (result !== currentWarFilter) return false;
         }
         
-        return true;
+        return matchesWarQuery(w, query);
     });
     updateWarCount(filtered.length, fullWarHistory.length);
-    renderWarHistory(filtered);
+    renderWarOverview(fullWarHistory);
+    const sortKey = document.getElementById('warSort')?.value || 'newest';
+    renderWarHistory(filtered, { sortKey, filtered: filtered.length !== fullWarHistory.length || sortKey !== 'newest' || !!query });
 }
 
 function populateMemberTownHallFilter() {
@@ -833,6 +838,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const end = document.getElementById('warEndDate');
         if (start) start.value = '';
         if (end) end.value = '';
+        const search = document.getElementById('warSearch'); if (search) search.value = '';
+        const sort = document.getElementById('warSort'); if (sort) sort.value = 'newest';
         warHistoryPickers.forEach(p => { p.clear(); p.set('minDate', null); p.set('maxDate', null); });
         currentWarFilter = 'all';
         document.querySelectorAll('#section-war .sub-tab-btn').forEach(b => b.classList.remove('active'));
@@ -843,6 +850,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (btn.hasAttribute('data-role')) {
             btn.addEventListener('click', () => setRoleFilter(btn.getAttribute('data-role'), btn)); 
         }
+    });
+    document.getElementById('warSearch')?.addEventListener('input', filterWarHistory);
+    document.getElementById('warSort')?.addEventListener('change', filterWarHistory);
+    document.getElementById('warHistoryList')?.addEventListener('click', (e) => {
+        if (e.target.closest('[data-war-reset]')) document.getElementById('resetWarFilters')?.click();
     });
     document.querySelectorAll('#section-war .sub-tab-btn').forEach(btn => {
         if (btn.hasAttribute('data-war-filter')) {

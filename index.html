@@ -197,76 +197,83 @@
             <div id="section-war" class="hidden-section">
                 <div class="panel p-3 md:p-6">
                     <!-- Shared War Header -->
-                    <div id="warMainHeader" class="flex flex-col lg:flex-row lg:flex-wrap justify-between items-start lg:items-center gap-y-4 mb-6 px-1">
+                    <div id="warMainHeader" class="war-head">
                         <div class="panel-head">
                             <h2>Wars</h2>
-                            <span id="warCount" class="text-[9px] md:text-[10px] font-mono t-mute">0 / 0</span>
-                            <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                            <span id="warCount" class="war-count" aria-live="polite">0 / 0</span>
+                            <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)" aria-label="Reload dashboard data">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                             </button>
                         </div>
 
-                        <!-- Header Controls (Mobile: 3rd, Desktop: top-right) -->
-                        <div class="flex flex-row items-end gap-2 lg:gap-4 lg:ml-auto order-3 lg:order-2">
-                            <!-- Controls for History -->
-                            <div id="warHistoryControls" class="flex flex-row items-end gap-2 sm:gap-3">
-                                <div class="flex flex-col gap-1">
-                                    <span class="text-[9px] font-bold t-mute uppercase pl-1">Date Range</span>
-                                    <div class="flex items-center gap-1">
-                                        <input type="text" id="warStartDate" class="control-base w-20 sm:w-32 font-mono text-center" placeholder="Start Date">
-                                        <span class="t-dim text-[10px]">-</span>
-                                        <input type="text" id="warEndDate" class="control-base w-20 sm:w-32 font-mono text-center" placeholder="End Date">
-                                    </div>
-                                </div>
-                                <button id="resetWarFilters" class="btn-reset h-8">Reset</button>
-                            </div>
-                        </div>
+                        <!-- Overview metrics (renderWarOverview) -->
+                        <section id="warOverview" class="war-overview" aria-label="War record"></section>
 
-                        <!-- Sub-tabs Row (Mobile: 2nd, Desktop: bottom) -->
-                        <div class="w-full order-2 lg:order-3 lg:mt-2">
-                            <div class="flex items-center gap-2 p-1 bg-inset rounded-lg border b-edge w-fit">
-                                <button data-war-filter="all" class="sub-tab-btn active">All</button>
-                                <button data-war-filter="victory" class="sub-tab-btn uppercase">Victory</button>
-                                <button data-war-filter="loss" class="sub-tab-btn uppercase">Defeat</button>
-                                <button data-war-filter="draw" class="sub-tab-btn uppercase">Draw</button>
+                        <!-- Toolbar: search, date range, sort, reset + result filter -->
+                        <div id="warHistoryControls" class="war-toolbar" role="search" aria-label="Filter wars">
+                            <label class="wt-field wt-search">
+                                <span class="wt-label">Opponent</span>
+                                <input type="search" id="warSearch" class="control-base" placeholder="Clan name or tag" autocomplete="off" spellcheck="false">
+                            </label>
+                            <div class="wt-field wt-dates">
+                                <span class="wt-label" id="warDateLabel">Date range</span>
+                                <div class="wt-date-pair" role="group" aria-labelledby="warDateLabel">
+                                    <input type="text" id="warStartDate" class="control-base font-mono" placeholder="Start date" aria-label="Start date">
+                                    <span class="wt-sep" aria-hidden="true">–</span>
+                                    <input type="text" id="warEndDate" class="control-base font-mono" placeholder="End date" aria-label="End date">
+                                </div>
+                            </div>
+                            <label class="wt-field wt-sort">
+                                <span class="wt-label">Sort</span>
+                                <select id="warSort" class="control-base">
+                                    <option value="newest">Newest first</option>
+                                    <option value="oldest">Oldest first</option>
+                                    <option value="stars">Most stars</option>
+                                    <option value="margin">Biggest margin</option>
+                                </select>
+                            </label>
+                            <button id="resetWarFilters" type="button" class="btn-reset wt-reset">Reset</button>
+                            <div class="wt-results" role="group" aria-label="Result">
+                                <button type="button" data-war-filter="all" class="sub-tab-btn active">All</button>
+                                <button type="button" data-war-filter="victory" class="sub-tab-btn">Victory</button>
+                                <button type="button" data-war-filter="loss" class="sub-tab-btn">Defeat</button>
+                                <button type="button" data-war-filter="draw" class="sub-tab-btn">Draw</button>
                             </div>
                         </div>
                     </div>
 
                     <!-- View: War History List -->
                     <div id="warListView">
-                        <div id="warHistoryList" class="space-y-4"></div>
+                        <div id="warHistoryList" class="war-list"></div>
                     </div>
 
                     <!-- View: War Details (Hidden by default) -->
                     <div id="warDetailView" class="hidden">
-                        <button id="backToWarList" class="mb-4 text-xs gold hover:underline flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" /></svg> Go Back</button>
+                        <button id="backToWarList" type="button" class="war-back"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" /></svg> All wars</button>
                         
-                        <div id="warDetailHeader" class="flex flex-col lg:flex-row lg:flex-wrap justify-between items-start lg:items-center gap-y-4 mb-6 px-1">
+                        <div id="warDetailHeader" class="wd-head">
                             <div class="panel-head">
                                 <h2>War Details</h2>
-                                <button id="syncDetailBtn" onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                                <button id="syncDetailBtn" onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)" aria-label="Reload dashboard data">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                                 </button>
-                            </div>
-                            
-                            <!-- Sub-navigation row -->
-                            <div class="w-full order-2 lg:order-3 lg:mt-2">
-                                <div class="flex flex-col lg:flex-row lg:items-center gap-4 w-full">
-                                    <div id="warDetailToggles" class="flex items-center gap-2 p-1 bg-inset rounded-lg border b-edge w-fit shrink-0"></div>
-                                    <div id="warMetrics" class="flex flex-wrap lg:flex-nowrap items-center gap-2 flex-1"></div>
-                                </div>
                             </div>
                         </div>
 
                         <!-- War Summary Card will be injected here by renderWarDetail -->
-                        <div id="warDetailSummaryCard" class="my-6"></div>
-                        
+                        <div id="warDetailSummaryCard" class="wd-summary"></div>
+
+                        <!-- Attacks/Defenses toggle + live metrics -->
+                        <div class="wd-subnav">
+                            <div id="warDetailToggles" class="wd-toggles" role="group" aria-label="Roster view"></div>
+                            <div id="warMetrics" class="wd-metrics"></div>
+                        </div>
+
                         <!-- Dynamic Controls Container (Clan Toggle, Filters, Reset) -->
-                        <div id="warDetailControls" class="flex flex-col lg:flex-row lg:flex-wrap items-start lg:items-center gap-4 mb-6 p-4 bg-inset rounded-xl border b-edge"></div>
+                        <div id="warDetailControls" class="wd-controls"></div>
 
                         <!-- Attacks/Map container -->
-                        <div id="warResults" class="space-y-4 mt-8"></div>
+                        <div id="warResults" class="wd-results"></div>
                     </div>
                 </div>
             </div>
