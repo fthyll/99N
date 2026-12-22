@@ -1912,7 +1912,8 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 #playerProfileDialog .pp-house-parts { flex: 1 1 10rem; min-width: 0; margin: 0; padding: 0; list-style: none; display: grid; gap: .3rem; }
 #playerProfileDialog .pp-house-parts li { display: flex; justify-content: space-between; gap: .5rem; font-size: .75rem; padding: .25rem .5rem; border-radius: 6px; background: var(--pp-navy); }
 #playerProfileDialog .pp-house-type { flex: none; white-space: nowrap; color: var(--pp-ink-soft); opacity: .8; text-transform: uppercase; letter-spacing: .02em; }
-#playerProfileDialog .pp-house-name { min-width: 0; color: var(--pp-ink); text-align: right; overflow-wrap: anywhere; }
+/* One line per row; full name in the title attribute. */
+#playerProfileDialog .pp-house-name { min-width: 0; color: var(--pp-ink); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* ===== P9-HOUSE END ===== */
 
 /* ===== P9-ACHV ===== */
