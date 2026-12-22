@@ -4,6 +4,7 @@
  */
 import { parseCoCDate, esc } from './constants.js';
 import { resolveStatsRange } from './statsrange.js';
+import { paddedDomain } from './chartscale.js';
 
 // Resolve theme tokens (css/style.css) at draw time so charts flip with
 // day/night. Triplet vars need rgb(); --ink etc. are ready-made colors.
@@ -16,16 +17,52 @@ const tok = (n) => {
     if (/^(rgb|hsl|#|color\()/i.test(v)) return v;
     return v.includes(' ') ? `rgb(${v})` : v;
 };
+// Same lookup, with alpha: only triplet tokens can take one.
+const tokA = (n, a) => {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    return /^\d/.test(v) ? `rgb(${v} / ${a})` : tok(n);
+};
 const chartTheme = () => ({
     gold: tok('--gold'), goldFill: tok('--gold-fill'),
-    line: tok('--g800'), tick: tok('--muted'), name: tok('--g300'),
+    // Subtle grid: the paper line at half strength. Ticks use the secondary
+    // ink (#4E4333, ~8:1 on the card paper), not the old muted grey.
+    line: tokA('--border-color', 0.5), tick: tok('--text-secondary'), name: tok('--text-primary'),
     bar3: tok('--bar3'), bar2: tok('--bar2'), bar1: tok('--bar1'), bar0: tok('--bar0'),
+    // Tooltip = a wood plate with plank ink and a gold rim, as in the shell.
+    tipBg: tokA('--wood', 0.96), tipInk: 'rgb(255 246 223)', tipRim: tok('--accent-gold'),
+    point: tok('--bg-elevated'),
 });
 
 // Chart.js does not inherit the page font, so name it per canvas. Without
 // this the charts keep rendering in Helvetica while the rest of the dashboard
 // moves to Clash.
 const CHART_FONT = 'Clash, system-ui, sans-serif';
+
+// Reduced motion: no tweening at all; data appears in place.
+const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const tooltipStyle = (th) => ({
+    backgroundColor: th.tipBg, borderColor: th.tipRim, borderWidth: 1,
+    titleColor: th.tipInk, bodyColor: th.tipInk, cornerRadius: 10, padding: 10,
+    titleFont: { family: CHART_FONT, size: 12, weight: 'bold' },
+    bodyFont: { family: CHART_FONT, size: 12 },
+    boxPadding: 4, usePointStyle: true,
+});
+const tickFont = (size = 11, weight) => ({ size, family: CHART_FONT, ...(weight ? { weight } : {}) });
+
+// One card = canvas box + empty state + scope caption. `state` drives the
+// skeleton (loading) / chart (ready) / message (empty) swap in CSS.
+function setCardState(boxId, emptyId, state) {
+    const box = document.getElementById(boxId);
+    if (box) box.dataset.state = state;
+    const empty = document.getElementById(emptyId);
+    if (empty) empty.hidden = state !== 'empty';
+}
+function setScope(id, text) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+}
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 let starsChart = null;      
 let efficiencyChart = null; 
@@ -42,10 +79,13 @@ export function renderCharts(warHistory, range = 'month') {
     // and reports it, so three blank panels never read as a broken tab.
     const { wars: filteredHistory, label } = resolveStatsRange(warHistory, range);
     paintStatsRangeNote(label);
+    // Scope captions use the range name without the fallback suffix; the
+    // note above the cards already says a fallback happened.
+    const scope = label.split(' — ')[0];
 
-    renderStarsTrend(filteredHistory);
-    renderTopPerformers(filteredHistory);
-    renderEfficiencyChart(filteredHistory);
+    renderStarsTrend(filteredHistory, scope);
+    renderTopPerformers(filteredHistory, scope);
+    renderEfficiencyChart(filteredHistory, scope);
 }
 
 /**
@@ -78,7 +118,7 @@ function paintStatsRangeNote(label) {
     note.classList.toggle('hidden-section', !/no wars in/i.test(label));
 }
 
-function renderStarsTrend(warHistory) {
+function renderStarsTrend(warHistory, scope = '') {
     const canvas = document.getElementById('starsTrendChart');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -86,8 +126,10 @@ function renderStarsTrend(warHistory) {
 
     const finishedWars = warHistory.filter(w => parseCoCDate(w.endTime) < now);
     if (finishedWars.length === 0) {
-        if (starsChart) starsChart.destroy();
+        if (starsChart) { starsChart.destroy(); starsChart = null; }
         paintChartData('starsTrendData', 'No finished wars in this range', [], []);
+        setCardState('starsTrendContainer', 'starsTrendEmpty', 'empty');
+        setScope('starsTrendScope', `${scope} · no finished wars`);
         return;
     }
 
@@ -98,6 +140,16 @@ function renderStarsTrend(warHistory) {
         return totalPossibleStars === 0 ? 0 : ((w.clan.stars / totalPossibleStars) * 100).toFixed(1);
     });
 
+    setCardState('starsTrendContainer', 'starsTrendEmpty', 'ready');
+    setScope('starsTrendScope', `${scope} · ${plural(sortedHistory.length, 'finished war')}`);
+    paintChartData('starsTrendData',
+        'War stars achieved, as a percentage of the stars available in each war',
+        ['War', 'Stars won (%)'], sortedHistory.map((w, i) => [labels[i], data[i]]));
+    if (!ctx) return;
+
+    // A percentage, so the domain stays inside 0-100 — but sized to the data,
+    // so a 70-95% run reads as a trend instead of a flat band at the top.
+    const domain = paddedDomain(data, { floor: 0, ceil: 100, step: 5, minSpan: 10, maxSteps: 6 }) || { min: 0, max: 100, step: 20 };
     const th = chartTheme();
     if (starsChart) starsChart.destroy();
     starsChart = new Chart(ctx, {
@@ -105,31 +157,40 @@ function renderStarsTrend(warHistory) {
         data: {
             labels: labels,
             datasets: [{
-                label: 'Stars Won (%)',
+                label: 'Stars won',
                 data: data,
                 borderColor: th.gold,
                 backgroundColor: th.goldFill,
+                borderWidth: 2,
+                pointBackgroundColor: th.point,
+                pointBorderColor: th.gold,
+                pointBorderWidth: 2,
+                pointRadius: 3,
+                pointHoverRadius: 6,
+                pointHitRadius: 12,
                 fill: true,
-                tension: 0.4
+                // Monotone: the curve never dips or peaks between two points.
+                cubicInterpolationMode: 'monotone'
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            animation: reducedMotion() ? false : { duration: 400 },
+            interaction: { mode: 'index', intersect: false },
             scales: {
-                y: { beginAtZero: true, max: 100, grid: { color: th.line }, ticks: { color: th.tick, font: { size: 9, family: CHART_FONT } } },
-                x: { grid: { color: th.line }, ticks: { color: th.tick, font: { size: 9, family: CHART_FONT } } }
+                y: { min: domain.min, max: domain.max, border: { display: false }, grid: { color: th.line }, ticks: { color: th.tick, font: tickFont(), stepSize: domain.step, callback: (v) => v + '%' } },
+                x: { grid: { display: false }, border: { color: th.line }, ticks: { color: th.tick, font: tickFont(), maxRotation: 0, autoSkipPadding: 12 } }
             },
-            plugins: { legend: { display: false } }
+            plugins: {
+                legend: { display: false },
+                tooltip: { ...tooltipStyle(th), callbacks: { label: (c) => ` Stars won: ${c.raw}%`, labelColor: () => ({ borderColor: th.gold, backgroundColor: th.gold }) } }
+            }
         }
     });
-
-    paintChartData('starsTrendData',
-        'War stars achieved, as a percentage of the stars available in each war',
-        ['War', 'Stars won (%)'], sortedHistory.map((w, i) => [labels[i], data[i]]));
 }
 
-function renderTopPerformers(warHistory) {
+function renderTopPerformers(warHistory, scope = '') {
     const container = document.getElementById('topPerformersContainer');
     if (!container) return;
     
@@ -154,18 +215,20 @@ function renderTopPerformers(warHistory) {
         .slice(0, 25);
 
     if (topPerformers.length === 0) {
-        container.innerHTML = `<p class="text-center t-dim py-10 text-[10px]">No attack data for this range.</p>`;
+        setScope('topPerformersScope', `${scope} · no attacks`);
+        container.innerHTML = `<div class="empty-state chart-empty"><strong>No attacks in this range</strong>Pick another time range above.</div>`;
         return;
     }
+    setScope('topPerformersScope', `${scope} · top ${topPerformers.length} by total stars`);
 
-    let html = `<table class="w-full text-[10px] text-left border-collapse"><thead><tr class="border-b b-line t-mute uppercase font-black"><th class="py-2 pl-1">Player</th><th class="py-2 text-center text-green-500">3★</th><th class="py-2 text-center text-yellow-500">2★</th><th class="py-2 text-center text-red-500">1★</th><th class="py-2 text-center t-mute">0★</th><th class="py-2 text-right pr-1 gold">Total</th></tr></thead><tbody class="divide-y divide-gray-800/30">`;
+    let html = `<table class="stats-table w-full text-left border-collapse"><thead><tr class="border-b b-line t-mute uppercase font-black"><th class="py-2 pl-1">Player</th><th class="py-2 text-center text-green-500">3★</th><th class="py-2 text-center text-yellow-500">2★</th><th class="py-2 text-center text-red-500">1★</th><th class="py-2 text-center t-mute">0★</th><th class="py-2 text-right pr-1 gold">Total</th></tr></thead><tbody class="divide-y divide-gray-800/30">`;
     topPerformers.forEach(p => {
         html += `<tr class="hover:bg-white/5 transition-colors"><td class="py-2 pl-1 font-bold t-ink">${esc(p.name)}</td><td class="py-2 text-center font-mono">${p.s3}</td><td class="py-2 text-center font-mono">${p.s2}</td><td class="py-2 text-center font-mono">${p.s1}</td><td class="py-2 text-center font-mono">${p.s0}</td><td class="py-2 text-right pr-1 font-bold gold">${p.totalStars}</td></tr>`;
     });
     container.innerHTML = html + `</tbody></table>`;
 }
 
-function renderEfficiencyChart(warHistory) {
+function renderEfficiencyChart(warHistory, scope = '') {
     const canvas = document.getElementById('efficiencyChart');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -186,11 +249,17 @@ function renderEfficiencyChart(warHistory) {
     });
 
     const top25 = Object.values(statsMap).filter(p => p.total > 0).sort((a, b) => (b.s3/b.total) - (a.s3/a.total) || b.total - a.total).slice(0, 25);
+    const container = document.getElementById('efficiencyContainer');
     if (top25.length === 0) {
-        if (efficiencyChart) efficiencyChart.destroy();
+        if (efficiencyChart) { efficiencyChart.destroy(); efficiencyChart = null; }
         paintChartData('efficiencyData', 'No attack data in this range', [], []);
+        setCardState('efficiencyContainer', 'efficiencyEmpty', 'empty');
+        setScope('efficiencyScope', `${scope} · no attacks`);
+        if (container) container.style.height = '';
         return;
     }
+    setCardState('efficiencyContainer', 'efficiencyEmpty', 'ready');
+    setScope('efficiencyScope', `${scope} · top ${top25.length} by 3-star rate`);
 
     const th = chartTheme();
     const labels = top25.map(p => p.name);
@@ -209,22 +278,30 @@ function renderEfficiencyChart(warHistory) {
             (p.s1 / p.total * 100).toFixed(1),
             (p.s0 / p.total * 100).toFixed(1)]));
 
+    // Height follows the row count so 3 attackers and 25 attackers both read;
+    // set before the chart is built so the first layout is already right.
+    if (container) container.style.height = `${top25.length * 28 + 40}px`;
+    if (!ctx) return;
     if (efficiencyChart) efficiencyChart.destroy();
     efficiencyChart = new Chart(ctx, {
         type: 'bar',
         data: { labels, datasets },
         options: {
             indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            animation: reducedMotion() ? false : { duration: 400 },
+            datasets: { bar: { barPercentage: 0.8, categoryPercentage: 0.9 } },
             scales: {
-                x: { stacked: true, beginAtZero: true, max: 100, grid: { color: th.line }, ticks: { color: th.tick, font: { size: 9, family: CHART_FONT }, callback: (v) => v + '%' } },
-                y: { stacked: true, grid: { display: false }, ticks: { color: th.name, font: { size: 10, weight: 'bold', family: CHART_FONT } } }
+                // 0-100 here is real: the four bands of each row sum to 100%.
+                x: { stacked: true, beginAtZero: true, max: 100, border: { display: false }, grid: { color: th.line }, ticks: { color: th.tick, font: tickFont(), stepSize: 25, maxRotation: 0, autoSkipPadding: 6, callback: (v) => v + '%' } },
+                y: { stacked: true, grid: { display: false }, border: { color: th.line }, ticks: { color: th.name, font: tickFont(11, 'bold'),
+                    // Narrow cards: cap the name column so the bars keep most of the width.
+                    callback(v) { const n = this.getLabelForValue(v); return n.length > 12 && this.chart.width < 360 ? n.slice(0, 11) + '…' : n; } } }
             },
             plugins: {
-                legend: { position: 'bottom', labels: { color: th.tick, font: { size: 9, family: CHART_FONT }, boxWidth: 10, padding: 15 } },
-                tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.raw}%` } }
+                // The card header carries the legend as HTML (wraps, never clips).
+                legend: { display: false },
+                tooltip: { ...tooltipStyle(th), mode: 'index', callbacks: { label: (c) => ` ${c.dataset.label}: ${c.raw}%` } }
             }
         }
     });
-    const container = document.getElementById('efficiencyContainer');
-    if (container) container.style.height = `${top25.length * 28 + 60}px`;
 }

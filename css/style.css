@@ -1062,3 +1062,81 @@ span.flatpickr-weekday { color: rgb(var(--text-secondary)) !important; }
     table { break-inside: auto; }
     tr, img { break-inside: avoid; }
 }
+
+/* ===== P5-STATS BEGIN ===== */
+/* Stats tab as an analytics dashboard: labelled groups of chart cards, each
+   with title + scope caption + legend. Canvas boxes swap skeleton / chart /
+   empty state through [data-state] set by js/charts.js. */
+#section-stats .stats-groups { display: grid; gap: 28px; }
+#section-stats .stats-group-title {
+    display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 0 4px;
+    font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    color: rgb(var(--gold-text));
+}
+#section-stats .stats-group-title::after { content: ''; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgb(var(--border-color)), transparent); }
+#section-stats .stats-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) { #section-stats .stats-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; } }
+
+#section-stats .chart-card {
+    min-width: 0; padding: 16px;
+    background: rgb(var(--bg-elevated));
+    border: 1px solid rgb(var(--border-color)); border-radius: var(--r-md);
+    box-shadow: 0 2px 0 rgb(var(--rim) / .18);
+}
+@media (max-width: 374px) { #section-stats .chart-card { padding: 12px; } }
+#section-stats .chart-card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+#section-stats .chart-card-title { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.3; color: rgb(var(--text-primary)); }
+#section-stats .chart-card-scope { margin: 2px 0 0; font-size: 12px; line-height: 1.35; color: rgb(var(--text-secondary)); font-variant-numeric: tabular-nums; }
+#section-stats .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-size: 12px; color: rgb(var(--text-secondary)); }
+#section-stats .chart-legend li { display: inline-flex; align-items: center; gap: 6px; }
+#section-stats .chart-swatch { width: 12px; height: 12px; border-radius: 3px; background: rgb(var(--sw)); box-shadow: inset 0 0 0 1px rgb(var(--rim) / .35); }
+#section-stats .chart-swatch--line { height: 3px; border-radius: 2px; background: rgb(var(--gold)); box-shadow: none; }
+
+/* Responsive canvas heights. Chart.js (responsive, no aspect ratio) fills the box. */
+#section-stats .chart-box { position: relative; width: 100%; min-width: 0; }
+#section-stats .chart-box--trend { height: 220px; }
+@media (min-width: 768px) { #section-stats .chart-box--trend { height: 260px; } }
+@media (min-width: 1440px) { #section-stats .chart-box--trend { height: 300px; } }
+#section-stats .chart-box--bars { min-height: 120px; }
+#section-stats .chart-box[data-state="empty"] { display: none; }
+#section-stats .chart-box[data-state="loading"] { border-radius: 8px; background: linear-gradient(90deg, rgb(var(--bg-secondary)) 0%, rgb(var(--bg-hover)) 50%, rgb(var(--bg-secondary)) 100%); background-size: 200% 100%; animation: sk-sweep 1.4s ease-in-out infinite; }
+#section-stats .chart-box--bars[data-state="loading"] { height: 220px; }
+#section-stats .chart-box[data-state="loading"] canvas { visibility: hidden; }
+#section-stats .chart-empty { padding: 28px 12px; border: 1px dashed rgb(var(--border-color)); border-radius: var(--r-sm); }
+#section-stats .chart-empty[hidden] { display: none; }
+#section-stats .chart-card:has(.chart-box[data-state="empty"]) .chart-legend { display: none; }
+#section-stats .stats-sk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 768px) { #section-stats .stats-sk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Range note: was 10px yellow-on-paper; now a readable status line. */
+#section-stats .stats-range-note { margin: -8px 0 16px; padding: 8px 12px; font-size: 12px; color: rgb(var(--warning-text)); background: rgb(var(--warning) / .12); border-left: 3px solid rgb(var(--warning)); border-radius: 6px; }
+
+/* Breakdown table: tabular figures, 12px, rows 36px+. */
+#section-stats .stats-table { font-size: 12px; font-variant-numeric: tabular-nums; }
+#section-stats .stats-table th, #section-stats .stats-table td { padding-top: 8px; padding-bottom: 8px; }
+#section-stats .stats-table thead th { font-size: 11px; color: rgb(var(--text-secondary)); position: sticky; top: 0; background: rgb(var(--bg-elevated)); }
+#section-stats .stats-table tbody tr { border-top: 1px solid rgb(var(--divider)); }
+#section-stats .stats-table tbody tr:hover { background: rgb(var(--bg-hover)); }
+#section-stats #topPerformersContainer { max-height: 560px; overflow-y: auto; }
+/* 320px: the six columns fit without a sideways scroll once padding tightens. */
+@media (max-width: 374px) {
+    #section-stats .stats-table th, #section-stats .stats-table td { padding-left: 2px; padding-right: 2px; }
+    #section-stats .stats-table { font-size: 11px; }
+}
+/* render-raid.js puts "79% across 10w" in the value slot; keep it on one size step. */
+#section-stats #raidAttendanceSummary > .bg-inset > p + p { font-size: clamp(15px, 3.6vw, 18px); line-height: 1.25; }
+#section-stats .stats-list-head { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgb(var(--text-secondary)); }
+/* Raid attendance tiles (render-raid.js emits .bg-inset) match the archive tiles. */
+#section-stats .warraid-stat,
+#section-stats #raidAttendanceSummary > .bg-inset { background: rgb(var(--bg-card)); border: 1px solid rgb(var(--border-color)); border-radius: var(--r-sm); box-shadow: none; }
+#section-stats #raidAttendanceSummary > .bg-inset > p:first-child { font-size: 11px; letter-spacing: .04em; color: rgb(var(--text-secondary)); }
+#section-stats #raidAttendanceSummary > .bg-inset > p + p { font-variant-numeric: tabular-nums; }
+#section-stats .stats-table td:not(.gold) { color: rgb(var(--text-primary)); }
+
+/* 44px tap target for the range select under 1024px. */
+@media (max-width: 1023px) { #section-stats #statsTimeRange { min-height: 44px; } }
+
+@media (prefers-reduced-motion: reduce) {
+    #section-stats .chart-box[data-state="loading"] { animation: none; background: rgb(var(--bg-secondary)); }
+}
+/* ===== P5-STATS END ===== */
