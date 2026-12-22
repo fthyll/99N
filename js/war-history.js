@@ -5,10 +5,14 @@
  */
 import { parseCoCDate } from './constants.js';
 
-// Same rule as the KPI strip and the result filter: stars, then destruction.
-// Only an API-archived war ('warEnded') has a result.
+// The warlog's own verdict wins when present (a CWL season row sums stars over
+// seven rounds, so the star rule misreads it). Else stars, then destruction.
+// Only an API-archived war ('warEnded') has a result. KPI strip and the result
+// filter in app.js call this too.
+const API_RESULT = { win: 'victory', lose: 'loss', tie: 'draw' };
 export function warResult(w) {
     if (w?.state !== 'warEnded') return null;
+    if (API_RESULT[w.result]) return API_RESULT[w.result];
     const cs = w.clan?.stars || 0, os = w.opponent?.stars || 0;
     if (cs !== os) return cs > os ? 'victory' : 'loss';
     const cd = w.clan?.destructionPercentage || 0, od = w.opponent?.destructionPercentage || 0;

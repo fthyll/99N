@@ -45,7 +45,7 @@ import { CLAN_BADGE } from './clan-assets.js';
 import { thSpread } from './th-spread.js';
 import { osTheme } from './theme.js';
 import { renderWarOverview } from './render-war.js';
-import { matchesWarQuery } from './war-history.js';
+import { matchesWarQuery, warResult } from './war-history.js';
 
 // Data-freshness indicator (spec §10): the chip tracks whichever pipeline
 // synced last — the daily clan job (meta.fetchedAt) or the 15m war/raid
@@ -250,10 +250,7 @@ function renderKpis(clan) {
     const avgTrophy = members.length ? Math.round(totalTrophies / members.length) : 0;
     const donations = members.reduce((s, m) => s + (m.donations || 0), 0);
     const decided = fullWarHistory.filter(isWarDecided);
-    const wins = decided.filter(w => {
-        const cs = w.clan.stars || 0, os = w.opponent.stars || 0;
-        return cs > os || (cs === os && (w.clan.destructionPercentage || 0) > (w.opponent.destructionPercentage || 0));
-    }).length;
+    const wins = decided.filter(w => warResult(w) === 'victory').length;
     const winRate = decided.length ? Math.round((wins / decided.length) * 100) : null;
     // Warlog also lists CWL season summaries (1 attack/member, no opponent);
     // the clan-profile W/L/D counters exclude them, so name the scope here.
@@ -596,20 +593,7 @@ function filterWarHistory() {
             // Victory/Defeat/Draw filters describe outcomes; an undecided
             // snapshot has no outcome and must not appear under any of them.
             if (!isWarDecided(w)) return false;
-            const clanStars = w.clan.stars || 0;
-            const oppStars = w.opponent.stars || 0;
-            const clanDest = w.clan.destructionPercentage || 0;
-            const oppDest = w.opponent.destructionPercentage || 0;
-            
-            let result = 'draw';
-            if (clanStars > oppStars) result = 'victory';
-            else if (clanStars < oppStars) result = 'loss';
-            else {
-                if (clanDest > oppDest) result = 'victory';
-                else if (clanDest < oppDest) result = 'loss';
-            }
-            
-            if (result !== currentWarFilter) return false;
+            if (warResult(w) !== currentWarFilter) return false;
         }
         
         return matchesWarQuery(w, query);
