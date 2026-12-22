@@ -43,6 +43,7 @@ export function renderAbout(clanData, meta = null) {
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                         War Performance
                     </h3>
+                    <p class="text-[10px] t-mute -mt-3 mb-3">Clan profile counters · regular wars, CWL excluded</p>
                     <div class="space-y-3 md:space-y-4 flex-1">
                         <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">War League</p><p class="stat-value text-white text-[11px] md:text-xs">${league(clanData.warLeague?.name)}</p></div>
                         <div class="grid grid-cols-3 gap-2">

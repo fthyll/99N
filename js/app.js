@@ -231,6 +231,7 @@ function isWarDecided(w) {
  */
 // Fan Kit resource art, only where the KPI is literally that resource.
 const CAPITAL_GOLD = 'assets/fankit/resource/icon-cc-resource-capital-gold-big.webp';
+const RAID = 'assets/fankit/raid/icon-cc-raid-2.webp';
 function renderKpis(clan) {
     const host = document.getElementById('aboutContent');
     if (!host || !clan) return;
@@ -247,6 +248,9 @@ function renderKpis(clan) {
         return cs > os || (cs === os && (w.clan.destructionPercentage || 0) > (w.opponent.destructionPercentage || 0));
     }).length;
     const winRate = decided.length ? Math.round((wins / decided.length) * 100) : null;
+    // Warlog also lists CWL season summaries (1 attack/member, no opponent);
+    // the clan-profile W/L/D counters exclude them, so name the scope here.
+    const cwl = decided.filter(w => w.attacksPerMember === 1).length;
     const raid = fullRaidHistory[0];
     // #4 — raid efficiency: districts per attack + best attacker, straight
     // from the weekend's attackLog (stars credited per district attack).
@@ -269,10 +273,12 @@ function renderKpis(clan) {
 
     const kpis = [
         ['Members', `${members.length} / 50`, clan.clanLevel ? `Clan level ${clan.clanLevel}` : ''],
-        ['War Win Rate', winRate === null ? '—' : `${winRate}%`, decided.length ? `${wins}W of ${decided.length} decided wars` : 'no decided wars yet'],
+        ['War Win Rate', winRate === null ? '—' : `${winRate}%`, decided.length ? `${wins}W of ${decided.length} wars${cwl ? `, incl. ${cwl} CWL` : ''}` : 'no decided wars yet'],
         ['Total Trophies', totalTrophies.toLocaleString(), `avg ${avgTrophy.toLocaleString()}`],
         ['Donations', donations.toLocaleString(), 'this season (resets per League season)'],
-        ['Last Raid', destroyed ? `${destroyed} districts` : (raid?.raidsCompleted ?? '—'), raid ? `${(raid.capitalTotalLoot ?? 0).toLocaleString()} gold looted` : 'no raids logged', CAPITAL_GOLD],
+        // Enemy districts destroyed across every capital raided that weekend
+        // (sum of attackLog[].districtsDestroyed), not this clan's districts.
+        ['Raid Districts', destroyed ? String(destroyed) : (raid?.raidsCompleted ?? '—'), raid ? `enemy, ${raid.state === 'ongoing' ? 'this' : 'last'} weekend` : 'no raids logged', RAID],
         ['Raid Efficiency', dpa === null ? '—' : `${dpa} d/a`, best ? `top: ${best.name} (${best.stars}★)` : 'attack log empty'],
     ];
     // Career totals from /players — lifetime, unlike the season donations total.
