@@ -1,6 +1,7 @@
 import { esc } from './constants.js';
 import { renderCwlPanel } from './cwl.js';
 import { leagueIcon } from './league-icons.js';
+import { CLAN_BADGE, clanLabelIcon } from './clan-assets.js';
 
 // League name with its Fan Kit emblem; unknown names stay text only.
 const league = name => {
@@ -13,7 +14,8 @@ const CLAN_TYPES = { open: 'Open', inviteOnly: 'Invite only', closed: 'Closed' }
 export const clanTypeLabel = type => CLAN_TYPES[type] || (type ? esc(type) : 'Unknown');
 export function renderAbout(clanData, meta = null) {
     const container = document.getElementById('aboutContent'); if (!container || !clanData) return;
-    const labelsHtml = (clanData.labels || []).map(l => `<div class="flex items-center gap-1.5 bg-card px-2 py-1 rounded border b-edge"><img src="${esc(l.iconUrls.small)}" class="w-3.5 h-3.5"><span class="text-[8px] md:text-[9px] font-bold t-soft uppercase">${esc(l.name)}</span></div>`).join('');
+    // Local copies only (scripts/fetch_clan_assets.py); unmapped labels stay text.
+    const labelsHtml = (clanData.labels || []).map(l => { const src = clanLabelIcon(l.name); return `<div class="flex items-center gap-1.5 bg-card px-2 py-1 rounded border b-edge">${src ? `<img src="${esc(src)}" alt="" width="14" height="14" class="w-3.5 h-3.5">` : ''}<span class="text-[8px] md:text-[9px] font-bold t-soft uppercase">${esc(l.name)}</span></div>`; }).join('');
     container.innerHTML = `<div class="panel p-4 md:p-6 stack">
         <!-- The topbar already shows "Overview" and the one refresh control;
              the heading stays for screen-reader structure only. -->
@@ -22,7 +24,7 @@ export function renderAbout(clanData, meta = null) {
             <div class="flex flex-col md:flex-row gap-6 md:gap-8 items-start">
                 <div class="flex-1 space-y-4 w-full">
                     <div class="flex items-center gap-4">
-                        <img src="${esc(clanData.badgeUrls.medium)}" class="w-16 h-16 md:w-20 md:h-20">
+                        ${CLAN_BADGE ? `<img src="${esc(CLAN_BADGE)}" alt="" width="80" height="80" class="w-16 h-16 md:w-20 md:h-20">` : ''}
                         <div>
                             <h2 class="medieval text-xl md:text-2xl font-bold gold">${esc(clanData.name)}</h2>
                             <div class="flex items-center gap-2 mt-1"><span class="text-[10px] md:text-xs font-mono t-mute">${esc(clanData.tag)}</span></div>

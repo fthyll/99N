@@ -16,6 +16,7 @@
  */
 
 import { esc } from './constants.js';
+import { CLAN_BADGE } from './clan-assets.js';
 
 const STATE_LABEL = {
     notInWar: 'Not in a season',
@@ -29,8 +30,10 @@ const stateLabel = (state) => STATE_LABEL[state] || 'Not in a season';
 /** Points decide a league table; stars only break ties. */
 const points = (row) => (row.wins || 0) * 3 + (row.draws || 0);
 
-const badge = (row) => row.badgeUrls?.small
-    ? `<img src="${esc(row.badgeUrls.small)}" class="w-5 h-5 rounded" alt="" loading="lazy">`
+// Only this clan's badge exists locally (scripts/fetch_clan_assets.py); other
+// clans' badges are remote-only, so their rows stay text.
+const badge = (row) => row.isUs && CLAN_BADGE
+    ? `<img src="${esc(CLAN_BADGE)}" class="w-5 h-5 rounded" alt="" loading="lazy">`
     : '';
 
 const rowHtml = (row) => `
