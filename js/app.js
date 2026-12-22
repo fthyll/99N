@@ -286,7 +286,7 @@ function renderKpis(clan) {
         warsFailed ? ['War Win Rate', '—', 'Data unavailable: war history failed to load']
             : ['War Win Rate', winRate === null ? '—' : `${winRate}%`, decided.length ? `${wins}W of ${decided.length} wars${cwl ? `, incl. ${cwl} CWL` : ''}` : 'no decided wars yet'],
         ['Total Trophies', totalTrophies.toLocaleString(), `avg ${avgTrophy.toLocaleString()}`],
-        ['Donations', donations.toLocaleString(), 'this season (resets per League season)'],
+        ['Donations', donations.toLocaleString(), 'this season'],
         // Enemy districts destroyed across every capital raided that weekend
         // (sum of attackLog[].districtsDestroyed), not this clan's districts.
         ['Raid Districts', raid ? String(raid.enemyDistrictsDestroyed ?? destroyed) : '—', raidNote || (raid ? `enemy, ${raidWeekendState(raid)?.key === 'ongoing' ? 'this' : 'last'} weekend` : 'no raids logged')],

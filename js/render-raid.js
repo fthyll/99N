@@ -170,11 +170,11 @@ export function renderRaidSummary(raidData, membersLookup = []) {
         const full = member.attacks >= totalPossible;
 
         return `<tr>
-${td('Player', `<div class="raid-player"><img src="${esc(getTHImage(thLevel))}" class="raid-th" alt="" width="32" height="32" loading="lazy"><div class="mt-id"><span class="mt-name" dir="auto">${esc(member.name)}</span><span class="mt-tag">TH${esc(thLevel)}</span></div></div>`, 'raid-cell-player')}
+${td('Player', `<div class="raid-player"><img src="${esc(getTHImage(thLevel))}" class="raid-th" alt="" width="32" height="32" loading="lazy"><div class="mt-id"><span class="mt-name" dir="auto" title="${esc(member.name)}">${esc(member.name)}</span><span class="mt-tag">TH${esc(thLevel)}</span></div></div>`, 'raid-cell-player')}
 ${td('Attacks', `<span class="${full ? '' : 'raid-short'}">${esc(member.attacks)}/${esc(totalPossible)}</span>`, 'num')}
 ${td('Capital gold', `<span class="raid-loot">${esc(num(member.capitalResourcesLooted || 0))}</span><span class="raid-bar" role="img" aria-label="${pct}% of clan loot"><i style="width:${share.ofTop.toFixed(1)}%"></i></span>`, 'num raid-cell-loot')}
 ${td('Stars', esc(member.stars), 'num')}
-${td('Total damage (sum)', `${esc(member.damage)}%`, 'num')}
+${td('Damage', `${esc(member.damage)}%`, 'num')}
 ${td('Avg stars', esc(member.avgStars.toFixed(2)), 'num')}
 </tr>`;
     }).join('');

@@ -737,7 +737,7 @@ html[data-theme="day"] #playerProfileDialog {
     --pp-navy: #3b3e72;
     --pp-pill: #363a6e;
     --pp-ink: #ffffff;
-    --pp-ink-soft: #eef0ff;
+    --pp-ink-soft: #fff;
     --pp-outline: #1b1d3a;
     --pp-tile-frame: #9fb4e8;
     --pp-tile-top: #6f8de0;
@@ -2030,3 +2030,8 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 }
 /* ===== P9-ACHV END ===== */
 
+
+/* ===== P10-QA fixes ===== */
+/* F4: raid player names keep a readable minimum at 768-1279 (full name in title). */
+@media (min-width: 768px) { #section-raids .raid-table td.raid-cell-player { min-width: 11rem; } }
+/* ===== P10-QA END ===== */
