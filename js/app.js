@@ -156,6 +156,9 @@ function setDrawer(open) {
     const on = mobile && open;
     document.body.classList.toggle('drawer-open', on);
     sidebar.inert = mobile && !on;
+    // Open drawer is modal: everything behind it (topbar + main) leaves the tab order.
+    const behind = document.querySelector('.main-col');
+    if (behind) behind.inert = on;
     backdrop.hidden = !on;
     toggle.setAttribute('aria-expanded', String(on));
     toggle.setAttribute('aria-label', on ? 'Close navigation' : 'Open navigation');
@@ -165,10 +168,20 @@ function bindDrawer() {
     const toggle = document.getElementById('navToggle');
     if (!toggle) return;
     toggle.addEventListener('click', () => setDrawer(!document.body.classList.contains('drawer-open')));
-    document.getElementById('drawerBackdrop')?.addEventListener('click', () => setDrawer(false));
+    document.getElementById('drawerBackdrop')?.addEventListener('click', () => { setDrawer(false); toggle.focus(); });
     document.getElementById('drawerClose')?.addEventListener('click', () => { setDrawer(false); toggle.focus(); });
     document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && document.body.classList.contains('drawer-open')) { setDrawer(false); toggle.focus(); }
+        if (!document.body.classList.contains('drawer-open')) return;
+        if (e.key === 'Escape') { setDrawer(false); toggle.focus(); return; }
+        if (e.key !== 'Tab') return;
+        // Cycle Tab/Shift+Tab inside the drawer.
+        const items = [...document.querySelectorAll('#sidebar button, #sidebar a[href], #sidebar select, #sidebar input')]
+            .filter(el => !el.disabled && el.offsetParent !== null);
+        if (!items.length) return;
+        const first = items[0], last = items[items.length - 1];
+        const inside = document.getElementById('sidebar').contains(document.activeElement);
+        if (e.shiftKey && (document.activeElement === first || !inside)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
     });
     // Close after navigation: every tab click lands here after its own handler.
     document.querySelectorAll('#sidebar .tab-btn').forEach(b => b.addEventListener('click', () => {
