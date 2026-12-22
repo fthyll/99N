@@ -24,18 +24,23 @@ test('topbar carries the real freshness chip and a refresh control', () => {
     assert.match(top, /onclick="window\.syncData\(\)"[^>]*class="[^"]*sync-btn/);
 });
 
-test('spec §2.2 tokens are defined for both themes', () => {
-    const tokens = ['--bg-primary', '--bg-secondary', '--bg-card', '--bg-elevated', '--accent-purple',
-        '--accent-purple-hover', '--accent-gold', '--text-primary', '--text-secondary', '--border-color',
-        '--success', '--danger', '--warning'];
+test('game-material tokens are defined for both themes (no purple)', () => {
+    const tokens = ['--bg-primary', '--bg-secondary', '--bg-card', '--bg-elevated', '--wood',
+        '--accent-gold', '--accent-green', '--text-primary', '--text-secondary', '--border-color',
+        '--success', '--danger', '--warning', '--rim'];
     for (const theme of ['night', 'day']) {
         const block = css.match(new RegExp(`html\\[data-theme="${theme}"\\] \\{([^}]*)\\}`))?.[1] || '';
         for (const t of tokens) assert.match(block, new RegExp(`${t}:\\s*\\d`), `${theme} lacks ${t}`);
     }
     const night = css.match(/html\[data-theme="night"\] \{([^}]*)\}/)[1];
-    assert.match(night, /--bg-primary:\s*9 11 16;/);
-    assert.match(night, /--accent-purple:\s*139 92 246;/);
-    assert.match(night, /--accent-gold:\s*232 180 79;/);
+    assert.match(night, /--wood:\s*51 41 31;/);        // #33291F
+    assert.match(night, /--bg-card:\s*238 234 222;/);  // #EEEADE parchment
+    const live = css.replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.ok(!/accent-purple|139 92 246|167 139 250|124 58 237/.test(live), 'purple accent is back');
+});
+
+test('the wood shell uses the local Fan Kit material texture', () => {
+    assert.match(css, /url\('\.\.\/assets\/fankit\/material\/material-wood\.webp'\)/);
 });
 
 test('legacy names read by tailwind.config and charts.js stay defined', () => {
