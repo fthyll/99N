@@ -39,7 +39,7 @@ import { raidParticipation, raidAbsentees, raidAttendanceSummary } from './raids
 import { freshness, newestTimestamp } from './freshness.js';
 import { refreshOutcome, refreshMessage } from './refresh.js';
 import { filterMembers, memberProfileFallback, renderPlayerProfile, renderPlayerTrend } from './player-profile.js';
-import { renderRankings } from './render-rankings.js';
+import { renderRankings, setRankingOwners } from './render-rankings.js';
 import { renderWarRaidAnalytics } from './warraid-analytics.js';
 import { CLAN_BADGE } from './clan-assets.js';
 import { thSpread } from './th-spread.js';
@@ -370,6 +370,7 @@ async function init() {
     try {
         const clanData = await fetchClanData();
         latestClanData = clanData;
+        setRankingOwners(clanData);
         allMembers = clanData.memberList || clanData.members || [];
         populateMemberTownHallFilter();
         updateDisplay();

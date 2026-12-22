@@ -281,26 +281,26 @@
             <!-- Section: Rankings -->
             <div id="section-rankings" class="hidden-section">
                 <div class="panel p-3 md:p-6">
-                    <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
-                        <div class="min-w-0">
-                            <div class="panel-head">
-                                <h2>Leaderboards</h2>
-                                <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)" aria-label="Reload dashboard data">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-                                </button>
-                            </div>
-                            <p id="rankingFreshness" class="text-xs t-mute mt-1">Cached from the daily API sync.</p>
-                            <button type="button" id="rankingWindowToggle" class="text-xs t-mute underline underline-offset-2 hover:text-gold" aria-expanded="false" aria-controls="rankingsTable">See 200-entry preview</button>
+                    <div class="rk-head">
+                        <div class="panel-head">
+                            <h2>Leaderboards</h2>
+                            <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)" aria-label="Reload dashboard data">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                            </button>
                         </div>
-                        <div class="flex flex-wrap gap-2">
-                            <label class="stat-label">Ranking<select id="rankingType" class="control-base mt-1">
+                        <div class="rk-toolbar" role="group" aria-label="Leaderboard filters">
+                            <label class="rk-field">Ranking<select id="rankingType" class="control-base">
                                 <option value="players">Home Village Players</option><option value="builderBasePlayers">Builder Base Players</option>
                                 <option value="clans">Clans</option><option value="builderBaseClans">Builder Base Clans</option><option value="capitalClans">Clan Capital</option>
                             </select></label>
-                            <label class="stat-label">Location<select id="rankingScope" class="control-base mt-1"><option value="global">Global</option><option value="clanLocation">Clan location</option></select></label>
+                            <label class="rk-field">Location<select id="rankingScope" class="control-base"><option value="global">Global</option><option value="clanLocation">Clan location</option></select></label>
+                        </div>
+                        <div class="rk-meta">
+                            <p id="rankingFreshness" class="rk-fresh">Cached from the daily API sync.</p>
+                            <button type="button" id="rankingWindowToggle" class="rk-window" aria-expanded="false" aria-controls="rankingsTable">See 200-entry preview</button>
                         </div>
                     </div>
-                    <div id="rankingsTable" class="overflow-x-auto" aria-live="polite"><div data-skeleton aria-busy="true" aria-label="Loading leaderboards">
+                    <div id="rankingsTable" class="rk-host" aria-live="polite"><div data-skeleton aria-busy="true" aria-label="Loading leaderboards">
                         <div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-line sk-short"></div>
                     </div></div>
                 </div>
