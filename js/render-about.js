@@ -8,6 +8,9 @@ const league = name => {
     const img = src ? `<img src="${esc(src)}" alt="" width="36" height="36" loading="lazy" class="league-icon">` : '';
     return `<span class="league-name">${img}<span>${esc(name || 'Unranked')}</span></span>`;
 };
+// clan.type is an API enum; the description is free text and stays as written.
+const CLAN_TYPES = { open: 'Open', inviteOnly: 'Invite only', closed: 'Closed' };
+export const clanTypeLabel = type => CLAN_TYPES[type] || (type ? esc(type) : 'Unknown');
 export function renderAbout(clanData, meta = null) {
     const container = document.getElementById('aboutContent'); if (!container || !clanData) return;
     const labelsHtml = (clanData.labels || []).map(l => `<div class="flex items-center gap-1.5 bg-card px-2 py-1 rounded border b-edge"><img src="${esc(l.iconUrls.small)}" class="w-3.5 h-3.5"><span class="text-[8px] md:text-[9px] font-bold t-soft uppercase">${esc(l.name)}</span></div>`).join('');
@@ -31,6 +34,7 @@ export function renderAbout(clanData, meta = null) {
                     <div><p class="stat-label">Location</p><p class="stat-value text-[11px] md:text-xs">${esc(clanData.location?.name || 'Unknown')}</p></div>
                     <div><p class="stat-label">Language</p><p class="stat-value text-[11px] md:text-xs">${esc(clanData.chatLanguage?.name || 'English')}</p></div>
                     <div><p class="stat-label">Clan Level</p><p class="stat-value text-gold text-[11px] md:text-xs">${clanData.clanLevel}</p></div>
+                    <div><p class="stat-label">Type</p><p class="stat-value text-[11px] md:text-xs">${clanTypeLabel(clanData.type)}</p></div>
                     <div><p class="stat-label">Family Friendly</p><p class="stat-value text-[11px] md:text-xs">${clanData.isFamilyFriendly ? 'Yes' : 'No'}</p></div>
                     <div class="col-span-2"><p class="stat-label mb-2">Clan Labels</p><div class="flex flex-wrap gap-2">${labelsHtml}</div></div>
                 </div>
@@ -47,9 +51,9 @@ export function renderAbout(clanData, meta = null) {
                     <div class="space-y-3 md:space-y-4 flex-1">
                         <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">War League</p><p class="stat-value text-white text-[11px] md:text-xs">${league(clanData.warLeague?.name)}</p></div>
                         <div class="grid grid-cols-3 gap-2">
-                            <div class="text-center p-2 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Victories</p><p class="text-green-500 font-bold text-[11px] md:text-xs">${clanData.warWins}</p></div>
-                            <div class="text-center p-2 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Defeats</p><p class="text-red-500 font-bold text-[11px] md:text-xs">${clanData.warLosses}</p></div>
-                            <div class="text-center p-2 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">DRAWS</p><p class="t-mute font-bold text-[11px] md:text-xs">${clanData.warTies}</p></div>
+                            <div class="wdl-tile text-center bg-card rounded-lg flex flex-col justify-center"><p class="stat-label">Wins</p><p class="text-green-500 font-bold text-[11px] md:text-xs">${clanData.warWins}</p></div>
+                            <div class="wdl-tile text-center bg-card rounded-lg flex flex-col justify-center"><p class="stat-label">Losses</p><p class="text-red-500 font-bold text-[11px] md:text-xs">${clanData.warLosses}</p></div>
+                            <div class="wdl-tile text-center bg-card rounded-lg flex flex-col justify-center"><p class="stat-label">Draws</p><p class="t-mute font-bold text-[11px] md:text-xs">${clanData.warTies}</p></div>
                         </div>
                         <button id="viewWarHistoryBtn" class="w-full py-2 bg-card border b-edge rounded h-[58px] text-[9px] md:text-[10px] font-bold uppercase hover:border-gold transition-colors">View War History <span class="ml-1" aria-hidden="true">›</span></button>
                     </div>

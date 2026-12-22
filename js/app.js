@@ -168,6 +168,7 @@ function bindDrawer() {
     if (!toggle) return;
     toggle.addEventListener('click', () => setDrawer(!document.body.classList.contains('drawer-open')));
     document.getElementById('drawerBackdrop')?.addEventListener('click', () => setDrawer(false));
+    document.getElementById('drawerClose')?.addEventListener('click', () => { setDrawer(false); toggle.focus(); });
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape' && document.body.classList.contains('drawer-open')) { setDrawer(false); toggle.focus(); }
     });

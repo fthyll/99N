@@ -320,6 +320,14 @@ html[data-theme="day"] .icon-moon { display: none; }
 /* Mobile drawer: off-canvas until #navToggle opens it (js/app.js setDrawer). */
 .drawer-backdrop { position: fixed; inset: 0; z-index: 55; background: rgb(var(--scrim) / .6); }
 .drawer-backdrop[hidden] { display: none; }
+.drawer-close {
+    position: absolute; top: 14px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center;
+    border: 1px solid rgb(var(--border-color)); border-radius: var(--r-sm); background: rgb(var(--bg-card)); color: rgb(var(--text-primary)); cursor: pointer;
+    transition: background-color var(--dur-btn) var(--ease);
+}
+.drawer-close:hover { background: rgb(var(--bg-hover)); }
+@media (min-width: 1024px) { .drawer-close { display: none; } }
+@media (max-width: 1023px) { .sidebar .brand { padding-right: 52px; } }
 @media (max-width: 1023px) {
     .sidebar {
         transform: translateX(-100%); visibility: hidden;
@@ -501,7 +509,9 @@ body .text-gold, body .hover\:text-gold:hover { color: rgb(var(--gold-text)); }
 .stat-label { font-size: 9px; color: rgb(var(--text-secondary)); letter-spacing: .06em; text-transform: uppercase; font-weight: 600; min-width: 0; overflow-wrap: break-word; }
 /* W/L/D mini tiles on Overview are ~56px wide: keep each word whole
    (Phase 3 rebuilds this block). */
-#aboutContent .grid-cols-3 .stat-label { overflow-wrap: normal; letter-spacing: .02em; }
+#aboutContent .wdl-tile { min-height: 58px; padding: 8px 4px; }
+#aboutContent .wdl-tile .stat-label { overflow-wrap: normal; letter-spacing: .02em; font-size: 9px; }
+@media (min-width: 1280px) { #aboutContent .wdl-tile .stat-label { letter-spacing: .06em; } }
 .stat-value { font-size: 11px; font-weight: 600; color: rgb(var(--text-body)); }
 
 /* ============ Tabs (sub-navigation segmented control) ============ */
