@@ -34,3 +34,35 @@ war-history `try`, so one failed war index also blanks career stars, CWL meta
 and rankings.
 
 Grep basis: `rg -n 'catch|emptyState|empty-state|length === 0|if \(!' js/app.js js/render-*.js js/charts.js js/warraid-analytics.js js/cwl.js js/player-profile.js js/api.js`.
+
+
+## After fixes (branch p9-states)
+
+Contract in every renderer: `undefined` = still loading (skeleton stays),
+`[]`/`{}` = loaded but empty (names what is empty), `null` = fetch failed
+(`errorState()` in js/constants.js: "Data unavailable" + 44px Retry →
+`window.syncData()`; the profile trend Retry re-runs its own fetch).
+Pinned by `js/p9-states.test.mjs` (16 tests).
+
+| Host | loading | empty | error | browser check (observed) |
+|---|---|---|---|---|
+| Overview `#aboutContent` | OK | OK | OK, Retry 44px at 756 and 1440 | fail-clan |
+| KPI strip | raid tiles "Loading…" until raids arrive | OK | FIXED: "Data unavailable: war/raid history failed to load" | fail-war, fail-raid |
+| CWL panel | FIXED: skeleton until meta | OK "Not in a season" | FIXED: "Could not load CWL standings" + Retry | fail-meta, meta held then released |
+| Members `#memberList` | OK | OK | FIXED: error + Retry, count "— / 50" | fail-clan |
+| Wars `#warOverview` | FIXED: skeleton | FIXED: "No wars archived yet" | FIXED: error + Retry | hold-all, empty-war, fail-war |
+| Wars `#warHistoryList` | FIXED: skeleton | FIXED: "No wars archived yet" / filtered "No wars match" + Reset | FIXED: survives tab click, count "— / —" | hold-all, empty-war, fail-war, search "zzzzqqq" |
+| War detail | n/a | OK | OK | unchanged |
+| Stats charts | OK | FIXED: "No wars archived yet", state=empty | FIXED: error + Retry in both cards | empty-war, fail-war, week range fallback still OK |
+| Stats `#topPerformersContainer` | OK | FIXED | FIXED | empty-war, fail-war |
+| Stats `#warAnalytics` / `#raidAnalytics` | OK (skeleton kept until own data) | OK | FIXED: error + Retry | fail-war, fail-raid, empty-both |
+| Stats `#raidAttendanceSummary` | OK | OK | FIXED: error + Retry | fail-raid, empty-raid |
+| Raids `#raidDashboard` | FIXED: skeleton | OK | FIXED: error + Retry (chip cleared) | hold-all, empty-raid, fail-raid |
+| Raids summary/attacks/defenses tables | FIXED: summary skeleton row | FIXED: all three "No raid weekend archived yet" | FIXED: all three error + Retry | each sub-tab under fail-raid, empty-raid |
+| Rankings `#rankingsTable` | OK | OK | FIXED: error + Retry, caption "could not be loaded"; now fetched even when war index fails | fail-rankings, empty-rankings, fail-war |
+| Profile trend | FIXED: skeleton while in flight | OK | FIXED: error + in-dialog Retry (44px after open transition), Retry recovers | held, fail→Retry, empty, metric switch |
+| Profile body | n/a | OK | OK | unchanged |
+
+Recovery: war+raid+rankings+meta failed at load → clicked a Retry with data
+restored → every host repainted with real data. Clean load: 0 console errors
+(1 pre-existing Tailwind CDN warning).
