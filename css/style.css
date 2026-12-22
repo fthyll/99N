@@ -468,6 +468,7 @@ body .text-gold, body .hover\:text-gold:hover { color: rgb(var(--gold-text)); }
     background: linear-gradient(90deg, rgb(var(--accent-gold)), rgb(var(--accent-green)) 70%, transparent);
 }
 .kpi:hover { border-color: rgb(var(--gold-deep)); }
+.kpi-icon { display: inline-block; width: 14px; height: 14px; margin-right: 4px; vertical-align: -3px; object-fit: contain; filter: drop-shadow(0 1px 0 rgb(var(--rim) / .5)); }
 .kpi-label { margin: 0; font-size: 10px; font-weight: 600; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--text-secondary)); overflow-wrap: normal; word-break: normal; hyphens: none; }
 .kpi-value {
     margin: 0; font-weight: 700; font-size: clamp(18px, 5.4vw, 26px); line-height: 1.15;

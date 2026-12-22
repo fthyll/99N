@@ -229,6 +229,8 @@ function isWarDecided(w) {
  * League season (~28-day cycle); upgrade path is a diff against an older
  * snapshot for a real delta.
  */
+// Fan Kit resource art, only where the KPI is literally that resource.
+const CAPITAL_GOLD = 'assets/fankit/resource/icon-cc-resource-capital-gold-big.webp';
 function renderKpis(clan) {
     const host = document.getElementById('aboutContent');
     if (!host || !clan) return;
@@ -270,7 +272,7 @@ function renderKpis(clan) {
         ['War Win Rate', winRate === null ? '—' : `${winRate}%`, decided.length ? `${wins}W of ${decided.length} decided wars` : 'no decided wars yet'],
         ['Total Trophies', totalTrophies.toLocaleString(), `avg ${avgTrophy.toLocaleString()}`],
         ['Donations', donations.toLocaleString(), 'this season (resets per League season)'],
-        ['Last Raid', destroyed ? `${destroyed} districts` : (raid?.raidsCompleted ?? '—'), raid ? `${(raid.capitalTotalLoot ?? 0).toLocaleString()} gold looted` : 'no raids logged'],
+        ['Last Raid', destroyed ? `${destroyed} districts` : (raid?.raidsCompleted ?? '—'), raid ? `${(raid.capitalTotalLoot ?? 0).toLocaleString()} gold looted` : 'no raids logged', CAPITAL_GOLD],
         ['Raid Efficiency', dpa === null ? '—' : `${dpa} d/a`, best ? `top: ${best.name} (${best.stars}★)` : 'attack log empty'],
     ];
     // Career totals from /players — lifetime, unlike the season donations total.
@@ -279,8 +281,7 @@ function renderKpis(clan) {
         const stars = careers.reduce((s, p) => s + (p.warStars || 0), 0);
         const cap = careers.reduce((s, p) => s + (p.clanCapitalContributions || 0), 0);
         kpis.push(['War Stars (career)', stars.toLocaleString(), `${careers.length} members tracked`]);
-        kpis.push(['Capital Contrib.', cap.toLocaleString()], );
-        kpis[kpis.length-1].push('lifetime, per roster');
+        kpis.push(['Capital Gold', cap.toLocaleString(), 'donated to capital, lifetime', CAPITAL_GOLD]);
     }
     if (clanMeta?.countryRank?.rank) {
         kpis.push(['National Rank', `#${clanMeta.countryRank.rank}`, clanMeta.countryRank.locationName || '']);
@@ -292,9 +293,9 @@ function renderKpis(clan) {
     }
     const grid = document.createElement('div');
     grid.className = 'kpi-grid';
-    grid.innerHTML = kpis.map(([label, value, sub]) => `
+    grid.innerHTML = kpis.map(([label, value, sub, icon]) => `
         <div class="kpi">
-            <p class="kpi-label">${esc(label)}</p>
+            <p class="kpi-label">${icon ? `<img class="kpi-icon" src="${esc(icon)}" alt="" aria-hidden="true" width="14" height="14" loading="lazy">` : ''}${esc(label)}</p>
             <p class="kpi-value">${esc(String(value))}</p>
             <p class="kpi-sub" title="${esc(sub)}">${esc(sub)}</p>
         </div>`).join('') + `
