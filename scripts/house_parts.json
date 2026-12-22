@@ -1,0 +1,670 @@
+{
+ "82000000": {
+  "name": "Fence Ground 1",
+  "type": "ground"
+ },
+ "82000001": {
+  "name": "Terrace Ground 1",
+  "type": "ground"
+ },
+ "82000002": {
+  "name": "Stones Ground 1",
+  "type": "ground"
+ },
+ "82000003": {
+  "name": "Stones Ground 2",
+  "type": "ground"
+ },
+ "82000004": {
+  "name": "Gold Ground 1",
+  "type": "ground"
+ },
+ "82000005": {
+  "name": "Winter Ground 1",
+  "type": "ground"
+ },
+ "82000006": {
+  "name": "Clashmas Ground 1",
+  "type": "ground"
+ },
+ "82000007": {
+  "name": "Grass Ground 1",
+  "type": "ground"
+ },
+ "82000008": {
+  "name": "Classic Roof 1",
+  "type": "roof"
+ },
+ "82000009": {
+  "name": "Classic Roof 2",
+  "type": "roof"
+ },
+ "82000010": {
+  "name": "Classic Roof 3",
+  "type": "roof"
+ },
+ "82000011": {
+  "name": "Classic Roof 4",
+  "type": "roof"
+ },
+ "82000013": {
+  "name": "Thatch Roof 1",
+  "type": "roof"
+ },
+ "82000014": {
+  "name": "Thatch Roof 4",
+  "type": "roof"
+ },
+ "82000015": {
+  "name": "Square Roof 1",
+  "type": "roof"
+ },
+ "82000016": {
+  "name": "Square Roof 2",
+  "type": "roof"
+ },
+ "82000017": {
+  "name": "Square Roof 3",
+  "type": "roof"
+ },
+ "82000019": {
+  "name": "Tent Roof 1",
+  "type": "roof"
+ },
+ "82000020": {
+  "name": "Tent Roof 2",
+  "type": "roof"
+ },
+ "82000021": {
+  "name": "Tent Roof 3",
+  "type": "roof"
+ },
+ "82000022": {
+  "name": "Tent Roof 4",
+  "type": "roof"
+ },
+ "82000023": {
+  "name": "Cross Roof 1",
+  "type": "roof"
+ },
+ "82000024": {
+  "name": "Cross Roof 2",
+  "type": "roof"
+ },
+ "82000025": {
+  "name": "Cross Roof 3",
+  "type": "roof"
+ },
+ "82000026": {
+  "name": "Castle Roof 1",
+  "type": "roof"
+ },
+ "82000027": {
+  "name": "Castle Roof 2",
+  "type": "roof"
+ },
+ "82000028": {
+  "name": "Castle Roof 3",
+  "type": "roof"
+ },
+ "82000029": {
+  "name": "Castle Roof 4",
+  "type": "roof"
+ },
+ "82000030": {
+  "name": "Castle Roof 5",
+  "type": "roof"
+ },
+ "82000031": {
+  "name": "Gold Roof 1",
+  "type": "roof"
+ },
+ "82000032": {
+  "name": "Gold Roof 2",
+  "type": "roof"
+ },
+ "82000033": {
+  "name": "Gold Roof 3",
+  "type": "roof"
+ },
+ "82000034": {
+  "name": "Gold Roof 4",
+  "type": "roof"
+ },
+ "82000035": {
+  "name": "Gold Roof 5",
+  "type": "roof"
+ },
+ "82000036": {
+  "name": "Gold Roof 6",
+  "type": "roof"
+ },
+ "82000037": {
+  "name": "Gold Roof 7",
+  "type": "roof"
+ },
+ "82000038": {
+  "name": "Stone Roof 1",
+  "type": "roof"
+ },
+ "82000039": {
+  "name": "Grass Roof 1",
+  "type": "roof"
+ },
+ "82000040": {
+  "name": "Grass Roof 2",
+  "type": "roof"
+ },
+ "82000041": {
+  "name": "Windmill Roof 1",
+  "type": "roof"
+ },
+ "82000042": {
+  "name": "Windmill Roof 2",
+  "type": "roof"
+ },
+ "82000043": {
+  "name": "Windmill Roof 3",
+  "type": "roof"
+ },
+ "82000044": {
+  "name": "Windmill Roof 4",
+  "type": "roof"
+ },
+ "82000045": {
+  "name": "Windmill Roof 5",
+  "type": "roof"
+ },
+ "82000046": {
+  "name": "Clashmas Roof 1",
+  "type": "roof"
+ },
+ "82000047": {
+  "name": "Winter Roof 1",
+  "type": "roof"
+ },
+ "82000048": {
+  "name": "Classic Foot 1",
+  "type": "walls"
+ },
+ "82000049": {
+  "name": "Stone Foot 1",
+  "type": "walls"
+ },
+ "82000050": {
+  "name": "Stone Foot 2",
+  "type": "walls"
+ },
+ "82000051": {
+  "name": "Stilt Foot 1",
+  "type": "walls"
+ },
+ "82000052": {
+  "name": "Hole Foot 1",
+  "type": "walls"
+ },
+ "82000053": {
+  "name": "Thatch Foot 1",
+  "type": "walls"
+ },
+ "82000054": {
+  "name": "Grass Foot 1",
+  "type": "walls"
+ },
+ "82000055": {
+  "name": "Clashmas Foot 1",
+  "type": "walls"
+ },
+ "82000056": {
+  "name": "Winter Foot 1",
+  "type": "walls"
+ },
+ "82000057": {
+  "name": "Winter Foot 2",
+  "type": "walls"
+ },
+ "82000058": {
+  "name": "Mundane Deco 1",
+  "type": "decoration"
+ },
+ "82000059": {
+  "name": "Mundane Deco 2",
+  "type": "decoration"
+ },
+ "82000060": {
+  "name": "Mundane Deco 3",
+  "type": "decoration"
+ },
+ "82000061": {
+  "name": "Mundane Deco 4",
+  "type": "decoration"
+ },
+ "82000062": {
+  "name": "Weapon Deco 1",
+  "type": "decoration"
+ },
+ "82000063": {
+  "name": "Weapon Deco 2",
+  "type": "decoration"
+ },
+ "82000064": {
+  "name": "Food Deco 1",
+  "type": "decoration"
+ },
+ "82000065": {
+  "name": "Tree Deco 1",
+  "type": "decoration"
+ },
+ "82000066": {
+  "name": "Gold Deco 2",
+  "type": "decoration"
+ },
+ "82000067": {
+  "name": "Clashmas Deco 1",
+  "type": "decoration"
+ },
+ "82000068": {
+  "name": "Clashmas Deco 2",
+  "type": "decoration"
+ },
+ "82000070": {
+  "name": "Winter Deco 1",
+  "type": "decoration"
+ },
+ "82000071": {
+  "name": "Flamingo Deco",
+  "type": "decoration"
+ },
+ "82000072": {
+  "name": "Empty House Ground 1",
+  "type": "ground"
+ },
+ "82000073": {
+  "name": "Empty House Ground 2",
+  "type": "ground"
+ },
+ "82000074": {
+  "name": "Empty House Roof 1",
+  "type": "roof"
+ },
+ "82000075": {
+  "name": "Empty House Roof 2",
+  "type": "roof"
+ },
+ "82000076": {
+  "name": "Empty House Roof 3",
+  "type": "roof"
+ },
+ "82000077": {
+  "name": "Empty House Deco 1",
+  "type": "decoration"
+ },
+ "82000078": {
+  "name": "Fancy Roof 1",
+  "type": "roof"
+ },
+ "82000079": {
+  "name": "Fancy Foot 1",
+  "type": "walls"
+ },
+ "82000080": {
+  "name": "Gold Deco 1",
+  "type": "decoration"
+ },
+ "82000081": {
+  "name": "Fancy Roof 2",
+  "type": "roof"
+ },
+ "82000082": {
+  "name": "Fancy Roof 3",
+  "type": "roof"
+ },
+ "82000083": {
+  "name": "Stone Deco 1",
+  "type": "decoration"
+ },
+ "82000084": {
+  "name": "Fence Ground 2",
+  "type": "ground"
+ },
+ "82000085": {
+  "name": "Winter Roof 2",
+  "type": "roof"
+ },
+ "82000086": {
+  "name": "Gold Ground 2",
+  "type": "ground"
+ },
+ "82000087": {
+  "name": "Goblin Roof",
+  "type": "roof"
+ },
+ "82000088": {
+  "name": "Goblin Foot",
+  "type": "walls"
+ },
+ "82000089": {
+  "name": "Goblin Deco",
+  "type": "decoration"
+ },
+ "82000090": {
+  "name": "Goblin Ground",
+  "type": "ground"
+ },
+ "82000091": {
+  "name": "Chess Roof",
+  "type": "roof"
+ },
+ "82000092": {
+  "name": "Chess Foot",
+  "type": "walls"
+ },
+ "82000093": {
+  "name": "Chess Deco",
+  "type": "decoration"
+ },
+ "82000094": {
+  "name": "Chess Ground",
+  "type": "ground"
+ },
+ "82000095": {
+  "name": "Laundry Deco",
+  "type": "decoration"
+ },
+ "82000096": {
+  "name": "Crystals Deco",
+  "type": "decoration"
+ },
+ "82000097": {
+  "name": "Cauldron Deco",
+  "type": "decoration"
+ },
+ "82000098": {
+  "name": "Chess Roof 2",
+  "type": "roof"
+ },
+ "82000099": {
+  "name": "Chess Foot 2",
+  "type": "walls"
+ },
+ "82000100": {
+  "name": "Greenhouse Roof 1",
+  "type": "roof"
+ },
+ "82000101": {
+  "name": "Greenhouse Foot 1",
+  "type": "walls"
+ },
+ "82000102": {
+  "name": "Greenhouse Ground 1",
+  "type": "ground"
+ },
+ "82000103": {
+  "name": "Greenhouse Deco 1",
+  "type": "decoration"
+ },
+ "82000104": {
+  "name": "Summer Deco 1",
+  "type": "decoration"
+ },
+ "82000105": {
+  "name": "Summer Roof 1",
+  "type": "roof"
+ },
+ "82000106": {
+  "name": "Summer Foot 1",
+  "type": "walls"
+ },
+ "82000107": {
+  "name": "Summer Deco 2",
+  "type": "decoration"
+ },
+ "82000108": {
+  "name": "Halloween 2023 Roof",
+  "type": "roof"
+ },
+ "82000109": {
+  "name": "Halloween 2023 Deco",
+  "type": "decoration"
+ },
+ "82000110": {
+  "name": "Clashmas 2023 Roof",
+  "type": "roof"
+ },
+ "82000111": {
+  "name": "Clashmas 2023 Deco",
+  "type": "decoration"
+ },
+ "82000112": {
+  "name": "Clashmas 2023 Foot",
+  "type": "walls"
+ },
+ "82000113": {
+  "name": "Clashmas 2023 Ground",
+  "type": "ground"
+ },
+ "82000114": {
+  "name": "Lny 2024 Roof",
+  "type": "roof"
+ },
+ "82000115": {
+  "name": "Lny 2024 Deco",
+  "type": "decoration"
+ },
+ "82000116": {
+  "name": "Lny 2024 Foot",
+  "type": "walls"
+ },
+ "82000117": {
+  "name": "Lny 2024 Ground",
+  "type": "ground"
+ },
+ "82000118": {
+  "name": "Wildwest Roof",
+  "type": "roof"
+ },
+ "82000119": {
+  "name": "Wildwest Foot",
+  "type": "walls"
+ },
+ "82000120": {
+  "name": "Football Roof",
+  "type": "roof"
+ },
+ "82000121": {
+  "name": "Football Deco",
+  "type": "decoration"
+ },
+ "82000122": {
+  "name": "Football Foot",
+  "type": "walls"
+ },
+ "82000123": {
+  "name": "Football Ground",
+  "type": "ground"
+ },
+ "82000124": {
+  "name": "Clashgames Deco",
+  "type": "decoration"
+ },
+ "82000125": {
+  "name": "Clashgames Ground",
+  "type": "ground"
+ },
+ "82000126": {
+  "name": "Anime Roof",
+  "type": "roof"
+ },
+ "82000127": {
+  "name": "Anime Deco",
+  "type": "decoration"
+ },
+ "82000128": {
+  "name": "Anime Foot",
+  "type": "walls"
+ },
+ "82000129": {
+  "name": "Anime Ground",
+  "type": "ground"
+ },
+ "82000130": {
+  "name": "Ttrpg Roof",
+  "type": "roof"
+ },
+ "82000131": {
+  "name": "Ttrpg Deco",
+  "type": "decoration"
+ },
+ "82000132": {
+  "name": "Halloween 2024 Roof",
+  "type": "roof"
+ },
+ "82000133": {
+  "name": "Halloween 2024 Deco",
+  "type": "decoration"
+ },
+ "82000134": {
+  "name": "Clashmas 2024 Roof",
+  "type": "roof"
+ },
+ "82000135": {
+  "name": "Clashmas 2024 Deco",
+  "type": "decoration"
+ },
+ "82000136": {
+  "name": "Lny 2025 Roof",
+  "type": "roof"
+ },
+ "82000137": {
+  "name": "Lny 2025 Deco",
+  "type": "decoration"
+ },
+ "82000138": {
+  "name": "April 2025 Deco",
+  "type": "decoration"
+ },
+ "82000139": {
+  "name": "April 2025 Ground",
+  "type": "ground"
+ },
+ "82000140": {
+  "name": "Darkdays Foot",
+  "type": "walls"
+ },
+ "82000141": {
+  "name": "Darkdays Ground",
+  "type": "ground"
+ },
+ "82000142": {
+  "name": "Clasharama Roof",
+  "type": "roof"
+ },
+ "82000143": {
+  "name": "Clasharama Deco",
+  "type": "decoration"
+ },
+ "82000144": {
+  "name": "Clasharama Foot",
+  "type": "walls"
+ },
+ "82000145": {
+  "name": "Clasharama Ground",
+  "type": "ground"
+ },
+ "82000146": {
+  "name": "Clashoween 2025 Ground",
+  "type": "ground"
+ },
+ "82000147": {
+  "name": "Clashoween 2025 Foot",
+  "type": "walls"
+ },
+ "82000148": {
+  "name": "Frostage Deco",
+  "type": "decoration"
+ },
+ "82000149": {
+  "name": "Frostage Roof",
+  "type": "roof"
+ },
+ "82000150": {
+  "name": "Lny 2026 Ground",
+  "type": "ground"
+ },
+ "82000151": {
+  "name": "Lny 2026 Foot",
+  "type": "walls"
+ },
+ "82000152": {
+  "name": "Clash Hella Deco",
+  "type": "decoration"
+ },
+ "82000153": {
+  "name": "Clash Hella Roof",
+  "type": "roof"
+ },
+ "82000154": {
+  "name": "Anime 2026 Ground",
+  "type": "ground"
+ },
+ "82000155": {
+  "name": "Anime 2026 Foot",
+  "type": "walls"
+ },
+ "82000156": {
+  "name": "Anime 2026 Deco",
+  "type": "decoration"
+ },
+ "82000157": {
+  "name": "Anime 2026 Roof",
+  "type": "roof"
+ },
+ "82000158": {
+  "name": "Quest Deco",
+  "type": "decoration"
+ },
+ "82000159": {
+  "name": "Quest Foot",
+  "type": "walls"
+ },
+ "82000160": {
+  "name": "Quest Ground",
+  "type": "ground"
+ },
+ "82000161": {
+  "name": "Quest Roof",
+  "type": "roof"
+ },
+ "82000162": {
+  "name": "Cosmic2 Deco",
+  "type": "decoration"
+ },
+ "82000163": {
+  "name": "Wwe 2026 Foot",
+  "type": "walls"
+ },
+ "82000164": {
+  "name": "Wwe 2026 Ground",
+  "type": "ground"
+ },
+ "82000165": {
+  "name": "Cosmic2 Roof",
+  "type": "roof"
+ },
+ "82000166": {
+  "name": "Winter Hunt Deco",
+  "type": "decoration"
+ },
+ "82000167": {
+  "name": "Winter Hunt Roof",
+  "type": "roof"
+ },
+ "82000168": {
+  "name": "Lny 2027 Foot",
+  "type": "walls"
+ },
+ "82000169": {
+  "name": "Lny 2027 Ground",
+  "type": "ground"
+ }
+}
