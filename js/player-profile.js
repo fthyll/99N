@@ -173,13 +173,84 @@ function tiles(title, items) {
     return `<section class="pp-group"><h3 class="pp-title">${title}</h3>${body}</section>`;
 }
 
-function achievements(items) {
-    if (!Array.isArray(items) || !items.length) return '<p class="text-xs t-mute">Not present in this snapshot.</p>';
-    return `<div class="profile-achievements space-y-2">${items.map(item => {
-        const label = esc(nameOf(item.name) || 'Achievement');
-        const value = Number(item.value) || 0, target = Number(item.target) || 0;
-        return `<div class="profile-item"><span>${label}<small class="block t-mute">${esc(nameOf(item.info))} · ${esc(item.village || '')}</small></span><span class="font-mono">${number(value)} / ${number(target)} · ${number(item.stars)}★</span>${target ? `<span class="profile-progress" aria-label="${label}: ${value} of ${target}"><span style="width:${percent(value, target).toFixed(1)}%"></span></span>` : ''}</div>`;
-    }).join('')}</div>`;
+// ----- Achievements: in-game list (star arc, outlined title, check or bar) -----
+// Game style groups thousands with a space; a no-break space keeps them on one line.
+export const gameNumber = n => String(Math.trunc(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+const gameText = s => nameOf(s).replace(/\d{4,}/g, gameNumber);
+const VILLAGES = [
+    ['home', 'Home Village', 'assets/fankit/resource/bank-icon-gold.webp'],
+    ['builderBase', 'Builder Base', 'assets/fankit/resource/icon-bb-resource-builder-gold.webp'],
+    ['clanCapital', 'Clan Capital', 'assets/fankit/resource/icon-cc-resource-capital-trophy.webp'],
+];
+
+// Fixed game order; an unknown village value is dropped from the tabs, not invented.
+export function groupAchievements(items) {
+    const list = Array.isArray(items) ? items : [];
+    return VILLAGES.map(([village, label, icon]) => {
+        const group = list.filter(a => (a.village || 'home') === village);
+        return { village, label, icon, items: group,
+            stars: group.reduce((s, a) => s + (Number(a.stars) || 0), 0),
+            done: group.filter(a => Number(a.stars) === 3).length };
+    }).filter(g => g.items.length);
+}
+
+// One shape + gradients per dialog; rows reference them with <use>.
+const ACHV_DEFS = '<svg class="achv-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'
+    + '<radialGradient id="achv-gold" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#FFE57A"/><stop offset="1" stop-color="#E8A92A"/></radialGradient>'
+    + '<linearGradient id="achv-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8EDB3E"/><stop offset="1" stop-color="#3E9A1A"/></linearGradient>'
+    + '<symbol id="achv-star-shape" viewBox="0 0 24 24"><path d="M12 1.9l3.05 6.4 7.05.95-5.15 4.85 1.3 7L12 17.7l-6.25 3.4 1.3-7L1.9 9.25l7.05-.95z" stroke-width="1.7" stroke-linejoin="round"/>'
+    + '<ellipse cx="9.6" cy="8.4" rx="2.6" ry="1.5" transform="rotate(-28 9.6 8.4)" fill="currentColor" stroke="none"/></symbol>'
+    + '</defs></svg>';
+const star = earned => `<svg class="achv-star ${earned ? 'is-earned' : 'is-empty'}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#achv-star-shape"/></svg>`;
+const CHECK = '<svg class="achv-check" viewBox="0 0 24 24" role="img" aria-label="Completed"><path d="M3.5 12.5l5.5 5.5L20.5 5.5" fill="none" stroke="#1F4F0C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 12.5l5.5 5.5L20.5 5.5" fill="none" stroke="url(#achv-green)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function achievementRow(item) {
+    const name = nameOf(item.name) || 'Achievement';
+    const stars = Math.max(0, Math.min(3, Number(item.stars) || 0));
+    const value = Number(item.value) || 0, target = Number(item.target) || 0;
+    const shown = Math.min(Math.max(value, 0), target);
+    const done = stars === 3;
+    const info = gameText(item.completionInfo);
+    const right = done ? CHECK : target ? `<div class="achv-progress"><span class="achv-bar" role="progressbar" aria-valuemin="0" aria-valuenow="${shown}" aria-valuemax="${target}" aria-valuetext="${esc(gameNumber(value))} of ${esc(gameNumber(target))}" aria-label="${esc(name)} progress"><span style="width:${percent(value, target).toFixed(1)}%"></span></span><span class="achv-count">${esc(gameNumber(value))} / ${esc(gameNumber(target))}</span></div>` : '';
+    return `<li class="achv-row${done ? ' is-done' : ''}" data-achv-name="${esc(name)}" data-value="${value}" data-target="${target}"><span class="achv-stars">${[0, 1, 2].map(i => star(i < stars)).join('')}<span class="sr-only">${stars} of 3 stars</span></span><div class="achv-main"><h5 class="achv-title">${esc(name)}</h5><p class="achv-info">${esc(gameText(item.info))}</p></div><div class="achv-side">${info ? `<p class="achv-done-info">${esc(info)}</p>` : ''}${right}</div></li>`;
+}
+
+export function achievementsMarkup(items) {
+    const groups = groupAchievements(items);
+    if (!groups.length) return '<p class="text-xs t-mute">Not present in this snapshot.</p>';
+    const tabs = groups.map((g, i) => `<button type="button" class="achv-tab" role="tab" aria-selected="${i === 0}" aria-controls="achv-panel-${g.village}" id="achv-tab-${g.village}" tabindex="${i === 0 ? 0 : -1}" data-achv-tab><img src="${esc(g.icon)}" alt="" width="24" height="24"><span class="achv-tab-name">${esc(g.label)}</span><span class="achv-tab-count">${g.stars}★ · ${g.done}/${g.items.length}</span></button>`).join('');
+    const panels = groups.map((g, i) => `<div class="achv-panel" role="tabpanel" id="achv-panel-${g.village}" aria-labelledby="achv-tab-${g.village}" tabindex="0"${i ? ' hidden' : ''}><h4 class="achv-head"><img src="${esc(g.icon)}" alt="" width="22" height="22">${esc(g.label)} Achievements</h4><ul class="achv-list" role="list">${g.items.map(achievementRow).join('')}</ul></div>`).join('');
+    return `<div class="achv">${ACHV_DEFS}<div class="achv-tabs" role="tablist" aria-label="Achievements by village">${tabs}</div>${panels}</div>`;
+}
+const achievements = achievementsMarkup;
+
+// Tab behaviour (WAI-ARIA tabs, automatic activation). Delegated once on the
+// document because the dialog body is re-rendered with innerHTML on every open.
+function selectAchvTab(tab, focus) {
+    const list = tab.closest('[role="tablist"]'), root = list.parentElement;
+    for (const t of list.querySelectorAll('[role="tab"]')) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        root.querySelector(`#${t.getAttribute('aria-controls')}`)?.toggleAttribute('hidden', !on);
+    }
+    if (focus) tab.focus();
+}
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function' && typeof Element !== 'undefined') {
+    document.addEventListener('click', e => {
+        const tab = e.target instanceof Element && e.target.closest('[data-achv-tab]');
+        if (tab) selectAchvTab(tab, false);
+    });
+    document.addEventListener('keydown', e => {
+        const tab = e.target instanceof Element && e.target.closest('[data-achv-tab]');
+        if (!tab) return;
+        const tabs = [...tab.parentElement.querySelectorAll('[data-achv-tab]')];
+        const i = tabs.indexOf(tab);
+        const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        selectAchvTab(tabs[(next + tabs.length) % tabs.length], true);
+    });
 }
 
 function battleLog(entries, available, stale = false) {

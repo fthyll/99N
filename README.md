@@ -258,6 +258,7 @@ node js/player-snapshots.test.mjs # archived snapshot dirs parse into dated tren
 node js/profiles.test.mjs       # member filters, trend wording, rankings cap and escaping
 node --test js/player-profile-ui.test.mjs # in-game profile dialog: header facts, level/max badges, pets/sieges split, no hotlinks, escaping
 node --test js/p9-house.test.mjs # player labels as local-icon chips (max 3, text fallback), Player House layers in draw order, missing part degrades, escaping, generated paths exist
+node --test js/achievements-ui.test.mjs # profile achievements: star arc, check vs progress bar, village tab counts from real data, space-grouped numbers, escaping
 node js/warraid-analytics.test.mjs # war/raid aggregates exclude partial wars
 node js/raidstats.test.mjs      # raid participation, absentees, attendance, dormancy; empty states
 node --test js/league-icons.test.mjs # league name -> Fan Kit emblem; unknown -> text only
