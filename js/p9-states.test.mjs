@@ -127,3 +127,22 @@ test('raids tab: dashboard and summary table start with a skeleton in index.html
     assert.match(html, /id="raidDashboard"[^>]*>\s*<div data-skeleton/);
     assert.match(html, /id="raidSummaryTableBody"[^>]*>\s*<tr[^>]*>\s*<td colspan="6">\s*<div data-skeleton/);
 });
+
+test('rankings: undefined keeps the skeleton, {} = not archived, null = error', async () => {
+    const { renderRankings } = await import('./render-rankings.js');
+    document.getElementById('rankingsTable').innerHTML = 'SK';
+    renderRankings(undefined, 'players', 'global');
+    assert.equal(els.rankingsTable.innerHTML, 'SK');
+    renderRankings({}, 'players', 'global');
+    assert.match(els.rankingsTable.innerHTML, /No leaderboard yet/);
+    renderRankings(null, 'players', 'global');
+    assert.ok(isError(els.rankingsTable.innerHTML)); clean(els.rankingsTable.innerHTML);
+    assert.equal(els.rankingWindowToggle.hidden, true);
+    assert.match(els.rankingFreshness.textContent, /could not be loaded/);
+});
+
+test('rankings fetch does not depend on the war archive loading', () => {
+    const app = readFileSync(new URL('./app.js', import.meta.url), 'utf8');
+    const warTry = app.slice(app.indexOf('const warIndex = await fetchWarIndex()'), app.indexOf('Could not load war history'));
+    assert.doesNotMatch(warTry, /fetchRankings\(/);
+});

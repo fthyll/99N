@@ -55,6 +55,8 @@ assert.match(els.rankingsTable.innerHTML, /Showing 50 of 100 cached entries/);
 renderRankings({rankings:{players:{global:{items:hundredRows}}}}, 'players', 'global', 200);
 assert.equal((els.rankingsTable.innerHTML.match(/<tr[ >]/g) || []).length, 101);
 assert.doesNotMatch(els.rankingsTable.innerHTML, /Showing 100 of 100/);
-renderRankings(null, 'players', 'global');
+renderRankings({}, 'players', 'global');
 assert.match(els.rankingsTable.innerHTML, /next successful daily API sync/);
+renderRankings(null, 'players', 'global'); // fetch failed (P9-states contract)
+assert.match(els.rankingsTable.innerHTML, /Data unavailable/);
 console.log('PASS: player filtering, missing history values, profile escaping, rankings and empty state');

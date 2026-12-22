@@ -1,4 +1,4 @@
-import { esc } from './constants.js';
+import { esc, errorState } from './constants.js';
 import { leagueIcon } from './league-icons.js';
 import { formatWIB } from './freshness.js';
 
@@ -82,6 +82,15 @@ export function renderRankings(snapshot, type, scope, limit = 50) {
     const host = document.getElementById('rankingsTable');
     if (!host) return;
     const toggle = document.getElementById('rankingWindowToggle');
+    // undefined = still loading (skeleton stays); null = rankings.json failed.
+    if (snapshot === undefined) return;
+    if (snapshot === null) {
+        if (toggle) toggle.hidden = true;
+        const fresh = document.getElementById('rankingFreshness');
+        if (fresh) fresh.textContent = 'Leaderboard snapshot could not be loaded.';
+        host.innerHTML = errorState('leaderboards');
+        return;
+    }
     const group = snapshot?.rankings?.[type]?.[scope];
     const freshness = document.getElementById('rankingFreshness');
     if (!group) {

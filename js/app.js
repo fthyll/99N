@@ -101,7 +101,7 @@ let playerProfiles = {};       // tag -> rich profile plus current-only battle/r
 let playerProfileSnapshotAt = '';
 let latestProfiles = { players: {}, at: '' };  // kept so the newest date can restore them (B7)
 let playerTrendCache = new Map();
-let rankingSnapshots = null;   // cached leaderboard snapshot from data/rankings.json
+let rankingSnapshots;          // data/rankings.json: undefined = loading, null = failed
 let currentRankingType = 'players';
 let currentRankingScope = 'global';
 let rankingShowAll = false;
@@ -423,10 +423,6 @@ async function init() {
         latestProfiles = { players: playerProfiles, at: playerProfileSnapshotAt };
         clanMeta = meta;
         initFreshness(meta);
-        rankingSnapshots = await fetchRankings();
-        renderRankings(rankingSnapshots,
-            document.getElementById('rankingType')?.value || 'players',
-            document.getElementById('rankingScope')?.value || 'global', rankingShowAll ? 200 : 50);
         // The About page renders before meta arrives, so repaint it now that the
         // CWL group and league table are known.
         if (latestClanData) renderAbout(latestClanData, clanMeta);
@@ -443,6 +439,13 @@ async function init() {
         if (latestClanData) { const g = document.querySelector('#aboutContent .kpi-grid'); g?.remove(); renderKpis(latestClanData); }
         setupWarHistoryPickers();
     } catch (e) { loadFailures.push("war history"); console.error("Could not load war history.", e); warsFailed = true; filterWarHistory(); renderWarRaidAnalytics(null, undefined); }
+
+    // Independent of the war archive: fetchRankings() resolves null on failure.
+    rankingSnapshots = await fetchRankings();
+    if (rankingSnapshots === null) loadFailures.push("leaderboards");
+    renderRankings(rankingSnapshots,
+        document.getElementById('rankingType')?.value || 'players',
+        document.getElementById('rankingScope')?.value || 'global', rankingShowAll ? 200 : 50);
 
     try {
         const raidIndex = await fetchRaidIndex();
