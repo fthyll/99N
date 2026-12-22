@@ -2,7 +2,7 @@
  * Main Application Module
  * Orchestrates the data loading flow, global event listeners, and view switching.
  */
-import { roleWeight, parseCoCDate, esc } from './constants.js';
+import { roleWeight, parseCoCDate, esc, memberSnapshotDates } from './constants.js';
 import { mergeWarLog } from './warmerge.js';
 import {
     fetchClanData,
@@ -45,7 +45,8 @@ import { CLAN_BADGE } from './clan-assets.js';
 import { thSpread } from './th-spread.js';
 import { osTheme } from './theme.js';
 import { renderWarOverview } from './render-war.js';
-import { matchesWarQuery } from './war-history.js';
+import { raidWeekendState } from './render-raid.js';
+import { matchesWarQuery, warResult } from './war-history.js';
 
 // Data-freshness indicator (spec §10): the chip tracks whichever pipeline
 // synced last — the daily clan job (meta.fetchedAt) or the 15m war/raid
@@ -109,6 +110,7 @@ let playerCareers = {};        // tag -> career fields from /players
 let playerCareerSnapshotAt = '';
 let playerProfiles = {};       // tag -> rich profile plus current-only battle/ranked logs
 let playerProfileSnapshotAt = '';
+let latestProfiles = { players: {}, at: '' };  // kept so the newest date can restore them (B7)
 let playerTrendCache = new Map();
 let rankingSnapshots = null;   // cached leaderboard snapshot from data/rankings.json
 let currentRankingType = 'players';
@@ -250,10 +252,7 @@ function renderKpis(clan) {
     const avgTrophy = members.length ? Math.round(totalTrophies / members.length) : 0;
     const donations = members.reduce((s, m) => s + (m.donations || 0), 0);
     const decided = fullWarHistory.filter(isWarDecided);
-    const wins = decided.filter(w => {
-        const cs = w.clan.stars || 0, os = w.opponent.stars || 0;
-        return cs > os || (cs === os && (w.clan.destructionPercentage || 0) > (w.opponent.destructionPercentage || 0));
-    }).length;
+    const wins = decided.filter(w => warResult(w) === 'victory').length;
     const winRate = decided.length ? Math.round((wins / decided.length) * 100) : null;
     // Warlog also lists CWL season summaries (1 attack/member, no opponent);
     // the clan-profile W/L/D counters exclude them, so name the scope here.
@@ -282,7 +281,7 @@ function renderKpis(clan) {
         ['Donations', donations.toLocaleString(), 'this season (resets per League season)'],
         // Enemy districts destroyed across every capital raided that weekend
         // (sum of attackLog[].districtsDestroyed), not this clan's districts.
-        ['Raid Districts', destroyed ? String(destroyed) : (raid?.raidsCompleted ?? '—'), raid ? `enemy, ${raid.state === 'ongoing' ? 'this' : 'last'} weekend` : 'no raids logged'],
+        ['Raid Districts', raid ? String(raid.enemyDistrictsDestroyed ?? destroyed) : '—', raid ? `enemy, ${raidWeekendState(raid)?.key === 'ongoing' ? 'this' : 'last'} weekend` : 'no raids logged'],
         ['Raid Efficiency', dpa === null ? '—' : `${dpa} d/a`, best ? `top: ${best.name} (${best.stars}★)` : 'attack log empty'],
     ];
     // Career totals from /players — lifetime, unlike the season donations total.
@@ -297,9 +296,9 @@ function renderKpis(clan) {
         kpis.push(['National Rank', `#${clanMeta.countryRank.rank}`, clanMeta.countryRank.locationName || '']);
     }
     if (clanMeta?.goldpass?.endTime) {
-        const end = new Date(`${clanMeta.goldpass.endTime.slice(0,4)}-${clanMeta.goldpass.endTime.slice(4,6)}-${clanMeta.goldpass.endTime.slice(6,8)}`);
-        const days = Math.max(0, Math.ceil((end - new Date()) / 86400000));
-        kpis.push(['Goldpass Ends', `${days}d`, end.toISOString().slice(0,10)]);
+        const end = parseCoCDate(clanMeta.goldpass.endTime);
+        const days = end ? Math.max(0, Math.ceil((end - new Date()) / 86400000)) : null;
+        if (end) kpis.push(['Goldpass Ends', `${days}d`, end.toISOString().slice(0,10)]);
     }
     const grid = document.createElement('div');
     grid.className = 'kpi-grid';
@@ -381,13 +380,9 @@ async function init() {
 
     try {
         const memberIndex = await fetchMembersIndex();
-        const todayStr = new Date().toISOString().split('T')[0];
-        availableMemberDates = memberIndex.map(f => {
-            const dateStr = f.replace('members_', '').replace('.json', '');
-            return `${dateStr.substring(0,4)}-${dateStr.substring(4,6)}-${dateStr.substring(6,8)}`;
-        });
-        let bestDefaultDate = availableMemberDates[0] || todayStr;
-        if (!availableMemberDates.includes(todayStr)) availableMemberDates.push(todayStr);
+        // Only dates with a snapshot are pickable; default = newest snapshot.
+        availableMemberDates = memberSnapshotDates(memberIndex);
+        const bestDefaultDate = availableMemberDates[0];
         if (fp) fp.destroy();
         fp = flatpickr("#memberDate", {
             defaultDate: bestDefaultDate, enable: availableMemberDates, dateFormat: "Y-m-d",
@@ -414,6 +409,7 @@ async function init() {
         playerCareerSnapshotAt = careers?.fetchedAt || '';
         playerProfiles = profiles?.players || {};
         playerProfileSnapshotAt = profiles?.fetchedAt || '';
+        latestProfiles = { players: playerProfiles, at: playerProfileSnapshotAt };
         clanMeta = meta;
         initFreshness(meta);
         rankingSnapshots = await fetchRankings();
@@ -574,12 +570,19 @@ async function handleMemberDateChange(dateValue, shouldFetch = true) {
         const careers = await fetchPlayerCareersForDate(dateValue);
         playerCareers = (careers && careers.players) || {};
         playerCareerSnapshotAt = careers?.fetchedAt || '';
-        playerProfiles = {};
-        playerProfileSnapshotAt = '';
+        // Profiles exist only for the newest snapshot: restore them there,
+        // clear them for any older date.
+        const newest = dateValue === availableMemberDates[0];
+        playerProfiles = newest ? latestProfiles.players : {};
+        playerProfileSnapshotAt = newest ? latestProfiles.at : '';
         populateMemberTownHallFilter();
         updateDisplay();
     } catch (e) {
-        const fb = await fetchClanData(); allMembers = fb.memberList || fb.members || []; updateDisplay();
+        // The roster falls back to the newest snapshot, so the picker must say so.
+        const fb = await fetchClanData(); allMembers = fb.memberList || fb.members || [];
+        if (fp && availableMemberDates[0]) fp.setDate(availableMemberDates[0], false);
+        playerProfiles = latestProfiles.players; playerProfileSnapshotAt = latestProfiles.at;
+        updateDisplay();
     }
 }
 
@@ -596,20 +599,7 @@ function filterWarHistory() {
             // Victory/Defeat/Draw filters describe outcomes; an undecided
             // snapshot has no outcome and must not appear under any of them.
             if (!isWarDecided(w)) return false;
-            const clanStars = w.clan.stars || 0;
-            const oppStars = w.opponent.stars || 0;
-            const clanDest = w.clan.destructionPercentage || 0;
-            const oppDest = w.opponent.destructionPercentage || 0;
-            
-            let result = 'draw';
-            if (clanStars > oppStars) result = 'victory';
-            else if (clanStars < oppStars) result = 'loss';
-            else {
-                if (clanDest > oppDest) result = 'victory';
-                else if (clanDest < oppDest) result = 'loss';
-            }
-            
-            if (result !== currentWarFilter) return false;
+            if (warResult(w) !== currentWarFilter) return false;
         }
         
         return matchesWarQuery(w, query);
@@ -802,7 +792,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const matchingProfile = playerProfileSnapshotAt.slice(0, 10) === document.getElementById('memberDate')?.value
             ? playerProfiles[tag] : null;
         const profile = matchingProfile || memberProfileFallback(
-            allMembers.find(member => member.tag === tag), playerCareers[tag]);
+            allMembers.find(member => member.tag === tag), playerCareers[tag],
+            latestClanData ? { tag: latestClanData.tag, name: latestClanData.name } : null);
         const dialog = document.getElementById('playerProfileDialog');
         const content = document.getElementById('playerProfileContent');
         if (!dialog || !content) return;

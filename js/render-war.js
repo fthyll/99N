@@ -103,11 +103,13 @@ const pct1 = (v) => (Number(v) || 0).toFixed(1);
  * Reusable war summary card: history list and the detail header both use it.
  */
 export function getWarSummaryHtml(war, now) {
-    const totalPossibleAttacks = war.teamSize * war.attacksPerMember;
-    const clanAttacks = war.clan.attacks || 0;
-    const opponentAttacks = war.opponent.attacks || 0;
-    const d = war.startTime;
-    const formattedDate = `${d.substring(0,4)}-${d.substring(4,6)}-${d.substring(6,8)}`;
+    const totalPossibleAttacks = (war.teamSize || 0) * (war.attacksPerMember || 0);
+    const clanAttacks = war.clan.attacks ?? null;
+    const opponentAttacks = war.opponent.attacks ?? null;
+    // WIB calendar day (spec §9). Warlog-only rows carry just endTime, so say so.
+    const d = parseCoCDate(war.summaryOnly ? war.endTime : war.startTime);
+    const formattedDate = d ? d.toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' }) : '—';
+    const dateText = war.summaryOnly ? `ended ${formattedDate}` : formattedDate;
     const start = parseCoCDate(war.startTime);
     const end = parseCoCDate(war.endTime);
     // Only the API's own 'warEnded' verdict makes a score authoritative. A
@@ -129,12 +131,14 @@ export function getWarSummaryHtml(war, now) {
     const season = war.summaryOnly && type === 'cwl';
     const oppName = war.opponent.name || (season ? 'CWL season' : 'Unknown clan');
     // A CWL warlog row sums the whole season, so per-war caps do not apply.
-    const atkLine = (n) => (season ? `${n} attacks` : `${n}/${totalPossibleAttacks} attacks`);
+    // A missing count reads "—", never NaN or a fake 0.
+    const atkLine = (n) => (n == null ? '— attacks' : season || !totalPossibleAttacks ? `${n} attacks` : `${n}/${totalPossibleAttacks} attacks`);
+    const stars = (v) => esc(v ?? '—');
 
     return `
     <article class="war-row" data-result="${state}">
         <div class="wr-meta">
-            <time class="wr-date" datetime="${esc(formattedDate)}">${esc(formattedDate)}</time>
+            <time class="wr-date" datetime="${esc(formattedDate)}">${esc(dateText)}</time>
             <span class="wr-type" data-type="${type}">${type === 'cwl' ? 'CWL' : 'Regular'}</span>
             ${war.summaryOnly ? `<span class="wr-flag" title="Result archived from warlog — per-player attacks need the live war snapshot">${type === 'cwl' ? 'season totals' : 'summary only'}</span>` : ''}
         </div>
@@ -149,7 +153,7 @@ export function getWarSummaryHtml(war, now) {
             <div class="wr-score">
                 ${countdownTarget ? `<p id="cd-${esc(war.filename || 'detail')}" class="wr-countdown">${getCountdown(countdownTarget)}</p>` : ''}
                 <p class="wr-result uppercase tracking-widest leading-none">${resultLabel}</p>
-                <p class="wr-stars" aria-label="Stars ${esc(war.clan.stars)} to ${esc(war.opponent.stars)}">${esc(war.clan.stars)}<span class="wr-dash" aria-hidden="true">★</span>${esc(war.opponent.stars)}</p>
+                <p class="wr-stars" aria-label="Stars ${stars(war.clan.stars)} to ${stars(war.opponent.stars)}">${stars(war.clan.stars)}<span class="wr-dash" aria-hidden="true">★</span>${stars(war.opponent.stars)}</p>
                 ${season ? '<p class="wr-dest">season star totals</p>' : `<p class="wr-dest">${pct1(war.clan.destructionPercentage)}% <span class="wr-vs">vs</span> ${pct1(war.opponent.destructionPercentage)}%</p>`}
             </div>
             <div class="wr-side is-them">
@@ -259,7 +263,7 @@ function renderMemberCard(m, infoMap, totalAttacks, warAttacksMap = {}) {
 /**
  * MATH: Win Probability Logic with Resource-Weighted Simulation
  */
-function calculateWinProbability(warData, history) {
+export function calculateWinProbability(warData, history) {
     const totalPossibleAtks = warData.teamSize * 2;
     const clanStars = warData.clan.stars || 0;
     const oppStars = warData.opponent.stars || 0;
@@ -271,6 +275,8 @@ function calculateWinProbability(warData, history) {
     const now = new Date();
     const isFinished = now > parseCoCDate(warData.endTime);
 
+    // Settled: the real result (API verdict, then stars, then destruction).
+    if (warData.state === 'warEnded' && isFinished) return warResult(warData) === 'victory' ? 100 : 0;
     if (isFinished || (clanAtksRemaining === 0 && oppAtksRemaining === 0)) {
         return clanStars > oppStars ? 100 : 0;
     }
@@ -360,6 +366,17 @@ function calculateWinProbability(warData, history) {
 }
 
 /**
+ * Avg destruction per attack, from the roster only. A promoted war's
+ * clan.attacks is the warlog final while the roster froze mid-war, so mixing
+ * the two under-reports (B4).
+ */
+export function warAvgDestruction(warData) {
+    let total = 0, n = 0;
+    (warData.clan?.members || []).forEach(m => (m.attacks || []).forEach(a => { total += Number(a.destructionPercentage) || 0; n++; }));
+    return n ? (total / n).toFixed(1) : '0.0';
+}
+
+/**
  * Main War Detail View
  */
 export function renderWarDetail(warData, history = []) {
@@ -374,14 +391,7 @@ export function renderWarDetail(warData, history = []) {
 
     const clanAtksUsed = warData.clan.attacks || 0;
     const avgStarsAtk = clanAtksUsed > 0 ? (warData.clan.stars / clanAtksUsed).toFixed(2) : "0.00";
-    
-    let totalDest = 0;
-    warData.clan.members.forEach(m => {
-        (m.attacks || []).forEach(a => {
-            totalDest += a.destructionPercentage;
-        });
-    });
-    const avgDestAtk = clanAtksUsed > 0 ? (totalDest / clanAtksUsed).toFixed(1) : "0.0";
+    const avgDestAtk = warAvgDestruction(warData);
 
     const winProb = calculateWinProbability(warData, history);
     

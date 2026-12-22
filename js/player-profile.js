@@ -2,6 +2,7 @@ import { esc, getTHImage } from './constants.js';
 import { COC_ITEM_IMAGES } from './coc-assets.js';
 import { leagueIcon } from './league-icons.js';
 import { CLAN_TAG, CLAN_BADGE } from './clan-assets.js';
+import { formatWIB } from './freshness.js';
 
 const number = value => value == null || value === '' || !Number.isFinite(Number(value))
     ? '—' : Number(value).toLocaleString();
@@ -24,13 +25,18 @@ export function filterMembers(members, { query = '', townHall = '', warPreferenc
     });
 }
 
-export function memberProfileFallback(member, career = {}) {
+// The roster *is* a clan's member list, so the clan is known when app.js passes
+// it; otherwise it is unknown, which is not the same as "Not in a clan" (B8).
+export function memberProfileFallback(member, career = {}, clan = null) {
     if (!member) return null;
+    const knownClan = member.clan || clan || null;
     return {
         ...career,
         ...member,
         tag: member.tag,
         name: member.name || career.name || 'Player',
+        clan: knownClan,
+        clanUnknown: !knownClan,
         profileArchiveAvailable: false,
     };
 }
@@ -51,9 +57,17 @@ function panel(title, content, wide = false) {
     return `<section class="profile-panel pp-card${wide ? ' profile-wide' : ''}"><h3 class="pp-title">${title}</h3>${content}</section>`;
 }
 
+const PREFERENCE = { in: 'Opted in', out: 'Opted out' };
+// leagueSeasonId is epoch seconds of the season start; show the UTC day.
+const seasonDate = id => {
+    const d = Number.isFinite(Number(id)) && Number(id) > 0 ? new Date(Number(id) * 1000) : null;
+    return d ? d.toISOString().slice(0, 10) : (id ?? '—');
+};
+
 function metrics(profile) {
+    const pref = String(profile.warPreference || '').toLowerCase();
     const rows = [
-        ['Role', profile.role], ['War preference', profile.warPreference || 'Not reported'],
+        ['Role', ROLES[profile.role] || profile.role], ['War preference', PREFERENCE[pref] || profile.warPreference || 'Not reported'],
         ['Trophies', profile.trophies], ['Best trophies', profile.bestTrophies],
         ['War stars', profile.warStars], ['Attack wins', profile.attackWins],
         ['Defense wins', profile.defenseWins], ['Builder Hall', profile.builderHallLevel ? `BH${profile.builderHallLevel}` : null],
@@ -130,7 +144,7 @@ function leagueHistory(entries, available, stale = false) {
         return `<p class="text-xs t-mute">${reason}</p>`;
     }
     const staleNote = stale ? '<p class="text-xs pp-warn mb-2">Showing the last successful ranked-history snapshot.</p>' : '';
-    return `${staleNote}<div class="profile-table-wrap"><table class="profile-table"><thead><tr><th>Season</th><th>Trophies</th><th>Rank</th><th>Attack</th><th>Defense</th><th>Stars</th></tr></thead><tbody>${entries.map(row => `<tr><td>${esc(row.leagueSeasonId ?? '—')}</td><td>${number(row.leagueTrophies)}</td><td>${number(row.placement)}</td><td>${number(row.attackWins)}W · ${number(row.attackLosses)}L</td><td>${number(row.defenseWins)}W · ${number(row.defenseLosses)}L</td><td>${number(row.attackStars)} / ${number(row.defenseStars)}</td></tr>`).join('')}</tbody></table></div>`;
+    return `${staleNote}<div class="profile-table-wrap"><table class="profile-table"><thead><tr><th>Season</th><th>Trophies</th><th>Rank</th><th>Attack</th><th>Defense</th><th>Stars</th></tr></thead><tbody>${entries.map(row => `<tr><td>${esc(seasonDate(row.leagueSeasonId))}</td><td>${number(row.leagueTrophies)}</td><td>${number(row.placement)}</td><td>${number(row.attackWins)}W · ${number(row.attackLosses)}L</td><td>${number(row.defenseWins)}W · ${number(row.defenseLosses)}L</td><td>${number(row.attackStars)} / ${number(row.defenseStars)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 function limitedProfile(profile, trend) {
@@ -159,7 +173,7 @@ function header(profile, playerName, lastSync) {
 <header class="pp-head">
 <div class="pp-plate">
 <div class="pp-col pp-id">${xp}<div class="pp-id-text"><h2 id="playerProfileTitle" class="pp-name">${esc(playerName)}</h2><p class="pp-tag">${esc(profile.tag || '')}</p>${role ? `<p class="pp-role">${esc(role)}</p>` : ''}</div></div>
-<div class="pp-col pp-clan">${clan ? `<p class="pp-clan-name">${clanBadge}<span>${esc(nameOf(clan.name))}</span></p>${clan.clanLevel ? `<p class="pp-sub">Clan level ${esc(number(clan.clanLevel))}</p>` : ''}` : '<p class="pp-sub">Not in a clan</p>'}<p class="pp-label">War Stars Won:</p><span class="pp-stars"><span class="pp-star" aria-hidden="true"></span>${pill(profile.warStars)}</span></div>
+<div class="pp-col pp-clan">${clan ? `<p class="pp-clan-name">${clanBadge}<span>${esc(nameOf(clan.name))}</span></p>${clan.clanLevel ? `<p class="pp-sub">Clan level ${esc(number(clan.clanLevel))}</p>` : ''}` : profile.clanUnknown ? '<p class="pp-sub">—</p>' : '<p class="pp-sub">Not in a clan</p>'}<p class="pp-label">War Stars Won:</p><span class="pp-stars"><span class="pp-star" aria-hidden="true"></span>${pill(profile.warStars)}</span></div>
 <div class="pp-col pp-league">
 <div class="pp-sub-panel pp-sub-lit">${leagueSrc ? `<img class="pp-league-icon" src="${esc(leagueSrc)}" alt="" width="56" height="56">` : ''}<div><p class="pp-label">Current League:</p><p class="pp-value">${esc(league)}</p><p class="pp-sub">${esc(number(profile.trophies))} trophies</p></div></div>
 <div class="pp-sub-panel pp-sub-deep"><div><p class="pp-label">All-time best:</p><p class="pp-value">${esc(number(profile.bestTrophies))} trophies</p></div></div>
@@ -173,7 +187,7 @@ export function renderPlayerProfile(profile, { trend = [], fetchedAt = '' } = {}
     if (!profile) return '<div class="p-6"><p role="status">Player profile is not available in the roster or archive.</p><button type="button" class="member-profile-trigger mt-3" data-profile-close>Close</button></div>';
     const playerName = nameOf(profile.name) || 'Player';
     const parsedSync = fetchedAt ? new Date(fetchedAt) : null;
-    const lastSync = parsedSync && !Number.isNaN(parsedSync.valueOf()) ? parsedSync.toLocaleString() : 'Unknown';
+    const lastSync = parsedSync && !Number.isNaN(parsedSync.valueOf()) ? formatWIB(parsedSync) : 'Unknown';
     const head = header(profile, playerName, lastSync);
     if (profile.profileArchiveAvailable === false) return `<div class="player-profile-content">${head}<div class="pp-body">${limitedProfile(profile, trend)}</div></div>`;
     const legend = profile.legendStatistics || {};

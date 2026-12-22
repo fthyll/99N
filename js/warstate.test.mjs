@@ -42,7 +42,9 @@ for (const war of [...wars, ...leftovers]) {
     seen.warEnded++;
     if (wasFrozen.has(war.endTime)) seen.promoted++;
     if (!DECIDED.has(label)) throw new Error(`regression: decided war lost its result: ${war.filename} -> ${label}`);
-    const expected = war.clan.stars > war.opponent.stars ? 'Victory'
+    // The warlog's own verdict wins (CWL season rows sum stars over 7 rounds).
+    const api = { win: 'Victory', lose: 'Loss', tie: 'Draw' }[war.result];
+    const expected = api ? api : war.clan.stars > war.opponent.stars ? 'Victory'
       : war.clan.stars < war.opponent.stars ? 'Loss'
       : war.clan.destructionPercentage > war.opponent.destructionPercentage ? 'Victory'
       : war.clan.destructionPercentage < war.opponent.destructionPercentage ? 'Loss' : 'Draw';

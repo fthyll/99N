@@ -87,7 +87,7 @@ export function renderWarRaidAnalytics(wars, raids) {
             const players = new Map();
             for (const war of summaries) {
                 for (const player of war.players) {
-                    const score = players.get(player.tag) || { ...player, wars: 0 };
+                    const score = players.get(player.tag) || { tag: player.tag, name: player.name, stars: 0, attacks: 0, wars: 0 };
                     score.stars += player.stars;
                     score.attacks += player.attacks;
                     score.wars++;
