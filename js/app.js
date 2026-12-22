@@ -625,7 +625,7 @@ function populateMemberTownHallFilter() {
     if (!select) return;
     const selected = select.value;
     const levels = [...new Set(allMembers.map(m => Number(m.townHallLevel)).filter(Number.isFinite))].sort((a, b) => b - a);
-    select.innerHTML = '<option value="">All Town Halls</option>' + levels.map(level => `<option value="${level}">TH${level}</option>`).join('');
+    select.innerHTML = '<option value="">All TH</option>' + levels.map(level => `<option value="${level}">TH${level}</option>`).join('');
     if (levels.includes(Number(selected))) select.value = selected;
 }
 
