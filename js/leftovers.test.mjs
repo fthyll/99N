@@ -1,0 +1,90 @@
+// Run: node --test js/leftovers.test.mjs
+// P5 leftovers: TH spread bars, OS theme follow, no hotlinked clan art,
+// one refresh per view on mobile, and the role filter row.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { thSpread, MIN_BAR_PCT } from './th-spread.js';
+import { osTheme } from './theme.js';
+import { CLAN_BADGE, CLAN_LABELS, clanLabelIcon } from './clan-assets.js';
+
+const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+const css = read('css/style.css');
+const block = css.slice(css.indexOf('/* ===== P5-LEFTOVERS BEGIN ===== */'), css.indexOf('/* ===== P5-LEFTOVERS END ===== */'));
+
+test('thSpread: one bar per TH, ascending, real counts, minimum visible height', () => {
+    const members = [18, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 13, 0].map(townHallLevel => ({ townHallLevel }));
+    const bars = thSpread(members);
+    assert.deepEqual(bars.map(b => b.th), [8, 13, 18], 'unknown TH (0/missing) is dropped, order ascending');
+    assert.deepEqual(bars.map(b => b.count), [10, 1, 1]);
+    assert.equal(bars[0].pct, 100);
+    assert.equal(bars[1].pct, MIN_BAR_PCT, 'a count of 1 out of 10 is lifted to the minimum');
+    assert.ok(MIN_BAR_PCT >= 10 && MIN_BAR_PCT <= 15, 'small counts read, scale still honest');
+    assert.deepEqual(thSpread([]), []);
+});
+
+test('osTheme: follows the OS only when no theme is stored', () => {
+    assert.equal(osTheme(null, true), 'day');
+    assert.equal(osTheme(null, false), 'night');
+    assert.equal(osTheme('night', true), null);
+    assert.equal(osTheme('day', false), null);
+});
+
+test('app.js wires the OS listener and re-renders charts on it', () => {
+    const app = read('js/app.js');
+    assert.match(app, /matchMedia\('\(prefers-color-scheme: light\)'\)[\s\S]*?addEventListener\('change'/);
+    assert.match(app, /osTheme\(localStorage\.getItem\('coc-theme'\)/);
+});
+
+test('clan art is local: generated map points at existing WebP files', () => {
+    assert.ok(CLAN_BADGE && existsSync(new URL(`../${CLAN_BADGE}`, import.meta.url)), String(CLAN_BADGE));
+    assert.ok(Object.keys(CLAN_LABELS).length > 0);
+    for (const p of Object.values(CLAN_LABELS)) {
+        assert.match(p, /^assets\/clan\/[\w-]+\.webp$/);
+        assert.ok(existsSync(new URL(`../${p}`, import.meta.url)), p);
+    }
+    assert.equal(clanLabelIcon('No such label'), null);
+    assert.equal(clanLabelIcon('constructor'), null, 'prototype keys are not labels');
+});
+
+test('renderAbout emits no http(s) img src, unknown labels fall back to text', async () => {
+    const els = {};
+    global.document = { getElementById: id => (els[id] ??= { innerHTML: '' }), querySelectorAll: () => [] };
+    const { renderAbout } = await import('./render-about.js');
+    const index = JSON.parse(read('data/clan_stats_index.json'));
+    const clan = JSON.parse(read(`data/clan_stats/${index[0]}`));
+    clan.labels = [...(clan.labels || []), { id: 1, name: 'Brand New Label', iconUrls: { small: 'https://api-assets.clashofclans.com/x.png' } }];
+    renderAbout(clan, { cwl: { state: 'inWar', season: 's', standings: [
+        { tag: clan.tag, name: 'Us', position: 1, badgeUrls: { small: 'https://api-assets.clashofclans.com/a.png' } },
+        { tag: '#OTHER', name: 'Them', position: 2, badgeUrls: { small: 'https://api-assets.clashofclans.com/b.png' } },
+    ] } });
+    const out = els.aboutContent.innerHTML;
+    assert.doesNotMatch(out, /src="https?:/);
+    assert.match(out, /src="assets\/clan\/badge\.webp"/);
+    assert.match(out, /Brand New Label/);
+    delete global.document;
+});
+
+test('app.js header badge uses the local file, not badgeUrls', () => {
+    assert.doesNotMatch(read('js/app.js'), /updateHeader\([^)]*badgeUrls/);
+});
+
+test('mobile: section panel heads hide their refresh/title (topbar has the one), h2 stays for SR', () => {
+    assert.ok(block.length > 100, 'P5-LEFTOVERS block missing');
+    assert.match(block, /@media \(max-width: 1023px\)[\s\S]*?\.panel-head \.sync-btn[\s\S]*?display: none/);
+    assert.match(block, /\.members-head h2[\s\S]*?clip: rect\(0,? 0,? 0,? 0\)/, 'h2 is visually hidden, not display:none');
+});
+
+test('role filter is one non-wrapping, horizontally scrollable row, 44px', () => {
+    assert.match(block, /member-role-filters \{[^}]*flex-wrap: nowrap[^}]*overflow-x: auto/);
+    assert.match(block, /member-role-filters \.sub-tab-btn[^{]*\{[^}]*white-space: nowrap/);
+    assert.match(block, /member-role-filters \.sub-tab-btn[^{]*\{[^}]*min-height: 44px/);
+});
+
+test('#memberDate has a calendar affordance', () => {
+    assert.match(block, /#memberDate[^{]*\{[^}]*background-image: url\("data:image\/svg\+xml/);
+});
+
+test('fonts test skips (not fails) without fontTools', () => {
+    assert.match(read('js/fonts.test.mjs'), /skip/);
+});

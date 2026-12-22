@@ -40,6 +40,9 @@ import { refreshOutcome, refreshMessage } from './refresh.js';
 import { filterMembers, memberProfileFallback, renderPlayerProfile, renderPlayerTrend } from './player-profile.js';
 import { renderRankings } from './render-rankings.js';
 import { renderWarRaidAnalytics } from './warraid-analytics.js';
+import { CLAN_BADGE } from './clan-assets.js';
+import { thSpread } from './th-spread.js';
+import { osTheme } from './theme.js';
 
 // Data-freshness indicator (spec §10): the chip tracks whichever pipeline
 // synced last — the daily clan job (meta.fetchedAt) or the 15m war/raid
@@ -264,12 +267,9 @@ function renderKpis(clan) {
     const best = Object.values(byTag).sort((a, b) => b.stars - a.stars || b.n - a.n)[0];
     const dpa = ra ? (destroyed / ra).toFixed(2) : null;
 
-    // #3 — town hall spread: counts per TH, rendered as a mini bar chart.
-    const thCount = {};
-    members.forEach(m => { const t = m.townHallLevel || 0; thCount[t] = (thCount[t] || 0) + 1; });
-    const thMax = Math.max(1, ...Object.values(thCount));
-    const spread = Object.entries(thCount).sort((a, b) => a[0] - b[0])
-        .map(([t, c]) => `<i style="height:${Math.max(8, c / thMax * 100)}%" title="TH${t}: ${c}"></i>`).join('');
+    // #3 — town hall spread: counts per TH, a labelled mini bar chart.
+    const spread = thSpread(members).map(({ th, count, pct }) =>
+        `<li title="TH${th}: ${count} member${count === 1 ? '' : 's'}"><span class="kpi-bar-track" aria-hidden="true"><span class="kpi-bar-n">${count}</span><i style="--h:${pct}"></i></span><span class="kpi-bar-th" aria-hidden="true">${th}</span><span class="sr-only">Town Hall ${th}: ${count}</span></li>`).join('');
 
     const kpis = [
         ['Members', `${members.length} / 50`, clan.clanLevel ? `Clan level ${clan.clanLevel}` : ''],
@@ -306,8 +306,8 @@ function renderKpis(clan) {
             <p class="kpi-sub" title="${esc(sub)}">${esc(sub)}</p>
         </div>`).join('') + `
         <div class="kpi">
-            <p class="kpi-label">TH Spread</p>
-            <div class="kpi-bars" aria-label="town hall distribution">${spread}</div>
+            <p class="kpi-label">TH Spread <span class="kpi-axis">members / TH level</span></p>
+            <ul class="kpi-bars" role="list" aria-label="Members per Town Hall level">${spread}</ul>
             <p class="kpi-sub">avg ${(members.length ? members.reduce((s, m) => s + (m.townHallLevel || 0), 0) / members.length : 0).toFixed(1)} · max TH${Math.max(0, ...members.map(m => m.townHallLevel || 0))}</p>
         </div>`;
     host.insertBefore(grid, host.firstChild);
@@ -371,7 +371,7 @@ async function init() {
         updateDisplay();
         renderAbout(latestClanData, clanMeta);
         bindAboutPageEvents();
-        updateHeader(clanData.name, clanData.badgeUrls?.medium || clanData.badgeUrls?.small);
+        updateHeader(clanData.name, CLAN_BADGE);
     } catch (e) { console.error("Could not load latest clan data.", e); const h = document.getElementById("aboutContent"); if (h) h.innerHTML = emptyState("overview"); }
 
     try {
@@ -857,6 +857,13 @@ document.addEventListener('DOMContentLoaded', () => {
         html.dataset.theme = next;
         localStorage.setItem('coc-theme', next);
         // Chart.js colors are computed once at build time — re-render them.
+        renderCharts(fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
+    });
+    // Follow live OS scheme changes until the user picks a theme with the toggle.
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
+        const next = osTheme(localStorage.getItem('coc-theme'), e.matches);
+        if (!next || document.documentElement.dataset.theme === next) return;
+        document.documentElement.dataset.theme = next;
         renderCharts(fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
     });
 });
