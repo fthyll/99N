@@ -120,6 +120,7 @@ let activeWarFilename = null;
 let warHistoryPickers = []; 
 let currentRaidIndex = 0;      
 let loadFailures = [];         // labels of data sets the last init() could not load
+let warsFailed = false;        // war index fetch failed: Wars hosts show the error state
 let clanFailed = false;        // clan snapshot fetch failed: members host shows the error state
 
 /**
@@ -402,6 +403,7 @@ async function init() {
 
     try {
         const warIndex = await fetchWarIndex();
+        warsFailed = false;
         const warDataPromises = warIndex.reverse().map(async (filename) => {
             try {
                 const data = await fetchWarData(filename);
@@ -440,7 +442,7 @@ async function init() {
         updateDisplay();
         if (latestClanData) { const g = document.querySelector('#aboutContent .kpi-grid'); g?.remove(); renderKpis(latestClanData); }
         setupWarHistoryPickers();
-    } catch (e) { loadFailures.push("war history"); console.error("Could not load war history.", e); const h = document.getElementById("warHistoryList"); if (h && !h.children.length) h.innerHTML = emptyState("war history"); }
+    } catch (e) { loadFailures.push("war history"); console.error("Could not load war history.", e); warsFailed = true; filterWarHistory(); }
 
     try {
         const raidIndex = await fetchRaidIndex();
@@ -599,6 +601,7 @@ async function handleMemberDateChange(dateValue, shouldFetch = true) {
 }
 
 function filterWarHistory() {
+    if (warsFailed) { updateWarCount('—', '—'); renderWarOverview(null); renderWarHistory(null); return; }
     const startVal = document.getElementById('warStartDate')?.value.replace(/-/g, '') || '';
     const endVal = document.getElementById('warEndDate')?.value.replace(/-/g, '') || '';
     const query = document.getElementById('warSearch')?.value || '';

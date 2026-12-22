@@ -40,3 +40,24 @@ test('members: [] says the snapshot is empty, null is an error with Retry', asyn
     renderMembers(null);
     assert.ok(isError(els.memberList.innerHTML));
 });
+
+test('wars: overview + list say "No wars archived yet" for [], error + Retry for null', async () => {
+    const { renderWarOverview, renderWarHistory } = await import('./render-war.js');
+    renderWarOverview([]);
+    assert.match(els.warOverview.innerHTML, /No wars archived yet/);
+    assert.doesNotMatch(els.warOverview.innerHTML, /wo-tile/);
+    renderWarOverview(null);
+    assert.ok(isError(els.warOverview.innerHTML)); clean(els.warOverview.innerHTML);
+    renderWarHistory([]);
+    assert.match(els.warHistoryList.innerHTML, /<strong>No wars archived yet<\/strong>/);
+    renderWarHistory([], { filtered: true });
+    assert.match(els.warHistoryList.innerHTML, /No wars match[\s\S]*data-war-reset/);
+    renderWarHistory(null);
+    assert.ok(isError(els.warHistoryList.innerHTML)); clean(els.warHistoryList.innerHTML);
+});
+
+test('wars: list and overview start with a skeleton in index.html', () => {
+    const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    assert.match(html, /id="warOverview"[^>]*>\s*<div data-skeleton/);
+    assert.match(html, /id="warHistoryList"[^>]*>\s*<div data-skeleton/);
+});

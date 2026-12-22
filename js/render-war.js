@@ -1,4 +1,4 @@
-import { getTHImage, parseCoCDate, esc } from './constants.js';
+import { getTHImage, parseCoCDate, esc, errorState } from './constants.js';
 import { warResult, warType, warOverview, sortWars } from './war-history.js';
 
 /**
@@ -189,14 +189,21 @@ export function warOverviewMarkup(o) {
 
 export function renderWarOverview(wars) {
     const host = document.getElementById('warOverview');
-    if (host) host.innerHTML = warOverviewMarkup(warOverview(wars));
+    if (!host) return;
+    // null = the war archive failed to load; [] = loaded, nothing archived.
+    if (!wars) { host.innerHTML = errorState('the war record'); return; }
+    if (!wars.length) { host.innerHTML = '<div class="empty-state" role="status"><strong>No wars archived yet</strong>The record fills in after the first finished war.</div>'; return; }
+    host.innerHTML = warOverviewMarkup(warOverview(wars));
 }
 
 export function renderWarHistory(warHistory, { sortKey = 'newest', filtered = false } = {}) {
     const container = document.getElementById('warHistoryList');
     if (!container) return;
+    if (!warHistory) { container.innerHTML = errorState('war history'); return; }
     if (warHistory.length === 0) {
-        container.innerHTML = `<div class="empty-state"><strong>No wars match</strong>${filtered ? 'Try another date range, result or search. <button type="button" class="btn-reset" data-war-reset>Reset filters</button>' : 'No wars archived yet.'}</div>`;
+        container.innerHTML = filtered
+            ? '<div class="empty-state" role="status"><strong>No wars match</strong>Try another date range, result or search. <button type="button" class="btn-reset" data-war-reset>Reset filters</button></div>'
+            : '<div class="empty-state" role="status"><strong>No wars archived yet</strong>Finished wars appear here after the next sync.</div>';
         return;
     }
     const now = new Date();
