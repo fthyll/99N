@@ -704,9 +704,7 @@ select.control-base option { background: rgb(var(--bg-card)); color: rgb(var(--t
     border: 1px solid rgb(var(--border-color)); border-radius: var(--r-lg);
     box-shadow: var(--shadow-lg);
 }
-#playerProfileDialog[open] { animation: modal-in var(--dur-modal) var(--ease); }
-@keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
-#playerProfileDialog::backdrop { background: rgb(0 0 0 / .72); }
+/* Open/close motion + backdrop: P7-MOTION block. */
 @media (max-width: 360px) { #playerProfileDialog { width: calc(100vw - 12px); } }
 .player-profile-content { padding: clamp(14px, 3vw, 26px); }
 .player-profile-content .player-profile-content { padding: 0; }
@@ -1339,7 +1337,7 @@ span.flatpickr-weekday { color: rgb(var(--text-secondary)) !important; }
 #section-war .star.on { color: rgb(var(--gold)); text-shadow: 0 1px 0 rgb(var(--rim) / .5); }
 #section-war .wd-bar-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 #section-war .wd-bar { flex: 1; height: 6px; overflow: hidden; border-radius: 999px; background: rgb(var(--bg-secondary)); box-shadow: inset 0 1px 1px rgb(0 0 0 / .15); }
-#section-war .wd-bar-fill { height: 100%; border-radius: inherit; background: rgb(var(--bar-neutral)); transition: width var(--dur-card) var(--ease); }
+#section-war .wd-bar-fill { height: 100%; border-radius: inherit; background: rgb(var(--bar-neutral)); transition: width var(--dur-progress) var(--ease-out); }
 #section-war [data-stars="s3"] .wd-bar-fill { background: rgb(var(--success)); }
 #section-war [data-stars="s2"] .wd-bar-fill { background: rgb(var(--warning)); }
 #section-war [data-stars="s1"] .wd-bar-fill { background: rgb(var(--danger)); }
@@ -1716,3 +1714,90 @@ span.flatpickr-weekday { color: rgb(var(--text-secondary)) !important; }
     #section-rankings .rk-window { transition: none; }
 }
 /* ===== P5-RANKINGS END ===== */
+
+/* ===== P7-MOTION BEGIN ===== */
+/* Spec §6 timings. Legacy names (--dur-drop, --ease) alias the new tokens so
+   every earlier rule picks the spec values up without being rewritten. */
+:root {
+    --dur-btn: 180ms;
+    --dur-card: 200ms;
+    --dur-modal: 220ms;
+    --dur-dropdown: 160ms;
+    --dur-page: 250ms;
+    --dur-progress: 600ms;
+    --ease-out: cubic-bezier(.2, .7, .2, 1);
+    --dur-drop: var(--dur-dropdown);
+    --ease: var(--ease-out);
+}
+/* Tailwind's transition-colors defaults to 150ms; buttons run on the button token. */
+.transition-colors { transition-duration: var(--dur-btn); transition-timing-function: var(--ease-out); }
+
+/* Page / tab / sub-view: sections toggle display:none, so the keyframe replays on
+   every switch with no JS. Starts at .4 opacity so numbers are readable at once;
+   no fill-mode, so no transform lingers to trap fixed/sticky descendants. */
+@keyframes p7-page-in { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+[id^="section-"]:not(.hidden-section),
+#warListView:not(.hidden), #warDetailView:not(.hidden),
+#raidSummaryView:not(.hidden), #raidAttacksView:not(.hidden), #raidDefensesView:not(.hidden) {
+    animation: p7-page-in var(--dur-page) var(--ease-out);
+}
+
+/* Dialog open + close: discrete transitions keep the top layer alive while it fades out. */
+#playerProfileDialog {
+    opacity: 0; transform: translateY(8px) scale(.98);
+    transition: opacity var(--dur-modal) var(--ease-out), transform var(--dur-modal) var(--ease-out),
+        overlay var(--dur-modal) allow-discrete, display var(--dur-modal) allow-discrete;
+}
+#playerProfileDialog[open] { opacity: 1; transform: none; }
+#playerProfileDialog::backdrop {
+    background-color: rgb(0 0 0 / 0);
+    transition: background-color var(--dur-modal) var(--ease-out),
+        overlay var(--dur-modal) allow-discrete, display var(--dur-modal) allow-discrete;
+}
+#playerProfileDialog[open]::backdrop { background-color: rgb(0 0 0 / .72); }
+@starting-style {
+    #playerProfileDialog[open] { opacity: 0; transform: translateY(8px) scale(.98); }
+    #playerProfileDialog[open]::backdrop { background-color: rgb(0 0 0 / 0); }
+}
+
+/* Dropdowns: date picker and info tooltips. */
+.flatpickr-calendar.animate.open { animation-duration: var(--dur-dropdown); animation-timing-function: var(--ease-out); }
+@keyframes p7-fade { from { opacity: 0; } to { opacity: 1; } }
+.info-tooltip.active { animation: p7-fade var(--dur-dropdown) var(--ease-out); }
+
+/* Progress bars grow on first render (and on re-render / re-show). Widths stay inline. */
+@keyframes p7-grow-x { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes p7-grow-y { from { transform: scaleY(0); } to { transform: none; } }
+#section-war .wd-bar-fill, #section-raids .raid-bar i, .profile-progress > span {
+    transform-origin: left center; animation: p7-grow-x var(--dur-progress) var(--ease-out);
+}
+.kpi-bars li i { transform-origin: center bottom; animation: p7-grow-y var(--dur-progress) var(--ease-out); }
+
+/* Hover: cards tint the rim gold (lift only on hover-capable pointers), rows tint. */
+.kpi, #section-stats .chart-card, .member-card, #section-war .wd-metric {
+    transition: border-color var(--dur-card) var(--ease-out), background-color var(--dur-card) var(--ease-out),
+        transform var(--dur-card) var(--ease-out), box-shadow var(--dur-card) var(--ease-out);
+}
+#section-stats .chart-card:hover, .member-card:hover { border-color: rgb(var(--gold-deep)); }
+@media (hover: hover) {
+    .kpi:hover { transform: translateY(-1px); }
+}
+.member-table td, #section-raids .raid-table td, #section-rankings .rk-row td, #section-rankings .rk-row,
+.profile-table tbody tr, #section-stats .stats-table tbody tr {
+    transition: background-color var(--dur-btn) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --dur-btn: .01ms; --dur-card: .01ms; --dur-modal: .01ms;
+        --dur-dropdown: .01ms; --dur-page: .01ms; --dur-progress: .01ms;
+    }
+    [id^="section-"]:not(.hidden-section),
+    #warListView:not(.hidden), #warDetailView:not(.hidden),
+    #raidSummaryView:not(.hidden), #raidAttacksView:not(.hidden), #raidDefensesView:not(.hidden),
+    #section-war .wd-bar-fill, #section-raids .raid-bar i, .profile-progress > span, .kpi-bars li i,
+    .info-tooltip.active, .flatpickr-calendar.animate.open { animation: none; }
+    #playerProfileDialog, #playerProfileDialog[open] { transform: none; }
+    .kpi:hover { transform: none; }
+}
+/* ===== P7-MOTION END ===== */
