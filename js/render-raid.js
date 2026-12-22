@@ -334,7 +334,7 @@ export function renderRaidAttendance(raids, roster = []) {
 
     const absentRow = (m, tone) => `
         <div class="flex items-center gap-2 bg-inset border b-edge rounded-lg px-2.5 py-1.5">
-            <img src="${getTHImage(m.townHallLevel)}" class="w-5 h-5 object-contain ${tone || ''}">
+            <img src="${getTHImage(m.townHallLevel)}" alt="${tone ? `Town Hall ${esc(m.townHallLevel || '?')}` : ''}" class="w-5 h-5 object-contain ${tone || ''}">
             <span class="text-[11px] font-bold ${tone ? 't-mute' : 'text-white'} truncate">${esc(m.name)}</span>
             <span class="ml-auto text-[9px] uppercase tracking-wider t-mute">${tone ? 'inactive' : `TH${m.townHallLevel || '?'}`}</span>
         </div>`;
