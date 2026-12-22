@@ -37,7 +37,8 @@ import {
 import { renderCharts } from './charts.js';
 import { raidParticipation, raidAbsentees, raidAttendanceSummary } from './raidstats.js';
 import { freshness, newestTimestamp } from './freshness.js';
-import { refreshOutcome, refreshMessage } from './refresh.js';
+import { refreshOutcome } from './refresh.js';
+import { createToaster, refreshToast } from './toast.js';
 import { filterMembers, memberProfileFallback, renderPlayerProfile, renderPlayerTrend } from './player-profile.js';
 import { renderRankings, setRankingOwners } from './render-rankings.js';
 import { renderWarRaidAnalytics } from './warraid-analytics.js';
@@ -70,28 +71,15 @@ async function initFreshness(meta) {
     setInterval(paintFreshness, 60000);
 }
 
-// Refresh feedback. A refresh that re-downloads identical files is silent, and
-// silence on a stale dashboard reads as "the button is broken" — when in fact
-// nothing on this page can change until a scraper commits. syncReport() shows
-// what the refresh actually saw, in the freshness chip so it is the same place
-// on every tab.
-let syncReportTimer = null;
-function showSyncReport(msg) {
-    const el = document.getElementById('freshness');
-    if (!el) return;
-    let note = el.querySelector('.sync-report');
-    if (!note) {
-        note = document.createElement('span');
-        note.className = 'sync-report';
-        el.appendChild(note);
-    }
-    note.textContent = msg.text;
-    note.dataset.tone = msg.tone;
-    note.hidden = false;
-    clearTimeout(syncReportTimer);
-    // Left up long enough to read, then removed so it never reads as state.
-    syncReportTimer = setTimeout(() => { note.hidden = true; }, 9000);
-}
+// Refresh feedback goes to a toast (js/toast.js). syncReport() reads the
+// heartbeats again so the toast states what the reload actually saw.
+let toaster = null;
+const toast = msg => {
+    const host = document.getElementById('toastHost');
+    if (!host) return;
+    toaster ||= createToaster(host);
+    toaster.show(msg);
+};
 async function syncReport(previous) {
     const [meta, w, r] = await Promise.all([
         fetchMeta(), fetchSync('war'), fetchSync('raid'),
@@ -128,6 +116,7 @@ let raidFp = null;
 let activeWarFilename = null;  
 let warHistoryPickers = []; 
 let currentRaidIndex = 0;      
+let loadFailures = [];         // labels of data sets the last init() could not load
 
 /**
  * UI View Controllers
@@ -342,14 +331,17 @@ window.syncData = async () => {
             const warData = fullWarHistory.find(w => w.filename === activeWarFilename);
             if (warData) renderWarDetail(warData, fullWarHistory);
         }
-        showSyncReport(refreshMessage(await syncReport(previous), false));
+        showRefreshToast(refreshToast(await syncReport(previous), loadFailures));
     } catch (e) {
         console.error("Sync failed", e);
-        showSyncReport(refreshMessage({ changed: false, latest: null, ageHours: null }, true));
+        showRefreshToast(refreshToast(null, ['dashboard data']));
     } finally {
         setTimeout(() => btns.forEach(b => b.classList.remove('syncing')), 500);
     }
 };
+function showRefreshToast(msg) {
+    toast(msg.retry ? { ...msg, action: { label: 'Retry', onClick: () => window.syncData() } } : msg);
+}
 
 function emptyState(label) {
     return `<div class="empty-state"><strong>Data unavailable</strong>Could not load ${label}. <button class="btn-reset" onclick="window.syncData()">Retry</button></div>`;
@@ -367,6 +359,7 @@ function preRoute() {
 }
 
 async function init() {
+    loadFailures = [];
     try {
         const clanData = await fetchClanData();
         latestClanData = clanData;
@@ -377,7 +370,7 @@ async function init() {
         renderAbout(latestClanData, clanMeta);
         bindAboutPageEvents();
         updateHeader(clanData.name, CLAN_BADGE);
-    } catch (e) { console.error("Could not load latest clan data.", e); const h = document.getElementById("aboutContent"); if (h) h.innerHTML = emptyState("overview"); }
+    } catch (e) { loadFailures.push("clan data"); console.error("Could not load latest clan data.", e); const h = document.getElementById("aboutContent"); if (h) h.innerHTML = emptyState("overview"); }
 
     try {
         const memberIndex = await fetchMembersIndex();
@@ -435,7 +428,7 @@ async function init() {
         updateDisplay();
         if (latestClanData) { const g = document.querySelector('#aboutContent .kpi-grid'); g?.remove(); renderKpis(latestClanData); }
         setupWarHistoryPickers();
-    } catch (e) { console.error("Could not load war history.", e); const h = document.getElementById("warHistoryList"); if (h && !h.children.length) h.innerHTML = emptyState("war history"); }
+    } catch (e) { loadFailures.push("war history"); console.error("Could not load war history.", e); const h = document.getElementById("warHistoryList"); if (h && !h.children.length) h.innerHTML = emptyState("war history"); }
 
     try {
         const raidIndex = await fetchRaidIndex();
@@ -451,7 +444,7 @@ async function init() {
         renderWarRaidAnalytics(fullWarHistory, fullRaidHistory);
         setupRaidCalendar();
         handleInitialRoute();
-    } catch (e) { console.error("Could not load raid history.", e); const h = document.getElementById("raidSummaryTableBody"); if (h && !h.children.length) h.innerHTML = `<tr><td colspan="6">${emptyState("raid history")}</td></tr>`; handleInitialRoute(); }
+    } catch (e) { loadFailures.push("raid history"); console.error("Could not load raid history.", e); const h = document.getElementById("raidSummaryTableBody"); if (h && !h.children.length) h.innerHTML = `<tr><td colspan="6">${emptyState("raid history")}</td></tr>`; handleInitialRoute(); }
 }
 
 function setupRaidCalendar() {

@@ -112,3 +112,19 @@ test('refreshToast reports the real outcome, never "synced with API"', () => {
     assert.match(bad.text, /Reload failed.*war history, raid history/);
     assert.equal(bad.retry, true);
 });
+
+test('wiring: one live container, syncData feeds the toast from the real outcome', () => {
+    const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    const hosts = html.match(/<div id="toastHost"[^>]*>/g) || [];
+    assert.equal(hosts.length, 1);
+    assert.match(hosts[0], /role="status"/); assert.match(hosts[0], /aria-live="polite"/);
+    const app = readFileSync(new URL('./app.js', import.meta.url), 'utf8');
+    const sync = app.slice(app.indexOf('window.syncData = async'), app.indexOf('function emptyState('));
+    assert.match(sync, /refreshToast\(await syncReport\(previous\), loadFailures\)/);
+    assert.match(sync, /label: 'Retry', onClick: \(\) => window\.syncData\(\)/);
+    const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+    const block = css.slice(css.indexOf('/* ===== P7-STATES ===== */'));
+    assert.ok(block.length > 30, 'P7-STATES block missing');
+    assert.match(block, /\.toast-close[^{]*\{[^}]*min-height: 44px/);
+    assert.match(block, /prefers-reduced-motion[\s\S]*\.toast \{ animation: p7-fade/);
+});
