@@ -340,3 +340,11 @@ function renderEfficiencyChart(warHistory, scope = '') {
         }
     });
 }
+
+// Print: the canvas keeps its screen pixel size, so re-fit charts to the
+// print layout and back. Unrendered boxes are hidden by the print CSS.
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    const refit = () => [starsChart, efficiencyChart].forEach(c => c?.resize());
+    window.addEventListener('beforeprint', refit);
+    window.addEventListener('afterprint', refit);
+}

@@ -1046,6 +1046,12 @@ span.flatpickr-weekday { color: rgb(var(--text-secondary)) !important; }
     .panel h2, .panel h3, .panel h4 { color: #000 !important; }
     table { break-inside: auto; }
     tr, img { break-inside: avoid; }
+    /* Charts: scale the bitmap to the page; drop boxes that never got data. */
+    canvas { max-width: 100% !important; height: auto !important; }
+    .chart-box:not([data-state="ready"]), .chart-card:has(.chart-box[data-state="loading"]) { display: none !important; }
+    .chart-card, .chart-box[data-state="ready"] { break-inside: avoid; }
+    /* Data drawn as CSS backgrounds (TH spread bars, legend swatches, war bars) keeps its fill. */
+    .kpi-bars li i, .chart-swatch, .wd-bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 /* ===== P5-LEFTOVERS BEGIN ===== */
@@ -1868,3 +1874,15 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 /* Loading / empty / error states (js/p9-states.test.mjs). Retry in a failed
    host is a primary recovery action: full 44px target at every width. */
 .empty-state .btn-reset { min-height: 44px; }
+/* ===== P9-STATES END ===== */
+
+/* ===== P9-POLISH ===== */
+/* War detail: attack names wrap at spaces (never mid-word, never clipped).
+   Under 360px the name takes its own row above the matchup + stars. */
+#section-war .wd-atk-name { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: normal; word-break: normal; }
+@media (max-width: 359px) {
+    #section-war .wd-atk-main { flex-wrap: wrap; row-gap: 4px; }
+    #section-war .wd-atk-who { order: -1; flex-basis: 100%; }
+    #section-war .wd-atk-main .stars { margin-left: auto; }
+}
+/* ===== P9-POLISH END ===== */
