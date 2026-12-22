@@ -246,6 +246,7 @@ node js/warmerge.test.mjs       # 16 checks: warlog pairing, in-place promotion,
 node js/statsrange.test.mjs     # 17 checks: empty-range fallback (clock is pinned)
 node js/warstate.test.mjs       # only warEnded wars get a Victory/Loss/Draw label
 node --test js/p8-data.test.mjs # P8 data fixes vs real snapshots: API war result, stars double count, avg %, picker dates, raid state, WIB stamps, labels
+node --test js/route.test.mjs   # hash -> view table: tabs, war detail, raid sub-views, unknown hash falls back to Overview
 node js/cwl.test.mjs            # league table, out-of-season vs failed-lookup wording
 node js/chartdata.test.mjs      # chart text twins are labelled, sr-only, and actually filled
 node js/refresh.test.mjs        # what a refresh reports: changed, unchanged, no stamp, failure

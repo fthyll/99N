@@ -1828,3 +1828,7 @@ span.flatpickr-weekday { color: rgb(var(--text-secondary)) !important; }
     .toast { animation: p7-fade var(--dur-card) linear; }
 }
 /* ===== P7-STATES END ===== */
+
+/* ===== P8-UI fixes ===== */
+/* F6: role filter tap targets stay >= 44x44 on narrow screens. */
+#section-members .member-role-filters .sub-tab-btn { min-width: 44px; min-height: 44px; }
