@@ -231,7 +231,6 @@ function isWarDecided(w) {
  */
 // Fan Kit resource art, only where the KPI is literally that resource.
 const CAPITAL_GOLD = 'assets/fankit/resource/icon-cc-resource-capital-gold-big.webp';
-const RAID = 'assets/fankit/raid/icon-cc-raid-2.webp';
 function renderKpis(clan) {
     const host = document.getElementById('aboutContent');
     if (!host || !clan) return;
@@ -278,7 +277,7 @@ function renderKpis(clan) {
         ['Donations', donations.toLocaleString(), 'this season (resets per League season)'],
         // Enemy districts destroyed across every capital raided that weekend
         // (sum of attackLog[].districtsDestroyed), not this clan's districts.
-        ['Raid Districts', destroyed ? String(destroyed) : (raid?.raidsCompleted ?? '—'), raid ? `enemy, ${raid.state === 'ongoing' ? 'this' : 'last'} weekend` : 'no raids logged', RAID],
+        ['Raid Districts', destroyed ? String(destroyed) : (raid?.raidsCompleted ?? '—'), raid ? `enemy, ${raid.state === 'ongoing' ? 'this' : 'last'} weekend` : 'no raids logged'],
         ['Raid Efficiency', dpa === null ? '—' : `${dpa} d/a`, best ? `top: ${best.name} (${best.stars}★)` : 'attack log empty'],
     ];
     // Career totals from /players — lifetime, unlike the season donations total.

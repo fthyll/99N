@@ -5,7 +5,7 @@ import { leagueIcon } from './league-icons.js';
 // League name with its Fan Kit emblem; unknown names stay text only.
 const league = name => {
     const src = leagueIcon(name);
-    const img = src ? `<img src="${esc(src)}" alt="" width="24" height="24" loading="lazy" class="league-icon">` : '';
+    const img = src ? `<img src="${esc(src)}" alt="" width="36" height="36" loading="lazy" class="league-icon">` : '';
     return `<span class="league-name">${img}<span>${esc(name || 'Unranked')}</span></span>`;
 };
 export function renderAbout(clanData, meta = null) {
@@ -51,7 +51,7 @@ export function renderAbout(clanData, meta = null) {
                             <div class="text-center p-2 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Defeats</p><p class="text-red-500 font-bold text-[11px] md:text-xs">${clanData.warLosses}</p></div>
                             <div class="text-center p-2 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">DRAWS</p><p class="t-mute font-bold text-[11px] md:text-xs">${clanData.warTies}</p></div>
                         </div>
-                        <button id="viewWarHistoryBtn" class="w-full py-2 bg-card border b-edge rounded h-[58px] text-[9px] md:text-[10px] font-bold uppercase hover:border-gold transition-colors">View War History <span class="ml-1 opacity-70">›</span></button>
+                        <button id="viewWarHistoryBtn" class="w-full py-2 bg-card border b-edge rounded h-[58px] text-[9px] md:text-[10px] font-bold uppercase hover:border-gold transition-colors">View War History <span class="ml-1" aria-hidden="true">›</span></button>
                     </div>
                 </div>
             </div>

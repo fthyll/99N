@@ -69,8 +69,8 @@ html[data-theme="night"] {
     /* ink on parchment */
     --text-primary: 50 41 31;           /* #32291F */
     --text-body: 66 54 40;              /* #423628 */
-    --text-secondary: 92 80 62;         /* #5C503E */
-    --text-dim: 98 86 68;               /* #625644 */
+    --text-secondary: 78 67 51;         /* #4E4333 — 4.8:1 even inside opacity-80 cards */
+    --text-dim: 82 71 54;               /* #524736 */
     /* game accents */
     --accent-gold: 240 186 48;          /* #F0BA30 fills */
     --accent-gold-lit: 255 229 152;     /* #FFE598 */
@@ -83,7 +83,7 @@ html[data-theme="night"] {
     --success: 92 150 20;
     --danger: 190 52 40;
     --warning: 200 138 18;
-    --success-text: 49 97 11;           /* #31610B */
+    --success-text: 40 84 8;            /* #285408 */
     --danger-text: 158 32 22;           /* #9E2016 */
     --warning-text: 122 79 6;           /* #7A4F06 */
     --bar-neutral: 150 138 116;
@@ -111,8 +111,8 @@ html[data-theme="day"] {
     --rim: 90 79 64;                    /* #5A4F40 */
     --text-primary: 50 41 31;
     --text-body: 66 54 40;
-    --text-secondary: 92 80 62;
-    --text-dim: 98 86 68;
+    --text-secondary: 78 67 51;
+    --text-dim: 82 71 54;
     --accent-gold: 240 186 48;
     --accent-gold-lit: 255 229 152;
     --accent-green: 168 233 54;
@@ -124,7 +124,7 @@ html[data-theme="day"] {
     --success: 92 150 20;
     --danger: 190 52 40;
     --warning: 200 138 18;
-    --success-text: 49 97 11;
+    --success-text: 40 84 8;
     --danger-text: 158 32 22;
     --warning-text: 122 79 6;
     --bar-neutral: 160 148 126;
@@ -198,7 +198,7 @@ html[data-theme="day"] {
     --text-primary: 255 246 223;        /* #FFF6DF plank ink */
     --text-body: 240 230 206;
     --text-secondary: 226 212 182;
-    --text-dim: 214 198 166;
+    --text-dim: 226 212 182;
     --bg-card: 74 60 45;                /* wood plate */
     --bg-elevated: 62 50 37;
     --bg-hover: 90 73 54;
@@ -405,6 +405,8 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
     outline-offset: 2px;
 }
 .tab-btn:focus-visible { outline-offset: -2px; }
+/* The active plate is gold, so the light-gold shell ring would vanish on it. */
+.tab-btn.active:focus-visible { outline-color: rgb(var(--on-accent)); }
 
 /* ============ Card (panel) ============ */
 .panel {
@@ -429,7 +431,9 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 
 /* League emblem beside the league name (js/league-icons.js) */
 .league-name { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
-.league-icon { width: 24px; height: 24px; flex: 0 0 24px; object-fit: contain; }
+/* The Fan Kit emblems fill ~50% of their canvas; the negative margin keeps
+   the row height while the visible emblem reads at ~18px. */
+.league-icon { width: 36px; height: 36px; flex: 0 0 36px; margin: -9px -6px -9px -9px; object-fit: contain; }
 
 /* Town Hall icon */
 .th-icon { width: 36px; height: 36px; object-fit: contain; border-radius: 8px; }
@@ -570,13 +574,13 @@ body .text-gold, body .hover\:text-gold:hover { color: rgb(var(--gold-text)); }
 .control-base:focus { border-color: rgb(var(--gold-deep)); box-shadow: 0 0 0 3px rgb(var(--accent-gold) / .35); }
 select.control-base {
     appearance: none; padding-right: 28px; cursor: pointer;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%235C503E'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%234E4333'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right 10px center; background-size: 12px;
 }
 select.control-base option { background: rgb(var(--bg-card)); color: rgb(var(--text-primary)); }
 #memberSearch[type="search"] {
     padding-left: 34px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%235C503E' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath stroke-linecap='round' d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%234E4333' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath stroke-linecap='round' d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: 11px center; background-size: 16px;
 }
 .member-explorer-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0 0 16px; align-items: end; }
