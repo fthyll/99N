@@ -70,6 +70,12 @@ export function labelChips(labels) {
 }
 
 const HOUSE_ORDER = ['ground', 'walls', 'roof', 'decoration'];
+const PART_ACRONYMS = { Wwe: 'WWE', Lny: 'LNY', Ttrpg: 'TTRPG' };
+// ClashPerk catalog names -> in-game wording. Raw name stays canonical in profile-assets.js.
+export function displayPartName(name, type) {
+    return String(name).split(' ').map(w =>
+        PART_ACRONYMS[w] || (w === 'Deco' ? 'Decoration' : w === 'Foot' && type === 'walls' ? 'Walls' : w)).join(' ');
+}
 const HOUSE_TYPE = { ground: 'Ground', walls: 'Walls', roof: 'Roof', decoration: 'Decoration' };
 // Anchor chain on a fixed 180px stage: walls stand on the ground centre, the
 // roof eave sits on the walls' top face, decoration stands front-right.
@@ -95,7 +101,7 @@ export function houseMarkup(house) {
         if (!el) continue;
         const part = housePart(el.id);
         if (part && part.type === type && HOUSE_ORDER.includes(type)) byType[type] = part;
-        rows.push({ type, label: HOUSE_TYPE[type] || type, name: part?.name || `Part ${el.id}` });
+        rows.push({ type, label: HOUSE_TYPE[type] || type, raw: part?.name || '', name: part ? displayPartName(part.name, type) : `Part ${el.id}` });
     }
     const altOf = type => rows.find(r => r.type === type)?.name || `no ${type}`;
     const alt = `Player house: ${['roof', 'walls', 'ground', 'decoration'].map(altOf).join(', ')}`;
@@ -103,7 +109,7 @@ export function houseMarkup(house) {
     const stage = layers.length
         ? `<div class="pp-house-stage" role="img" aria-label="${esc(alt)}" style="height:${height}px">${layers.map(l => `<img class="pp-house-layer pp-house-${l.type}" src="${esc(l.p.path)}" alt="" width="${l.p.w}" height="${l.p.h}" style="left:${l.left}px;top:${l.top}px">`).join('')}</div>`
         : '';
-    return `<div class="pp-house">${stage}<ul class="pp-house-parts">${rows.map(r => `<li><span class="pp-house-type">${esc(r.label)}</span><span class="pp-house-name">${esc(r.name)}</span></li>`).join('')}</ul></div>`;
+    return `<div class="pp-house">${stage}<ul class="pp-house-parts">${rows.map(r => `<li><span class="pp-house-type">${esc(r.label)}</span><span class="pp-house-name" title="${esc(r.name)}"${r.raw ? ` data-part-name="${esc(r.raw)}"` : ''}>${esc(r.name)}</span></li>`).join('')}</ul></div>`;
 }
 
 function panel(title, content, wide = false) {
@@ -180,7 +186,7 @@ const gameText = s => nameOf(s).replace(/\d{4,}/g, gameNumber);
 const VILLAGES = [
     ['home', 'Home Village', 'assets/fankit/resource/bank-icon-gold.webp'],
     ['builderBase', 'Builder Base', 'assets/fankit/resource/icon-bb-resource-builder-gold.webp'],
-    ['clanCapital', 'Clan Capital', 'assets/fankit/resource/icon-cc-resource-capital-trophy.webp'],
+    ['clanCapital', 'Clan Capital', 'assets/fankit/resource/icon-cc-resource-capital-gold-big.webp'],
 ];
 
 // Fixed game order; an unknown village value is dropped from the tabs, not invented.
@@ -211,7 +217,7 @@ function achievementRow(item) {
     const shown = Math.min(Math.max(value, 0), target);
     const done = stars === 3;
     const info = gameText(item.completionInfo);
-    const right = done ? CHECK : target ? `<div class="achv-progress"><span class="achv-bar" role="progressbar" aria-valuemin="0" aria-valuenow="${shown}" aria-valuemax="${target}" aria-valuetext="${esc(gameNumber(value))} of ${esc(gameNumber(target))}" aria-label="${esc(name)} progress"><span style="width:${percent(value, target).toFixed(1)}%"></span></span><span class="achv-count">${esc(gameNumber(value))} / ${esc(gameNumber(target))}</span></div>` : '';
+    const right = done ? CHECK : target ? `<div class="achv-progress"><span class="achv-bar" role="progressbar" aria-valuemin="0" aria-valuenow="${shown}" aria-valuemax="${target}" aria-valuetext="${esc(gameNumber(value))} of ${esc(gameNumber(target))}" aria-label="${esc(name)} progress"><span style="width:${percent(value, target).toFixed(1)}%"></span><span class="achv-count" aria-hidden="true">${esc(gameNumber(value))} / ${esc(gameNumber(target))}</span></span></div>` : '';
     return `<li class="achv-row${done ? ' is-done' : ''}" data-achv-name="${esc(name)}" data-value="${value}" data-target="${target}"><span class="achv-stars">${[0, 1, 2].map(i => star(i < stars)).join('')}<span class="sr-only">${stars} of 3 stars</span></span><div class="achv-main"><h5 class="achv-title">${esc(name)}</h5><p class="achv-info">${esc(gameText(item.info))}</p></div><div class="achv-side">${info ? `<p class="achv-done-info">${esc(info)}</p>` : ''}${right}</div></li>`;
 }
 
@@ -293,7 +299,7 @@ function header(profile, playerName, lastSync) {
     const clanBadge = clan && clan.tag === CLAN_TAG && CLAN_BADGE ? `<img class="pp-clan-badge" src="${esc(CLAN_BADGE)}" alt="" width="40" height="40">` : '';
     const xp = profile.expLevel != null ? `<span class="pp-xp" aria-label="Experience level ${esc(profile.expLevel)}"><span aria-hidden="true">${esc(number(profile.expLevel))}</span></span>` : '';
     const close = '<button type="button" class="pp-close" data-profile-close aria-label="Close player profile"><span aria-hidden="true">×</span></button>';
-    return `<div class="pp-bar"><span class="pp-bar-title">Home Village</span><span class="pp-sync">Synced ${esc(lastSync)}</span>${close}</div>
+    return `<div class="pp-bar"><span class="pp-bar-title">Player Profile</span><span class="pp-sync">Synced ${esc(lastSync)}</span>${close}</div>
 <header class="pp-head">
 <div class="pp-plate">
 <div class="pp-col pp-id">${xp}<div class="pp-id-text"><h2 id="playerProfileTitle" class="pp-name">${esc(playerName)}</h2><p class="pp-tag">${esc(profile.tag || '')}</p>${role ? `<p class="pp-role">${esc(role)}</p>` : ''}</div></div>
