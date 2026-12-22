@@ -249,6 +249,7 @@ node js/cwl.test.mjs            # league table, out-of-season vs failed-lookup w
 node js/chartdata.test.mjs      # chart text twins are labelled, sr-only, and actually filled
 node js/refresh.test.mjs        # what a refresh reports: changed, unchanged, no stamp, failure
 node js/syncbtn.test.mjs        # every tab in the nav has a working refresh button
+node js/shell.test.mjs          # sidebar drawer/topbar markup contract, spec colour tokens in both themes
 node js/freshness.test.mjs      # live/stale thresholds and the "3h ago" sub-label
 node js/player-trends.test.mjs  # trend series order; zero and missing values stay distinct
 node js/player-snapshots.test.mjs # archived snapshot dirs parse into dated trends

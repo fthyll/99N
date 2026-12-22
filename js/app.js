@@ -137,6 +137,46 @@ function markActiveTab(tab) {
         b.classList.toggle('active', on);
         if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
+    // Topbar title mirrors the active nav label, so it can never name a view
+    // that is not on screen.
+    const title = document.getElementById('viewTitle');
+    if (title && tab) title.textContent = tab.textContent.trim();
+}
+
+/*
+ * Mobile drawer. Below 1024px the sidebar is off-canvas; `inert` keeps its
+ * buttons out of the tab order and away from screen readers while closed, so
+ * keyboard users never tab into an invisible menu. Desktop never sets inert.
+ */
+const drawerMq = window.matchMedia('(max-width: 1023px)');
+function setDrawer(open) {
+    const sidebar = document.getElementById('sidebar');
+    const toggle = document.getElementById('navToggle');
+    const backdrop = document.getElementById('drawerBackdrop');
+    if (!sidebar || !toggle || !backdrop) return;
+    const mobile = drawerMq.matches;
+    const on = mobile && open;
+    document.body.classList.toggle('drawer-open', on);
+    sidebar.inert = mobile && !on;
+    backdrop.hidden = !on;
+    toggle.setAttribute('aria-expanded', String(on));
+    toggle.setAttribute('aria-label', on ? 'Close navigation' : 'Open navigation');
+    if (on) (sidebar.querySelector('.tab-btn.active') || sidebar.querySelector('.tab-btn'))?.focus();
+}
+function bindDrawer() {
+    const toggle = document.getElementById('navToggle');
+    if (!toggle) return;
+    toggle.addEventListener('click', () => setDrawer(!document.body.classList.contains('drawer-open')));
+    document.getElementById('drawerBackdrop')?.addEventListener('click', () => setDrawer(false));
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && document.body.classList.contains('drawer-open')) { setDrawer(false); toggle.focus(); }
+    });
+    // Close after navigation: every tab click lands here after its own handler.
+    document.querySelectorAll('#sidebar .tab-btn').forEach(b => b.addEventListener('click', () => {
+        if (document.body.classList.contains('drawer-open')) { setDrawer(false); toggle.focus(); }
+    }));
+    drawerMq.addEventListener('change', () => setDrawer(false));
+    setDrawer(false);
 }
 
 function switchView(viewId, updateHash = true) {
@@ -271,6 +311,8 @@ function updateHeader(name, badgeUrl) {
     const title = document.getElementById('pageTitle');
     const badge = document.getElementById('clanBadge');
     if (title) title.innerText = name;
+    const crumb = document.getElementById('crumbClan');
+    if (crumb && name) crumb.textContent = name;
     if (badge && badgeUrl) {
         badge.src = badgeUrl;
         badge.classList.remove('hidden');
@@ -641,7 +683,7 @@ function showWarList() {
 window.loadWarDetail = loadWarDetail;
 
 document.addEventListener('DOMContentLoaded', () => {
-    preRoute(); init();
+    preRoute(); bindDrawer(); init();
     document.getElementById('tab-about')?.addEventListener('click', () => { switchView('about'); if (latestClanData) { renderAbout(latestClanData); renderKpis(latestClanData); } bindAboutPageEvents(); });
     document.getElementById('tab-members')?.addEventListener('click', () => {
         switchView('members');
