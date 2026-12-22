@@ -30,6 +30,16 @@ test('unranked, unknown and empty give null', () => {
         assert.equal(leagueIcon(n), null, String(n));
 });
 
+test('numbered league tiers map to the Fan Kit league badge', () => {
+    assert.equal(leagueIcon('Dragon League 29'), 'assets/fankit/league/league-badge-dragon.webp');
+    assert.equal(leagueIcon('P.E.K.K.A League 24'), 'assets/fankit/league/league-badge-pekka.webp');
+    assert.equal(leagueIcon('Valkyrie League 10'), 'assets/fankit/league/league-badge-valyrie.webp');
+    assert.equal(leagueIcon('Skeleton League 2'), 'assets/fankit/league/league-badge-skeleton.webp');
+    assert.equal(leagueIcon('Titan League 31'), 'assets/fankit/league/league-badge-titan.webp');
+    assert.equal(leagueIcon('Titan League I'), 'assets/fankit/league/icon-hv-league-titan-2.webp');
+    assert.equal(leagueIcon('Goblin League 3'), null);
+});
+
 test('every returned path exists on disk', () => {
     const names = ['Bronze League III', 'Silver League I', 'Gold League II', 'Crystal League I',
         'Master League II', 'Champion League I', 'Titan League III', 'Legend League'];
