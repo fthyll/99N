@@ -321,8 +321,8 @@
                         <!-- Header Controls -->
                         <div class="flex flex-row items-end gap-2 lg:gap-4 lg:ml-auto">
                             <div class="flex flex-col gap-1">
-                                <span class="text-[9px] font-bold t-mute uppercase pl-1">Time Range</span>
-                                <select id="statsTimeRange" class="control-base h-8 w-32">
+                                <label for="statsTimeRange" class="text-[11px] font-bold t-mute uppercase pl-1">Time Range</label>
+                                <select id="statsTimeRange" class="control-base h-8 w-36">
                                     <option value="month">This Month</option>
                                     <option value="week">This Week</option>
                                     <option value="prev">Previous War</option>
@@ -331,72 +331,125 @@
                         </div>
                     </div>
 
-                    <p id="statsRangeNote" class="hidden-section text-[10px] text-yellow-500/90 mb-4 tracking-wide"></p>
+                    <p id="statsRangeNote" class="hidden-section stats-range-note" role="status"></p>
 
-                    <div class="stack">
-                        <div class="bg-inset p-4 rounded-xl border b-edge">
-                            <h3 class="text-[10px] font-bold t-mute uppercase mb-4 tracking-widest">War Stars Achieved (%)</h3>
-                            <div id="starsTrendContainer" style="height: 180px;">
-                                <canvas id="starsTrendChart" role="img" aria-label="Line chart of war stars won as a percentage of the stars available, per war. The same figures are in the table below the chart."></canvas>
+                    <div class="stats-groups">
+                        <!-- Group: war statistics. Archive totals ignore the range;
+                             the trend follows #statsTimeRange. -->
+                        <section class="stats-group" aria-labelledby="statsGroupWar">
+                            <h3 id="statsGroupWar" class="stats-group-title">War statistics</h3>
+                            <div class="stats-grid">
+                                <section class="chart-card stats-span">
+                                    <header class="chart-card-head">
+                                        <div>
+                                            <h4 class="chart-card-title">War archive analytics</h4>
+                                            <p class="chart-card-scope">All archived wars with member attacks · ignores time range</p>
+                                        </div>
+                                    </header>
+                                    <div id="warAnalytics" aria-live="polite"><div data-skeleton aria-busy="true" aria-label="Loading war analytics"><div class="sk-grid stats-sk-grid"><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div></div></div>
+                                </section>
+                                <section class="chart-card stats-span">
+                                    <header class="chart-card-head">
+                                        <div>
+                                            <h4 class="chart-card-title">War stars achieved</h4>
+                                            <p id="starsTrendScope" class="chart-card-scope">Loading…</p>
+                                        </div>
+                                        <ul class="chart-legend" aria-hidden="true">
+                                            <li><i class="chart-swatch chart-swatch--line"></i>Stars won, % of available</li>
+                                        </ul>
+                                    </header>
+                                    <div id="starsTrendContainer" class="chart-box chart-box--trend" data-state="loading">
+                                        <canvas id="starsTrendChart" role="img" aria-label="Line chart of war stars won as a percentage of the stars available, per war. The same figures are in the table below the chart."></canvas>
+                                    </div>
+                                    <div id="starsTrendEmpty" class="empty-state chart-empty" hidden><strong>No finished wars in this range</strong>Pick another time range above.</div>
+                                    <div id="starsTrendData" class="sr-only"></div>
+                                </section>
                             </div>
-                            <div id="starsTrendData" class="sr-only"></div>
-                        </div>
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                            <div class="bg-inset p-4 rounded-xl border b-edge">
-                                <h3 class="text-[10px] font-bold t-mute uppercase mb-4 tracking-widest">Stars Earned Breakdown</h3>
-                                <div id="topPerformersContainer" class="overflow-x-auto"></div>
-                            </div>
-                            <div class="bg-inset p-4 rounded-xl border b-edge">
-                                <h3 class="text-[10px] font-bold t-mute uppercase mb-4 tracking-widest">Stars Conversion Rates</h3>
-                                <div id="efficiencyContainer">
-                                    <canvas id="efficiencyChart" role="img" aria-label="Stacked bar chart of each attacker's star conversion: 3-star, 2-star, 1-star and failed attack percentages. The same figures are in the table below the chart."></canvas>
-                                </div>
-                                <div id="efficiencyData" class="sr-only"></div>
-                            </div>
-                        </div>
+                        </section>
 
-                        <!-- Raid attendance: who missed, and who left attacks unused.
-                             Two different questions, kept apart on purpose — the raid
+                        <!-- Group: member performance, both follow #statsTimeRange. -->
+                        <section class="stats-group" aria-labelledby="statsGroupMembers">
+                            <h3 id="statsGroupMembers" class="stats-group-title">Member performance</h3>
+                            <div class="stats-grid stats-grid--2">
+                                <section class="chart-card">
+                                    <header class="chart-card-head">
+                                        <div>
+                                            <h4 class="chart-card-title">Stars earned breakdown</h4>
+                                            <p id="topPerformersScope" class="chart-card-scope">Loading…</p>
+                                        </div>
+                                    </header>
+                                    <div id="topPerformersContainer" class="overflow-x-auto"><div data-skeleton aria-busy="true" aria-label="Loading stars breakdown"><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-line sk-short"></div><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-line sk-short"></div></div></div>
+                                </section>
+                                <section class="chart-card">
+                                    <header class="chart-card-head">
+                                        <div>
+                                            <h4 class="chart-card-title">Stars conversion rates</h4>
+                                            <p id="efficiencyScope" class="chart-card-scope">Loading…</p>
+                                        </div>
+                                        <ul class="chart-legend" aria-hidden="true">
+                                            <li><i class="chart-swatch" style="--sw: var(--bar3)"></i>3★</li>
+                                            <li><i class="chart-swatch" style="--sw: var(--bar2)"></i>2★</li>
+                                            <li><i class="chart-swatch" style="--sw: var(--bar1)"></i>1★</li>
+                                            <li><i class="chart-swatch" style="--sw: var(--bar0)"></i>Fail</li>
+                                        </ul>
+                                    </header>
+                                    <div id="efficiencyContainer" class="chart-box chart-box--bars" data-state="loading">
+                                        <canvas id="efficiencyChart" role="img" aria-label="Stacked bar chart of each attacker's star conversion: 3-star, 2-star, 1-star and failed attack percentages. The same figures are in the table below the chart."></canvas>
+                                    </div>
+                                    <div id="efficiencyEmpty" class="empty-state chart-empty" hidden><strong>No attacks in this range</strong>Pick another time range above.</div>
+                                    <div id="efficiencyData" class="sr-only"></div>
+                                </section>
+                            </div>
+                        </section>
+
+                        <!-- Group: raid attendance. Who missed and who left attacks unused
+                             are two different questions, kept apart on purpose — the raid
                              payload only lists participants, so "did not raid at all"
                              can only be answered by comparing against the roster. -->
-                        <div class="bg-inset p-4 rounded-xl border b-edge">
-                            <div class="flex flex-wrap items-center gap-3 mb-4">
-                                <h3 class="text-[10px] font-bold t-mute uppercase tracking-widest">Raid Attendance</h3>
-                                <span id="raidAttendanceWeekend" class="text-[9px] font-bold t-dim uppercase tracking-widest"></span>
+                        <section class="stats-group" aria-labelledby="statsGroupRaids">
+                            <h3 id="statsGroupRaids" class="stats-group-title">Raid attendance</h3>
+                            <div class="stats-grid">
+                                <section class="chart-card stats-span">
+                                    <header class="chart-card-head">
+                                        <div>
+                                            <h4 class="chart-card-title">Latest raid weekend</h4>
+                                            <p id="raidAttendanceWeekend" class="chart-card-scope"></p>
+                                        </div>
+                                    </header>
+
+                                    <div id="raidAttendanceSummary" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div>
+
+                                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                                        <div>
+                                            <p class="stats-list-head">
+                                                Did not raid at all <span id="raidAbsentCount" class="gold"></span>
+                                            </p>
+                                            <div id="raidAbsentList" class="space-y-1.5 max-h-64 overflow-y-auto pr-1"></div>
+                                        </div>
+                                        <div>
+                                            <p class="stats-list-head">
+                                                Attacks left unused <span id="raidIncompleteCount" class="gold"></span>
+                                            </p>
+                                            <div id="raidIncompleteList" class="space-y-1.5 max-h-64 overflow-y-auto pr-1"></div>
+                                        </div>
+                                        <div>
+                                            <p class="stats-list-head">Most weekends missed</p>
+                                            <div id="raidWorstAbsentees" class="space-y-1.5"></div>
+                                        </div>
+                                    </div>
+
+                                    <p id="raidAttendanceNote" class="text-[11px] t-dim italic mt-4"></p>
+                                </section>
+                                <section class="chart-card stats-span">
+                                    <header class="chart-card-head">
+                                        <div>
+                                            <h4 class="chart-card-title">Raid archive analytics</h4>
+                                            <p class="chart-card-scope">All archived raid weekends · ignores time range</p>
+                                        </div>
+                                    </header>
+                                    <div id="raidAnalytics" aria-live="polite"><div data-skeleton aria-busy="true" aria-label="Loading raid analytics"><div class="sk-grid stats-sk-grid"><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div></div></div>
+                                </section>
                             </div>
-
-                            <div id="raidAttendanceSummary" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></div>
-
-                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                                <div>
-                                    <p class="text-[9px] font-bold uppercase tracking-widest t-mute mb-2">
-                                        Did not raid at all <span id="raidAbsentCount" class="gold"></span>
-                                    </p>
-                                    <div id="raidAbsentList" class="space-y-1.5 max-h-64 overflow-y-auto pr-1"></div>
-                                </div>
-                                <div>
-                                    <p class="text-[9px] font-bold uppercase tracking-widest t-mute mb-2">
-                                        Attacks left unused <span id="raidIncompleteCount" class="gold"></span>
-                                    </p>
-                                    <div id="raidIncompleteList" class="space-y-1.5 max-h-64 overflow-y-auto pr-1"></div>
-                                </div>
-                                <div>
-                                    <p class="text-[9px] font-bold uppercase tracking-widest t-mute mb-2">Most weekends missed</p>
-                                    <div id="raidWorstAbsentees" class="space-y-1.5"></div>
-                                </div>
-                            </div>
-
-                            <p id="raidAttendanceNote" class="text-[10px] t-dim italic mt-4"></p>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                        <section class="bg-inset p-4 rounded-xl border b-edge">
-                            <h3 class="text-[10px] font-bold t-mute uppercase mb-4 tracking-widest">War archive analytics</h3>
-                            <div id="warAnalytics" aria-live="polite"></div>
-                        </section>
-                        <section class="bg-inset p-4 rounded-xl border b-edge">
-                            <h3 class="text-[10px] font-bold t-mute uppercase mb-4 tracking-widest">Raid archive analytics</h3>
-                            <div id="raidAnalytics" aria-live="polite"></div>
                         </section>
                     </div>
                 </div>
