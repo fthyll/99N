@@ -13,7 +13,8 @@ const block = raw.slice(Math.max(0, raw.indexOf(BEGIN)), raw.indexOf(END) + 1 ||
 
 test('P7-MOTION block exists and closes the stylesheet', () => {
     assert.ok(raw.includes(BEGIN) && raw.includes(END), 'P7-MOTION block missing');
-    assert.equal(raw.slice(raw.indexOf(END)).trim(), END, 'P7-MOTION must be the last block');
+    const after = raw.slice(raw.indexOf(END) + END.length).trim();
+    assert.ok(after === '' || after.startsWith('/* ===== P7-'), 'only later P7-* marker blocks may follow P7-MOTION');
 });
 
 const SPEC = { '--dur-btn': '180ms', '--dur-card': '200ms', '--dur-modal': '220ms',

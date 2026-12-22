@@ -262,6 +262,7 @@ node --test js/league-icons.test.mjs # league name -> Fan Kit emblem; unknown ->
 node --test js/html-ids.test.mjs # no duplicate ids; JS error/freshness hosts exist
 node --test js/members-ui.test.mjs # members table/cards: header sort keys = #sortBy values, escaping, local images, empty state, clan type label, drawer close
 node --test js/motion.test.mjs # spec §6 motion tokens, no transition: all, reduced-motion zeroes them
+node --test js/toast.test.mjs  # toasts: max 3, dismiss, 4s auto-dismiss + hover/focus pause, error=alert+Retry, inert text, honest refresh copy
 node js/importsmoke.test.mjs    # all modules parse without a DOM
 node js/notifier.test.mjs       # embed shapes + state transitions
 python3 scrapers/war_scraper_test.py    # 9 scenarios against a stubbed HTTP layer

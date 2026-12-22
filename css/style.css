@@ -382,19 +382,6 @@ html[data-theme="day"] .icon-moon { display: none; }
 .freshness[data-state="stale"] .fresh-label { color: rgb(var(--warning-text)); }
 .fresh-sub { color: rgb(var(--text-secondary)); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fresh-sub:empty { display: none; }
-/* Transient refresh report (app.js showSyncReport) floats under the chip so
-   the 72px bar never grows. */
-.sync-report {
-    position: absolute; top: calc(100% + 8px); right: 0; z-index: 45;
-    width: max-content; max-width: min(320px, 80vw);
-    padding: 8px 10px; border-radius: var(--r-sm);
-    background: rgb(var(--bg-elevated)); border: 1px solid rgb(var(--border-color)); box-shadow: var(--shadow-md);
-    font-size: 11px; line-height: 1.4; font-weight: 500; color: rgb(var(--text-body));
-}
-.sync-report[data-tone="good"] { color: rgb(var(--success-text)); }
-.sync-report[data-tone="warn"] { color: rgb(var(--warning-text)); }
-.sync-report[data-tone="error"] { color: rgb(var(--danger-text)); }
-.sync-report[hidden] { display: none; }
 @media (max-width: 639px) {
     .freshness { padding: 6px 10px; }
     .fresh-sub { display: none; }
@@ -1801,3 +1788,43 @@ span.flatpickr-weekday { color: rgb(var(--text-secondary)) !important; }
     .kpi:hover { transform: none; }
 }
 /* ===== P7-MOTION END ===== */
+
+/* ===== P7-STATES ===== */
+/* Toasts (js/toast.js): bottom-right stack, max 3; full width on phones. */
+.toast-host {
+    position: fixed; z-index: 60; right: 16px; bottom: 16px;
+    display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
+    width: min(380px, calc(100vw - 32px)); pointer-events: none;
+}
+.toast {
+    pointer-events: auto; width: 100%;
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 6px 6px 14px; border-radius: var(--r-md);
+    background: rgb(var(--bg-elevated)); color: rgb(var(--text-primary));
+    border: 1px solid rgb(var(--border-color)); border-left: 4px solid rgb(var(--accent-gold));
+    box-shadow: var(--shadow-lg); font-size: 13px; line-height: 1.4;
+    animation: p7-toast-in var(--dur-card) var(--ease-out);
+}
+.toast[data-tone="good"] { border-left-color: rgb(var(--success)); }
+.toast[data-tone="error"] { border-left-color: rgb(var(--danger)); }
+.toast-text { flex: 1; margin: 0; overflow-wrap: anywhere; }
+.toast-action, .toast-close {
+    flex: none; min-height: 44px; min-width: 44px; border-radius: var(--r-sm);
+    font: inherit; font-weight: 600; cursor: pointer;
+    transition: background-color var(--dur-btn) var(--ease-out), color var(--dur-btn) var(--ease-out);
+}
+.toast-action {
+    padding: 0 12px; background: rgb(var(--accent-gold)); color: rgb(var(--on-accent));
+    border: 1px solid rgb(var(--gold-deep));
+}
+.toast-close { background: transparent; border: 0; color: rgb(var(--text-secondary)); font-size: 20px; line-height: 1; }
+.toast-close:hover { background: rgb(var(--bg-hover)); color: rgb(var(--text-primary)); }
+.toast-action:focus-visible, .toast-close:focus-visible { outline: 2px solid rgb(var(--focus)); outline-offset: 2px; }
+@keyframes p7-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 639px) {
+    .toast-host { right: 12px; left: 12px; bottom: 12px; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .toast { animation: p7-fade var(--dur-card) linear; }
+}
+/* ===== P7-STATES END ===== */
