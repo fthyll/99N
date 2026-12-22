@@ -440,7 +440,9 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 body .text-gold, body .hover\:text-gold:hover { color: rgb(var(--gold-text)); }
 
 /* ============ Metric card (KPI) ============ */
-.kpi-grid { display: grid; gap: 12px; margin-bottom: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Equal row heights: every KPI row is as tall as its tallest card, and each
+   footnote is clamped to 2 lines (full text in the title attribute). */
+.kpi-grid { display: grid; gap: 12px; margin-bottom: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
 @media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1280px) { .kpi-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .about-with-kpis { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
@@ -466,12 +468,15 @@ body .text-gold, body .hover\:text-gold:hover { color: rgb(var(--gold-text)); }
     background: linear-gradient(90deg, rgb(var(--accent-gold)), rgb(var(--accent-green)) 70%, transparent);
 }
 .kpi:hover { border-color: rgb(var(--gold-deep)); }
-.kpi-label { margin: 0; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgb(var(--text-secondary)); }
+.kpi-label { margin: 0; font-size: 10px; font-weight: 600; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--text-secondary)); overflow-wrap: normal; word-break: normal; hyphens: none; }
 .kpi-value {
     margin: 0; font-weight: 700; font-size: clamp(18px, 5.4vw, 26px); line-height: 1.15;
     color: rgb(var(--text-primary)); font-variant-numeric: tabular-nums; overflow-wrap: break-word;
 }
-.kpi-sub { margin: 0; font-size: 11px; color: rgb(var(--text-secondary)); }
+.kpi-sub {
+    margin: auto 0 0; font-size: 11px; line-height: 1.35; color: rgb(var(--text-secondary));
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
 .kpi-sub .pos { color: rgb(var(--success-text)); font-weight: 700; }
 .kpi-sub .neg { color: rgb(var(--danger-text)); font-weight: 700; }
 .kpi-bars { display: flex; align-items: flex-end; gap: 3px; height: 34px; margin: 4px 0 2px; }

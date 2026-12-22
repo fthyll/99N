@@ -296,7 +296,7 @@ function renderKpis(clan) {
         <div class="kpi">
             <p class="kpi-label">${esc(label)}</p>
             <p class="kpi-value">${esc(String(value))}</p>
-            <p class="kpi-sub">${esc(sub)}</p>
+            <p class="kpi-sub" title="${esc(sub)}">${esc(sub)}</p>
         </div>`).join('') + `
         <div class="kpi">
             <p class="kpi-label">TH Spread</p>

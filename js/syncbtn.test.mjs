@@ -17,6 +17,12 @@ const check = (name, cond, detail = '') => {
 
 const html = read('index.html');
 const render = ['js/render-about.js','js/render.js'].map(f => read(f)).join('\n');
+const app = read('js/app.js');
+// The topbar sits outside every section and is visible on every tab. Overview
+// relies on it alone (a second button in its panel was a duplicate control).
+const topbar = html.slice(html.indexOf('<header class="topbar"'), html.indexOf('</header>'));
+const inTopbar = new RegExp(BTN_SRC()).test(topbar);
+function BTN_SRC() { return '<button[^>]*onclick="window\\.syncData\\(\\)"[^>]*class="[^"]*sync-btn'; }
 
 // The nav is the source of truth for which tabs exist, so a new tab that is
 // added to the nav without a button fails here rather than in someone's browser.
@@ -29,11 +35,11 @@ check('nav tabs are discoverable', TABS.length >= 5, TABS.join(','));
 const BTN = /<button[^>]*onclick="window\.syncData\(\)"[^>]*class="[^"]*sync-btn/;
 console.log('a refresh button on every tab');
 for (const tab of TABS) {
-    // Overview is rendered from JS, so its button lives in the template string.
+    // Overview is rendered from JS and uses the topbar control only.
     const inStatic = new RegExp(`id="section-${tab}"[\\s\\S]*?sync-btn`).test(html);
-    const inTemplate = tab === 'about' && /renderAbout[\s\S]*?sync-btn/.test(render);
-    check(`${tab} has one`, inStatic || inTemplate,
-        inStatic ? '' : (tab === 'about' ? 'not in renderAbout template' : 'not in index.html'));
+    const viaTopbar = tab === 'about' && inTopbar;
+    check(`${tab} has one`, inStatic || viaTopbar,
+        inStatic ? '' : (tab === 'about' ? 'topbar has no sync-btn' : 'not in index.html'));
 }
 
 console.log('the buttons are actually the refresh action');
@@ -43,7 +49,8 @@ console.log('the buttons are actually the refresh action');
     // Every one must call the same handler, so one implementation stays.
     const calls = html.match(/onclick="window\.syncData\(\)"/g) || [];
     check('they all call window.syncData()', calls.length >= 4, String(calls.length));
-    check('render.js uses the same handler', /onclick="window\.syncData\(\)"/.test(render));
+    check('app.js empty-state Retry uses the same handler', /onclick=\\?"window\.syncData\(\)\\?"/.test(app));
+    check('Overview panel has no second refresh button', !/renderAbout[\s\S]*?sync-btn/.test(render));
 }
 
 console.log('no duplicate id on the new buttons');
@@ -58,7 +65,7 @@ console.log('accessibility');
 {
     // The buttons carry only a title, so the icon needs an accessible name.
     check('members button has a title', /sync-btn[^>]*title="Reload data/.test(html));
-    check('overview button has a title', /renderAbout[\s\S]*?sync-btn[^>]*title="Reload data/.test(render));
+    check('topbar button has a title and label', /sync-btn[^>]*title="Reload data[^>]*aria-label=/.test(topbar));
     check('the chip is a live region', /id="freshness"[^>]*aria-live="polite"/.test(html));
 }
 
