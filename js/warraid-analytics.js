@@ -1,4 +1,4 @@
-import { esc } from './constants.js';
+import { esc, errorState } from './constants.js';
 
 const numeric = value => Number.isFinite(Number(value)) ? Number(value) : 0;
 const pct = value => `${(value * 100).toFixed(1)}%`;
@@ -75,7 +75,9 @@ function stat(label, value, detail, html = esc(value)) {
 export function renderWarRaidAnalytics(wars, raids) {
     const warHost = document.getElementById('warAnalytics');
     const raidHost = document.getElementById('raidAnalytics');
-    if (warHost) {
+    // undefined = not loaded yet (skeleton stays), null = fetch failed.
+    if (warHost && wars === null) warHost.innerHTML = errorState('war history');
+    else if (warHost && wars) {
         const summaries = summarizeWars(wars);
         if (!summaries.length) {
             warHost.innerHTML = '<p class="text-sm t-mute">No finished wars with attack snapshots are archived.</p>';
@@ -98,7 +100,8 @@ export function renderWarRaidAnalytics(wars, raids) {
             warHost.innerHTML = `<div class="warraid-stats">${stat('Finished wars', fmt(summaries.length), `${results.win} ${results.win === 1 ? 'win' : 'wins'} · ${results.loss} ${results.loss === 1 ? 'loss' : 'losses'} · ${results.draw} ${results.draw === 1 ? 'draw' : 'draws'}`)}${stat('Win rate', winRate == null ? '—' : pct(winRate), 'Draws excluded')}${stat('Attack use', possible ? pct(used / possible) : '—', `${fmt(used)} of ${fmt(possible)} available attacks`)}${stat('Top war stars', top ? `${top.name} · ${fmt(top.stars)}★` : '—', top ? `${fmt(top.attacks)} attacks across ${fmt(top.wars)} wars` : 'No attack records', top ? `<span class="ws-name">${esc(top.name)}</span> <span class="ws-stars">· ${fmt(top.stars)}★</span>` : '—')}</div><p class="text-xs t-mute mt-2">Only ended wars with archived member attacks are included. Warlog-only summaries and partial wars are excluded.</p>`;
         }
     }
-    if (raidHost) {
+    if (raidHost && raids === null) raidHost.innerHTML = errorState('raid history');
+    else if (raidHost && raids) {
         const summaries = summarizeRaids(raids);
         if (!summaries.length) {
             raidHost.innerHTML = '<p class="text-sm t-mute">No raid snapshots are archived.</p>';

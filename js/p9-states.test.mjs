@@ -81,3 +81,17 @@ test('stats charts: [] says no wars archived, null is an error; skeletons end ei
     assert.doesNotMatch(els.topPerformersContainer.innerHTML, /data-skeleton/);
     for (const id of ['starsTrendScope', 'topPerformersScope', 'efficiencyScope']) assert.doesNotMatch(els[id].textContent, /Loading/);
 });
+
+test('archive analytics: undefined keeps the skeleton, [] says empty, null is an error', async () => {
+    const { renderWarRaidAnalytics } = await import('./warraid-analytics.js');
+    document.getElementById('warAnalytics').innerHTML = 'SK';
+    document.getElementById('raidAnalytics').innerHTML = 'SK';
+    renderWarRaidAnalytics([], undefined);
+    assert.match(els.warAnalytics.innerHTML, /No finished wars/);
+    assert.equal(els.raidAnalytics.innerHTML, 'SK');
+    renderWarRaidAnalytics(undefined, []);
+    assert.match(els.raidAnalytics.innerHTML, /No raid snapshots/);
+    renderWarRaidAnalytics(null, null);
+    assert.ok(isError(els.warAnalytics.innerHTML)); clean(els.warAnalytics.innerHTML);
+    assert.ok(isError(els.raidAnalytics.innerHTML)); clean(els.raidAnalytics.innerHTML);
+});

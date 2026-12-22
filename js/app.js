@@ -121,6 +121,7 @@ let warHistoryPickers = [];
 let currentRaidIndex = 0;      
 let loadFailures = [];         // labels of data sets the last init() could not load
 let warsFailed = false;        // war index fetch failed: Wars hosts show the error state
+let raidsFailed = false;       // raid index fetch failed: raid hosts show the error state
 let clanFailed = false;        // clan snapshot fetch failed: members host shows the error state
 
 /**
@@ -411,7 +412,7 @@ async function init() {
             } catch (e) { return null; }
         });
         fullWarHistory = (await Promise.all(warDataPromises)).filter(w => w !== null);
-        renderWarRaidAnalytics(fullWarHistory, fullRaidHistory);
+        renderWarRaidAnalytics(fullWarHistory, undefined);
 
         // Optional enrichments; missing snapshots never block the dashboard.
         const [careers, profiles, meta, warlog] = await Promise.all([
@@ -442,10 +443,11 @@ async function init() {
         updateDisplay();
         if (latestClanData) { const g = document.querySelector('#aboutContent .kpi-grid'); g?.remove(); renderKpis(latestClanData); }
         setupWarHistoryPickers();
-    } catch (e) { loadFailures.push("war history"); console.error("Could not load war history.", e); warsFailed = true; filterWarHistory(); }
+    } catch (e) { loadFailures.push("war history"); console.error("Could not load war history.", e); warsFailed = true; filterWarHistory(); renderWarRaidAnalytics(null, undefined); }
 
     try {
         const raidIndex = await fetchRaidIndex();
+        raidsFailed = false;
         const raidDataPromises = raidIndex.reverse().map(async (filename) => {
             try {
                 const data = await fetchRaidData(filename);
@@ -455,10 +457,10 @@ async function init() {
         });
         const raidResults = await Promise.all(raidDataPromises);
         fullRaidHistory = raidResults.flat().filter(r => r !== null);
-        renderWarRaidAnalytics(fullWarHistory, fullRaidHistory);
+        renderWarRaidAnalytics(warsFailed ? null : fullWarHistory, fullRaidHistory);
         setupRaidCalendar();
         handleInitialRoute();
-    } catch (e) { loadFailures.push("raid history"); console.error("Could not load raid history.", e); const h = document.getElementById("raidSummaryTableBody"); if (h && !h.children.length) h.innerHTML = `<tr><td colspan="6">${emptyState("raid history")}</td></tr>`; handleInitialRoute(); }
+    } catch (e) { loadFailures.push("raid history"); console.error("Could not load raid history.", e); raidsFailed = true; renderWarRaidAnalytics(warsFailed ? null : fullWarHistory, null); const h = document.getElementById("raidSummaryTableBody"); if (h && !h.children.length) h.innerHTML = `<tr><td colspan="6">${emptyState("raid history")}</td></tr>`; handleInitialRoute(); }
 }
 
 function setupRaidCalendar() {
