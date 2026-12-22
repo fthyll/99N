@@ -544,6 +544,7 @@ function handleInitialRoute() {
         switchView('war', false);
         if (detailFile) loadWarDetail(detailFile, false); 
     } else if (hash === 'war') { switchView('war', false); }
+    else if (hash === 'rankings') { switchView('rankings', false); }
 }
 
 function bindAboutPageEvents() {
