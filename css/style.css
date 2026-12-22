@@ -1863,3 +1863,8 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 .warraid-stat .ws-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .warraid-stat .ws-stars { white-space: nowrap; }
 /* ===== P8-UI-B END ===== */
+
+/* ===== P9-STATES ===== */
+/* Loading / empty / error states (js/p9-states.test.mjs). Retry in a failed
+   host is a primary recovery action: full 44px target at every width. */
+.empty-state .btn-reset { min-height: 44px; }

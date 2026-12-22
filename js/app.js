@@ -120,6 +120,7 @@ let activeWarFilename = null;
 let warHistoryPickers = []; 
 let currentRaidIndex = 0;      
 let loadFailures = [];         // labels of data sets the last init() could not load
+let clanFailed = false;        // clan snapshot fetch failed: members host shows the error state
 
 /**
  * UI View Controllers
@@ -376,6 +377,7 @@ async function init() {
     try {
         const clanData = await fetchClanData();
         latestClanData = clanData;
+        clanFailed = false;
         setRankingOwners(clanData);
         allMembers = clanData.memberList || clanData.members || [];
         populateMemberTownHallFilter();
@@ -383,7 +385,7 @@ async function init() {
         renderAbout(latestClanData, clanMeta);
         bindAboutPageEvents();
         updateHeader(clanData.name, CLAN_BADGE);
-    } catch (e) { loadFailures.push("clan data"); console.error("Could not load latest clan data.", e); const h = document.getElementById("aboutContent"); if (h) h.innerHTML = emptyState("overview"); }
+    } catch (e) { loadFailures.push("clan data"); console.error("Could not load latest clan data.", e); clanFailed = true; updateDisplay(); const h = document.getElementById("aboutContent"); if (h) h.innerHTML = emptyState("overview"); }
 
     try {
         const memberIndex = await fetchMembersIndex();
@@ -630,6 +632,7 @@ function populateMemberTownHallFilter() {
 }
 
 function updateDisplay() {
+    if (clanFailed) { updateMemberCount('—'); renderMembers(null); return; }
     const sortKey = document.getElementById('sortBy')?.value || 'league';
     const shownPlayers = new Set(allMembers.map(member => member.tag));
     const activeProfiles = Object.fromEntries(Object.entries(playerProfiles).filter(([tag]) => shownPlayers.has(tag)));
