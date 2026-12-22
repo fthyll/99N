@@ -1,18 +1,16 @@
 /*
- * CoC-Stats — "Village" theme (ClashGod-style game skin)
- * Skeuomorphic in-game UI: grass backdrop, stone/wood frames, paper panels,
- * 3-D bevelled game buttons. Palette is paper-on-wood, so ink is DARK in both
- * themes and `--t-white` is ink — the same inversion trick day mode used before.
+ * 99N — premium gaming dashboard skin (redesign spec §2, Phase 2).
+ * Dark charcoal surfaces, purple primary, gold secondary. One file on purpose:
+ * js/fonts, chartdata, semantic-tokens and village-assets tests read it.
  * Theme switch: <html data-theme="night|day"> (boot script in index.html).
- * Token NAMES are a contract: tailwind.config (index.html), Chart.js
- * (js/charts.js) and this file all read them; day mode only re-values them.
- * Values are "R G B" triplets so Tailwind /opacity modifiers keep working.
+ * Token NAMES are a contract: tailwind.config (index.html) and Chart.js
+ * (js/charts.js) read --t-white --gold* --g300..--g900 --s-* --muted --bar*.
+ * Values are "R G B" triplets so rgb(var(--x) / .5) and Tailwind's /opacity
+ * modifiers keep working; the spec's hex values are noted beside each one.
  */
 
-/* Clash — the in-game face, self-hosted so the dashboard never waits on a
-   font CDN. Two static cuts: regular carries 400–500, bold 600–900. Weight
-   ranges on a static face pick the closest cut instead of synthesising one,
-   so 600 renders as the real bold rather than a smeared regular. */
+/* Clash — self-hosted so the dashboard never waits on a font CDN. Two static
+   cuts: regular carries 400–500, bold 600–900. */
 @font-face {
     font-family: 'Clash';
     src: url('../assets/fonts/Clash-Regular.woff2') format('woff2');
@@ -29,1108 +27,659 @@
 }
 
 /* ============================================================
-   PALETTE — one source, taken verbatim from clashgod.com's :root.
-   ink #392f24 · soft #675e4e · paper #eeeade · edge #615849
-   gold #ffe598 · line #c3baaa · wood #33291f · dim #514840 · green #a8e936
-   Both themes share the SAME surfaces; only the backdrop differs, so nothing
-   drifts between light and dark. Token names are unchanged — tailwind.config
-   and js/charts.js read them.
+   DESIGN TOKENS — spec §2.2 table, night is the reference theme.
    ============================================================ */
-html[data-theme="night"],
-html[data-theme="day"] {
-    --s-nav: 51 41 31;           /* wood #33291f */
-    --s-panel: 238 234 222;      /* paper #eeeade */
-    --s-card: 246 243 232;       /* raised paper */
-    --s-inset: 221 214 198;      /* recessed slot */
-    --s-hover: 232 227 214;
-    --s-line: 195 186 170;       /* line #c3baaa */
-    --s-line-dim: 214 206 190;
-    /* ClashGod gold is built for dark wood. On paper the same hue must darken
-       to hold 4.5:1, so the metal has two roles: --gold paints surfaces and
-       glows, --gold-ink paints text that sits on parchment.
-       Authentic CoC gold gradient: #FFE598 → #F0BA30 → #8C5A00 */
-    --gold: 255 229 152;         /* #FFE598 — light gold */
-    --gold-bright: 255 243 196;
-    --gold-deep: 240 186 48;     /* #F0BA30 — mid gold (authentic CoC) */
-    --gold-ink: 122 82 6;        /* readable gold on paper */
-    --t-white: 57 47 36;         /* "white" is ink — panels are paper */
-    --g300: 50 41 31;            /* #32291F — authentic CoC parchment ink */
-    --g400: 107 87 64;           /* #6B5740 — authentic CoC sub-text */
-    --g500: 96 87 72;            /* soft — darkened from #675e4e so 10px
-                                    labels clear 4.5:1 on the inset slot */
-    --g600: 128 118 100;
-    --g700: 160 151 133;
-    --g800: 195 186 170;         /* line #c3baaa */
-    --g900: 214 206 190;
-    --ink-solid: 42 31 18;       /* #2a1f12 — the darkest ink */
-    --ink: rgb(var(--g300));       /* #32291F */
-    --ink-soft: rgb(var(--g400));  /* #6B5740 */
-    --muted: rgb(var(--g500));     /* #675e4e */
-    --aura-1: radial-gradient(1100px 520px at 80% -10%, rgb(var(--gold) / 0.12), transparent 60%);
-    --panel-edge: rgb(var(--gold-deep) / 0.55);
-    --chip-a: rgb(var(--gold) / 0.20);
-    --chip-b: rgb(var(--gold) / 0.08);
-    --sel-bg: rgb(var(--gold) / 0.55);
-    --sel-fg: rgb(var(--ink-solid));
-    --panel-tint: rgb(var(--gold) / 0.06);
-    --accent-ink: rgb(var(--ink-solid));
-    /* Semantic bars — same in both themes, tuned to ClashGod's green. */
-    --bar3: 139 195 45;          /* green #8bc32d, deep enough on paper */
-    --bar2: 200 138 18;
-    --bar1: 198 60 52;
-    --bar0: 150 138 116;
-    /* Authentic CoC resource colors. Two roles, same reason as gold: the
-       bright hue is a FILL (badges, bars, icons); on parchment it is 1.5:1 as
-       text, so the -ink variant carries the same hue darkened past 4.5:1. */
-    --elixir: 224 48 128;        /* #E03080 — pink elixir */
-    --elixir-bright: 255 64 160; /* #FF40A0 */
-    --elixir-ink: 158 32 88;     /* #9E2058 — 5.18:1 on the inset slot */
-    --dark-elixir: 56 56 56;     /* #383838 — dark elixir stone */
-    --dark-elixir-deep: 34 34 34;/* #222222 */
-    --gems: 66 224 52;           /* #42E034 — gem green */
-    --gems-deep: 66 184 40;      /* #42B828 */
-    --gems-ink: 37 107 24;       /* #256B18 — 4.54:1 on the inset slot */
-    --war-star: 75 216 46;       /* #4BD82E — war win green */
-    --war-star-ink: 49 97 11;    /* #31610b — 4.63:1 on the inset slot */
-    --defeat: 255 59 48;         /* #FF3B30 — war loss red */
-    --defeat-ink: 164 34 24;     /* #A42A1E — 5.13:1 on the inset slot */
-    /* Plank & stone — ClashGod's .frame-head / .frame / .rivet numbers, reused
-       everywhere so no rule invents its own grey. */
-    --plank-lit: 121 112 99;     /* #797063 — dark enough for #fff6df at 4.5:1 */
-    --plank: 113 104 91;         /* #71685b */
-    --plank-dark: 102 93 81;     /* #665d51 */
-    --plank-edge: 90 79 64;      /* #5a4f40 */
-    --plank-ink: 255 246 223;    /* #fff6df */
-    --plank-shadow: 67 53 37;    /* #433525 */
-    --stroke: 50 36 21;          /* rgb(var(--stroke)) — the outline on game text */
-    --paper-line: 175 163 142;   /* #afa38e */
-    --paper-edge: 113 101 80;    /* #716550 */
-    /* Selected state: one cream plate for tabs, sub-tabs and buttons. */
-    --plate-lit: 253 246 226;    /* #fdf6e2 */
-    --plate: 240 220 168;        /* #f0dca8 */
-    --plate-deep: 226 196 126;   /* #e2c47e */
-    --plate-ink: 63 45 22;       /* rgb(var(--plate-ink)) — text on the cream plate */
-    --plate-hi: 255 253 244;     /* #fffdf4 — plate top highlight */
-    --ink-note: 90 78 60;        /* #5a4e3c — 10px captions on paper */
-    /* Semantic status: the only place red/amber/green are defined. Everything
-       that says "warning", "good" or "bad" points here. */
-    --ok: 49 97 11;              /* #35680c, deepened to clear the /40 slot */
-    --bad: 164 34 24;            /* #b02a1e, deepened for the /40 slot */
-    --warn: 122 79 6;            /* #7a4f06 — 4.92:1 on the inset slot */
-    --warn-deep: 107 69 5;       /* #6b4505 — the stale chip's own amber */
-    --note-dim: 82 67 47;        /* #52432f */
-    --note: 74 60 42;            /* #4a3c2a */
-    --focus: 255 214 107;        /* #ffd66b */
-    --rivet-lit: 231 203 139;    /* #e7cb8b — .tile.gold light */
-    --rivet-dark: 170 125 67;    /* #aa7d43 — .tile.gold dark */
-    --rivet-edge: 120 86 40;     /* rivet's dark rim */
-    --cast-ink: 10 14 8;         /* shadow that reads as near-black ink */
-    --vignette: 10 14 8;         /* backdrop vignette; day re-values it */
-    /* Frame & bevel: every rim, lip, seam and grain in this sheet resolves to
-       one of these. No component invents its own brown. */
-    --tooth: 120 104 82;         /* paper grain / carved texture */
-    --rim: 38 30 22;             /* darkest frame line around a plate */
-    --rim-soft: 56 45 32;        /* inner slot edge, one step up */
-    --lip: 197 185 158;          /* hard bottom lip under a raised plate */
-    --cast: 20 15 10;            /* drop shadow a plate casts on the field */
-    --gold-fill: rgb(var(--gold) / .10);  /* chart area fill under a gold line */
-    --gold-ink-lit: 150 104 10;  /* .gold gradient, lit end (readable on paper) */
-    --gold-ink-deep: 140 90 0;   /* .gold gradient, shaded end — authentic CoC #8C5A00 */
-    --outline-paper: rgb(var(--rim-soft) / .92);
-    /* Neutrals: every highlight and shadow is one of these two, tinted by
-       alpha only. Nothing in this sheet invents a hue for shading. */
-    --glint: 255 255 255;
-    --shade: 0 0 0;
-    /* TYPE RELIEF. ClashGod's own recipe: --village-outline is five offsets
-       (0 2px, ±1.4px 0, 0 -1px, 0 3px 1px) around light text on the wood HUD.
-       On parchment the physics invert — paper is lit, so type is pressed INTO
-       it: a white lip above, a warm shade below. Two tiers, never mixed. */
-    --outline: 0 2px rgb(var(--stroke)), 1.4px 0 rgb(var(--stroke)),
-               -1.4px 0 rgb(var(--stroke)), 0 -1px rgb(var(--stroke)),
-               0 3px 1px rgb(var(--stroke));
-    --outline-tight: 0 1.5px rgb(var(--stroke)), 1px 0 rgb(var(--stroke)),
-                     -1px 0 rgb(var(--stroke)), 0 -1px rgb(var(--stroke));
-    /* On paper the reference does NOT emboss — it drops a DARK shadow under
-       dark type (.collection-value strong: 0 2px #28211d), which thickens the
-       glyph and seats it on the page. White-on-white is invisible at these
-       sizes and measured as zero visual change. */
-    /* Clashgod outlines light text on dark wood in four directions. Parchment is
-   the inverse surface — 1693 dark-on-light text nodes, zero light-on-dark — so a
-   dark outline here smudges instead of carving. Letterpress is the same physics
-   flipped: light catches the top edge, shadow pools on the bottom. Two
-   directions suffice; four on dark ink over light paper only thickens it. */
---press: 0 -1px rgb(var(--glint) / .90), 0 1px rgb(var(--stroke) / .45);
---press-deep: 0 -1px rgb(var(--glint) / .95), 0 2px rgb(var(--stroke) / .55),
-              0 3px 2px rgb(var(--shade) / .16);
---emboss: 0 1px rgb(var(--rim) / .50);
-    --emboss-deep: 0 2px rgb(var(--rim) / .55);
-    /* Brushed gold headings keep a light lip: the metal is a gradient, and a
-       dark shadow under a mid-toned glyph just smears it. */
-    --emboss-gold: 0 1px rgb(var(--glint) / .60), 0 -1px rgb(var(--gold-ink-deep) / .45);
-    /* ELEVATION LADDER. Three steps, shared by every surface, so a card and a
-       plate never disagree about which way the light comes from. Each step is
-       the same recipe: lit top edge, dark bottom edge, hard lip, cast shadow. */
-    --e1:
-        inset 0 2px rgb(var(--glint) / .30),
-        inset 0 -2px rgb(var(--shade) / .26),
-        0 2px rgb(var(--stroke)),
-        0 4px 8px -4px rgb(var(--cast) / .60);
-    --e2:
-        inset 0 3px rgb(var(--glint) / .42),
-        inset 2px 0 rgb(var(--glint) / .20),
-        inset -2px 0 rgb(var(--shade) / .16),
-        inset 0 -3px rgb(var(--shade) / .30),
-        0 3px rgb(var(--stroke)),
-        0 7px 12px -6px rgb(var(--cast) / .70);
-    --e3:
-        inset 0 3px rgb(var(--glint) / .95),
-        inset 3px 0 rgb(var(--glint) / .45),
-        inset -3px 0 rgb(var(--shade) / .10),
-        inset 0 -4px rgb(var(--shade) / .22),
-        0 3px rgb(var(--lip)),
-        0 6px 0 rgb(var(--cast) / .45),
-        0 14px 24px -12px rgb(var(--cast) / .50),
-        0 22px 40px -24px var(--lift);
+:root {
+    --sidebar-w: 250px;
+    --topbar-h: 72px;
+    --content-max: 1440px;
+    --r-sm: 10px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --dur-btn: 180ms;
+    --dur-card: 200ms;
+    --dur-modal: 220ms;
+    --dur-drop: 160ms;
+    --dur-page: 250ms;
+    --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
-/* Night: the village at dusk — ClashGod's own body colour #384b2d. */
 html[data-theme="night"] {
-    --s-base: 56 75 45;
-    --sky-hi: 96 122 88;         /* dusk haze */
-    --sky-lo: 62 88 54;
-    --field: 58 79 44;
-    --field-lo: 38 56 30;
-    /* The four light pools the field is drawn from — dusk greens. */
-    --grass-lit: 150 189 74;
-    --grass-mid: 112 156 55;
-    --grass-dark: 94 134 44;
-    --grass-deep: 72 104 40;
-    --aura-2: radial-gradient(1000px 650px at 0% 110%, rgb(var(--shade) / 0.42), transparent 55%);
-    --lift: rgb(var(--shade) / 0.55);
+    /* spec §2.2 */
+    --bg-primary: 9 11 16;              /* #090B10 */
+    --bg-secondary: 16 19 27;           /* #10131B */
+    --bg-card: 21 25 37;                /* #151925 */
+    --bg-elevated: 28 34 48;            /* #1C2230 */
+    --accent-purple: 139 92 246;        /* #8B5CF6 */
+    --accent-purple-hover: 167 139 250; /* #A78BFA */
+    --accent-gold: 232 180 79;          /* #E8B44F */
+    --text-primary: 245 245 247;        /* #F5F5F7 */
+    --text-secondary: 146 153 170;      /* #9299AA */
+    --border-color: 40 45 58;           /* #282D3A */
+    --success: 34 197 94;               /* #22C55E */
+    --danger: 239 68 68;                /* #EF4444 */
+    --warning: 245 158 11;              /* #F59E0B */
+    /* derived roles */
+    --bg-hover: 36 43 60;               /* #242B3C */
+    --divider: 31 36 48;                /* #1F2430 */
+    --text-body: 200 204 214;           /* #C8CCD6 — 10.9:1 on card */
+    --text-dim: 133 140 157;            /* #858C9D — 4.7:1 on elevated */
+    --accent-text: 167 139 250;         /* purple as TEXT: #8B5CF6 is 4.1:1, hover tone is 6.4:1 */
+    --accent-strong: 124 58 237;        /* #7C3AED — fill under white text, 5.7:1 */
+    --on-accent: 255 255 255;
+    --gold-text: 232 180 79;            /* 9.3:1 on card */
+    --success-text: 34 197 94;
+    --danger-text: 248 113 113;         /* #F87171 — #EF4444 is 4.2:1 on elevated */
+    --warning-text: 245 158 11;
+    --bar-neutral: 98 105 122;
+    --focus: 167 139 250;
+    --scrim: 0 0 0;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / .35);
+    --shadow-md: 0 1px 0 rgb(255 255 255 / .03) inset, 0 12px 32px -16px rgb(0 0 0 / .7);
+    --shadow-lg: 0 24px 64px -16px rgb(0 0 0 / .8);
+    --glow-top: rgb(var(--accent-purple) / .10);
     color-scheme: dark;
 }
 
-/* Day: the same village under sun — lighter ground, everything else identical. */
+/* Day: same token names, light neutrals; purple and gold deepened so text
+   built from them still clears 4.5:1 on white. */
 html[data-theme="day"] {
-    --s-base: 214 210 194;
-    --sky-hi: 226 224 205;       /* sunlit haze */
-    --sky-lo: 205 204 178;
-    --field: 150 163 116;
-    --field-lo: 118 134 88;
-    /* Sunlit greens: the same pools, lit one stop higher. */
-    --grass-lit: 196 214 118;
-    --grass-mid: 168 190 96;
-    --grass-dark: 148 172 84;
-    --grass-deep: 126 152 76;
-    --vignette: 96 84 60;
-    --aura-2: radial-gradient(1000px 650px at 0% 110%, rgb(var(--vignette) / 0.16), transparent 55%);
-    --lift: rgb(var(--rim) / 0.28);
+    --bg-primary: 244 245 248;          /* #F4F5F8 */
+    --bg-secondary: 236 238 243;        /* #ECEEF3 */
+    --bg-card: 255 255 255;
+    --bg-elevated: 248 249 251;
+    --accent-purple: 109 40 217;        /* #6D28D9 — 7.1:1 on white */
+    --accent-purple-hover: 91 33 182;   /* #5B21B6 */
+    --accent-gold: 232 180 79;          /* fills only */
+    --text-primary: 17 20 28;           /* #11141C */
+    --text-secondary: 85 92 108;        /* #555C6C — 5.8:1 on secondary */
+    --border-color: 220 224 232;
+    --success: 22 163 74;
+    --danger: 220 38 38;
+    --warning: 217 119 6;
+    --bg-hover: 232 235 241;
+    --divider: 232 235 241;
+    --text-body: 55 61 75;
+    --text-dim: 95 102 119;             /* #5F6677 — 4.8:1 on hover */
+    --accent-text: 109 40 217;
+    --accent-strong: 109 40 217;
+    --on-accent: 255 255 255;
+    --gold-text: 138 94 8;              /* #8A5E08 — 5.7:1 on white */
+    --success-text: 22 101 52;          /* #166534 */
+    --danger-text: 185 28 28;           /* #B91C1C */
+    --warning-text: 146 64 14;          /* #92400E */
+    --bar-neutral: 150 156 170;
+    --focus: 109 40 217;
+    --scrim: 17 20 28;
+    --shadow-sm: 0 1px 2px rgb(17 20 28 / .08);
+    --shadow-md: 0 1px 2px rgb(17 20 28 / .06), 0 10px 28px -18px rgb(17 20 28 / .35);
+    --shadow-lg: 0 24px 64px -20px rgb(17 20 28 / .40);
+    --glow-top: rgb(var(--accent-purple) / .06);
     color-scheme: light;
 }
 
+/* Legacy token names, re-pointed. tailwind.config and js/charts.js read these;
+   computed custom properties resolve var() so charts get plain triplets. */
+html[data-theme="night"],
+html[data-theme="day"] {
+    --s-base: var(--bg-primary);
+    --s-nav: var(--bg-secondary);
+    --s-panel: var(--bg-card);
+    --s-card: var(--bg-elevated);
+    --s-inset: var(--bg-secondary);
+    --s-hover: var(--bg-hover);
+    --s-line: var(--border-color);
+    --s-line-dim: var(--divider);
+    --gold: var(--accent-gold);
+    --gold-bright: 245 205 120;
+    --gold-deep: 201 146 42;
+    --gold-ink: var(--gold-text);
+    --gold-fill: rgb(var(--accent-gold) / .12);
+    --t-white: var(--text-primary);
+    --g300: var(--text-primary);
+    --g400: var(--text-body);
+    --g500: var(--text-secondary);
+    --g600: var(--text-dim);
+    --g700: var(--bar-neutral);
+    --g800: var(--border-color);
+    --g900: var(--divider);
+    --ink: rgb(var(--text-primary));
+    --ink-soft: rgb(var(--text-body));
+    --muted: rgb(var(--text-secondary));
+    --ink-note: var(--text-secondary);
+    --bar3: var(--success);
+    --bar2: var(--warning);
+    --bar1: var(--danger);
+    --bar0: var(--bar-neutral);
+    --accent: var(--accent-purple);
+    --accent-hover: var(--accent-purple-hover);
+    --sel-bg: rgb(var(--accent-purple) / .35);
+    --sel-fg: rgb(var(--text-primary));
+}
+
+/* ============ Base ============ */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: rgb(var(--bg-primary)); }
 body {
-    background: rgb(var(--s-base));
-    background-image: var(--aura-1), var(--aura-2);
+    margin: 0;
+    background:
+        radial-gradient(1200px 520px at 70% -12%, var(--glow-top), transparent 62%),
+        rgb(var(--bg-primary));
     background-attachment: fixed;
-    color: var(--ink);
+    color: rgb(var(--text-body));
     font-family: 'Clash', system-ui, sans-serif;
+    font-feature-settings: "tnum" 1;
+    -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    overflow-x: hidden;
 }
-
-/* Backdrop: the village panorama, vendored under assets/village/ so the page
-   never depends on a third-party origin at runtime.
-   PROVENANCE — Supercell Fan Kit art, used under the Supercell Fan Content
-   Policy. Two fixed layers behind the app: the panorama, then a vignette that
-   keeps panels legible. The CSS gradient stack sits in the same declaration as
-   the image, so a missing or undecodable file still paints a field instead of
-   leaving a blank page. */
-body::before,
-body::after { content: ''; position: fixed; inset: 0; pointer-events: none; }
-body::before {
-    z-index: -2;
-    background:
-        radial-gradient(80% 42% at 50% 100%, rgb(var(--grass-lit) / .60), transparent 62%),
-        radial-gradient(60% 34% at 14% 96%, rgb(var(--grass-mid) / .50), transparent 66%),
-        radial-gradient(58% 30% at 86% 98%, rgb(var(--grass-dark) / .55), transparent 68%),
-        radial-gradient(150% 34% at 50% 62%, rgb(var(--grass-deep) / .60), transparent 70%),
-        url('../assets/village/village-front.webp') center bottom / cover no-repeat,
-        linear-gradient(180deg, rgb(var(--sky-hi)) 0, rgb(var(--sky-lo)) 44%, rgb(var(--field)) 62%, rgb(var(--field-lo)) 100%);
-}
-/* Night reads as dusk: the same village, cooled and dimmed, so the paper panels
-   keep the contrast they have in daylight. Day is the art as drawn. */
-html[data-theme="night"] body::before {
-    background:
-        radial-gradient(80% 42% at 50% 100%, rgb(var(--grass-lit) / .28), transparent 62%),
-        radial-gradient(150% 34% at 50% 62%, rgb(var(--grass-deep) / .40), transparent 70%),
-        linear-gradient(180deg, rgb(12 22 16 / .62), rgb(10 18 14 / .52)),
-        url('../assets/village/village-front.webp') center bottom / cover no-repeat,
-        linear-gradient(180deg, rgb(var(--sky-hi)) 0, rgb(var(--sky-lo)) 44%, rgb(var(--field)) 62%, rgb(var(--field-lo)) 100%);
-}
-body::after {
-    z-index: -1;
-    background: radial-gradient(120% 90% at 50% 0%, transparent 55%, rgb(var(--cast-ink) / .55) 100%);
-}
-html[data-theme="day"] body::after {
-    background: radial-gradient(120% 90% at 50% 0%, transparent 60%, rgb(var(--vignette) / .22) 100%);
-}
-
 ::selection { background: var(--sel-bg); color: var(--sel-fg); }
-
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: rgb(var(--s-nav)); }
-::-webkit-scrollbar-thumb {
-    background: rgb(var(--s-line));
-    border-radius: 8px; border: 2px solid rgb(var(--s-nav));
-}
-::-webkit-scrollbar-thumb:hover { background: rgb(var(--gold-deep)); }
+::-webkit-scrollbar-track { background: rgb(var(--bg-secondary)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--border-color)); border-radius: 8px; border: 2px solid rgb(var(--bg-secondary)); }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--text-dim)); }
 
-/* ============ App shell: sidebar (lg) / top bar (mobile) ============ */
-.app-shell { display: flex; flex-direction: column; min-height: 100vh; }
-.sidebar {
-    /* ClashGod's .frame-head recipe: lit plank with a hard 50% seam, and four
-       rivets punched at the corners (their .rivet gradient, drawn as dots).
-       Every colour comes from the shared tokens — no local greys. */
-    background:
-        radial-gradient(circle 5px at 11px 11px, rgb(var(--rivet-lit)), rgb(var(--rivet-dark)) 78%, rgb(var(--rivet-edge)) 88%, transparent 90%),
-        radial-gradient(circle 5px at calc(100% - 11px) 11px, rgb(var(--rivet-lit)), rgb(var(--rivet-dark)) 78%, rgb(var(--rivet-edge)) 88%, transparent 90%),
-        radial-gradient(circle 5px at 11px calc(100% - 11px), rgb(var(--rivet-lit)), rgb(var(--rivet-dark)) 78%, rgb(var(--rivet-edge)) 88%, transparent 90%),
-        radial-gradient(circle 5px at calc(100% - 11px) calc(100% - 11px), rgb(var(--rivet-lit)), rgb(var(--rivet-dark)) 78%, rgb(var(--rivet-edge)) 88%, transparent 90%),
-        repeating-linear-gradient(96deg, rgb(var(--shade) / .05) 0 2px, rgb(var(--glint) / .03) 2px 5px),
-        linear-gradient(180deg, rgb(var(--plank-lit)) 0, rgb(var(--plank)) 49%, rgb(var(--plank-dark)) 50%);
-    background-repeat: no-repeat;
-    border-bottom: 3px solid rgb(var(--plank-edge));
-    box-shadow: inset 0 3px rgb(var(--glint) / .28), inset 0 -3px rgb(var(--shade) / .38), 0 4px 0 rgb(var(--cast) / .55), 0 12px 28px -14px rgb(var(--shade) / .70);
-    padding: 12px;
-    position: sticky; top: 0; z-index: 40;
-}
-.brand { display: flex; align-items: center; gap: 10px; padding: 2px 4px 10px; position: relative; padding-right: 58px; /* clear of absolute toggle */ }
-/* The clan badge is real content. The Fan Kit site badge rides behind it as a
-   metal plate, so a clan whose API badge fails still renders a crest shape
-   rather than a broken image box. */
-.brand-mark {
-    width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center;
-    background: url('../assets/village/site-badge.webp') center / contain no-repeat;
-    filter: drop-shadow(0 2px 5px rgb(var(--stroke) / .75));
-}
-.brand-badge { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 1px 2px rgb(var(--shade) / .70)); }
-.brand-title { font-size: clamp(18px, 1.9vw + 8px, 26px); line-height: 1.1; text-shadow: var(--outline); }
-.brand-rule { display: none; }
-.nav {
-    display: flex; flex-direction: row; gap: 6px; overflow-x: auto; scrollbar-width: none;
-    padding-bottom: 2px; scroll-snap-type: x proximity; scroll-padding-inline: 4px;
-    /* Six tabs do not fit a 366px strip, so the row scrolls. Without a fade the
-       cut-off tab looks like a layout bug rather than "there is more to the
-       right"; the mask says so and costs no DOM. */
-    -webkit-mask-image: linear-gradient(90deg, black 0, black calc(100% - 28px), transparent 100%);
-    mask-image: linear-gradient(90deg, black 0, black calc(100% - 28px), transparent 100%);
-}
-.nav::-webkit-scrollbar { display: none; }
-.nav > * { scroll-snap-align: start; }
-.sidebar-note { display: none; }
-.content { flex: 1; padding: 0 12px 40px; min-width: 0; }
+/* Typography: Clash for everything (user decision); hierarchy comes from
+   weight and size, numbers use tabular figures. */
+.display, .medieval { font-family: 'Clash', system-ui, sans-serif; font-weight: 700; letter-spacing: .01em; }
+.content h2, .content h3 { color: rgb(var(--text-primary)); }
+.content h2.gold, .content h3.gold { color: rgb(var(--gold-text)); }
 
-/* Data-freshness indicator (spec §10). Mobile: inline chip in the top bar. */
-.freshness {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 6px 10px; border-radius: 8px; margin-left: auto;
-    background:
-        repeating-linear-gradient(48deg, rgb(var(--tooth) / .07) 0 1px, transparent 1px 4px),
-        linear-gradient(180deg, rgb(var(--s-card)), rgb(var(--s-inset)));
-    border: 2px solid rgb(var(--paper-edge));
-    box-shadow: var(--e2);
-    font-size: 10px; line-height: 1.3;
-}
-.fresh-dot {
-    /* Fan Kit clock glyph. The dot is kept as the base layer, so the chip still
-       reports state if the image never arrives. */
-    width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;
-    background-color: var(--muted);
-    background-image: url('../assets/village/ui-clock.webp');
-    background-repeat: no-repeat; background-position: center; background-size: 16px 16px;
-    box-shadow: 0 0 0 2px rgb(var(--s-hover) / 0.6);
-}
-/* The state colour has to survive on top of the glyph: tint the halo, not the
-   icon, so green/amber still reads at a glance. */
-.freshness[data-state="live"] .fresh-dot { background-color: transparent; box-shadow: 0 0 0 2px rgb(var(--bar3) / .85), 0 0 9px rgb(var(--bar3) / .55); }
-.freshness[data-state="stale"] .fresh-dot { background-color: transparent; box-shadow: 0 0 0 2px rgb(var(--bar2) / .85), 0 0 9px rgb(var(--bar2) / .55); }
-.fresh-text { display: flex; flex-direction: column; }
-.fresh-label { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
-.freshness[data-state="live"] .fresh-label { color: rgb(var(--bar3)); }
-.freshness[data-state="stale"] .fresh-label { color: rgb(var(--warn-deep)); }
-.fresh-sub { color: rgb(var(--ink-note)); font-variant-numeric: tabular-nums; }
-
+/* ============ App shell ============ */
+.app-shell { min-height: 100vh; }
+.main-col { min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
+.content { flex: 1; min-width: 0; width: 100%; max-width: var(--content-max); margin: 0 auto; padding: 16px 16px 48px; }
+@media (min-width: 768px) { .content { padding: 24px 24px 56px; } }
 @media (min-width: 1024px) {
-    .app-shell { flex-direction: row; }
-    .sidebar {
-        width: 236px; flex-shrink: 0; height: 100vh;
-        border-bottom: none; border-right: 1px solid rgb(var(--s-line-dim));
-        padding: 20px 14px; display: flex; flex-direction: column;
-    }
-    .brand { padding: 4px 6px 0; flex-direction: column; text-align: center; gap: 8px; }
-    .brand-mark { width: 56px; height: 56px; }
-    .brand-badge { width: 48px; height: 48px; }
-    .brand-title { font-size: clamp(20px, 2vw + 9px, 30px); }
-    .brand-rule {
-        display: block; height: 14px; margin: 10px 0 4px; width: 100%;
-        text-shadow: none;
-        /* Fan Kit filigree, vendored. The gradient stays underneath so a missing
-           file degrades to the hairline this rule used to be. */
-        background-image: url('../assets/village/ui-filigree.svg'), linear-gradient(90deg, transparent, rgb(var(--gold-deep)) 30%, rgb(var(--gold)) 50%, rgb(var(--gold-deep)) 70%, transparent);
-        background-repeat: no-repeat, no-repeat;
-        background-position: center, center;
-        background-size: 100% 14px, 100% 1px;
-        filter: drop-shadow(0 1px 1px rgb(var(--stroke) / .70));
-    }
-    .nav { flex-direction: column; overflow: visible; margin-top: 10px;
-           -webkit-mask-image: none; mask-image: none; }
-    .sidebar-note {
-        display: block; margin-top: auto; padding: 10px 6px 0;
-        font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;
-        color: rgb(var(--plank-ink) / .78); text-align: center; line-height: 1.6;
-        text-shadow: var(--outline-tight);
-    }
-    .freshness { margin: auto 0 0; }  /* pin to sidebar bottom on desktop */
-    .content { padding: 24px 32px 56px; }
+    .main-col { margin-left: var(--sidebar-w); }
+    .content { padding: 28px 32px 64px; }
 }
 
-/* Mobile content gutter: tighter until desktop layout kicks in. */
-@media (max-width: 1023px) {
-    .content { padding: 16px 16px 48px; }
+/* ============ Sidebar ============ */
+.sidebar {
+    position: fixed; inset: 0 auto 0 0; z-index: 60;
+    width: var(--sidebar-w); height: 100vh; height: 100dvh;
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 20px 14px 16px;
+    background: rgb(var(--bg-secondary));
+    border-right: 1px solid rgb(var(--border-color));
+    overflow-y: auto; overscroll-behavior: contain;
+}
+.brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px 18px; border-bottom: 1px solid rgb(var(--border-color)); margin-bottom: 10px; }
+.brand-mark {
+    width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center;
+    border-radius: var(--r-sm);
+    background: linear-gradient(145deg, rgb(var(--accent-purple) / .28), rgb(var(--accent-gold) / .14));
+    border: 1px solid rgb(var(--accent-purple) / .35);
+}
+.brand-badge { width: 36px; height: 36px; object-fit: contain; }
+.brand-badge:not([src]) { visibility: hidden; }
+.brand-text { min-width: 0; }
+.brand-title {
+    margin: 0; font-size: 17px; line-height: 1.15; font-weight: 700;
+    color: rgb(var(--text-primary)); letter-spacing: .01em;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.brand-sub { margin: 2px 0 0; font-size: 11px; color: rgb(var(--gold-text)); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+.nav-heading { margin: 6px 10px 4px; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--text-dim)); }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.sidebar-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid rgb(var(--border-color)); }
+
+/* Navigation item: purple bar + tint marks the active view. */
+.tab-btn {
+    position: relative; display: flex; align-items: center; gap: 12px;
+    width: 100%; min-height: 44px; padding: 10px 12px;
+    border: 0; border-radius: var(--r-sm); background: transparent;
+    color: rgb(var(--text-secondary)); font: inherit; font-size: 14px; font-weight: 500;
+    text-align: left; cursor: pointer;
+    transition: background-color var(--dur-btn) var(--ease), color var(--dur-btn) var(--ease);
+}
+.tab-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+.tab-btn:hover { background: rgb(var(--bg-hover)); color: rgb(var(--text-primary)); }
+.tab-btn.active {
+    background: rgb(var(--accent-purple) / .14);
+    color: rgb(var(--text-primary)); font-weight: 600;
+}
+.tab-btn.active svg { color: rgb(var(--accent-text)); }
+.tab-btn.active::before {
+    content: ''; position: absolute; left: -14px; top: 8px; bottom: 8px; width: 3px;
+    border-radius: 0 3px 3px 0; background: rgb(var(--accent-purple));
 }
 
-/* Theme toggle: only the actionable icon shows */
 .theme-toggle {
-    position: absolute; right: 4px; top: 4px;
-    display: inline-flex; align-items: center; gap: 6px;
-    height: 44px; min-width: 44px; padding: 0 10px; border-radius: 8px;
-    background:
-        repeating-linear-gradient(96deg, rgb(var(--shade) / .05) 0 2px, rgb(var(--glint) / .03) 2px 5px),
-        linear-gradient(180deg, rgb(var(--plank-lit)) 0, rgb(var(--plank)) 49%, rgb(var(--plank-dark)) 50%);
-    border: 2px solid rgb(var(--plank-edge));
-    color: rgb(var(--plank-ink)); cursor: pointer; transition: filter 0.2s, box-shadow 0.2s;
-    box-shadow: var(--e2);
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 12px;
+    border: 1px solid rgb(var(--border-color)); border-radius: var(--r-sm);
+    background: rgb(var(--bg-card)); color: rgb(var(--text-body)); font: inherit; font-size: 13px;
+    cursor: pointer; transition: background-color var(--dur-btn) var(--ease), border-color var(--dur-btn) var(--ease);
 }
-.theme-toggle:hover { filter: brightness(1.12); box-shadow: var(--e2); }
+.theme-toggle:hover { background: rgb(var(--bg-hover)); border-color: rgb(var(--text-dim)); }
 html[data-theme="night"] .icon-sun { display: none; }
 html[data-theme="day"] .icon-moon { display: none; }
-/* Desktop override must come AFTER the absolute default (same specificity). */
-@media (min-width: 1024px) {
-    .theme-toggle { position: static; width: 100%; justify-content: center; margin-top: 12px; }
-}
 
-/* ============ Navigation items — in-game tab plates ============ */
-.tab-btn {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 12px; font-size: 11px; font-weight: 600;
-    letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
-    color: rgb(var(--plank-ink)); border: 2px solid rgb(var(--plank-edge));
-    border-radius: 9px;
-    background: linear-gradient(180deg, rgb(var(--plank-lit)) 0, rgb(var(--plank)) 49%, rgb(var(--plank-dark)) 50%);
-    box-shadow: var(--e2);
-    /* ClashGod's own outline: 4 directions, then a drop. */
-    text-shadow: var(--outline-tight);
-    cursor: pointer; transition: filter .14s, transform .14s; flex: 1;
-}
-.tab-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
-/* 41px tall is under the 44px touch minimum; the extra 3px is invisible. */
-.tab-btn { min-height: 44px; }
-.tab-btn:hover { color: rgb(var(--plank-ink)); filter: brightness(1.10); }
-.tab-btn:active { transform: translateY(1px); box-shadow: inset 0 2px rgb(var(--shade) / .35); }
-.tab-btn.active {
-    color: rgb(var(--plate-ink));
-    background: linear-gradient(180deg, rgb(var(--plate-lit)) 0, rgb(var(--plate)) 49%, rgb(var(--plate-deep)) 50%);
-    border-color: rgb(var(--gold-deep));
-    text-shadow: 0 1px rgb(var(--glint));
-    /* The cream plate is one of six identical plates apart from its shade, so
-       the active tab also gets a gold bar. Inset shadow, no extra element. */
-    box-shadow: var(--e2), inset 3px 0 rgb(var(--gold-deep)), inset 0 -3px rgb(var(--gold-deep) / .55);
-}
-@media (min-width: 1024px) {
-    .tab-btn { flex: none; padding: 11px 14px; font-size: 12px; }
-}
-
-/* Typography */.display { font-family: 'Clash', system-ui, sans-serif; font-weight: 700; letter-spacing: 0.01em; }
-/* legacy hook from render.js markup — now maps to the display face */
-.medieval { font-family: 'Clash', system-ui, sans-serif; font-weight: 700; letter-spacing: 0.02em; }
-
-/* Section titles (used with .display).
-   On parchment clashgod does not emboss or shadow its heaviest type: it strokes
-   it. `paint-order: stroke fill` puts the stroke behind the glyph so the
-   letterform keeps its weight instead of thinning under a centred outline, and
-   the warm rim colour matches their #32291f/#302a21 on paper. */
-.content h2, .content h3 {
-    color: var(--ink);
-    -webkit-text-stroke: var(--outline-paper-w) rgb(var(--outline-paper-ink));
-    paint-order: stroke fill;
-    text-shadow: var(--emboss);
-}
-@supports not (paint-order: stroke fill) {
-    /* Older engines paint the stroke on top and eat the glyph: drop it. */
-    .content h2, .content h3 { -webkit-text-stroke: 0; text-shadow: var(--press-deep); }
-}
-/* The profile dialog title sits on the same paper and takes the same treatment. */
-#playerProfileTitle {
-    -webkit-text-stroke: 1.6px rgb(var(--outline-paper-ink));
-    paint-order: stroke fill;
-}
-
-/* ============ Panels & cards — carved frame: thick rim, inner rim, paper ============ */
-.panel {
-    background:
-        repeating-linear-gradient(48deg, rgb(var(--tooth) / .045) 0 1px, transparent 1px 4px),
-        linear-gradient(180deg, var(--panel-tint), rgb(var(--shade) / 0) 14%),
-        linear-gradient(180deg, rgb(var(--s-panel)), rgb(var(--s-inset)));
-    border: 3px solid rgb(var(--rim));
-    border-top-color: rgb(var(--paper-edge));
-    border-radius: 12px;
-    box-shadow: var(--e3);
-}
-
-/* Town Hall icon scaling. The crest rides behind the TH art as a plate, so a
-   missing Town_Hall<n>.webp shows crest metal instead of a broken-image box. */
-.th-icon {
-    width: 36px; height: 36px; object-fit: contain;
-    background: url('../assets/village/army-crest.webp') center / 132% no-repeat;
-    border-radius: 7px;
-    filter: drop-shadow(0 2px 3px rgb(var(--stroke) / .55));
-}
-@media (min-width: 768px) { .th-icon { width: 44px; height: 44px; } }
-
-/* Brushed-gold text. Two roles, same hue: dark metal on parchment (readable),
-   bright metal on the wood HUD (visible). The 4-direction stroke is ClashGod's
-   own recipe — text-shadow:-1px -1px,1px -1px,-1px 1px,1px 1px + 0 2px. */
-.gold {
-    color: rgb(var(--ink-solid));
-    font-weight: 800;
-}
-.sidebar .brand-title.gold,
-.sidebar .gold {
-    background: linear-gradient(180deg, rgb(var(--gold-bright)) 6%, rgb(var(--gold)) 48%, rgb(var(--gold-deep)) 96%);
-    -webkit-background-clip: text; background-clip: text;
-    filter: drop-shadow(0 3px 0 rgb(var(--stroke))) drop-shadow(2px 0 0 rgb(var(--stroke)))
-            drop-shadow(-2px 0 0 rgb(var(--stroke))) drop-shadow(0 5px 6px rgb(var(--shade) / .60));
-}
-
-.hairline-gold {
-    height: 12px;
-    text-shadow: none;
-    background-image: url('../assets/village/ui-filigree.svg'), linear-gradient(90deg, transparent, rgb(var(--gold-deep)) 30%, rgb(var(--gold)) 50%, rgb(var(--gold-deep)) 70%, transparent);
-    background-repeat: no-repeat, no-repeat;
-    background-position: center, center;
-    background-size: 120px 12px, 100% 1px;
-}
-
-/* ============ KPI cards (Overview) ============ */
-.kpi-grid {
-    display: grid; gap: 10px; margin-bottom: 16px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-@media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1280px) { .kpi-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-.about-with-kpis {
-    display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start;
-}
-.about-with-kpis > .kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; align-self: start;
-}
-@media (min-width: 640px) {
-    .about-with-kpis > .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (min-width: 1100px) {
-    .about-with-kpis { grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); }
-    .about-with-kpis > .panel { grid-column: 1; grid-row: 1; }
-    .about-with-kpis > .kpi-grid { grid-column: 2; grid-row: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .about-with-kpis > .kpi-grid .kpi-value { font-size: clamp(20px, 1.6vw + 12px, 28px); }
-}
-.member-explorer-controls {
-    display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px;
-    margin: 0 0 14px; align-items: end;
-}
-.member-explorer-controls label {
-    display: grid; gap: 5px; color: var(--muted); font-size: 10px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: .04em;
-}
-.member-explorer-controls .control-base { width: 100%; min-height: 40px; }
-.member-profile-trigger {
-    min-height: 44px; min-width: 44px; flex-shrink: 0;
-    border: 2px solid rgb(var(--rim-soft)); border-radius: 8px;
-    color: rgb(var(--gold-ink)); font-size: 10px; font-weight: 700; padding: 0 10px;
-    background: linear-gradient(180deg, rgb(var(--glint) / .45), rgb(var(--shade) / .04)), rgb(var(--s-panel));
-    box-shadow: inset 0 2px rgb(var(--glint) / .80), inset 0 -2px rgb(var(--tooth) / .32), 0 1px rgb(var(--lip));
-}
-.member-profile-trigger:hover { border-color: rgb(var(--gold)); background: rgb(var(--gold) / .08); }
-#playerProfileDialog {
-    width: min(900px, calc(100vw - 24px)); max-width: 900px; max-height: min(88vh, 900px);
-    padding: 7px;
-    border: 3px solid rgb(var(--rim));
-    border-radius: 14px;
-    color: var(--ink);
-    background: linear-gradient(100deg, rgb(var(--plank-lit)), rgb(var(--plank-dark)) 38%, rgb(var(--plank)) 80%, rgb(var(--plank-dark)));
-    box-shadow:
-        inset 0 3px rgb(var(--rivet-lit)),
-        inset -2px -3px rgb(var(--plank-edge)),
-        inset 2px 0 rgb(var(--paper-line)),
-        0 5px 0 rgb(var(--plank-edge)),
-        0 24px 52px -12px rgb(var(--shade) / .75);
-}
-#playerProfileDialog::backdrop { background: rgb(var(--cast-ink) / .85); }
-.player-profile-content {
-    padding: clamp(14px, 3vw, 26px);
-    border: 1px solid rgb(var(--paper-line));
-    border-radius: 8px;
-    background:
-        linear-gradient(180deg, rgb(var(--glint) / .10), rgb(var(--shade) / .06)),
-        rgb(var(--s-panel));
-    box-shadow: var(--e3);
-}
-.profile-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-.profile-panel { min-width: 0; padding: 14px; border-radius: 9px; background: linear-gradient(180deg, rgb(var(--shade) / .10), rgb(var(--glint) / .03)), rgb(var(--s-inset)); border: 2px solid rgb(var(--rim-soft)); box-shadow: inset 0 2px rgb(var(--glint) / .10), inset 0 -2px rgb(var(--shade) / .14); }
-.profile-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 8px; }
-.profile-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding: 8px; border-radius: 6px; background: rgb(var(--s-card)); border: 1px solid rgb(var(--rim-soft)); box-shadow: inset 0 1px rgb(var(--glint) / .70), 0 1px rgb(var(--rim) / .45); }
-.profile-progress {
-    height: 5px; grid-column: 1 / -1; overflow: hidden; border-radius: 4px;
-    background: rgb(var(--s-hover));
-    box-shadow: inset 0 1px rgb(var(--shade) / .34), inset 0 -1px rgb(var(--glint) / .55);
-}
-.profile-progress > span {
-    display: block; height: 100%; background: rgb(var(--gold));
-    box-shadow: inset 0 1px rgb(var(--glint) / .60), 0 0 6px rgb(var(--gold-deep) / .45);
-}
-.profile-item-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
-/* Clash is a wide display face: at the inherited 16px a name no longer fits the
-   tile, and the global `.profile-item { overflow-wrap: anywhere }` then split it
-   mid-word ("Barbarian" -> "Barbaria/n"). A 250px tile plus a 13px name keeps
-   every name on one line; break-word only splits words that cannot fit at all. */
-.profile-item-name > span { font-size: 13px; line-height: 1.25; overflow-wrap: break-word; }
-.item-icon { width: 22px; height: 22px; flex: 0 0 22px; object-fit: contain; }
-.profile-history-chart { display: block; width: 100%; height: 110px; overflow: visible; }
-.profile-achievements { max-height: 300px; overflow-y: auto; }
-.profile-table-wrap { overflow-x: auto; }
-.profile-table { width: 100%; border-collapse: collapse; min-width: 440px; }
-.profile-table th, .profile-table td { padding: 8px; border-bottom: 1px solid rgb(var(--s-line-dim)); text-align: left; font-size: 11px; }
-.profile-table th { color: var(--muted); font-size: 9px; text-transform: uppercase; }
-@media (min-width: 640px) {
-    .member-explorer-controls { grid-template-columns: minmax(200px, 1fr) repeat(2, minmax(145px, 200px)); }
-    .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .profile-panel.profile-wide { grid-column: 1 / -1; }
-}
-.warraid-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.warraid-stat {
-    min-width: 0; display: grid; gap: 4px; padding: 12px;
-    background: linear-gradient(180deg, rgb(var(--glint) / .55), rgb(var(--shade) / .03)) , rgb(var(--s-card));
-    border: 2px solid rgb(var(--rim-soft)); border-radius: 9px;
-    box-shadow: inset 0 2px rgb(var(--glint) / .85), inset 0 -2px rgb(var(--tooth) / .40),
-                0 1px rgb(var(--lip)), 0 3px 6px -3px rgb(var(--cast) / .45);
-}
-.warraid-stat > span, .warraid-stat > small { color: var(--muted); font-size: 10px; }
-.warraid-stat > strong { color: var(--ink); font-size: clamp(17px, 0.9vw + 13px, 22px); overflow-wrap: anywhere; }
-@media (min-width: 768px) { .warraid-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-#playerProfileDialog { overflow-y: auto; }
-#section-rankings .profile-table-wrap { max-width: 100%; overflow-x: auto; }
-#section-rankings table { min-width: 520px; }
-#section-raids, #section-rankings, #playerProfileDialog .profile-grid { min-width: 0; }
-#section-rankings label { min-width: 140px; }
-@media (max-width: 639px) {
-    .member-explorer-controls { grid-template-columns: minmax(0, 1fr); }
-    #section-rankings .flex.flex-wrap.items-end.justify-between { align-items: stretch; }
-}
-@media (prefers-reduced-motion: reduce) {
-    /* Honour the OS setting everywhere, not just on body and the sync spinner:
-       every plate, toggle and button animates its hover/press state. */
-    *, *::before, *::after {
-        animation-duration: .01ms !important; animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important; scroll-behavior: auto !important;
+/* Mobile drawer: off-canvas until #navToggle opens it (js/app.js setDrawer). */
+.drawer-backdrop { position: fixed; inset: 0; z-index: 55; background: rgb(var(--scrim) / .6); }
+.drawer-backdrop[hidden] { display: none; }
+@media (max-width: 1023px) {
+    .sidebar {
+        transform: translateX(-100%); visibility: hidden;
+        transition: transform var(--dur-page) var(--ease), visibility 0s linear var(--dur-page);
+        box-shadow: var(--shadow-lg);
+        width: min(var(--sidebar-w), 84vw);
     }
+    body.drawer-open .sidebar { transform: none; visibility: visible; transition: transform var(--dur-page) var(--ease); }
+    body.drawer-open { overflow: hidden; }
 }
-/* Keyboard focus: bright gold — the dark gold token disappears on the wood HUD.
-   Placed before the .profile-panel override so the global ring is what the
-   chart-a11y test reads. */
+
+/* ============ Topbar ============ */
+.topbar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: center; gap: 12px;
+    min-height: 64px; padding: 10px 16px;
+    background: rgb(var(--bg-primary) / .86);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgb(var(--border-color));
+}
+@media (min-width: 1024px) { .topbar { min-height: var(--topbar-h); padding: 12px 32px; } }
+.nav-toggle {
+    display: inline-grid; place-items: center; flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: var(--r-sm);
+    border: 1px solid rgb(var(--border-color)); background: rgb(var(--bg-card));
+    color: rgb(var(--text-primary)); cursor: pointer;
+    transition: background-color var(--dur-btn) var(--ease);
+}
+.nav-toggle:hover { background: rgb(var(--bg-hover)); }
+@media (min-width: 1024px) { .nav-toggle { display: none; } }
+.topbar-title { min-width: 0; flex: 1; }
+.crumb { margin: 0; font-size: 11px; color: rgb(var(--text-secondary)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crumb #crumbClan { color: rgb(var(--gold-text)); font-weight: 600; }
+.view-title { margin: 1px 0 0; font-size: 20px; line-height: 1.2; font-weight: 700; color: rgb(var(--text-primary)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 1024px) { .view-title { font-size: 22px; } }
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; position: relative; }
+
+/* Freshness chip — values come only from js/freshness.js. */
+.freshness {
+    display: inline-flex; align-items: center; gap: 10px; position: relative;
+    padding: 6px 12px; min-height: 44px; border-radius: var(--r-sm);
+    background: rgb(var(--bg-card)); border: 1px solid rgb(var(--border-color));
+    font-size: 11px; line-height: 1.3;
+}
+.fresh-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: rgb(var(--text-dim)); }
+.freshness[data-state="live"] .fresh-dot { background: rgb(var(--success)); box-shadow: 0 0 0 3px rgb(var(--success) / .2); }
+.freshness[data-state="stale"] .fresh-dot { background: rgb(var(--warning)); box-shadow: 0 0 0 3px rgb(var(--warning) / .2); }
+.fresh-text { display: flex; flex-direction: column; min-width: 0; }
+.fresh-label { font-weight: 600; color: rgb(var(--text-primary)); }
+.freshness[data-state="live"] .fresh-label { color: rgb(var(--success-text)); }
+.freshness[data-state="stale"] .fresh-label { color: rgb(var(--warning-text)); }
+.fresh-sub { color: rgb(var(--text-secondary)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fresh-sub:empty { display: none; }
+/* Transient refresh report (app.js showSyncReport) floats under the chip so
+   the 72px bar never grows. */
+.sync-report {
+    position: absolute; top: calc(100% + 8px); right: 0; z-index: 45;
+    width: max-content; max-width: min(320px, 80vw);
+    padding: 8px 10px; border-radius: var(--r-sm);
+    background: rgb(var(--bg-elevated)); border: 1px solid rgb(var(--border-color)); box-shadow: var(--shadow-md);
+    font-size: 11px; line-height: 1.4; font-weight: 500; color: rgb(var(--text-body));
+}
+.sync-report[data-tone="good"] { color: rgb(var(--success-text)); }
+.sync-report[data-tone="warn"] { color: rgb(var(--warning-text)); }
+.sync-report[data-tone="error"] { color: rgb(var(--danger-text)); }
+.sync-report[hidden] { display: none; }
+@media (max-width: 639px) {
+    .freshness { padding: 6px 10px; }
+    .fresh-sub { display: none; }
+}
+@media (max-width: 379px) { .fresh-text { display: none; } .freshness { min-width: 44px; justify-content: center; } }
+
+/* ============ Focus — 2px, high contrast, every interactive element ============ */
 :focus-visible {
     outline: 2px solid rgb(var(--focus));
     outline-offset: 2px;
     border-radius: 4px;
 }
-/* The bare `:focus-visible` selector loses to the UA ring on controls that set
-   their own outline/transition (theme toggle, sync button), which showed as a
-   3px currentColor ring instead of the gold one. Element+class specificity
-   makes the gold ring the only ring, everywhere. */
 button:focus-visible, a:focus-visible, input:focus-visible,
 select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
     outline: 2px solid rgb(var(--focus));
     outline-offset: 2px;
 }
-.profile-item, .profile-panel, .warraid-stat { overflow-wrap: anywhere; }
-.member-profile-trigger:disabled { opacity: .55; cursor: wait; }
-.profile-history-chart { max-width: 100%; }
-.profile-progress > span { max-width: 100%; }
-#playerProfileDialog .profile-table-wrap { max-width: 100%; overflow-x: auto; }
-#section-rankings td:nth-child(2), #section-rankings td:nth-child(3) { white-space: normal; }
-#section-rankings .profile-table td, #section-rankings .profile-table th { padding: 8px; }
-#section-rankings .profile-table tbody tr { border-bottom: 1px solid rgb(var(--s-line-dim)); }
-#playerProfileDialog select, #section-rankings select { min-height: 40px; }
-/* The Fan Kit magnifier sits in the field's own left gutter. Inline SVG data
-   URIs elsewhere point at a Tailwind grey, so this one takes the vendored art
-   instead of a second hardcoded colour. */
-#memberSearch[type="search"] {
-    padding-left: 30px;
-    background-image: url('../assets/village/ui-search.webp');
-    background-repeat: no-repeat; background-position: 6px center; background-size: 18px 26px;
-}
-#memberSearch[type="search"]::-webkit-search-cancel-button { filter: grayscale(1) opacity(.6); }
-.warraid-stat small { line-height: 1.35; }
-#playerProfileDialog .profile-panel { max-width: 100%; }
-#playerProfileDialog .profile-items { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
-@media (max-width: 360px) { #playerProfileDialog { width: calc(100vw - 12px); } }
-.profile-panel .profile-table-wrap { overscroll-behavior-inline: contain; }
-.profile-panel :focus-visible { outline-offset: 3px; }
-/* ============ Semantic text/border roles ============ */
-/* 171 kelas gray ad-hoc (text-gray-300..900 dst.) berasal dari skin navy lama.
-   Enam role ini satu-satunya cara baru untuk mewarnai teks/garis:
-  .t-ink   = judul/angka       -> rgb(var(--g300))
-  .t-soft  = body text         -> rgb(var(--g400))
-  .t-mute  = caption 10px      -> rgb(var(--ink-note))
-  .t-dim   = placeholder/disabled -> rgb(var(--g600))
-  .b-line  = border panel      -> rgb(var(--s-line))
-  .b-edge  = border inset/kartu -> rgb(var(--paper-edge)) */
-.t-ink  { color: rgb(var(--g300)) !important; }
-.t-soft { color: rgb(var(--g400)) !important; }
-.t-mute { color: rgb(var(--ink-note)) !important; }
-.t-dim  { color: rgb(var(--g600)) !important; }
-.b-line { border-color: rgb(var(--s-line)) !important; }
-.b-edge { border-color: rgb(var(--paper-edge)) !important; }
+.tab-btn:focus-visible { outline-offset: -2px; }
 
-/* ============ Panel header — satu pola, semua section ============ */
+/* ============ Card (panel) ============ */
+.panel {
+    background: rgb(var(--bg-card));
+    border: 1px solid rgb(var(--border-color));
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-md);
+}
+/* Recessed blocks inside a card: one step up the surface ladder. */
+.panel .bg-inset, .panel .bg-card {
+    border-radius: var(--r-md);
+}
+.panel .bg-inset { background-color: rgb(var(--bg-secondary)); }
+.panel .bg-card { background-color: rgb(var(--bg-elevated)); }
+.border-gold, .hover\:border-gold:hover { border-color: rgb(var(--accent-gold)) !important; }
+
+/* Panel header — one pattern, every section. */
 .panel-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding: 0 4px; flex-wrap: wrap; }
-.panel-head h2 { font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: rgb(var(--g300)); text-shadow: var(--outline-tight); }
-/* Vertical rhythm: sections stack with one consistent gap. */
+.panel-head h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: .01em; color: rgb(var(--text-primary)); }
 .stack > * + * { margin-top: 18px; }
 @media (min-width: 768px) { .stack > * + * { margin-top: 24px; } }
 
-/* ============ Empty/error state — satu pola, semua host ============ */
-.empty-state { padding: 28px 16px; text-align: center; color: rgb(var(--ink-note)); font-size: 11px; }
-.empty-state strong { display: block; color: rgb(var(--g400)); margin-bottom: 4px; }
-#rankingsFreshness { overflow-wrap: anywhere; }
-.member-profile-trigger { white-space: nowrap; touch-action: manipulation; }
-.warraid-stats { align-items: stretch; }
-#playerProfileDialog .profile-panel h3 { overflow-wrap: anywhere; }
-#section-rankings .overflow-x-auto { -webkit-overflow-scrolling: touch; }
-#playerProfileDialog .profile-table-wrap { -webkit-overflow-scrolling: touch; }
-@media (max-width: 639px) { #section-rankings .flex.flex-wrap.gap-2 label { flex: 1 1 130px; } }
-#playerProfileDialog .profile-item > span:first-child { min-width: 0; }
-#playerProfileDialog .profile-history-chart text { font-size: 4px; }
-#section-raids .warraid-stat strong { line-height: 1.2; font-variant-numeric: tabular-nums; }
-#section-rankings .profile-table thead { background: rgb(var(--s-inset)); }
-#section-rankings .profile-table tbody tr:hover, #playerProfileDialog .profile-table tbody tr:hover { background: rgb(var(--s-hover)); }
-#section-rankings .profile-table th, #playerProfileDialog .profile-table th { color: var(--muted); }
-#section-rankings .panel, #section-raids .panel { min-width: 0; }
-#playerProfileDialog .profile-panel .stat-label { letter-spacing: .08em; }
-#playerProfileDialog .profile-item { line-height: 1.35; }
-@media (max-width: 639px) {
-    .member-role-filters { max-width: 100%; width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
-    .member-role-filters .sub-tab-btn { flex: 0 0 auto; min-height: 40px; padding-inline: 10px; }
-}
-@media (max-width: 380px) {
-    .member-role-filters .sub-tab-btn { font-size: 9px; padding-inline: 7px; letter-spacing: .04em; }
-}
-@media (min-width: 640px) {
-    .member-role-filters { max-width: 100%; }
-}
-@media (max-width: 639px) {
-    .member-role-filters { width: 100%; }
-}
-@media (max-width: 400px) {
-    #section-members .member-role-filters { gap: 4px; }
-}
+/* Town Hall icon */
+.th-icon { width: 36px; height: 36px; object-fit: contain; border-radius: 8px; }
+@media (min-width: 768px) { .th-icon { width: 44px; height: 44px; } }
 
-/* Keep the roster role tabs inside their row on phones; only the row scrolls. */
-@media (max-width: 639px) {
-    .member-role-filters { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
-    .member-role-filters .sub-tab-btn { flex: 0 0 auto; min-height: 40px; padding-inline: 8px; }
+/* Gold accent text. On night the hue itself is readable; day uses the ink. */
+.gold { color: rgb(var(--gold-text)); font-weight: 700; }
+body .text-gold, body .hover\:text-gold:hover { color: rgb(var(--gold-text)); }
+
+/* ============ Metric card (KPI) ============ */
+.kpi-grid { display: grid; gap: 12px; margin-bottom: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .kpi-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.about-with-kpis { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.about-with-kpis > .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; align-self: start; }
+@media (min-width: 640px) { .about-with-kpis > .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+    .about-with-kpis { grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); }
+    .about-with-kpis > .panel { grid-column: 1; grid-row: 1; }
+    .about-with-kpis > .kpi-grid { grid-column: 2; grid-row: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about-with-kpis > .kpi-grid .kpi { padding: 14px 12px; }
+    .about-with-kpis > .kpi-grid .kpi-value { font-size: clamp(17px, .5vw + 12px, 21px); }
 }
-#section-members, #section-rankings, #section-raids, #section-stats, #playerProfileDialog .profile-grid { min-width: 0; }
-#section-rankings .profile-table-wrap, #playerProfileDialog .profile-table-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
-#section-rankings table { min-width: 520px; }
-#playerProfileDialog { overflow-y: auto; box-sizing: border-box; }
-#playerProfileDialog .profile-panel { min-width: 0; }
-.warraid-stat { min-width: 0; overflow-wrap: anywhere; }
-#rankingsFreshness { overflow-wrap: anywhere; }
 .kpi {
-    position: relative; overflow: hidden;
-    background:
-        repeating-linear-gradient(48deg, rgb(var(--tooth) / .05) 0 1px, transparent 1px 4px),
-        linear-gradient(180deg, rgb(var(--glint) / .55), rgb(var(--shade) / .04)),
-        linear-gradient(180deg, var(--chip-a), rgb(var(--shade) / 0) 55%),
-        linear-gradient(180deg, rgb(var(--s-card)), rgb(var(--s-inset)));
-    border: 3px solid rgb(var(--rim)); border-top-color: rgb(var(--paper-edge));
-    border-radius: 12px;
-    padding: 14px; display: flex; flex-direction: column; gap: 2px;
-    box-shadow: var(--e3);
+    position: relative; overflow: hidden; min-width: 0;
+    display: flex; flex-direction: column; gap: 4px; padding: 16px;
+    background: linear-gradient(180deg, rgb(var(--bg-elevated)), rgb(var(--bg-card)));
+    border: 1px solid rgb(var(--border-color)); border-radius: var(--r-md);
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--dur-card) var(--ease), transform var(--dur-card) var(--ease);
 }
 .kpi::after {
-    content: ''; position: absolute; inset: 0 auto auto 0; height: 2px; width: 100%;
-    background: linear-gradient(90deg, rgb(var(--gold) / 0.6), transparent 70%);
+    content: ''; position: absolute; inset: 0 0 auto 0; height: 2px;
+    background: linear-gradient(90deg, rgb(var(--accent-purple)), rgb(var(--accent-gold) / .7) 60%, transparent);
 }
-.kpi-ic {
-    width: 30px; height: 30px; border-radius: 9px; margin-bottom: 8px;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--chip-a); color: rgb(var(--gold-ink));
-    border: 1px solid rgb(var(--gold-deep) / 0.55);
-    box-shadow: inset 0 2px rgb(var(--shade) / .28), inset 0 -2px rgb(var(--glint) / .70),
-                0 1px rgb(var(--lip));
-}
-.kpi-ic svg { width: 15px; height: 15px; }
+.kpi:hover { border-color: rgb(var(--accent-purple) / .45); }
+.kpi-label { margin: 0; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgb(var(--text-secondary)); }
 .kpi-value {
-    font-family: 'Clash', system-ui, sans-serif; font-weight: 700;
-    /* Long values (capital contributions reach 8 digits) overflowed a 2-column
-       card at 390px even before the reskin. Scale with the viewport instead of
-       clipping the number. */
-    font-size: clamp(18px, 5.4vw, 26px); line-height: 1.1; color: var(--ink);
-    font-variant-numeric: tabular-nums;
+    margin: 0; font-weight: 700; font-size: clamp(18px, 5.4vw, 26px); line-height: 1.15;
+    color: rgb(var(--text-primary)); font-variant-numeric: tabular-nums; overflow-wrap: break-word;
 }
-.kpi-label { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
-/* TH spread mini-histogram: one <i> per town-hall tier, height = share */
+.kpi-sub { margin: 0; font-size: 11px; color: rgb(var(--text-secondary)); }
+.kpi-sub .pos { color: rgb(var(--success-text)); font-weight: 700; }
+.kpi-sub .neg { color: rgb(var(--danger-text)); font-weight: 700; }
 .kpi-bars { display: flex; align-items: flex-end; gap: 3px; height: 34px; margin: 4px 0 2px; }
-/* Each bar is a Town Hall tier. The Fan Kit level flame caps the tallest bars so
-   the strip reads as an in-game level track; the gold gradient stays as the
-   body, so a tier with no flame still shows its share. */
-.kpi-bars i {
-    flex: 1; min-width: 6px; border-radius: 2px 2px 0 0;
-    background-image: url('../assets/village/level-flame.svg'), linear-gradient(180deg, rgb(var(--gold)), rgb(var(--gold-deep)));
-    background-repeat: no-repeat, no-repeat;
-    background-position: center top, center;
-    background-size: 100% auto, 100% 100%;
-    opacity: 0.92;
-}
-.kpi-bars i:hover { opacity: 1; box-shadow: 0 0 8px rgb(var(--gold) / 0.5); }
-/* Sub-lines sit on parchment now; the old g500 grey washed out at 10px. */
-.kpi-sub { font-size: 10px; color: rgb(var(--ink-note)); }
-.kpi-sub .pos { color: rgb(var(--bar3)); font-weight: 700; }
-.kpi-sub .neg { color: rgb(var(--bar1)); font-weight: 700; }
+.kpi-bars i { flex: 1; min-width: 6px; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, rgb(var(--accent-purple-hover)), rgb(var(--accent-purple))); opacity: .9; }
+.kpi-bars i:hover { opacity: 1; }
 
-/* ============ Sub-navigation pills — small in-game plates ============ */
+.warraid-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+@media (min-width: 768px) { .warraid-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.warraid-stat {
+    min-width: 0; display: grid; gap: 4px; padding: 12px; overflow-wrap: anywhere;
+    background: rgb(var(--bg-elevated)); border: 1px solid rgb(var(--border-color)); border-radius: var(--r-sm);
+}
+.warraid-stat > span, .warraid-stat > small { color: rgb(var(--text-secondary)); font-size: 11px; line-height: 1.35; }
+.warraid-stat > strong { color: rgb(var(--text-primary)); font-size: clamp(17px, .9vw + 13px, 22px); line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* Card labels/values */
+.stat-label { font-size: 9px; color: rgb(var(--text-secondary)); letter-spacing: .06em; text-transform: uppercase; font-weight: 600; min-width: 0; overflow-wrap: break-word; }
+/* W/L/D mini tiles on Overview are ~56px wide: keep each word whole
+   (Phase 3 rebuilds this block). */
+#aboutContent .grid-cols-3 .stat-label { overflow-wrap: normal; letter-spacing: .02em; }
+.stat-value { font-size: 11px; font-weight: 600; color: rgb(var(--text-body)); }
+
+/* ============ Tabs (sub-navigation segmented control) ============ */
 .sub-tab-btn {
-    padding: 8px 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
-    text-transform: uppercase; color: rgb(var(--plank-ink)); border-radius: 7px;
-    transition: 0.2s; cursor: pointer;
-    border: 2px solid rgb(var(--plank-edge));
-    background: linear-gradient(180deg, rgb(var(--plank-lit)) 0, rgb(var(--plank)) 49%, rgb(var(--plank-dark)) 50%);
-    box-shadow: var(--e1);
-    text-shadow: var(--outline-tight);
+    min-height: 36px; padding: 8px 14px; border: 0; border-radius: 8px;
+    background: transparent; color: rgb(var(--text-secondary));
+    font: inherit; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    cursor: pointer; white-space: nowrap;
+    transition: background-color var(--dur-btn) var(--ease), color var(--dur-btn) var(--ease);
 }
-.sub-tab-btn:hover { color: rgb(var(--plank-ink)); filter: brightness(1.10); }
-.sub-tab-btn.active {
-    color: var(--accent-ink);
-    background: linear-gradient(180deg, rgb(var(--plate-lit)) 0, rgb(var(--plate)) 49%, rgb(var(--plate-deep)) 50%);
-    border-color: rgb(var(--gold-deep));
-    box-shadow: var(--e1);
-    text-shadow: 0 1px rgb(var(--glint));
+.sub-tab-btn:hover { color: rgb(var(--text-primary)); background: rgb(var(--bg-hover)); }
+.sub-tab-btn.active { background: rgb(var(--accent-strong)); color: rgb(var(--on-accent)); }
+@media (max-width: 639px) {
+    .member-role-filters { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+    .member-role-filters .sub-tab-btn, .sub-tab-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 10px; }
 }
+
+/* ============ Buttons ============ */
+.btn-reset {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 32px; padding: 0 14px; border-radius: var(--r-sm);
+    border: 1px solid rgb(var(--border-color)); background: rgb(var(--bg-elevated));
+    color: rgb(var(--text-body)); font: inherit; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color var(--dur-btn) var(--ease), border-color var(--dur-btn) var(--ease), color var(--dur-btn) var(--ease);
+}
+.btn-reset:hover { border-color: rgb(var(--accent-purple)); color: rgb(var(--text-primary)); background: rgb(var(--accent-purple) / .12); }
+.btn-reset:active { transform: translateY(1px); }
+.member-profile-trigger {
+    min-height: 44px; min-width: 44px; flex-shrink: 0; padding: 0 12px;
+    border: 1px solid rgb(var(--accent-purple) / .5); border-radius: var(--r-sm);
+    background: rgb(var(--accent-purple) / .12); color: rgb(var(--accent-text));
+    font: inherit; font-size: 11px; font-weight: 600; white-space: nowrap; touch-action: manipulation; cursor: pointer;
+    transition: background-color var(--dur-btn) var(--ease), color var(--dur-btn) var(--ease);
+}
+.member-profile-trigger:hover { background: rgb(var(--accent-strong)); color: rgb(var(--on-accent)); }
+.member-profile-trigger:disabled { opacity: .55; cursor: wait; }
+
+/* Sync (refresh) button: 16px icon, 44px target. */
+.sync-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 44px; min-height: 44px; margin: -14px; border: 0; border-radius: var(--r-sm);
+    background: transparent; color: rgb(var(--text-dim)); cursor: pointer;
+    transition: color var(--dur-btn) var(--ease), background-color var(--dur-btn) var(--ease);
+}
+.sync-btn:hover { color: rgb(var(--accent-text)) !important; }
+.topbar-sync { margin: 0; border: 1px solid rgb(var(--border-color)); background: rgb(var(--bg-card)); color: rgb(var(--text-body)); }
+.topbar-sync:hover { background: rgb(var(--bg-hover)); }
+.syncing svg { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 
 .hidden-section { display: none !important; }
-
-/* Available to assistive tech, absent from the screen. Used for the text
- * equivalent of the canvas charts: a canvas is opaque to a screen reader and
- * vanishes entirely out of a shared screenshot, and this dashboard is read by
- * people who share screenshots into Discord mid-war. */
 .sr-only {
     position: absolute; width: 1px; height: 1px;
     margin: -1px; padding: 0; overflow: hidden;
     clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
 
-/* ============ Controls — inset paper fields ============ */
+/* ============ Inputs ============ */
 .control-base {
-    background: linear-gradient(180deg, rgb(var(--shade) / .16), rgb(var(--glint) / .05)), rgb(var(--s-card));
-    border: 2px solid rgb(var(--rim));
-    border-radius: 7px; padding: 6px 10px; font-size: 10px; font-weight: 600;
-    color: var(--ink-soft); transition: border-color 0.2s, box-shadow 0.2s;
-    height: 32px; display: flex; align-items: center;
-    box-shadow: inset 0 3px rgb(var(--shade) / .38), inset 2px 0 rgb(var(--shade) / .12), inset -2px 0 rgb(var(--shade) / .12), inset 0 -2px rgb(var(--glint) / .22);
+    display: flex; align-items: center; height: 36px; padding: 6px 12px;
+    background: rgb(var(--bg-secondary)); color: rgb(var(--text-primary));
+    border: 1px solid rgb(var(--border-color)); border-radius: var(--r-sm);
+    font: inherit; font-size: 12px; font-weight: 500;
+    transition: border-color var(--dur-btn) var(--ease), box-shadow var(--dur-btn) var(--ease);
 }
-.control-base:hover { border-color: rgb(var(--note)); }
-.control-base:focus { border-color: rgb(var(--gold)); box-shadow: inset 0 2px rgb(var(--shade) / .35), 0 0 0 3px var(--chip-a); }
-
-.btn-role {
-    font-size: 9px; font-weight: bold; border: 2px solid rgb(var(--rim-soft));
-    border-radius: 8px; padding: 0 10px; cursor: pointer; color: var(--muted);
-    background: linear-gradient(180deg, rgb(var(--glint) / .50), rgb(var(--shade) / .04)), rgb(var(--s-panel));
-    height: 32px; transition: 0.2s; white-space: nowrap;
-    box-shadow: inset 0 2px rgb(var(--glint) / .80), inset 0 -2px rgb(var(--tooth) / .34), 0 1px rgb(var(--lip));
-}
-@media (min-width: 768px) { .btn-role { font-size: 10px; padding: 0 12px; } }
-.btn-role.active {
-    border-color: rgb(var(--gold-deep)); color: var(--accent-ink);
-    background: linear-gradient(180deg, rgb(var(--gold-bright)) 0, rgb(var(--gold)) 52%, rgb(var(--gold-deep)) 53%, rgb(var(--gold-deep)) 100%);
-}
-
-/* Card labels/values */
-.stat-label { font-size: 8px; color: var(--ink-soft); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
-.stat-value { font-size: 10px; font-weight: 600; color: var(--ink-soft); }
-
+.control-base::placeholder { color: rgb(var(--text-dim)); }
+.control-base:hover { border-color: rgb(var(--text-dim)); }
+.control-base:focus { border-color: rgb(var(--accent-purple)); box-shadow: 0 0 0 3px rgb(var(--accent-purple) / .25); }
 select.control-base {
-    appearance: none; padding-right: 24px; cursor: pointer;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23675e4e'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-position: right 8px center; background-size: 12px;
+    appearance: none; padding-right: 28px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239299AA'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 10px center; background-size: 12px;
 }
+select.control-base option { background: rgb(var(--bg-card)); color: rgb(var(--text-primary)); }
+#memberSearch[type="search"] {
+    padding-left: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239299AA' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath stroke-linecap='round' d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: 11px center; background-size: 16px;
+}
+.member-explorer-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0 0 16px; align-items: end; }
+.member-explorer-controls label { display: grid; gap: 6px; color: rgb(var(--text-secondary)); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.member-explorer-controls .control-base { width: 100%; min-height: 44px; }
+@media (min-width: 640px) { .member-explorer-controls { grid-template-columns: minmax(200px, 1fr) repeat(2, minmax(145px, 200px)); } }
+@media (max-width: 1023px) { .content .control-base { min-height: 44px; height: auto; } .btn-reset { min-height: 44px; } }
 
-/* ============ Tooltips ============ */
+/* ============ Tooltip ============ */
 .info-tooltip {
     position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
-    width: 180px; background: rgb(var(--s-card)); border: 1px solid rgb(var(--s-line));
-    border-top-color: var(--panel-edge); padding: 8px 10px; border-radius: 10px;
-    font-size: 9px; line-height: 1.4; color: var(--ink-soft);
-    box-shadow: 0 12px 32px -8px var(--lift); z-index: 999;
-    pointer-events: none; opacity: 0; transition: opacity 0.2s; display: none;
+    width: 200px; padding: 10px 12px; z-index: 999;
+    background: rgb(var(--bg-elevated)); border: 1px solid rgb(var(--border-color)); border-radius: var(--r-sm);
+    font-size: 11px; line-height: 1.45; color: rgb(var(--text-body));
+    box-shadow: var(--shadow-lg);
+    pointer-events: none; opacity: 0; display: none;
+    transition: opacity var(--dur-drop) var(--ease);
 }
 .info-tooltip.active { display: block; opacity: 1; pointer-events: auto; }
 .info-tooltip::after {
     content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
-    border-width: 6px; border-style: solid;
-    border-color: rgb(var(--s-card)) transparent transparent transparent;
-}
-.info-tooltip::before {
-    content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
-    border-width: 7px; border-style: solid;
-    border-color: rgb(var(--s-line)) transparent transparent transparent; margin-top: 1px;
+    border: 6px solid transparent; border-top-color: rgb(var(--bg-elevated));
 }
 
-/* ============ Sync button ============ */
-/* The icon is 16px; the target must not be. Pad to 44px on touch without
-   moving the icon: negative margin keeps the header row's rhythm. */
-.sync-btn {
-    cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 44px; min-height: 44px; margin: -14px;
-    border-radius: 8px;
+/* ============ Modal (player profile) ============ */
+#playerProfileDialog {
+    width: min(900px, calc(100vw - 24px)); max-width: 900px; max-height: min(88vh, 900px);
+    padding: 0; overflow-y: auto; box-sizing: border-box;
+    color: rgb(var(--text-body));
+    background: rgb(var(--bg-card));
+    border: 1px solid rgb(var(--border-color)); border-radius: var(--r-lg);
+    box-shadow: var(--shadow-lg);
 }
-.sync-btn:hover { color: rgb(var(--gold-ink)) !important; filter: drop-shadow(0 0 6px rgb(var(--gold-deep) / 0.45)); }
-.syncing svg { animation: spin 1s linear infinite; }
-@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+#playerProfileDialog[open] { animation: modal-in var(--dur-modal) var(--ease); }
+@keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+#playerProfileDialog::backdrop { background: rgb(var(--scrim) / .72); }
+@media (max-width: 360px) { #playerProfileDialog { width: calc(100vw - 12px); } }
+.player-profile-content { padding: clamp(14px, 3vw, 26px); }
+.player-profile-content .player-profile-content { padding: 0; }
+#playerProfileTitle { color: rgb(var(--text-primary)); }
+.profile-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.profile-panel {
+    min-width: 0; max-width: 100%; padding: 14px; overflow-wrap: anywhere;
+    background: rgb(var(--bg-secondary)); border: 1px solid rgb(var(--border-color)); border-radius: var(--r-md);
+}
+.profile-panel h3 { overflow-wrap: anywhere; }
+.profile-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 8px; }
+.profile-item {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding: 8px; line-height: 1.35; overflow-wrap: anywhere;
+    background: rgb(var(--bg-elevated)); border: 1px solid rgb(var(--border-color)); border-radius: 8px;
+}
+.profile-item > span:first-child { min-width: 0; }
+.profile-progress { height: 5px; grid-column: 1 / -1; overflow: hidden; border-radius: 4px; background: rgb(var(--bg-hover)); }
+.profile-progress > span { display: block; height: 100%; max-width: 100%; background: linear-gradient(90deg, rgb(var(--accent-purple)), rgb(var(--accent-gold))); }
+.profile-item-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
+/* Clash is wide: 13px + a 250px tile keeps item names on one line. */
+.profile-item-name > span { font-size: 13px; line-height: 1.25; overflow-wrap: break-word; }
+.item-icon { width: 22px; height: 22px; flex: 0 0 22px; object-fit: contain; }
+.profile-history-chart { display: block; width: 100%; max-width: 100%; height: 110px; overflow: visible; }
+#playerProfileDialog .profile-history-chart text { font-size: 4px; }
+.profile-achievements { max-height: 300px; overflow-y: auto; }
+@media (min-width: 640px) {
+    .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .profile-panel.profile-wide { grid-column: 1 / -1; }
+}
+#playerProfileDialog select, #section-rankings select { min-height: 44px; }
 
-/* Refresh feedback, shown under the freshness chip. aria-live on the chip picks
- * this up, so the same text reaches a screen reader. Transient by design — the
- * timer hides it, so it can never be mistaken for the current sync state. */
-.sync-report {
-    display: block; width: 100%; margin-top: 4px;
-    font-size: 9px; line-height: 1.4; font-weight: 600;
-    color: var(--muted);
+/* ============ Tables ============ */
+table th, table td { white-space: nowrap; }
+.profile-table-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+.profile-table { width: 100%; border-collapse: collapse; min-width: 440px; }
+.profile-table th, .profile-table td { padding: 10px 8px; text-align: left; font-size: 12px; border-bottom: 1px solid rgb(var(--divider)); }
+.profile-table th {
+    color: rgb(var(--text-secondary)); background: rgb(var(--bg-secondary));
+    font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
 }
-.sync-report[data-tone="good"] { color: rgb(var(--bar3)); }
-.sync-report[data-tone="warn"] { color: rgb(var(--gold-ink)); }
-.sync-report[data-tone="error"] { color: rgb(var(--bar1)); }
-.sync-report[hidden] { display: none; }
+.profile-table tbody tr { transition: background-color var(--dur-btn) var(--ease); }
+.profile-table tbody tr:hover { background: rgb(var(--bg-hover)); }
+.profile-table tbody tr:last-child td { border-bottom: none; }
+#section-rankings table { min-width: 520px; }
+#section-rankings label { min-width: 140px; }
+#section-rankings td:nth-child(2), #section-rankings td:nth-child(3) { white-space: normal; }
+#section-rankings .profile-table td { font-weight: 500; }
+#section-rankings .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+#rankingFreshness { overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+    #section-rankings .flex.flex-wrap.items-end.justify-between { align-items: stretch; }
+    #section-rankings .flex.flex-wrap.gap-2 label { flex: 1 1 130px; }
+}
+#section-members, #section-rankings, #section-raids, #section-stats, #section-war, #section-about { min-width: 0; }
 
-/* ============ Reset buttons — small red/gold plates ============ */
-.btn-reset {
-    font-size: 10px; letter-spacing: 0.08em; font-weight: 700; color: rgb(var(--plank-ink));
-    text-transform: uppercase; padding: 2px 10px;
-    border: 2px solid rgb(var(--plank-edge));
-    border-radius: 7px;
-    background: linear-gradient(180deg, rgb(var(--plank-lit)) 0, rgb(var(--plank)) 49%, rgb(var(--plank-dark)) 50%);
-    box-shadow: var(--e1);
-    text-shadow: var(--outline-tight);
-    transition: all 0.2s; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center;
-}
-.btn-reset:hover {
-    color: rgb(var(--plate-ink));
-    border-color: rgb(var(--gold-deep));
-    background: linear-gradient(180deg, rgb(var(--plate-lit)) 0, rgb(var(--plate)) 49%, rgb(var(--plate-deep)) 50%);
-    text-shadow: 0 1px rgb(var(--glint));
-}
-.btn-reset:active { transform: scale(0.96); }
-
-/* War card pinned/live edge */
-.hover\:border-gold:hover, .border-gold { border-color: rgb(var(--gold)) !important; }
+/* ============ Semantic text/border roles ============
+   The only way new markup colours text and hairlines:
+  .t-ink   = headings/numbers    -> --text-primary
+  .t-soft  = body text           -> --text-body
+  .t-mute  = captions            -> --text-secondary
+  .t-dim   = placeholder/disabled -> --text-dim (still >= 4.5:1)
+  .b-line  = card border         -> --border-color
+  .b-edge  = inset/card border   -> --border-color */
+.t-ink  { color: rgb(var(--text-primary)) !important; }
+.t-soft { color: rgb(var(--text-body)) !important; }
+.t-mute { color: rgb(var(--text-secondary)) !important; }
+.t-dim  { color: rgb(var(--text-dim)) !important; }
+.b-line { border-color: rgb(var(--border-color)) !important; }
+.b-edge { border-color: rgb(var(--border-color)) !important; }
 
 /* Status colours arrive from JS as raw Tailwind palette utilities
-   (text-green-500, text-red-400, text-yellow-500, text-pink-500, text-purple-500).
-   Those are tuned for a dark navy surface; on parchment they land near 2:1.
-   Re-map to authentic CoC resource colours — no JS change, no new classes. */
-.panel .bg-card,
+   (text-green-500, text-red-400, text-yellow-500 …). Re-map them to the
+   semantic tokens so they follow the theme — no JS change. */
+.text-green-500, .text-emerald-500 { color: rgb(var(--success-text)) !important; }
+.text-red-400, .text-red-500 { color: rgb(var(--danger-text)) !important; }
+.text-yellow-500, .text-yellow-500\/90, .text-yellow-600 { color: rgb(var(--warning-text)) !important; }
+.text-pink-400, .text-pink-500 { color: rgb(var(--accent-text)) !important; }
+.text-purple-400, .text-purple-500 { color: rgb(var(--accent-text)) !important; }
+.bg-green-500\/10 { background-color: rgb(var(--success) / .12) !important; }
+.bg-yellow-500\/10 { background-color: rgb(var(--warning) / .14) !important; }
+.bg-red-500\/10 { background-color: rgb(var(--danger) / .12) !important; }
+.panel .bg-inset .text-\[10px\] { color: rgb(var(--text-secondary)); }
 
-
-/* .text-gold / .hover\:text-gold come from tailwind.config as --gold (#ffe598),
-   a plate colour — 1.17:1 on paper. Text needs the ink variant. */
-body .text-gold, body .hover\:text-gold:hover { color: rgb(var(--gold-ink)); }
-.panel .text-green-500, #playerProfileDialog .text-green-500 { color: rgb(var(--war-star-ink)); }
-.panel .text-red-400, #playerProfileDialog .text-red-400 { color: rgb(var(--defeat-ink)); }
-.panel .text-red-500, #playerProfileDialog .text-red-500 { color: rgb(var(--defeat-ink)); }
-.panel .text-yellow-500, #playerProfileDialog .text-yellow-500 { color: rgb(var(--warn)); }
-.panel .text-yellow-500\/90, .panel .text-yellow-600, #playerProfileDialog .text-yellow-600 { color: rgb(var(--warn)); }
-.panel .text-pink-500, #playerProfileDialog .text-pink-500 { color: rgb(var(--elixir-ink)); }
-.panel .text-pink-400, #playerProfileDialog .text-pink-400 { color: rgb(var(--elixir-ink)); }
-.panel .text-purple-500, #playerProfileDialog .text-purple-500 { color: rgb(var(--dark-elixir)); }
-.panel .text-purple-400, #playerProfileDialog .text-purple-400 { color: rgb(var(--dark-elixir-deep)); }
-.panel .text-emerald-500, #playerProfileDialog .text-emerald-500 { color: rgb(var(--gems-ink)); }
-/* Status badge backgrounds — deepen the tint so they read on parchment. */
-.panel .bg-green-500\/10 { background-color: rgb(var(--war-star) / .12); }
-.panel .bg-yellow-500\/10 { background-color: rgb(var(--warn) / .14); }
-.panel .bg-red-500\/10 { background-color: rgb(var(--defeat) / .12); }
-.panel .bg-pink-500\/10 { background-color: rgb(var(--elixir) / .12); }
-.panel .bg-purple-500\/10 { background-color: rgb(var(--dark-elixir) / .12); }
-.panel .bg-emerald-500\/10 { background-color: rgb(var(--gems) / .12); }
-
-/* Recessed slots (charts, analytics tables) — the inverse of the ladder: the
-   light sits on the bottom lip and the shadow on the top, which is what makes
-   a box read as pressed into the paper rather than laid on top of it. */
-.panel .bg-card,
-.panel .bg-inset {
-    /* Recess must be DARKER than the panel it sits in, or it reads as another
-       raised plate. Light enters at the top, so the shading runs shade->glint
-       and the base --s-inset stays visible underneath. */
-    background-image:
-        repeating-linear-gradient(48deg, rgb(var(--tooth) / .05) 0 1px, transparent 1px 4px),
-        linear-gradient(180deg, rgb(var(--shade) / .13), rgb(var(--glint) / .16) 88%);
-    border: 2px solid rgb(var(--rim-soft));
-    border-radius: 9px;
-    box-shadow:
-        inset 0 4px rgb(var(--shade) / .30),
-        inset 2px 0 rgb(var(--shade) / .12),
-        inset -2px 0 rgb(var(--shade) / .12),
-        inset 0 -2px rgb(var(--glint) / .55);
-}
-.panel .bg-inset .text-\[10px\] { color: rgb(var(--note-dim)); }
-
-/* Prevent table text wrapping on mobile */
-table th, table td { white-space: nowrap; }
-
-/* Leaderboard/profiles: on parchment the old 1px grey hairline and near-beige
-   header band collapse into the card. Carve them instead: darker header plate,
-   stronger dividers, darker secondary text for handles and "no change" dashes. */
-.profile-table th,
-#section-rankings .profile-table th,
-#playerProfileDialog .profile-table th {
-    color: rgb(var(--note));
-    background: rgb(var(--s-inset));
-    border-bottom: 2px solid rgb(var(--rim-soft));
-    font-size: 10px;
-    letter-spacing: .04em;
-}
-.profile-table td {
-    border-bottom: 1px solid rgb(var(--rim-soft) / .30);
-    box-shadow: inset 0 1px rgb(var(--glint) / .35);
-}
-.profile-table tbody tr:last-child td { border-bottom: none; }
-/* One clan cell in row 2 rendered larger/bolder than its siblings because the
-   cell markup is bare text with no class. Pin the type scale so every clan
-   reads the same regardless of what the API returns. */
-#section-rankings .profile-table td { font-size: 11px; font-weight: 500; }
-
-/* ============ Type relief on parchment ============
-   The dashboard was all flat type; the reference sets almost every label, value
-   and button caption with a text-shadow so nothing sits flush with its plate.
-   On paper the physics invert: paper is lit, so type is pressed INTO it — white
-   lip above, warm shade below (ClashGod's wood recipe, everted). Two tiers only:
-   --emboss for anything on parchment, --outline-tight for anything on wood.
-   Scoped to the containers that actually paint paper, so text over the village
-   backdrop never gets an outline it cannot sit on. */
-.display,
-.panel h2, .panel h3, .panel h4,
-.kpi-value, .kpi-label, .kpi-sub,
-.stat-label, .stat-value,
-.profile-table th,
-.warraid-stat > strong,
-.member-search-label,
-.member-explorer-controls label {
-    text-shadow: var(--press);
-}
-/* Values and headers carry more weight than their captions, so they get the
-   deeper lip — the same two-step the reference uses between .panel-id and
-   .frame-head. */
-.panel h2, .panel h3,
-.kpi-value,
-.warraid-stat > strong,
-.profile-table th {
-    text-shadow: var(--press-deep);
-}
-/* Brushed gold headings: dark metal needs a dark edge, not a white one. */
-.gold, .panel .gold {
-    text-shadow: var(--emboss-gold);
-}
-/* Charts and recessed slots are darker than the panel; the paper lip there
-   reads as a highlight on the slot floor. */
-.panel .bg-inset .text-lg,
-.panel .bg-inset .text-white {
-    text-shadow: var(--emboss);
-}
-
-/* Captions and chips carry the shallow relief too. Body paragraphs stay flat on
-   purpose: a shadow on multi-line copy turns into glare and slows reading. */
-.fresh-label, .fresh-sub,
-.member-search-label,
-.sidebar-note,
-.panel .text-\[10px\],
-.panel .text-\[11px\],
-.panel .stat-label, .panel .stat-value,
-.panel .kpi-label, .panel .kpi-sub {
-    text-shadow: var(--press);
-}
+/* ============ Empty / error state ============ */
+.empty-state { padding: 32px 16px; text-align: center; color: rgb(var(--text-secondary)); font-size: 13px; }
+.empty-state strong { display: block; color: rgb(var(--text-primary)); margin-bottom: 6px; font-size: 14px; }
+.empty-state .btn-reset { margin-left: 6px; }
 
 /* ============ flatpickr follows tokens ============ */
-/* flatpickr is a floating surface, so it takes the same frame as the profile
-   dialog: thick rim, paper body, hard cast. It ships its own flat 1px border and
-   a colour the theme does not own. */
 .flatpickr-calendar {
-    background: rgb(var(--s-panel)) !important;
-    border: 3px solid rgb(var(--rim)) !important;
-    border-radius: 12px !important;
-    box-shadow: inset 0 3px rgb(var(--glint) / .85), 0 3px rgb(var(--lip)), 0 8px 0 rgb(var(--cast) / .45), 0 24px 48px -12px var(--lift) !important;
+    background: rgb(var(--bg-elevated)) !important;
+    border: 1px solid rgb(var(--border-color)) !important;
+    border-radius: var(--r-md) !important;
+    box-shadow: var(--shadow-lg) !important;
 }
-.flatpickr-calendar.arrowTop::before, .flatpickr-calendar.arrowTop::after { border-bottom-color: rgb(var(--rim)) !important; }
-.flatpickr-calendar.arrowBottom::before, .flatpickr-calendar.arrowBottom::after { border-top-color: rgb(var(--rim)) !important; }
-.flatpickr-day.selected, .flatpickr-day.selected:hover { background: rgb(var(--gold)) !important; border-color: rgb(var(--gold)) !important; color: rgb(var(--ink-solid)) !important; }
-.flatpickr-months .flatpickr-month, .flatpickr-current-month .flatpickr-monthDropdown-months, .flatpickr-current-month input.cur-year, .flatpickr-weekdays, span.flatpickr-weekday, .flatpickr-day, .flatpickr-months .flatpickr-prev-month, .flatpickr-months .flatpickr-next-month { color: var(--ink) !important; fill: var(--ink) !important; background: transparent !important; }
-.flatpickr-day:hover { background: var(--chip-a) !important; }
-.flatpickr-day.flatpickr-disabled { color: rgb(var(--g700)) !important; }
-.numInputWrapper span svg path { fill: rgb(var(--g500)) !important; }
-.flatpickr-hour, .flatpickr-minute { color: var(--ink) !important; }
+.flatpickr-calendar.arrowTop::before, .flatpickr-calendar.arrowTop::after { border-bottom-color: rgb(var(--border-color)) !important; }
+.flatpickr-calendar.arrowBottom::before, .flatpickr-calendar.arrowBottom::after { border-top-color: rgb(var(--border-color)) !important; }
+.flatpickr-months .flatpickr-month, .flatpickr-current-month .flatpickr-monthDropdown-months, .flatpickr-current-month input.cur-year, .flatpickr-weekdays, span.flatpickr-weekday, .flatpickr-day, .flatpickr-months .flatpickr-prev-month, .flatpickr-months .flatpickr-next-month { color: rgb(var(--text-primary)) !important; fill: rgb(var(--text-primary)) !important; background: transparent !important; }
+span.flatpickr-weekday { color: rgb(var(--text-secondary)) !important; }
+.flatpickr-day:hover { background: rgb(var(--bg-hover)) !important; border-color: transparent !important; }
+.flatpickr-day.today { border-color: rgb(var(--accent-gold)) !important; }
+.flatpickr-day.selected, .flatpickr-day.selected:hover { background: rgb(var(--accent-strong)) !important; border-color: rgb(var(--accent-strong)) !important; color: rgb(var(--on-accent)) !important; }
+.flatpickr-day.flatpickr-disabled, .flatpickr-day.prevMonthDay, .flatpickr-day.nextMonthDay { color: rgb(var(--bar-neutral)) !important; }
+.numInputWrapper span svg path { fill: rgb(var(--text-secondary)) !important; }
+.flatpickr-hour, .flatpickr-minute { color: rgb(var(--text-primary)) !important; }
 
 /* ============ Loading skeletons ============ */
-/* Hosts that fill from JS get a placeholder in the markup so the panel never
-   renders as an empty box. renderAbout()/renderRankings() overwrite the host
-   wholesale, so the skeleton clears itself with no JS to remove it. */
 .sk {
-    border-radius: 7px;
-    background: linear-gradient(90deg, rgb(var(--s-inset)) 0%, rgb(var(--s-hover)) 50%, rgb(var(--s-inset)) 100%);
+    border-radius: 8px;
+    background: linear-gradient(90deg, rgb(var(--bg-secondary)) 0%, rgb(var(--bg-hover)) 50%, rgb(var(--bg-secondary)) 100%);
     background-size: 200% 100%;
     animation: sk-sweep 1.4s ease-in-out infinite;
 }
 .sk-title { height: 18px; width: 38%; margin-bottom: 14px; }
 .sk-line { height: 11px; width: 100%; margin-top: 9px; }
 .sk-short { width: 62%; }
-.sk-card { height: 58px; }
-.sk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sk-card { height: 72px; }
+.sk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @keyframes sk-sweep { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-/* A skeleton that keeps sweeping under reduced motion is the exact thing the
-   setting exists to stop; hold the shape and drop the shimmer. */
+
+/* ============ Reduced motion ============ */
 @media (prefers-reduced-motion: reduce) {
-    .sk { animation: none; background: rgb(var(--s-inset)); }
+    *, *::before, *::after {
+        animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important; scroll-behavior: auto !important;
+    }
+    .sk { animation: none; background: rgb(var(--bg-secondary)); }
 }
 
 /* ============ Print ============ */
-/* People print war summaries. The screen skin is plates, shadows and a
-   vignette; on paper that is ink-hungry mud. Keep text, drop the furniture. */
 @media print {
     @page { margin: 12mm; }
-    html, body {
-        background: #fff !important; color: #000 !important;
-        -webkit-print-color-adjust: economy; print-color-adjust: economy;
-    }
-    .sidebar, .theme-toggle, .sync-btn, .btn-reset, .sub-tab-btn, .btn-role,
+    html, body { background: #fff !important; color: #000 !important; }
+    .sidebar, .topbar, .drawer-backdrop, .theme-toggle, .sync-btn, .btn-reset, .sub-tab-btn,
     #freshness, .sk, [data-skeleton], .flatpickr-calendar { display: none !important; }
-    .app-shell { display: block !important; }
-    .content { padding: 0 !important; }
-    /* Every section prints: the tab that happens to be open is not the report. */
+    .main-col { margin: 0 !important; }
+    .content { padding: 0 !important; max-width: none; }
     [id^="section-"] { display: block !important; break-inside: avoid; }
-    .panel, .kpi, .bg-card, .bg-inset {
-        background: #fff !important; box-shadow: none !important;
-        border: 1px solid #999 !important; break-inside: avoid;
-    }
-    *, *::before, *::after { text-shadow: none !important; animation: none !important; }
-    .panel h2, .panel h3, .panel h4 { color: #000 !important; -webkit-text-stroke: 0 !important; }
-    a[href]::after { content: ""; }
+    .panel, .kpi, .bg-card, .bg-inset { background: #fff !important; box-shadow: none !important; border: 1px solid #999 !important; break-inside: avoid; }
+    .panel h2, .panel h3, .panel h4 { color: #000 !important; }
     table { break-inside: auto; }
     tr, img { break-inside: avoid; }
 }
