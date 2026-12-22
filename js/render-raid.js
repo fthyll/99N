@@ -1,4 +1,4 @@
-import { getTHImage, esc } from './constants.js';
+import { getTHImage, esc, parseCoCDate } from './constants.js';
 import { raidParticipation, raidAbsentees, raidAttendanceSummary, splitAbsentees } from './raidstats.js';
 // Raid sorting state
 let raidSort = { 
@@ -24,22 +24,89 @@ function updateSortHeaders(table) {
     const s = raidSort[table];
     document.querySelectorAll(`.raid-sort-btn[data-table="${table}"]`).forEach(th => {
         const isSelected = th.getAttribute('data-sort') === s.col;
-        const icon = th.querySelector('svg');
-        if (isSelected) {
-            th.classList.add('text-gold');
-            if (icon) {
-                icon.classList.remove('opacity-20');
-                icon.classList.add('opacity-100');
-            }
-        } else {
-            th.classList.remove('text-gold');
-            if (icon) {
-                icon.classList.add('opacity-20');
-                icon.classList.remove('opacity-100');
-            }
-        }
+        th.classList.toggle?.('text-gold', isSelected);
+        if (isSelected) th.setAttribute('aria-sort', s.dir < 0 ? 'descending' : 'ascending');
+        else th.removeAttribute?.('aria-sort');
+        const arrow = th.querySelector('.th-arrow');
+        if (arrow) arrow.textContent = isSelected ? (s.dir < 0 ? '▼' : '▲') : '';
     });
 }
+
+const num = v => v == null || !Number.isFinite(Number(v)) ? '—' : Number(v).toLocaleString('en-US');
+const sum = (list, f) => (list || []).reduce((t, x) => t + (Number(f(x)) || 0), 0);
+const ICON = {
+    gold: 'assets/fankit/resource/icon-cc-resource-capital-gold-big.webp',
+    medal: 'assets/fankit/raid/icon-hv-raid-medal.webp',
+};
+const fmtDay = d => d ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '—';
+
+/**
+ * State of a weekend for the chip. The scraper stops refreshing a weekend once
+ * the next starts, so most archived files still say "ongoing" after their end
+ * time: those are labelled as an ended weekend whose last snapshot is partial.
+ */
+export function raidWeekendState(raid, now = Date.now()) {
+    if (!raid) return null;
+    if (raid.state === 'ended') return { key: 'ended', label: 'Ended', note: 'Final results' };
+    if (raid.state === 'ongoing') {
+        const end = parseCoCDate(raid.endTime);
+        if (end && end.getTime() <= now) return { key: 'snapshot', label: 'Ended', note: 'Last snapshot was taken before the weekend closed; totals may be incomplete.' };
+        return { key: 'ongoing', label: 'Ongoing', note: 'Live weekend, refreshed every 15 min' };
+    }
+    return { key: 'unknown', label: 'Unknown', note: '' };
+}
+
+/** Metric cards for one weekend; values come from the payload, logs as fallback. */
+export function raidMetrics(raid, weekends = 0) {
+    const r = raid || {};
+    const members = r.members || [];
+    const log = r.attackLog || [];
+    const loot = r.capitalTotalLoot ?? sum(members, m => m.capitalResourcesLooted);
+    const attacks = r.totalAttacks ?? sum(members, m => m.attacks);
+    const districts = r.enemyDistrictsDestroyed ?? sum(log, e => e.districtsDestroyed);
+    const final = r.state === 'ended';
+    const medal = v => final && Number.isFinite(Number(v)) ? Number(v) : null;
+    const pending = raidWeekendState(r)?.key === 'snapshot' ? 'not in the last snapshot' : 'set when the weekend ends';
+    return [
+        { key: 'weekends', label: 'Raid weekends', value: weekends, sub: 'archived', icon: null },
+        { key: 'loot', label: 'Capital gold looted', value: loot, sub: attacks ? `${num(Math.round(loot / attacks))} per attack` : 'no attacks yet', icon: ICON.gold },
+        { key: 'attacks', label: 'Attacks', value: attacks, sub: `${members.length} raiders`, icon: null },
+        { key: 'districts', label: 'Enemy districts destroyed', value: districts, sub: `${log.length} capitals, ${num(r.raidsCompleted ?? 0)} raids done`, icon: null },
+        { key: 'offense', label: 'Offensive reward', value: medal(r.offensiveReward), sub: final ? 'raid medals earned' : pending, icon: ICON.medal },
+        { key: 'defense', label: 'Defensive reward', value: medal(r.defensiveReward), sub: final ? 'raid medals earned' : pending, icon: ICON.medal },
+    ];
+}
+
+/** Each member's loot as % of the top looter (bar width) and of the clan total. */
+export function lootShares(members = []) {
+    const loot = m => Number(m.capitalResourcesLooted) || 0;
+    const top = Math.max(0, ...members.map(loot));
+    const total = sum(members, loot);
+    return new Map(members.map(m => [m.tag, { ofTop: top ? loot(m) / top * 100 : 0, ofTotal: total ? loot(m) / total * 100 : 0 }]));
+}
+
+/** Metric cards + state chip for the selected weekend. */
+export function renderRaidDashboard(raid, history = []) {
+    const host = document.getElementById('raidDashboard');
+    const chip = document.getElementById('raidWeekendState');
+    if (!raid) {
+        if (host) host.innerHTML = '<div class="empty-state" role="status"><strong>No raid weekend selected</strong>No raid weekend archived yet.</div>';
+        if (chip) chip.innerHTML = '';
+        return;
+    }
+    const st = raidWeekendState(raid);
+    if (chip) chip.innerHTML = `<span class="raid-state raid-state-${st.key}" title="${esc(st.note)}">${esc(st.label)}</span><span class="raid-range">${esc(fmtDay(parseCoCDate(raid.startTime)))} – ${esc(fmtDay(parseCoCDate(raid.endTime)))}</span>${st.key === 'snapshot' ? `<span class="raid-state-note">${esc(st.note)}</span>` : ''}`;
+    if (!host) return;
+    host.innerHTML = raidMetrics(raid, history.length).map(m => `
+        <div class="raid-metric kpi raid-metric-${m.key}">
+            <p class="kpi-label">${m.icon ? `<img class="raid-metric-icon" src="${esc(m.icon)}" alt="" width="20" height="20">` : ''}${esc(m.label)}</p>
+            <p class="kpi-value">${esc(num(m.value))}</p>
+            <p class="kpi-sub">${esc(m.sub)}</p>
+        </div>`).join('');
+}
+
+const td = (label, body, cls = '') => `<td data-label="${label}"${cls ? ` class="${cls}"` : ''}>${body}</td>`;
+const emptyRow = (cols, text) => `<tr class="raid-empty"><td colspan="${cols}"><div class="empty-state" role="status">${text}</div></td></tr>`;
 
 /**
  * Renders the Raid Summary table.
@@ -47,7 +114,7 @@ function updateSortHeaders(table) {
 export function renderRaidSummary(raidData, membersLookup = []) {
     const tableBody = document.getElementById('raidSummaryTableBody');
     if (!tableBody) return;
-    if (!raidData || !raidData.members) { tableBody.innerHTML = `<tr><td colspan="6" class="p-10 text-center t-dim italic">No raid data available.</td></tr>`; return; }
+    if (!raidData || !raidData.members) { tableBody.innerHTML = emptyRow(6, 'No raid data available.'); return; }
 
     updateSortHeaders('summary');
 
@@ -73,6 +140,7 @@ export function renderRaidSummary(raidData, membersLookup = []) {
         const stats = playerStats[m.tag] || { stars: 0, damage: 0, count: 0 };
         return { ...m, ...stats, avgStars: stats.count > 0 ? (stats.stars / stats.count) : 0 };
     });
+    const shares = lootShares(raidData.members);
 
     const s = raidSort.summary;
     members.sort((a, b) => {
@@ -86,29 +154,43 @@ export function renderRaidSummary(raidData, membersLookup = []) {
         return (valA < valB ? -1 : 1) * s.dir;
     });
 
+    if (!members.length) { tableBody.innerHTML = emptyRow(6, 'Nobody has raided this weekend yet.'); return; }
+
     tableBody.innerHTML = members.map(member => {
         const totalPossible = member.attackLimit + member.bonusAttackLimit;
         const mInfo = memberMap[member.tag];
         const thLevel = mInfo?.townHallLevel || mInfo?.townhallLevel || 1;
+        const share = shares.get(member.tag) || { ofTop: 0, ofTotal: 0 };
+        const pct = Math.round(share.ofTotal * 10) / 10;
+        const full = member.attacks >= totalPossible;
 
-        return `
-            <tr class="border-b b-edge/50 hover:bg-inset transition-colors">
-                <td class="p-3">
-                    <div class="flex items-center gap-3">
-                        <img src="${getTHImage(thLevel)}" class="w-8 h-8">
-                        <div class="min-w-0">
-                            <p class="font-bold text-[11px] text-white truncate">${esc(member.name)}</p>
-                            <p class="text-[9px] gold font-bold uppercase tracking-tighter">TH${thLevel}</p>
-                        </div>
-                    </div>
-                </td>
-                <td class="p-3 text-center t-soft font-mono">${member.attacks}/${totalPossible}</td>
-                <td class="p-3 text-center gold font-bold">${(member.capitalResourcesLooted || 0).toLocaleString()}</td>
-                <td class="p-3 text-center text-white font-bold">${member.stars}</td>
-                <td class="p-3 text-center t-soft">${member.damage}%</td>
-                <td class="p-3 text-center text-gold font-bold">${member.avgStars.toFixed(2)}</td>
-            </tr>`;
+        return `<tr>
+${td('Player', `<div class="raid-player"><img src="${esc(getTHImage(thLevel))}" class="raid-th" alt="" width="32" height="32" loading="lazy"><div class="mt-id"><span class="mt-name" dir="auto">${esc(member.name)}</span><span class="mt-tag">TH${esc(thLevel)}</span></div></div>`, 'raid-cell-player')}
+${td('Attacks', `<span class="${full ? '' : 'raid-short'}">${esc(member.attacks)}/${esc(totalPossible)}</span>`, 'num')}
+${td('Capital gold', `<span class="raid-loot">${esc(num(member.capitalResourcesLooted || 0))}</span><span class="raid-bar" role="img" aria-label="${pct}% of clan loot"><i style="width:${share.ofTop.toFixed(1)}%"></i></span>`, 'num raid-cell-loot')}
+${td('Stars', esc(member.stars), 'num')}
+${td('Damage', `${esc(member.damage)}%`, 'num')}
+${td('Avg stars', esc(member.avgStars.toFixed(2)), 'num')}
+</tr>`;
     }).join('');
+}
+
+/** Collapsible per-district breakdown for one attacked/defended capital. */
+function districtList(districts = []) {
+    if (!districts.length) return '';
+    return `<details class="raid-districts"><summary>${districts.length} districts <span class="sr-only">(show details)</span></summary><ul>${districts.map(d => `
+<li><span class="rd-name" dir="auto">${esc(d.name)}</span><span class="rd-meta">Hall ${esc(d.districtHallLevel)} · ${esc(d.attackCount)} atk · ${esc(num(d.totalLooted))} gold</span><span class="rd-pct${d.destructionPercent >= 100 ? ' is-done' : ''}">${esc(d.destructionPercent)}%</span></li>`).join('')}</ul></details>`;
+}
+
+function logRows(log, who, tone, emptyText) {
+    if (!log.length) return emptyRow(5, emptyText);
+    return log.map(r => `<tr>
+${td('Raid #', `#${esc(r.index)}`, 'num raid-cell-index')}
+${td(who === 'defender' ? 'Target clan' : 'Attacker clan', `<div class="raid-clan"><span class="raid-clan-name" dir="auto">${esc(r[who]?.name)}</span><span class="mt-tag">Capital level ${esc(r[who]?.level ?? '—')}</span></div>${districtList(r.districts)}`, 'raid-cell-clan')}
+${td('Status', `<span class="raid-chip ${r.status === 'Defeated' ? tone : 'is-partial'}">${esc(r.status)}</span>`, 'raid-cell-status')}
+${td(who === 'defender' ? 'Attacks used' : 'Attacks received', esc(r.attackCount), 'num')}
+${td(who === 'defender' ? 'Destroyed' : 'Lost', `${esc(r.districtsDestroyed)} / ${esc(r.districtCount)}`, 'num raid-cell-districts')}
+</tr>`).join('');
 }
 
 /**
@@ -137,14 +219,7 @@ export function renderRaidAttacks(raidData) {
         return (valA < valB ? -1 : 1) * s.dir;
     });
 
-    tableBody.innerHTML = log.map(r => `
-        <tr class="border-b b-edge/50 hover:bg-inset transition-colors">
-            <td class="p-3 t-mute font-mono">#${r.index}</td>
-            <td class="p-3"><div class="flex items-center gap-2"><img src="${esc(r.defender.badgeUrls.small)}" class="w-5 h-5"><span class="font-bold text-white">${esc(r.defender.name)}</span></div></td>
-            <td class="p-3 text-center"><span class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase ${r.status === 'Defeated' ? 'bg-green-500/10 text-green-500' : 'bg-yellow-500/10 text-yellow-500'}">${r.status}</span></td>
-            <td class="p-3 text-center t-soft">${r.attackCount}</td>
-            <td class="p-3 text-center text-gold font-bold">${r.districtsDestroyed} / ${r.districtCount}</td>
-        </tr>`).join('');
+    tableBody.innerHTML = logRows(log, 'defender', 'is-win', 'No capitals raided this weekend.');
 }
 
 /**
@@ -173,14 +248,7 @@ export function renderRaidDefenses(raidData) {
         return (valA < valB ? -1 : 1) * s.dir;
     });
 
-    tableBody.innerHTML = log.map(r => `
-        <tr class="border-b b-edge/50 hover:bg-inset transition-colors">
-            <td class="p-3 t-mute font-mono">#${r.index}</td>
-            <td class="p-3"><div class="flex items-center gap-2"><img src="${esc(r.attacker.badgeUrls.small)}" class="w-5 h-5"><span class="font-bold text-white">${esc(r.attacker.name)}</span></div></td>
-            <td class="p-3 text-center"><span class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase ${r.status === 'Defeated' ? 'bg-red-500/10 text-red-500' : 'bg-yellow-500/10 text-yellow-500'}">${r.status}</span></td>
-            <td class="p-3 text-center t-soft">${r.attackCount}</td>
-            <td class="p-3 text-center text-red-400 font-bold">${r.districtsDestroyed} / ${r.districtCount}</td>
-        </tr>`).join('');
+    tableBody.innerHTML = logRows(log, 'attacker', 'is-lost', 'No defenses logged for this weekend.');
 }
 
 /**

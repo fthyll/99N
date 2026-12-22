@@ -30,6 +30,7 @@ import {
     renderRaidAttacks,
     renderRaidDefenses,
     renderRaidAttendance,
+    renderRaidDashboard,
     setRaidSort,
     resetRaidSort
 } from './render.js';
@@ -200,6 +201,7 @@ function switchRaidSubView(subviewId, updateHash = true) {
     document.querySelectorAll('#section-raids .sub-tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById(`raid-subtab-${subviewId}`)?.classList.add('active');
     const raid = fullRaidHistory[currentRaidIndex];
+    renderRaidDashboard(raid, fullRaidHistory);
     if (raid) {
         if (subviewId === 'summary') renderRaidSummary(raid, allMembers);
         else if (subviewId === 'attacks') renderRaidAttacks(raid);
