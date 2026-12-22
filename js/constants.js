@@ -27,8 +27,9 @@ export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
 
 // Failed-load state shared by every data host: same markup as app.js
 // emptyState(). Renderers take null to mean "the fetch failed".
-export const errorState = (label) =>
-    `<div class="empty-state" role="status"><strong>Data unavailable</strong>Could not load ${esc(label)}. <button type="button" class="btn-reset" onclick="window.syncData()">Retry</button></div>`;
+export const errorBody = (label) =>
+    `<strong>Data unavailable</strong>Could not load ${esc(label)}. <button type="button" class="btn-reset" onclick="window.syncData()">Retry</button>`;
+export const errorState = (label) => `<div class="empty-state" role="status">${errorBody(label)}</div>`;
 
 // Generates the local path for Town Hall images
 export const getTHImage = (lv) => `assets/Town_Hall${lv}.webp`;

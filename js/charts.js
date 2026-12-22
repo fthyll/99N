@@ -2,7 +2,7 @@
  * Analytics & Charts Module
  * Handles all MTD statistical aggregations and Chart.js rendering.
  */
-import { parseCoCDate, esc } from './constants.js';
+import { parseCoCDate, esc, errorBody } from './constants.js';
 import { resolveStatsRange } from './statsrange.js';
 import { paddedDomain } from './chartscale.js';
 
@@ -72,8 +72,38 @@ let efficiencyChart = null;
  * @param {Array} warHistory - Full list of war data.
  * @param {string} range - Filter type ('month', 'week', 'prev').
  */
+// Static range copy from index.html; restored after a no-data/error paint.
+const RANGE_EMPTY = {
+    starsTrendEmpty: '<strong>No finished wars in this range</strong>Pick another time range above.',
+    efficiencyEmpty: '<strong>No attacks in this range</strong>Pick another time range above.',
+};
+const CARDS = [['starsTrendContainer', 'starsTrendEmpty'], ['efficiencyContainer', 'efficiencyEmpty']];
+
+// No wars at all (null = archive failed to load, [] = nothing archived):
+// end every skeleton and say why, instead of shimmering forever.
+function paintNoWars(failed) {
+    const body = failed ? errorBody('war history')
+        : '<strong>No wars archived yet</strong>Charts fill in after the first finished war.';
+    if (starsChart) { starsChart.destroy(); starsChart = null; }
+    if (efficiencyChart) { efficiencyChart.destroy(); efficiencyChart = null; }
+    for (const [box, empty] of CARDS) {
+        setCardState(box, empty, 'empty');
+        const el = document.getElementById(empty);
+        if (el) el.innerHTML = body;
+    }
+    const top = document.getElementById('topPerformersContainer');
+    if (top) top.innerHTML = `<div class="empty-state chart-empty" role="status">${body}</div>`;
+    const scope = failed ? 'Data unavailable' : 'No wars archived';
+    ['starsTrendScope', 'topPerformersScope', 'efficiencyScope'].forEach(id => setScope(id, scope));
+    paintStatsRangeNote('');
+}
+
 export function renderCharts(warHistory, range = 'month') {
-    if (!warHistory || warHistory.length === 0) return;
+    if (!warHistory || warHistory.length === 0) { paintNoWars(!warHistory); return; }
+    for (const [, empty] of CARDS) {
+        const el = document.getElementById(empty);
+        if (el) el.innerHTML = RANGE_EMPTY[empty];
+    }
 
     // An empty calendar range falls back to the nearest range that has data,
     // and reports it, so three blank panels never read as a broken tab.

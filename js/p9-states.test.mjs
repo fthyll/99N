@@ -61,3 +61,23 @@ test('wars: list and overview start with a skeleton in index.html', () => {
     assert.match(html, /id="warOverview"[^>]*>\s*<div data-skeleton/);
     assert.match(html, /id="warHistoryList"[^>]*>\s*<div data-skeleton/);
 });
+
+test('stats charts: [] says no wars archived, null is an error; skeletons end either way', async () => {
+    const { renderCharts } = await import('./charts.js');
+    const cards = ['starsTrendContainer', 'efficiencyContainer'];
+    for (const id of cards) document.getElementById(id).dataset.state = 'loading';
+    document.getElementById('topPerformersContainer').innerHTML = '<div data-skeleton></div>';
+    renderCharts([]);
+    for (const id of cards) assert.equal(els[id].dataset.state, 'empty', id);
+    assert.match(els.starsTrendEmpty.innerHTML, /No wars archived yet/);
+    assert.match(els.efficiencyEmpty.innerHTML, /No wars archived yet/);
+    assert.match(els.topPerformersContainer.innerHTML, /No wars archived yet/);
+    assert.equal(els.starsTrendEmpty.hidden, false);
+    renderCharts(null);
+    for (const id of cards) assert.equal(els[id].dataset.state, 'empty', id);
+    for (const id of ['starsTrendEmpty', 'efficiencyEmpty', 'topPerformersContainer']) {
+        assert.ok(isError(els[id].innerHTML), id); clean(els[id].innerHTML);
+    }
+    assert.doesNotMatch(els.topPerformersContainer.innerHTML, /data-skeleton/);
+    for (const id of ['starsTrendScope', 'topPerformersScope', 'efficiencyScope']) assert.doesNotMatch(els[id].textContent, /Loading/);
+});

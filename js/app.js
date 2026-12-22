@@ -547,7 +547,7 @@ function handleInitialRoute() {
     if (route.fallback) { history.replaceState(null, '', '#about'); routedHash = '#about'; }
     switchView(route.view, false);
     if (route.view === 'stats') {
-        renderCharts(fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
+        renderCharts(warsFailed ? null : fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
         renderRaidAttendance(fullRaidHistory, allMembers);
     } else if (route.view === 'raids') switchRaidSubView(route.sub, false);
     else if (route.view === 'war') {
@@ -722,7 +722,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     document.getElementById('tab-stats')?.addEventListener('click', () => { 
         switchView('stats'); 
-        renderCharts(fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
+        renderCharts(warsFailed ? null : fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
         renderRaidAttendance(fullRaidHistory, allMembers);
     });
     document.getElementById('tab-raids')?.addEventListener('click', () => { switchView('raids'); switchRaidSubView('summary'); });
@@ -773,7 +773,7 @@ document.addEventListener('DOMContentLoaded', () => {
         switchRaidSubView(activeSubTab, false);
     });
 
-    document.getElementById('statsTimeRange')?.addEventListener('change', (e) => { renderCharts(fullWarHistory, e.target.value); });
+    document.getElementById('statsTimeRange')?.addEventListener('change', (e) => { renderCharts(warsFailed ? null : fullWarHistory, e.target.value); });
     document.getElementById('sortBy')?.addEventListener('change', updateDisplay);
     document.getElementById('memberSearch')?.addEventListener('input', updateDisplay);
     document.getElementById('memberTownHallFilter')?.addEventListener('change', updateDisplay);
@@ -879,13 +879,13 @@ document.addEventListener('DOMContentLoaded', () => {
         html.dataset.theme = next;
         localStorage.setItem('coc-theme', next);
         // Chart.js colors are computed once at build time — re-render them.
-        renderCharts(fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
+        renderCharts(warsFailed ? null : fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
     });
     // Follow live OS scheme changes until the user picks a theme with the toggle.
     window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
         const next = osTheme(localStorage.getItem('coc-theme'), e.matches);
         if (!next || document.documentElement.dataset.theme === next) return;
         document.documentElement.dataset.theme = next;
-        renderCharts(fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
+        renderCharts(warsFailed ? null : fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
     });
 });
