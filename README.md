@@ -254,6 +254,7 @@ node js/freshness.test.mjs      # live/stale thresholds and the "3h ago" sub-lab
 node js/player-trends.test.mjs  # trend series order; zero and missing values stay distinct
 node js/player-snapshots.test.mjs # archived snapshot dirs parse into dated trends
 node js/profiles.test.mjs       # member filters, trend wording, rankings cap and escaping
+node --test js/player-profile-ui.test.mjs # in-game profile dialog: header facts, level/max badges, pets/sieges split, no hotlinks, escaping
 node js/warraid-analytics.test.mjs # war/raid aggregates exclude partial wars
 node js/raidstats.test.mjs      # raid participation, absentees, attendance, dormancy; empty states
 node --test js/league-icons.test.mjs # league name -> Fan Kit emblem; unknown -> text only

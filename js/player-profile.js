@@ -1,5 +1,6 @@
 import { esc, getTHImage } from './constants.js';
 import { COC_ITEM_IMAGES } from './coc-assets.js';
+import { leagueIcon } from './league-icons.js';
 
 const number = value => value == null || value === '' || !Number.isFinite(Number(value))
     ? '—' : Number(value).toLocaleString();
@@ -46,7 +47,7 @@ export function renderPlayerTrend(points, metric = 'trophies') {
 }
 
 function panel(title, content, wide = false) {
-    return `<section class="profile-panel${wide ? ' profile-wide' : ''}"><h3 class="display gold text-sm font-semibold uppercase mb-3">${title}</h3>${content}</section>`;
+    return `<section class="profile-panel pp-card${wide ? ' profile-wide' : ''}"><h3 class="pp-title">${title}</h3>${content}</section>`;
 }
 
 function metrics(profile) {
@@ -61,21 +62,47 @@ function metrics(profile) {
     return `<dl class="grid grid-cols-2 gap-3">${rows.map(([label, value]) => `<div><dt class="stat-label">${esc(label)}</dt><dd class="stat-value text-xs">${esc(typeof value === 'number' ? number(value) : value ?? '—')}</dd></div>`).join('')}</dl><p class="text-[10px] t-mute mt-3">Donation totals reset each League season.</p>`;
 }
 
-// Small icon for an item, when the asset pack has one. Falls back to nothing
-// rather than a broken <img>, so unknown items stay readable.
-const itemIcon = (name) => {
-    const src = COC_ITEM_IMAGES[name];
-    return src ? `<img class="item-icon" src="${esc(src)}" alt="" loading="lazy">` : '';
-};
+// In-game grouping. The API returns pets and siege machines inside `troops`,
+// so they are split out by name; builder-base items go to their own group.
+const PETS = new Set(['L.A.S.S.I', 'Electro Owl', 'Mighty Yak', 'Unicorn', 'Frosty', 'Diggy', 'Poison Lizard',
+    'Phoenix', 'Spirit Fox', 'Angry Jelly', 'Sneezy', 'Greedy Raven']);
+const SIEGES = new Set(['Wall Wrecker', 'Battle Blimp', 'Stone Slammer', 'Siege Barracks', 'Log Launcher',
+    'Flame Flinger', 'Battle Drill', 'Troop Launcher']);
+const SUPER = new Set(['Sneaky Goblin', 'Rocket Balloon', 'Inferno Dragon', 'Ice Hound']);
+const isSuper = name => name.startsWith('Super ') || SUPER.has(name);
 
-function listContent(items) {
-    if (!Array.isArray(items) || !items.length) return '<p class="text-xs t-mute">Not present in this snapshot.</p>';
-    return `<div class="profile-items">${items.map(item => {
-        const level = Number(item.level) || 0, max = Number(item.maxLevel) || 0;
-        const name = nameOf(item.name);
-        const label = esc(name || 'Unknown item');
-        return `<div class="profile-item"><span class="profile-item-name">${itemIcon(name)}<span>${label}${item.superTroopIsActive ? ' · Super active' : ''}</span></span><span class="font-mono">${number(level)}${max ? ` / ${number(max)}` : ''}</span>${max ? `<span class="profile-progress" aria-label="${label} level ${level} of ${max}"><span style="width:${percent(level, max).toFixed(1)}%"></span></span>` : ''}</div>`;
-    }).join('')}</div>`;
+export function categoriseItems(profile = {}) {
+    const home = item => (item.village || 'home') === 'home';
+    const troops = Array.isArray(profile.troops) ? profile.troops : [];
+    const heroes = Array.isArray(profile.heroes) ? profile.heroes : [];
+    const name = item => nameOf(item.name);
+    const homeTroops = troops.filter(home);
+    return {
+        heroes: heroes.filter(home),
+        pets: homeTroops.filter(t => PETS.has(name(t))),
+        troops: homeTroops.filter(t => !PETS.has(name(t)) && !SIEGES.has(name(t))),
+        spells: (Array.isArray(profile.spells) ? profile.spells : []).filter(home),
+        sieges: homeTroops.filter(t => SIEGES.has(name(t))),
+        equipment: profile.heroEquipment?.length ? profile.heroEquipment : heroes.flatMap(hero => hero.equipment || []),
+        builder: [...heroes, ...troops].filter(item => !home(item)),
+    };
+}
+
+// One portrait tile per item, level badge bottom-left (gold at max level).
+// No icon in the local pack: the tile shows the name instead of a broken <img>.
+function tile(item) {
+    const name = nameOf(item.name);
+    const level = Number(item.level) || 0, max = Number(item.maxLevel) || 0;
+    const src = COC_ITEM_IMAGES[name];
+    const cls = ['pp-tile', max && level >= max ? 'pp-max' : '', isSuper(name) ? 'pp-super' : '', level ? '' : 'pp-locked'].filter(Boolean).join(' ');
+    const label = `${name || 'Unknown item'}, level ${level}${max ? ` of ${max}` : ''}${level && level >= max && max ? ' (max)' : ''}${item.superTroopIsActive ? ', boost active' : ''}`;
+    const art = src ? `<img class="item-icon" src="${esc(src)}" alt="" loading="lazy" decoding="async">` : `<span class="pp-noart" aria-hidden="true">${esc(name || '?')}</span>`;
+    return `<li class="${cls}" title="${esc(label)}">${art}${level ? `<span class="pp-lvl" aria-hidden="true">${number(level)}</span>` : ''}<span class="sr-only">${esc(label)}</span></li>`;
+}
+
+function tiles(title, items) {
+    const body = items.length ? `<ul class="pp-tiles" role="list">${items.map(tile).join('')}</ul>` : '<p class="pp-note">Not present in this snapshot.</p>';
+    return `<section class="pp-group"><h3 class="pp-title">${title}</h3>${body}</section>`;
 }
 
 function achievements(items) {
@@ -92,7 +119,7 @@ function battleLog(entries, available, stale = false) {
         const reason = available === false ? 'The API did not provide this log during the latest sync.' : 'No battle-log snapshot is archived.';
         return `<p class="text-xs t-mute">${reason}</p>`;
     }
-    const staleNote = stale ? '<p class="text-xs text-yellow-600 mb-2">Showing the last successful battle-log snapshot.</p>' : '';
+    const staleNote = stale ? '<p class="text-xs pp-warn mb-2">Showing the last successful battle-log snapshot.</p>' : '';
     return `${staleNote}<div class="profile-table-wrap"><table class="profile-table"><thead><tr><th>Mode</th><th>Side</th><th>Stars</th><th>Destruction</th><th>Opponent</th></tr></thead><tbody>${entries.slice(0, 20).map(b => `<tr><td>${esc(b.battleType || '—')}</td><td>${b.attack ? 'Attack' : 'Defense'}</td><td>${number(b.stars)}</td><td>${b.destructionPercentage == null ? '—' : `${number(b.destructionPercentage)}%`}</td><td>${esc(b.opponentName || b.opponentPlayerTag || '—')}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
@@ -101,25 +128,51 @@ function leagueHistory(entries, available, stale = false) {
         const reason = available === false ? 'The API did not provide this history during the latest sync.' : 'No ranked-history snapshot is archived.';
         return `<p class="text-xs t-mute">${reason}</p>`;
     }
-    const staleNote = stale ? '<p class="text-xs text-yellow-600 mb-2">Showing the last successful ranked-history snapshot.</p>' : '';
+    const staleNote = stale ? '<p class="text-xs pp-warn mb-2">Showing the last successful ranked-history snapshot.</p>' : '';
     return `${staleNote}<div class="profile-table-wrap"><table class="profile-table"><thead><tr><th>Season</th><th>Trophies</th><th>Rank</th><th>Attack</th><th>Defense</th><th>Stars</th></tr></thead><tbody>${entries.map(row => `<tr><td>${esc(row.leagueSeasonId ?? '—')}</td><td>${number(row.leagueTrophies)}</td><td>${number(row.placement)}</td><td>${number(row.attackWins)}W · ${number(row.attackLosses)}L</td><td>${number(row.defenseWins)}W · ${number(row.defenseLosses)}L</td><td>${number(row.attackStars)} / ${number(row.defenseStars)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 function limitedProfile(profile, trend) {
     const trendMetrics = ['trophies', 'donations', 'warStars', 'clanCapitalContributions'];
     const trendView = `<label class="stat-label">Metric<select data-trend-metric class="control-base mt-1">${trendMetrics.map(metric => `<option value="${metric}">${metric === 'clanCapitalContributions' ? 'Capital contribution' : metric === 'warStars' ? 'War stars' : metric[0].toUpperCase() + metric.slice(1)}</option>`).join('')}</select></label><div data-profile-trend>${renderPlayerTrend(trend)}</div>`;
-    return `<p class="text-xs t-mute mb-3">Detailed player profile was not archived. Showing only current roster and saved career fields.</p>${panel('Available roster and career data', metrics(profile), true)}${panel('Archived trends', trendView, true)}<p class="text-xs t-mute">Heroes, troops, achievements and battle logs are unavailable for this snapshot.</p>`;
+    return `<p class="text-xs t-mute mb-3">Detailed player profile was not archived. Showing only current roster and saved career fields.</p><div class="profile-grid">${panel('Available roster and career data', metrics(profile), true)}${panel('Archived trends', trendView, true)}</div><p class="text-xs t-mute mt-3">Heroes, troops, achievements and battle logs are unavailable for this snapshot.</p>`;
+}
+
+const ROLES = { leader: 'Leader', coLeader: 'Co-leader', admin: 'Elder', member: 'Member' };
+const pill = (value, extra = '') => `<span class="pp-pill${extra}">${esc(number(value))}</span>`;
+
+// Header plate modelled on the in-game "My Profile" screen: identity | clan +
+// war stars | league, then the donation strip. Only fields the API returns;
+// the game's league placement ("4th Place") is not in the data, so trophies
+// and best trophies stand in for it.
+function header(profile, playerName, lastSync) {
+    const league = nameOf(profile.leagueTier?.name) || nameOf(profile.league?.name) || 'Unranked';
+    const leagueSrc = leagueIcon(league);
+    const role = ROLES[profile.role] || profile.role || '';
+    const clan = profile.clan || null;
+    const xp = profile.expLevel != null ? `<span class="pp-xp" aria-label="Experience level ${esc(profile.expLevel)}"><span aria-hidden="true">${esc(number(profile.expLevel))}</span></span>` : '';
+    const close = '<button type="button" class="pp-close" data-profile-close aria-label="Close player profile"><span aria-hidden="true">×</span></button>';
+    return `<div class="pp-bar"><span class="pp-bar-title">Home Village</span><span class="pp-sync">Synced ${esc(lastSync)}</span>${close}</div>
+<header class="pp-head">
+<div class="pp-plate">
+<div class="pp-col pp-id">${xp}<div class="pp-id-text"><h2 id="playerProfileTitle" class="pp-name">${esc(playerName)}</h2><p class="pp-tag">${esc(profile.tag || '')}</p>${role ? `<p class="pp-role">${esc(role)}</p>` : ''}</div></div>
+<div class="pp-col pp-clan">${clan ? `<p class="pp-clan-name">${esc(nameOf(clan.name))}</p>${clan.clanLevel ? `<p class="pp-sub">Clan level ${esc(number(clan.clanLevel))}</p>` : ''}` : '<p class="pp-sub">Not in a clan</p>'}<p class="pp-label">War Stars Won:</p><span class="pp-stars"><span class="pp-star" aria-hidden="true"></span>${pill(profile.warStars)}</span></div>
+<div class="pp-col pp-league">
+<div class="pp-sub-panel pp-sub-lit">${leagueSrc ? `<img class="pp-league-icon" src="${esc(leagueSrc)}" alt="" width="56" height="56">` : ''}<div><p class="pp-label">Current League:</p><p class="pp-value">${esc(league)}</p><p class="pp-sub">${esc(number(profile.trophies))} trophies</p></div></div>
+<div class="pp-sub-panel pp-sub-deep"><div><p class="pp-label">All-time best:</p><p class="pp-value">${esc(number(profile.bestTrophies))} trophies</p></div></div>
+</div>
+</div>
+<div class="pp-strip"><p><span class="pp-label">Troops donated:</span>${pill(profile.donations, ' pp-pill-deep')}</p><p><span class="pp-label">Troops received:</span>${pill(profile.donationsReceived, ' pp-pill-deep')}</p></div>
+</header>`;
 }
 
 export function renderPlayerProfile(profile, { trend = [], fetchedAt = '' } = {}) {
     if (!profile) return '<div class="p-6"><p role="status">Player profile is not available in the roster or archive.</p><button type="button" class="member-profile-trigger mt-3" data-profile-close>Close</button></div>';
     const playerName = nameOf(profile.name) || 'Player';
-    const league = nameOf(profile.leagueTier?.name) || nameOf(profile.league?.name) || 'Unranked';
-    const close = '<button type="button" class="member-profile-trigger" data-profile-close aria-label="Close player profile">Close</button>';
     const parsedSync = fetchedAt ? new Date(fetchedAt) : null;
     const lastSync = parsedSync && !Number.isNaN(parsedSync.valueOf()) ? parsedSync.toLocaleString() : 'Unknown';
-    const header = `<header class="flex items-start justify-between gap-3 mb-4"><div class="flex items-center gap-3"><img src="${esc(getTHImage(profile.townHallLevel || 1))}" alt="Town Hall ${esc(profile.townHallLevel || 'unknown')}" class="th-icon"><div><h2 id="playerProfileTitle" class="display gold text-lg">${esc(playerName)}</h2><p class="text-xs t-mute font-mono">${esc(profile.tag || '')} · ${esc(profile.role || '')} · ${esc(league)} · synced ${esc(lastSync)}</p></div></div>${close}</header>`;
-    if (profile.profileArchiveAvailable === false) return `<div class="player-profile-content">${header}${limitedProfile(profile, trend)}</div>`;
+    const head = header(profile, playerName, lastSync);
+    if (profile.profileArchiveAvailable === false) return `<div class="player-profile-content">${head}<div class="pp-body">${limitedProfile(profile, trend)}</div></div>`;
     const legend = profile.legendStatistics || {};
     const legendContent = legend.currentSeason || legend.bestSeason || legend.legendTrophies
         ? `<dl class="grid grid-cols-2 gap-3">${[['Current season trophies', legend.currentSeason?.trophies], ['Current season rank', legend.currentSeason?.rank], ['Best season trophies', legend.bestSeason?.trophies], ['Best season rank', legend.bestSeason?.rank], ['Legend trophies', legend.legendTrophies], ['Previous season trophies', legend.previousSeason?.trophies]].map(([label, value]) => `<div><dt class="stat-label">${esc(label)}</dt><dd class="stat-value text-xs">${esc(number(value))}</dd></div>`).join('')}</dl>`
@@ -128,6 +181,9 @@ export function renderPlayerProfile(profile, { trend = [], fetchedAt = '' } = {}
     const house = profile.playerHouse?.elements || [];
     const houseText = house.length ? house.map(item => `${esc(item.type)} ${esc(item.id)}`).join(' · ') : 'No house elements reported';
     const trendOptions = ['trophies', 'donations', 'warStars', 'clanCapitalContributions'];
-    const equipment = profile.heroEquipment?.length ? profile.heroEquipment : (profile.heroes || []).flatMap(hero => hero.equipment || []);
-    return `<div class="player-profile-content">${header}<div class="profile-grid">${panel('Career and status', metrics(profile))}${panel('Archived trends', `<label class="stat-label">Metric<select data-trend-metric class="control-base mt-1">${trendOptions.map(field => `<option value="${field}">${field === 'clanCapitalContributions' ? 'Capital contribution' : field === 'warStars' ? 'War stars' : field[0].toUpperCase() + field.slice(1)}</option>`).join('')}</select></label><div data-profile-trend>${renderPlayerTrend(trend)}</div>`, true)}${panel('Heroes', listContent(profile.heroes))}${panel('Hero equipment', listContent(equipment))}${panel('Troops', listContent(profile.troops), true)}${panel('Spells', listContent(profile.spells))}${panel('Legend League', legendContent)}${panel('Labels and Player House', `<p class="text-xs mb-2">${labels}</p><p class="text-xs t-mute">${houseText}</p>`)}${panel('Achievements', achievements(profile.achievements), true)}${panel('Recent battles', battleLog(profile.battleLog, profile.battleLogAvailable, profile.battleLogStale), true)}${panel('Ranked league history', leagueHistory(profile.leagueHistory, profile.leagueHistoryAvailable, profile.leagueHistoryStale), true)}</div></div>`;
+    const c = categoriseItems(profile);
+    const th = profile.townHallLevel ? `<figure class="pp-th"><img src="${esc(getTHImage(profile.townHallLevel))}" alt="" width="140" height="140"><figcaption>Town Hall ${esc(profile.townHallLevel)}${profile.townHallWeaponLevel ? ` · Weapon ${esc(profile.townHallWeaponLevel)}` : ''}</figcaption></figure>` : '';
+    const army = `<div class="pp-army"><div class="pp-army-side">${th}${tiles('Heroes', c.heroes)}${tiles('Pets', c.pets)}</div><div class="pp-army-main">${tiles('Troops', c.troops)}${tiles('Spells', c.spells)}${tiles('Siege Machines', c.sieges)}</div></div>`;
+    const extra = `<div class="pp-army pp-army-bb">${tiles('Hero Equipment', c.equipment)}</div>${c.builder.length ? `<div class="pp-army pp-army-bb">${tiles('Builder Base', c.builder)}</div>` : ''}`;
+    return `<div class="player-profile-content">${head}<div class="pp-body">${army}${extra}<div class="profile-grid">${panel('Career and status', metrics(profile))}${panel('Archived trends', `<label class="stat-label">Metric<select data-trend-metric class="control-base mt-1">${trendOptions.map(field => `<option value="${field}">${field === 'clanCapitalContributions' ? 'Capital contribution' : field === 'warStars' ? 'War stars' : field[0].toUpperCase() + field.slice(1)}</option>`).join('')}</select></label><div data-profile-trend>${renderPlayerTrend(trend)}</div>`, true)}${panel('Legend League', legendContent)}${panel('Labels and Player House', `<p class="text-xs mb-2">${labels}</p><p class="text-xs t-mute">${houseText}</p>`)}${panel('Achievements', achievements(profile.achievements), true)}${panel('Recent battles', battleLog(profile.battleLog, profile.battleLogAvailable, profile.battleLogStale), true)}${panel('Ranked league history', leagueHistory(profile.leagueHistory, profile.leagueHistoryAvailable, profile.leagueHistoryStale), true)}</div></div></div>`;
 }

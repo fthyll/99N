@@ -616,7 +616,7 @@ select.control-base option { background: rgb(var(--bg-card)); color: rgb(var(--t
 }
 #playerProfileDialog[open] { animation: modal-in var(--dur-modal) var(--ease); }
 @keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
-#playerProfileDialog::backdrop { background: rgb(var(--scrim) / .72); }
+#playerProfileDialog::backdrop { background: rgb(var(--scrim) / .82); }
 @media (max-width: 360px) { #playerProfileDialog { width: calc(100vw - 12px); } }
 .player-profile-content { padding: clamp(14px, 3vw, 26px); }
 .player-profile-content .player-profile-content { padding: 0; }
@@ -627,7 +627,6 @@ select.control-base option { background: rgb(var(--bg-card)); color: rgb(var(--t
     background: rgb(var(--bg-secondary)); border: 1px solid rgb(var(--border-color)); border-radius: var(--r-md);
 }
 .profile-panel h3 { overflow-wrap: anywhere; }
-.profile-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 8px; }
 .profile-item {
     display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding: 8px; line-height: 1.35; overflow-wrap: anywhere;
     background: rgb(var(--bg-elevated)); border: 1px solid rgb(var(--border-color)); border-radius: 8px;
@@ -635,10 +634,6 @@ select.control-base option { background: rgb(var(--bg-card)); color: rgb(var(--t
 .profile-item > span:first-child { min-width: 0; }
 .profile-progress { height: 5px; grid-column: 1 / -1; overflow: hidden; border-radius: 4px; background: rgb(var(--bg-hover)); }
 .profile-progress > span { display: block; height: 100%; max-width: 100%; background: linear-gradient(90deg, rgb(var(--accent-green-deep)), rgb(var(--accent-gold))); }
-.profile-item-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
-/* Clash is wide: 13px + a 250px tile keeps item names on one line. */
-.profile-item-name > span { font-size: 13px; line-height: 1.25; overflow-wrap: break-word; }
-.item-icon { width: 22px; height: 22px; flex: 0 0 22px; object-fit: contain; }
 .profile-history-chart { display: block; width: 100%; max-width: 100%; height: 110px; overflow: visible; }
 #playerProfileDialog .profile-history-chart text { font-size: 4px; }
 .profile-achievements { max-height: 300px; overflow-y: auto; }
@@ -647,6 +642,217 @@ select.control-base option { background: rgb(var(--bg-card)); color: rgb(var(--t
     .profile-panel.profile-wide { grid-column: 1 / -1; }
 }
 #playerProfileDialog select, #section-rankings select { min-height: 44px; }
+
+/* ============ Player profile: in-game "My Profile" skin ============
+   Periwinkle panels with outlined white text, scoped to the dialog only; the
+   rest of the dashboard stays wood/parchment. Same look in both themes.
+   The game's panel blue (#7D88B9) gives white text 3.45:1, so the panel is
+   darkened to #5C679C (5.42:1) and inner cards to #4F598D (6.68:1);
+   contrast wins over an exact colour match. */
+html[data-theme="night"] #playerProfileDialog,
+html[data-theme="day"] #playerProfileDialog {
+    --pp-rim: #e8e6e0;
+    --pp-rim-edge: #8f8a7e;
+    --pp-panel: #5c679c;
+    --pp-panel-lit: #5f6a9f;
+    --pp-panel-deep: #4f598d;
+    --pp-border: #a3acd6;
+    --pp-divider: #2e3566;
+    --pp-strip: #4b4a85;
+    --pp-navy: #3b3e72;
+    --pp-pill: #363a6e;
+    --pp-ink: #ffffff;
+    --pp-ink-soft: #eef0ff;
+    --pp-outline: #1b1d3a;
+    --pp-tile-frame: #9fb4e8;
+    --pp-tile-top: #6f8de0;
+    --pp-tile-bottom: #3e57a8;
+    --pp-super-top: #8fd45a;
+    --pp-super-bottom: #3f8a2a;
+    --pp-lvl: #1e1e2a;
+    --pp-gold: #ffd24a;
+    --pp-gold-ink: #2a1f12;
+    --pp-close: #c8302a;
+    --pp-stroke: 0 1px 0 var(--pp-outline), 0 -1px 0 var(--pp-outline), 1px 0 0 var(--pp-outline), -1px 0 0 var(--pp-outline),
+        1px 1px 0 var(--pp-outline), -1px 1px 0 var(--pp-outline), 1px -1px 0 var(--pp-outline), -1px -1px 0 var(--pp-outline);
+    --pp-stroke-heavy: var(--pp-stroke), 0 2px 0 var(--pp-outline), 2px 2px 0 var(--pp-outline), -2px 2px 0 var(--pp-outline), 0 3px 0 var(--pp-outline);
+    /* Existing components inside (cards, tables, selects, captions) read
+       these, so they turn light-on-periwinkle without per-rule edits. */
+    --text-primary: 255 255 255;
+    --text-body: 238 240 255;
+    --text-secondary: 238 240 255;
+    --text-dim: 238 240 255;
+    --bg-card: 92 103 156;
+    --bg-elevated: 79 89 141;
+    --bg-secondary: 59 62 114;
+    --bg-hover: 75 74 133;
+    --border-color: 163 172 214;
+    --divider: 46 53 102;
+    --gold-text: 255 229 152;
+    --warning-text: 255 241 196;
+    --success-text: 212 247 160;
+    --danger-text: 255 208 198;
+    --accent-gold: 255 210 74;
+    --gold-deep: 255 229 152;
+    --focus: 255 229 152;
+    color: var(--pp-ink-soft);
+    background: var(--pp-panel);
+    /* Light game rim as the border, so nothing scrolls above the sticky bar. */
+    border: 5px solid var(--pp-rim);
+    border-radius: 14px;
+    padding: 0;
+    box-shadow: 0 0 0 2px var(--pp-rim-edge), var(--shadow-lg);
+    scrollbar-color: var(--pp-border) var(--pp-navy);
+    color-scheme: dark;
+}
+#playerProfileDialog .player-profile-content {
+    padding: 0 0 6px; background: var(--pp-panel);
+}
+#playerProfileDialog .pp-body { padding: 10px; display: grid; gap: 10px; min-width: 0; }
+#playerProfileDialog .pp-body > p { text-shadow: var(--pp-stroke); }
+
+/* Top bar: title, sync time, red game-style close button. */
+#playerProfileDialog .pp-bar {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px;
+    background: var(--pp-navy); border-bottom: 2px solid var(--pp-divider);
+}
+#playerProfileDialog .pp-bar-title { white-space: nowrap; font-weight: 700; font-size: 15px; color: var(--pp-ink); text-shadow: var(--pp-stroke-heavy); }
+#playerProfileDialog .pp-sync { margin-left: auto; font-size: 12px; color: var(--pp-ink-soft); text-shadow: var(--pp-stroke); text-align: right; overflow-wrap: anywhere; }
+#playerProfileDialog .pp-close {
+    flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer;
+    font: 700 30px/1 'Clash', system-ui, sans-serif; color: #fff; text-shadow: var(--pp-stroke);
+    background: linear-gradient(180deg, #d9473c, var(--pp-close)); border: 2px solid #fff; border-radius: 10px;
+    box-shadow: 0 0 0 1px var(--pp-outline), inset 0 -3px 0 rgb(0 0 0 / .25);
+    transition: filter var(--dur-btn) var(--ease);
+}
+#playerProfileDialog .pp-close:hover { filter: brightness(1.08); }
+#playerProfileDialog .pp-close:focus-visible { outline: 2px solid var(--pp-gold); outline-offset: 2px; }
+
+/* Header plate: 3 columns split by thin navy rules, donation strip below. */
+#playerProfileDialog .pp-plate {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 10px 10px 0; background: linear-gradient(180deg, rgb(255 255 255 / .06), transparent 40%), var(--pp-panel);
+    border: 3px solid var(--pp-border); border-bottom: 0; border-radius: 10px 10px 0 0;
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / .14);
+}
+#playerProfileDialog .pp-col { min-width: 0; padding: 12px; }
+#playerProfileDialog .pp-col + .pp-col { border-left: 2px solid var(--pp-divider); }
+#playerProfileDialog .pp-id { display: flex; align-items: center; gap: 12px; }
+#playerProfileDialog .pp-id-text { min-width: 0; }
+#playerProfileDialog .pp-xp {
+    flex: 0 0 64px; width: 64px; height: 64px; display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 38%, #5fb0f5, #2369c8 55%, #163f8c);
+    clip-path: polygon(50% 0%, 59.8% 13.3%, 75% 6.7%, 76.9% 23.1%, 93.3% 25%, 86.7% 40.2%, 100% 50%, 86.7% 59.8%, 93.3% 75%, 76.9% 76.9%, 75% 93.3%, 59.8% 86.7%, 50% 100%, 40.2% 86.7%, 25% 93.3%, 23.1% 76.9%, 6.7% 75%, 13.3% 59.8%, 0% 50%, 13.3% 40.2%, 6.7% 25%, 23.1% 23.1%, 25% 6.7%, 40.2% 13.3%);
+    filter: drop-shadow(0 2px 0 var(--pp-outline));
+}
+#playerProfileDialog .pp-xp > span { font-weight: 800; font-size: 19px; color: #fff; text-shadow: var(--pp-stroke-heavy); }
+#playerProfileDialog .pp-name {
+    margin: 0; font-weight: 800; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.1;
+    color: var(--pp-ink); text-shadow: var(--pp-stroke-heavy); overflow-wrap: anywhere;
+}
+#playerProfileDialog .pp-tag { margin: 4px 0 0; font-size: 13px; color: var(--pp-ink-soft); text-shadow: var(--pp-stroke); }
+#playerProfileDialog .pp-role { margin: 2px 0 0; font-size: 14px; font-weight: 700; color: var(--pp-ink); text-shadow: var(--pp-stroke); }
+#playerProfileDialog .pp-clan { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; }
+#playerProfileDialog .pp-clan-name { margin: 0; font-weight: 800; font-size: 20px; color: var(--pp-ink); text-shadow: var(--pp-stroke-heavy); overflow-wrap: anywhere; }
+#playerProfileDialog .pp-label { margin: 0; font-size: 13px; font-weight: 700; color: var(--pp-ink); text-shadow: var(--pp-stroke); }
+#playerProfileDialog .pp-value { margin: 2px 0 0; font-size: 16px; font-weight: 800; color: var(--pp-ink); text-shadow: var(--pp-stroke-heavy); overflow-wrap: anywhere; }
+#playerProfileDialog .pp-sub { margin: 2px 0 0; font-size: 12px; color: var(--pp-ink-soft); text-shadow: var(--pp-stroke); }
+#playerProfileDialog .pp-stars { position: relative; display: inline-flex; align-items: center; margin-top: 4px; padding-left: 14px; }
+#playerProfileDialog .pp-star {
+    position: absolute; left: 0; top: 50%; z-index: 1; width: 32px; height: 32px; transform: translateY(-50%);
+    background: linear-gradient(180deg, #ffe066, #f0a420);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    filter: drop-shadow(0 1px 0 var(--pp-outline));
+}
+#playerProfileDialog .pp-pill {
+    display: inline-block; min-width: 72px; padding: 4px 14px; text-align: center; font-weight: 800; font-size: 15px;
+    color: #fff; text-shadow: var(--pp-stroke); background: var(--pp-navy); border-radius: 8px;
+    box-shadow: inset 0 2px 0 rgb(0 0 0 / .3);
+}
+#playerProfileDialog .pp-stars .pp-pill { padding-left: 24px; }
+#playerProfileDialog .pp-pill-deep { background: var(--pp-pill); margin-left: 8px; }
+#playerProfileDialog .pp-league { display: grid; gap: 8px; align-content: center; }
+#playerProfileDialog .pp-sub-panel { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 10px; border-radius: 8px; }
+#playerProfileDialog .pp-sub-panel > div { min-width: 0; }
+#playerProfileDialog .pp-sub-lit { background: var(--pp-panel-lit); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18); }
+#playerProfileDialog .pp-sub-deep { background: var(--pp-panel-deep); box-shadow: inset 0 2px 0 rgb(0 0 0 / .18); }
+#playerProfileDialog .pp-league-icon { flex: 0 0 56px; width: 56px; height: 56px; object-fit: contain; filter: drop-shadow(0 2px 0 var(--pp-outline)); }
+#playerProfileDialog .pp-strip {
+    display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px 28px; align-items: center; margin: 0 10px; padding: 8px 14px;
+    background: var(--pp-strip); border: 3px solid var(--pp-border); border-top: 0; border-radius: 0 0 10px 10px;
+}
+#playerProfileDialog .pp-strip p { margin: 0; display: flex; align-items: center; }
+
+/* Army: Town Hall + Heroes/Pets/Equipment | Troops/Spells/Sieges. */
+#playerProfileDialog .pp-army {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 12px; padding: 12px;
+    background: var(--pp-panel); border: 3px solid var(--pp-border); border-radius: 10px;
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / .14), inset 0 -3px 0 rgb(0 0 0 / .12);
+}
+#playerProfileDialog .pp-army-bb { grid-template-columns: minmax(0, 1fr); }
+#playerProfileDialog .pp-army-side, #playerProfileDialog .pp-army-main { display: grid; gap: 12px; align-content: start; min-width: 0; }
+#playerProfileDialog .pp-th { margin: 0; text-align: center; }
+#playerProfileDialog .pp-th img { width: min(140px, 60%); height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 4px 0 rgb(0 0 0 / .25)); }
+#playerProfileDialog .pp-th figcaption { font-size: 13px; font-weight: 700; color: var(--pp-ink); text-shadow: var(--pp-stroke); }
+#playerProfileDialog .pp-title { margin: 0 0 8px; font-weight: 800; font-size: 17px; color: var(--pp-ink); text-shadow: var(--pp-stroke-heavy); overflow-wrap: anywhere; }
+#playerProfileDialog .pp-note { margin: 0; font-size: 12px; color: var(--pp-ink-soft); text-shadow: var(--pp-stroke); }
+#playerProfileDialog .pp-tiles {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px;
+    margin: 0; padding: 0; list-style: none;
+}
+#playerProfileDialog .pp-tile {
+    position: relative; aspect-ratio: 1; min-width: 56px; overflow: hidden;
+    background: linear-gradient(180deg, var(--pp-tile-top), var(--pp-tile-bottom));
+    border: 2px solid var(--pp-tile-frame); border-radius: 8px;
+    box-shadow: 0 0 0 1px var(--pp-outline), inset 0 -6px 10px rgb(0 0 0 / .22);
+}
+#playerProfileDialog .pp-tile.pp-super { background: linear-gradient(180deg, var(--pp-super-top), var(--pp-super-bottom)); }
+#playerProfileDialog .pp-tile .item-icon { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+#playerProfileDialog .pp-tile.pp-locked { filter: grayscale(1); opacity: .7; }
+#playerProfileDialog .pp-noart {
+    display: grid; place-items: center; height: 100%; padding: 4px; text-align: center;
+    font-size: 10px; line-height: 1.1; color: #fff; text-shadow: var(--pp-stroke); overflow-wrap: anywhere;
+}
+#playerProfileDialog .pp-lvl {
+    position: absolute; left: 3px; bottom: 3px; min-width: 22px; max-width: calc(100% - 6px); height: 20px; padding: 0 4px;
+    display: grid; place-items: center; font-weight: 800; font-size: 12px; line-height: 1; color: #fff;
+    background: var(--pp-lvl); border: 1px solid rgb(255 255 255 / .75); border-radius: 5px;
+}
+#playerProfileDialog .pp-max .pp-lvl { color: var(--pp-gold-ink); background: linear-gradient(180deg, #ffe680, var(--pp-gold)); border-color: #fff6cc; }
+
+/* Existing panels (career, trend, achievements, battle log) as inset cards. */
+#playerProfileDialog .profile-panel.pp-card {
+    background: var(--pp-panel-deep); border: 2px solid var(--pp-border); border-radius: 10px;
+    text-shadow: 0 1px 0 rgb(27 29 58 / .6);
+}
+#playerProfileDialog .profile-item { background: var(--pp-navy); border-color: rgb(var(--border-color) / .55); }
+#playerProfileDialog .profile-progress { background: var(--pp-pill); }
+#playerProfileDialog .profile-progress > span { background: linear-gradient(90deg, #6fc33a, var(--pp-gold)); }
+#playerProfileDialog .profile-table th { background: var(--pp-navy); }
+#playerProfileDialog .profile-table tbody tr:hover { background: rgb(var(--bg-hover)); }
+#playerProfileDialog .pp-warn { color: rgb(var(--warning-text)); }
+#playerProfileDialog select.control-base {
+    background-color: var(--pp-navy); color: #fff; border-color: var(--pp-border);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23FFFFFF'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+}
+#playerProfileDialog select.control-base option { background: var(--pp-navy); color: #fff; }
+
+@media (max-width: 760px) {
+    #playerProfileDialog .pp-plate { grid-template-columns: minmax(0, 1fr); }
+    #playerProfileDialog .pp-col + .pp-col { border-left: 0; border-top: 2px solid var(--pp-divider); }
+    #playerProfileDialog .pp-army { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+    #playerProfileDialog { border-width: 3px; }
+    #playerProfileDialog .pp-plate, #playerProfileDialog .pp-strip { margin-left: 6px; margin-right: 6px; }
+    #playerProfileDialog .pp-body { padding: 6px; }
+    #playerProfileDialog .pp-army { padding: 8px; }
+    #playerProfileDialog .pp-tiles { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 5px; }
+    #playerProfileDialog .pp-strip { gap: 6px 16px; padding: 8px 10px; justify-content: flex-start; }
+    #playerProfileDialog .pp-sync { font-size: 11px; }
+    #playerProfileDialog .pp-strip p { width: 100%; justify-content: space-between; }
+}
 
 /* ============ Tables ============ */
 table th, table td { white-space: nowrap; }

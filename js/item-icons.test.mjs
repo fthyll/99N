@@ -48,7 +48,7 @@ assert.match(html, /<img class="item-icon" src="assets\/coc\/barbarian\.webp"/);
 assert.match(html, /<img class="item-icon" src="assets\/coc\/lightning-spell\.webp"/);
 assert.match(html, /<img class="item-icon" src="assets\/coc\/barbarian-king\.webp"/);
 assert.match(html, /<img class="item-icon" src="assets\/coc\/spiky-ball\.webp"/);
-assert.match(html, /class="profile-item-name"><img class="item-icon"[^>]*><span>Barbarian<\/span>/);
+assert.match(html, /<li class="pp-tile"[^>]*><img class="item-icon" src="assets\/coc\/barbarian\.webp"[^>]*><span class="pp-lvl"[^>]*>6<\/span><span class="sr-only">Barbarian, level 6 of 14<\/span>/);
 
 // An item with no icon renders no broken <img>, and its name stays escaped.
 const unknown = renderPlayerProfile({

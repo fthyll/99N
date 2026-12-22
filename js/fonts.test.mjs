@@ -59,26 +59,11 @@ const mustCover = ['·', '—', '–', '’', '“', '”', '€', '£', '¥', '
 const uncovered = mustCover.filter(c => JSON.parse(missing).includes(c));
 assert.deepEqual(uncovered, [], `Clash is missing glyphs the UI uses: ${uncovered.join(' ')}`);
 
-// Clash is wider than the Outfit/Fredoka faces it replaced, so the profile
-// item tiles need room for a full name. Two regressions are guarded here:
-// the tile grid going back to 155px, and the name inheriting the 16px body
-// size (which made names wrap mid-word, e.g. "Barbarian" -> "Barbaria/n").
-const itemsGrid = css.match(/\.profile-items \{[^}]*\}/);
-assert.ok(itemsGrid, 'no .profile-items grid rule');
-assert.match(itemsGrid[0], /minmax\(min\((\d+)px, 100%\), 1fr\)/, 'profile tiles must use a fluid minmax width');
-assert.ok(
-    Number(itemsGrid[0].match(/minmax\(min\((\d+)px, 100%\), 1fr\)/)[1]) >= 250,
-    `profile tiles are too narrow for Clash names: ${itemsGrid[0]}`
-);
-assert.match(
-    css,
-    /\.profile-item-name > span \{[^}]*font-size: 13px/,
-    'profile item names must use a 13px size so a name stays on one line'
-);
-assert.match(
-    css,
-    /\.profile-item-name > span \{[^}]*overflow-wrap: break-word/,
-    'profile item names must break between words, not inside them'
-);
+// Profile item tiles are portrait squares (in-game "My Profile" grid): they
+// must stay fluid and never shrink below a 56px tap-sized tile.
+const tilesGrid = css.match(/#playerProfileDialog \.pp-tiles \{[^}]*\}/);
+assert.ok(tilesGrid, 'no #playerProfileDialog .pp-tiles grid rule');
+const tileMin = tilesGrid[0].match(/auto-fill, (?:minmax\()?(\d+)px/);
+assert.ok(tileMin && Number(tileMin[1]) >= 56, `profile tiles must be >= 56px: ${tilesGrid[0]}`);
 
 console.log(`PASS: 2 WOFF2 faces loaded, ${mustCover.length} required glyphs covered`);
