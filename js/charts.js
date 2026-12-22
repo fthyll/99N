@@ -124,12 +124,17 @@ function renderStarsTrend(warHistory, scope = '') {
     const ctx = canvas.getContext('2d');
     const now = new Date();
 
-    const finishedWars = warHistory.filter(w => parseCoCDate(w.endTime) < now);
+    // CWL warlog rows are season aggregates (stars summed over 7 rounds), not
+    // one war, so they stay out of a per-war percentage. Records keep them.
+    const isSeasonRow = w => w.summaryOnly && w.attacksPerMember === 1;
+    const seasonRows = warHistory.filter(w => parseCoCDate(w.endTime) < now && isSeasonRow(w)).length;
+    const excluded = seasonRows ? ' · CWL season totals excluded' : '';
+    const finishedWars = warHistory.filter(w => parseCoCDate(w.endTime) < now && !isSeasonRow(w));
     if (finishedWars.length === 0) {
         if (starsChart) { starsChart.destroy(); starsChart = null; }
         paintChartData('starsTrendData', 'No finished wars in this range', [], []);
         setCardState('starsTrendContainer', 'starsTrendEmpty', 'empty');
-        setScope('starsTrendScope', `${scope} · no finished wars`);
+        setScope('starsTrendScope', `${scope} · no finished wars${excluded}`);
         return;
     }
 
@@ -141,7 +146,7 @@ function renderStarsTrend(warHistory, scope = '') {
     });
 
     setCardState('starsTrendContainer', 'starsTrendEmpty', 'ready');
-    setScope('starsTrendScope', `${scope} · ${plural(sortedHistory.length, 'finished war')}`);
+    setScope('starsTrendScope', `${scope} · ${plural(sortedHistory.length, 'finished war')}${excluded}`);
     paintChartData('starsTrendData',
         'War stars achieved, as a percentage of the stars available in each war',
         ['War', 'Stars won (%)'], sortedHistory.map((w, i) => [labels[i], data[i]]));

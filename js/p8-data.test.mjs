@@ -1,7 +1,7 @@
 // Run: node --test js/p8-data.test.mjs
 // P8 data-correctness fixes (B2..B10, L1..L4), pinned against the real
 // snapshot files where the bug was observed. See .hermes/plans/p8-audit-data.md.
-import { test as nodeTest } from 'node:test';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { mergeWarLog } from './warmerge.js';
@@ -18,10 +18,6 @@ import { renderCharts } from './charts.js';
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const json = (p) => JSON.parse(read(p));
 const app = read('js/app.js');
-
-// Units not fixed yet run as `todo` so each commit stays green; emptied by the last fix.
-const TODO = new Set(['B5', 'B7', 'B8', 'L1', 'L3', 'Goldpass', 'Stars']);
-const test = (name, fn) => nodeTest(name, { todo: TODO.has(name.split(/[: ]/)[0]) }, fn);
 
 function loadWars() {
     const wars = json('data/war_stats_index.json').slice().reverse()
