@@ -1,4 +1,5 @@
 import { getTHImage, parseCoCDate, esc } from './constants.js';
+import { warResult, warType, warOverview, sortWars } from './war-history.js';
 
 /**
  * Returns a simple string label for TH differentials.
@@ -11,55 +12,54 @@ function getDifficultyLabel(targetTH, actorTH) {
     return "Easy";
 }
 
+// Local Town Hall art only; an unknown level degrades to a text plate.
+function thIcon(th, cls = 'wd-th') {
+    const n = Number(th);
+    return Number.isInteger(n) && n > 0
+        ? `<img src="${getTHImage(n)}" alt="" class="${cls}" loading="lazy" decoding="async">`
+        : `<span class="${cls} wd-th-none" aria-hidden="true">?</span>`;
+}
+
+// Three star glyphs, the earned ones filled; the label carries the number.
+export function starGlyphs(n) {
+    const k = Math.max(0, Math.min(3, Number(n) || 0));
+    return `<span class="stars" role="img" aria-label="${k} of 3 stars">${[0, 1, 2].map(i =>
+        `<span class="star${i < k ? ' on' : ''}" aria-hidden="true">${i < k ? '★' : '☆'}</span>`).join('')}</span>`;
+}
+
 /**
- * Renders a compact attack summary card.
+ * Renders one attack row: attacker TH -> defender TH, opponent name, stars
+ * and a destruction bar. In defense mode the looked-up player is the attacker.
  */
 export function renderAtkSmall(atk, infoMap, isDefense = false, memberTH = "?", labelOverride = null) {
     const label = labelOverride || `Attack #${atk?.order || '?'}`;
     if (!atk) return `
-        <div class="flex flex-col gap-1 h-full">
-            <p class="text-[7px] font-black t-dim uppercase tracking-widest pl-1">${labelOverride || 'No Attack'}</p>
-            <div class="flex items-center gap-2 p-2 bg-inset rounded-lg border border-dashed b-edge opacity-40 h-[58px]">
-                <div class="w-6 h-6 flex items-center justify-center text-[8px] t-dim uppercase font-bold">---</div>
-                <div class="flex-1 min-w-0">
-                    <p class="text-[9px] t-dim font-bold italic">No Data</p>
-                </div>
-            </div>
+        <div class="wd-atk is-empty">
+            <p class="wd-atk-label">${esc(label)}</p>
+            <p class="wd-atk-none">Not used</p>
         </div>`;
-    
+
     const lookupTag = isDefense ? atk.attackerTag : atk.defenderTag;
     const info = infoMap[lookupTag] || { name: "Unknown", th: "?", pos: "?" };
     const diffLabel = isDefense ? getDifficultyLabel(memberTH, info.th) : getDifficultyLabel(info.th, memberTH);
-    const diffColor = "t-soft"; 
-    const stars = '★'.repeat(atk.stars).padEnd(3, '☆');
-    const pct = atk.destructionPercentage;
-    
-    let colorClass = "text-green-500";
-    let bgColorClass = "bg-green-500";
-    if (atk.stars === 2) { colorClass = "text-yellow-500"; bgColorClass = "bg-yellow-500"; }
-    else if (atk.stars === 1) { colorClass = "text-red-500"; bgColorClass = "bg-red-500"; }
-    else if (atk.stars === 0) { colorClass = "t-mute"; bgColorClass = "bg-inset"; }
+    const pct = Math.max(0, Math.min(100, Number(atk.destructionPercentage) || 0));
+    const tier = ['s0', 's1', 's2', 's3'][Math.max(0, Math.min(3, atk.stars || 0))];
+    const [fromTH, toTH] = isDefense ? [info.th, memberTH] : [memberTH, info.th];
 
     return `
-        <div class="flex flex-col gap-1 h-full">
-            <p class="text-[7px] font-black t-dim uppercase tracking-widest pl-1">${label}</p>
-            <div class="p-2 bg-inset rounded-lg border b-edge h-[58px] relative">
-                <span class="absolute top-1 right-2 text-[7px] font-black uppercase ${diffColor}">${diffLabel}</span>
-                <div class="flex items-center gap-2 mb-1.5">
-                    <span class="text-[9px] font-mono t-mute">#${info.pos}</span>
-                    <img src="${getTHImage(info.th)}" class="w-6 h-6 object-contain">
-                    <div class="flex-1 min-w-0">
-                        <p class="text-[9px] text-white font-bold truncate">${esc(info.name)} (TH${info.th})</p>
-                    </div>
-                    <span class="text-[10px] gold leading-none font-mono">${stars}</span>
+        <div class="wd-atk" data-stars="${tier}">
+            <p class="wd-atk-label">${esc(label)} <span class="wd-diff">${diffLabel}</span></p>
+            <div class="wd-atk-main">
+                <span class="wd-matchup" title="TH${esc(fromTH)} vs TH${esc(toTH)}">${thIcon(fromTH)}<span class="wd-arrow" aria-hidden="true">›</span>${thIcon(toTH)}</span>
+                <div class="wd-atk-who">
+                    <p class="wd-atk-name"><span class="wd-pos">#${esc(info.pos)}</span> ${esc(info.name)}</p>
+                    <p class="wd-atk-th">${isDefense ? 'by' : 'on'} TH${esc(info.th)}</p>
                 </div>
-                <div class="flex items-center gap-2">
-                    <div class="flex-1 bg-inset h-1 rounded-full overflow-hidden">
-                        // ponytail: width-bar butuh transition-all (width + warna animasi bersama).
-                        <div class="${bgColorClass} h-full transition-all duration-500" style="width: ${pct}%"></div>
-                    </div>
-                    <span class="text-[9px] font-black ${colorClass} min-w-[30px] text-right">${pct}%</span>
-                </div>
+                ${starGlyphs(atk.stars)}
+            </div>
+            <div class="wd-bar-row">
+                <div class="wd-bar" aria-hidden="true"><div class="wd-bar-fill" style="width: ${pct}%"></div></div>
+                <span class="wd-pct">${pct}%</span>
             </div>
         </div>`;
 }
@@ -88,8 +88,19 @@ let currentWarFilters = {
     strategy: 'Mirror'
 };
 
+// Clan crest stand-in. Badges exist only as remote api-assets URLs, and the
+// dashboard never hotlinks, so a lettered plate takes their place.
+// ponytail: initials only; upgrade path is badges mirrored into assets/.
+function crest(name, cls = 'wr-crest') {
+    const ch = [...String(name || '').replace(/[^\p{L}\p{N}]/gu, '')][0] || '?';
+    return `<span class="${cls}" aria-hidden="true">${esc(ch.toUpperCase())}</span>`;
+}
+
+const RESULT_LABEL = { victory: 'Victory', loss: 'Loss', draw: 'Draw' };
+const pct1 = (v) => (Number(v) || 0).toFixed(1);
+
 /**
- * Reusable function to generate the war summary card HTML
+ * Reusable war summary card: history list and the detail header both use it.
  */
 export function getWarSummaryHtml(war, now) {
     const totalPossibleAttacks = war.teamSize * war.attacksPerMember;
@@ -110,79 +121,92 @@ export function getWarSummaryHtml(war, now) {
         else { statusLabel = "Incomplete"; }
     } else if (now < start) { statusLabel = "Preparation Day"; countdownTarget = war.startTime; }
     else if (now < end) { statusLabel = "War Day"; countdownTarget = war.endTime; }
-    const pinnedClass = isPinned ? 'border-gold bg-raise' : 'b-edge bg-card';
-    const clanStars = war.clan.stars || 0;
-    const opponentStars = war.opponent.stars || 0;
-    const clanDest = war.clan.destructionPercentage || 0;
-    const opponentDest = war.opponent.destructionPercentage || 0;
-    let resultLabel = statusLabel;
-    let scoreColor = "gold";
-    if (!isPinned) {
-        if (clanStars > opponentStars) { resultLabel = "Victory"; scoreColor = "text-green-500"; }
-        else if (clanStars < opponentStars) { resultLabel = "Loss"; scoreColor = "text-red-500"; }
-        else {
-            if (clanDest > opponentDest) { resultLabel = "Victory"; scoreColor = "text-green-500"; }
-            else if (clanDest < opponentDest) { resultLabel = "Loss"; scoreColor = "text-red-500"; }
-            else { resultLabel = "Draw"; scoreColor = "t-soft"; }
-        }
-    }
-    
+    const result = isPinned ? null : warResult(war);
+    const state = result || (countdownTarget ? 'live' : 'pending');
+    const resultLabel = result ? RESULT_LABEL[result] : statusLabel;
+    const type = warType(war);
+    // CWL warlog rows are season totals across seven opponents, not one war.
+    const season = war.summaryOnly && type === 'cwl';
+    const oppName = war.opponent.name || (season ? 'CWL season' : 'Unknown clan');
+    // A CWL warlog row sums the whole season, so per-war caps do not apply.
+    const atkLine = (n) => (season ? `${n} attacks` : `${n}/${totalPossibleAttacks} attacks`);
+
     return `
-    <div class="p-2.5 md:p-3.5 rounded-xl border ${pinnedClass} transition-colors relative overflow-hidden">
-        <div class="flex justify-between items-center mb-1">
-            <span class="text-[8px] md:text-[9px] font-bold t-mute uppercase tracking-widest">${formattedDate}</span>
-            ${war.summaryOnly ? '<span class="text-[7px] md:text-[8px] font-bold t-dim uppercase tracking-widest border b-edge rounded px-1.5 py-0.5" title="Result archived from warlog — per-player attacks need the live war snapshot">summary only</span>' : ''}
+    <article class="war-row" data-result="${state}">
+        <div class="wr-meta">
+            <time class="wr-date" datetime="${esc(formattedDate)}">${esc(formattedDate)}</time>
+            <span class="wr-type" data-type="${type}">${type === 'cwl' ? 'CWL' : 'Regular'}</span>
+            ${war.summaryOnly ? `<span class="wr-flag" title="Result archived from warlog — per-player attacks need the live war snapshot">${type === 'cwl' ? 'season totals' : 'summary only'}</span>` : ''}
         </div>
-        <div class="flex justify-between items-center">
-            <div class="flex items-center gap-2 md:gap-3 w-1/3 text-left">
-                <img src="${esc(war.clan.badgeUrls.small)}" class="w-7 h-7 md:w-9 md:h-9">
-                <div class="min-w-0">
-                    <p class="text-[10px] md:text-xs font-bold text-white truncate">${esc(war.clan.name)}</p>
-                    <p class="text-[7px] md:text-[8px] t-mute">${clanAttacks}/${totalPossibleAttacks} Atks</p>
+        <div class="wr-body">
+            <div class="wr-side is-us">
+                ${crest(war.clan.name)}
+                <div class="wr-side-text">
+                    <p class="wr-name" title="${esc(war.clan.name)}">${esc(war.clan.name)}</p>
+                    <p class="wr-sub">${atkLine(clanAttacks)}</p>
                 </div>
             </div>
-            <div class="flex flex-col items-center justify-center w-1/3 text-center px-1">
-                ${countdownTarget ? `<p id="cd-${war.filename || 'detail'}" class="mb-0.5 font-mono gold text-[9px] md:text-[10px]">${getCountdown(countdownTarget)}</p>` : ''}
-                <p class="text-[9px] md:text-[11px] font-black ${isPinned ? 'gold' : scoreColor} uppercase tracking-widest leading-none mb-0.5">${resultLabel}</p>
-                <p class="medieval ${isPinned ? 'gold' : scoreColor} text-base md:text-xl">${war.clan.stars} - ${war.opponent.stars}</p>
-                <p class="text-[7px] md:text-[8px] t-mute mt-0.5">${war.clan.destructionPercentage.toFixed(1)}% vs ${war.opponent.destructionPercentage.toFixed(1)}%</p>
+            <div class="wr-score">
+                ${countdownTarget ? `<p id="cd-${esc(war.filename || 'detail')}" class="wr-countdown">${getCountdown(countdownTarget)}</p>` : ''}
+                <p class="wr-result uppercase tracking-widest leading-none">${resultLabel}</p>
+                <p class="wr-stars" aria-label="Stars ${esc(war.clan.stars)} to ${esc(war.opponent.stars)}">${esc(war.clan.stars)}<span class="wr-dash" aria-hidden="true">★</span>${esc(war.opponent.stars)}</p>
+                ${season ? '<p class="wr-dest">season star totals</p>' : `<p class="wr-dest">${pct1(war.clan.destructionPercentage)}% <span class="wr-vs">vs</span> ${pct1(war.opponent.destructionPercentage)}%</p>`}
             </div>
-            <div class="flex items-center gap-2 md:gap-3 text-right justify-end w-1/3">
-                <div class="min-w-0">
-                    <p class="text-[10px] md:text-xs font-bold text-white truncate">${esc(war.opponent.name)}</p>
-                    <p class="text-[7px] md:text-[8px] t-mute">${opponentAttacks}/${totalPossibleAttacks} Atks</p>
+            <div class="wr-side is-them">
+                <div class="wr-side-text">
+                    <p class="wr-name" title="${esc(oppName)}">${esc(oppName)}</p>
+                    <p class="wr-sub">${atkLine(opponentAttacks)}</p>
                 </div>
-                <img src="${esc(war.opponent.badgeUrls.small)}" class="w-7 h-7 md:w-9 md:h-9">
+                ${crest(oppName)}
             </div>
         </div>
-    </div>`;
+    </article>`;
 }
 
-export function renderWarHistory(warHistory) {
+/** Overview metrics row for the Wars tab (scope: everything loaded). */
+export function warOverviewMarkup(o) {
+    const tiles = [
+        ['Total wars', o.total, `${o.decided} decided`],
+        ['Wins', o.wins, '', 'win'],
+        ['Losses', o.losses, '', 'loss'],
+        ['Draws', o.draws, '', 'draw'],
+        ['Win rate', o.winRate === null ? '—' : `${o.winRate}%`, `of ${o.decided} decided`],
+        ['War stars', o.stars.toLocaleString('en-US'), 'won in decided wars'],
+    ];
+    return `<p class="wo-scope">War archive + warlog${o.cwl ? `, incl. ${o.cwl} CWL` : ''}</p>
+        <div class="wo-grid">${tiles.map(([label, value, sub, tone]) => `
+            <div class="wo-tile"${tone ? ` data-tone="${tone}"` : ''}>
+                <p class="wo-label">${label}</p>
+                <p class="wo-value">${esc(value)}</p>
+                ${sub ? `<p class="wo-sub">${sub}</p>` : ''}
+            </div>`).join('')}
+        </div>`;
+}
+
+export function renderWarOverview(wars) {
+    const host = document.getElementById('warOverview');
+    if (host) host.innerHTML = warOverviewMarkup(warOverview(wars));
+}
+
+export function renderWarHistory(warHistory, { sortKey = 'newest', filtered = false } = {}) {
     const container = document.getElementById('warHistoryList');
     if (!container) return;
     if (warHistory.length === 0) {
-        container.innerHTML = `<p class="text-center t-dim italic py-10 font-light text-sm">No wars found for this range.</p>`;
+        container.innerHTML = `<div class="empty-state"><strong>No wars match</strong>${filtered ? 'Try another date range, result or search. <button type="button" class="btn-reset" data-war-reset>Reset filters</button>' : 'No wars archived yet.'}</div>`;
         return;
     }
     const now = new Date();
-    const sorted = [...warHistory].sort((a, b) => {
-        const aEnd = parseCoCDate(a.endTime);
-        const bEnd = parseCoCDate(b.endTime);
-        const aActive = now < aEnd ? 1 : 0;
-        const bActive = now < bEnd ? 1 : 0;
-        if (aActive !== bActive) return bActive - aActive;
-        return b.startTime.localeCompare(a.startTime);
-    });
+    const sorted = sortWars(warHistory, sortKey, now);
     if (countdownInterval) clearInterval(countdownInterval);
-    
+
     container.innerHTML = sorted.map(war => war.summaryOnly
-        ? `<div class="opacity-80 group">${getWarSummaryHtml(war, now)}</div>`
-        : `<a href="#war/details/${esc(encodeURIComponent(war.filename.replace(/\.json$/, '')))}" data-war-file="${esc(war.filename)}" class="block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500 war-card group" aria-label="View war: ${esc(war.clan.name)} vs ${esc(war.opponent.name)}, ${esc(war.startTime.substring(0, 8))}">
+        ? `<div class="war-card-static">${getWarSummaryHtml(war, now)}</div>`
+        : `<a href="#war/details/${esc(encodeURIComponent(war.filename.replace(/\.json$/, '')))}" data-war-file="${esc(war.filename)}" class="block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 war-card group" aria-label="View war: ${esc(war.clan.name)} vs ${esc(war.opponent.name)}, ${esc(war.startTime.substring(0, 8))}">
             ${getWarSummaryHtml(war, now)}
+            <span class="wr-open" aria-hidden="true">Details ›</span>
         </a>`
     ).join('');
-    
+
     countdownInterval = setInterval(() => {
         document.querySelectorAll('[id^="cd-"]').forEach(el => {
             const warFile = el.id.replace('cd-', '');
@@ -197,45 +221,39 @@ export function renderWarHistory(warHistory) {
 }
 
 /**
- * Generates a member card showing either Attacks or Defenses.
+ * One roster row: member (pos, TH, name) + their attacks or the best enemy
+ * attack against them + a total. Grid row >=768px, stacked card below.
  */
 function renderMemberCard(m, infoMap, totalAttacks, warAttacksMap = {}) {
     const isDefMode = currentWarFilters.viewType === 'defenses';
     const defensesAgainst = warAttacksMap[m.tag] || [];
     const defensesWon = defensesAgainst.filter(a => a.stars === 0).length;
-    const bestDef = m.bestOpponentAttack; 
+    const bestDef = m.bestOpponentAttack;
     const totalStars = (m.attacks || []).reduce((sum, a) => sum + a.stars, 0);
+    const th = m.townhallLevel || m.townHallLevel;
+    const total = isDefMode ? `${defensesWon}/${defensesAgainst.length}` : totalStars;
 
     return `
-        <div class="flex flex-col lg:flex-row lg:items-center gap-3 md:gap-4 p-3 bg-card rounded-xl border b-edge">
-            <div class="flex items-center justify-between lg:justify-start gap-3 lg:min-w-[130px] lg:max-w-[130px]">
-                <div class="flex items-center gap-3">
-                    <span class="text-xs font-mono t-dim">#${m.mapPosition}</span>
-                    <img src="${getTHImage(m.townhallLevel || m.townHallLevel)}" class="w-8 h-8">
-                    <div class="min-w-0">
-                        <p class="font-bold text-[11px] text-white truncate">${esc(m.name)}</p>
-                        <p class="text-[9px] gold font-bold uppercase tracking-tighter">TH${m.townhallLevel || m.townHallLevel}</p>
-                    </div>
-                </div>
-                <div class="lg:hidden flex flex-col items-center justify-center">
-                    <p class="text-[8px] font-black t-mute uppercase tracking-widest leading-tight text-center w-full">${isDefMode ? 'Defenses Won' : 'Total Stars'}</p>
-                    <p class="text-lg font-bold gold leading-none mt-1 text-center w-full">${isDefMode ? `${defensesWon}/${defensesAgainst.length}` : totalStars}</p>
+        <li class="wd-row${isDefMode ? ' is-def' : ''}">
+            <div class="wd-member">
+                <span class="wd-pos">#${esc(m.mapPosition)}</span>
+                ${thIcon(th, 'wd-th-lg')}
+                <div class="wd-member-text">
+                    <p class="wd-member-name">${esc(m.name)}</p>
+                    <p class="wd-member-th">TH${esc(th)}</p>
                 </div>
             </div>
-            <div class="flex-1 grid grid-cols-1 ${isDefMode ? '' : 'md:grid-cols-2'} gap-3 h-full">
-                ${isDefMode 
-                    ? renderAtkSmall(bestDef, infoMap, true, m.townhallLevel || m.townHallLevel, 'Enemy Best Attack')
-                    : `
-                    ${renderAtkSmall(m.attacks ? m.attacks[0] : null, infoMap, false, m.townhallLevel || m.townHallLevel, 'Attack #1')}
-                    ${renderAtkSmall(m.attacks && m.attacks[1] ? m.attacks[1] : null, infoMap, false, m.townhallLevel || m.townHallLevel, 'Attack #2')}
-                    `
-                }
+            <div class="wd-attacks">
+                ${isDefMode
+                    ? renderAtkSmall(bestDef, infoMap, true, th, 'Enemy best attack')
+                    : `${renderAtkSmall(m.attacks ? m.attacks[0] : null, infoMap, false, th, 'Attack #1')}
+                       ${renderAtkSmall(m.attacks && m.attacks[1] ? m.attacks[1] : null, infoMap, false, th, 'Attack #2')}`}
             </div>
-            <div class="hidden lg:flex flex-col items-center justify-center min-w-[110px] border-l b-edge/50 pl-4 h-full">
-                <p class="text-[7px] font-black t-mute uppercase tracking-widest leading-tight text-center w-full">${isDefMode ? 'Defenses Won' : 'Total Stars'}</p>
-                <p class="text-xl font-bold gold leading-none mt-1.5 text-center w-full">${isDefMode ? `${defensesWon}/${defensesAgainst.length}` : totalStars}</p>
+            <div class="wd-total">
+                <p class="wd-total-label">${isDefMode ? 'Defenses won' : 'Total stars'}</p>
+                <p class="wd-total-value">${total}</p>
             </div>
-        </div>`;
+        </li>`;
 }
 
 /**
@@ -402,74 +420,56 @@ export function renderWarDetail(warData, history = []) {
 
     summaryContainer.innerHTML = getWarSummaryHtml(warData, new Date());
 
-    metricsContainer.innerHTML = `
-        <div onclick="window.toggleStatInfo('avg', event)" class="flex flex-col justify-center items-center bg-inset px-3 py-1 rounded-lg border b-edge relative min-w-[70px] h-10 flex-1 cursor-pointer hover:bg-raise transition-colors">
-            <button class="absolute top-1 right-1 text-[8px] t-mute pointer-events-none">ⓘ</button>
-            <div id="tooltip-avg" class="info-tooltip">Average Stars: The current efficiency of used attacks for your clan (Stars ÷ Attacks).</div>
-            <span class="text-[7px] font-black t-mute uppercase tracking-tighter leading-none mb-0.5">Avg Stars</span>
-            <p class="text-[11px] font-bold ${avgStarsColor} leading-none">${avgStarsAtk}</p>
-        </div>
-        <div onclick="window.toggleStatInfo('avgDest', event)" class="flex flex-col justify-center items-center bg-inset px-3 py-1 rounded-lg border b-edge relative min-w-[70px] h-10 flex-1 cursor-pointer hover:bg-raise transition-colors">
-            <button class="absolute top-1 right-1 text-[8px] t-mute pointer-events-none">ⓘ</button>
-            <div id="tooltip-avgDest" class="info-tooltip">Average %: The average destruction percentage achieved per used attack (Total Destruction ÷ Used Attacks).</div>
-            <span class="text-[7px] font-black t-mute uppercase tracking-tighter leading-none mb-0.5">Avg %</span>
-            <p class="text-[11px] font-bold ${avgDestColor} leading-none">${avgDestAtk}%</p>
-        </div>
-        <div onclick="window.toggleStatInfo('probWin', event)" class="flex flex-col justify-center items-center bg-inset px-3 py-1 rounded-lg border b-edge relative min-w-[70px] h-10 flex-1 cursor-pointer hover:bg-raise transition-colors">
-            <button class="absolute top-1 right-1 text-[8px] t-mute pointer-events-none">ⓘ</button>
-            <div id="tooltip-probWin" class="info-tooltip">Win Probability: A weighted calculation of the likelihood of victory factoring in score and resource exhaustion (Simulated Outcomes).</div>
-            <span class="text-[7px] font-black t-mute uppercase tracking-tighter leading-none mb-0.5">Win Prob.</span>
-            <p class="text-[11px] font-bold ${winProbColor} leading-none">${winProb}%</p>
-        </div>
-        <div onclick="window.toggleStatInfo('clean', event)" class="flex flex-col justify-center items-center bg-inset px-3 py-1 rounded-lg border b-edge relative min-w-[70px] h-10 flex-1 cursor-pointer hover:bg-raise transition-colors">
-            <button class="absolute top-1 right-1 text-[8px] t-mute pointer-events-none">ⓘ</button>
-            <div id="tooltip-clean" class="info-tooltip">Cleanup Needed: The count of enemy bases that have been attacked but not 3-starred (1-2 Star Bases Count).</div>
-            <span class="text-[7px] font-black t-mute uppercase tracking-tighter leading-none mb-0.5">Cleanup</span>
-            <p class="text-[11px] font-bold ${cleanupColor} leading-none">${cleanupNeeded}</p>
-        </div>
-    `;
+    const metric = (key, label, value, color, tip) => `
+        <button type="button" onclick="window.toggleStatInfo('${key}', event)" class="wd-metric" aria-describedby="tooltip-${key}">
+            <span class="wd-metric-label">${label} <span aria-hidden="true">ⓘ</span></span>
+            <span class="wd-metric-value ${color}">${value}</span>
+            <span id="tooltip-${key}" class="info-tooltip" role="tooltip">${tip}</span>
+        </button>`;
+    metricsContainer.innerHTML = [
+        metric('avg', 'Avg stars', avgStarsAtk, avgStarsColor, 'Average Stars: The current efficiency of used attacks for your clan (Stars ÷ Attacks).'),
+        metric('avgDest', 'Avg %', `${avgDestAtk}%`, avgDestColor, 'Average %: The average destruction percentage achieved per used attack (Total Destruction ÷ Used Attacks).'),
+        metric('probWin', 'Win prob.', `${winProb}%`, winProbColor, 'Win Probability: A weighted calculation of the likelihood of victory factoring in score and resource exhaustion (Simulated Outcomes).'),
+        metric('clean', 'Cleanup', cleanupNeeded, cleanupColor, 'Cleanup Needed: The count of enemy bases that have been attacked but not 3-starred (1-2 Star Bases Count).'),
+    ].join('');
 
+    const sel = (v, cur) => (v === cur ? ' selected' : '');
+    const sideBtn = (id, key, name) => `
+        <button type="button" id="${id}" class="wd-side-btn" aria-pressed="${currentWarFilters.selectedClan === key}">
+            ${crest(name, 'wr-crest is-sm')}<span class="wd-side-name" title="${esc(name)}">${esc(name)}</span>
+        </button>`;
     controlsContainer.innerHTML = `
-        <div class="flex flex-col gap-1 w-full lg:w-1/3 pr-0 lg:pr-2 mb-2 lg:mb-0">
-            <span class="text-[9px] font-bold t-mute uppercase pl-1">Side</span>
-            <div class="flex items-center gap-1.5 w-full">
-                <button id="toggleClan" class="flex flex-1 items-center justify-center gap-1.5 px-2 py-1 rounded-lg border ${currentWarFilters.selectedClan === 'clan' ? 'border-gold bg-gold/10 text-gold' : 'b-edge t-mute hover:b-edge'} transition-colors h-8 min-w-0">
-                    <img src="${esc(warData.clan.badgeUrls.small)}" class="w-4 h-4 shrink-0"><span class="text-[9px] font-bold uppercase truncate">${esc(warData.clan.name)}</span>
-                </button>
-                <button id="toggleOpponent" class="flex flex-1 items-center justify-center gap-1.5 px-2 py-1 rounded-lg border ${currentWarFilters.selectedClan === 'opponent' ? 'border-gold bg-gold/10 text-gold' : 'b-edge t-mute hover:b-edge'} transition-colors h-8 min-w-0">
-                    <img src="${esc(warData.opponent.badgeUrls.small)}" class="w-4 h-4 shrink-0"><span class="text-[9px] font-bold uppercase truncate">${esc(warData.opponent.name)}</span>
-                </button>
+        <div class="wd-ctl wd-ctl-side">
+            <span class="wd-ctl-label" id="wdSideLabel">Side</span>
+            <div class="wd-side-group" role="group" aria-labelledby="wdSideLabel">
+                ${sideBtn('toggleClan', 'clan', warData.clan.name)}
+                ${sideBtn('toggleOpponent', 'opponent', warData.opponent.name)}
             </div>
         </div>
-        <div class="flex flex-row items-end gap-1.5 sm:gap-2 lg:gap-4 flex-1">
-            <div class="flex flex-col gap-1">
-                <span class="text-[9px] font-bold t-mute uppercase pl-1">Attacks</span>
-                <select id="filterAttacks" class="control-base h-8 w-[80px] sm:w-28 px-1 text-[9px] sm:text-[10px]">
-                    <option value="all" ${currentWarFilters.attacks === 'all' ? 'selected' : ''}>All Members</option>
-                    <option value="atk1used" ${currentWarFilters.attacks === 'atk1used' ? 'selected' : ''}>Attack #1 Used</option>
-                    <option value="atk2used" ${currentWarFilters.attacks === 'atk2used' ? 'selected' : ''}>Attack #2 Used</option>
-                    <option value="atk1unused" ${currentWarFilters.attacks === 'atk1unused' ? 'selected' : ''}>Attack #1 Unused</option>
-                    <option value="atk2unused" ${currentWarFilters.attacks === 'atk2unused' ? 'selected' : ''}>Attack #2 Unused</option>
-                </select>
-            </div>
-            <div class="flex flex-col gap-1">
-                <span class="text-[9px] font-bold t-mute uppercase pl-1">Results</span>
-                <select id="filterPerformance" class="control-base h-8 w-[80px] sm:w-28 px-1 text-[9px] sm:text-[10px]">
-                    <option value="all" ${currentWarFilters.performance === 'all' ? 'selected' : ''}>All Stars</option>
-                    <option value="0-2" ${currentWarFilters.performance === '0-2' ? 'selected' : ''}>0-2 Stars</option>
-                    <option value="3-5" ${currentWarFilters.performance === '3-5' ? 'selected' : ''}>3-5 Stars</option>
-                    <option value="6" ${currentWarFilters.performance === '6' ? 'selected' : ''}>Perfect (6)</option>
-                </select>
-            </div>
-            <div class="flex flex-col gap-1">
-                <span class="text-[9px] font-bold t-mute uppercase pl-1">Sort</span>
-                <select id="filterSort" class="control-base h-8 w-[85px] sm:w-28 px-1 text-[9px] sm:text-[10px] truncate">
-                    <option value="mapPosition" ${currentWarFilters.sortBy === 'mapPosition' ? 'selected' : ''}>Map Position</option>
-                    <option value="stars" ${currentWarFilters.sortBy === 'stars' ? 'selected' : ''}>Total Stars</option>
-                </select>
-            </div>
-            <button id="resetDetailFilters" class="btn-reset h-8 px-2 min-w-fit">Reset</button>
-        </div>`;
+        <label class="wd-ctl"><span class="wd-ctl-label">Attacks</span>
+            <select id="filterAttacks" class="control-base">
+                <option value="all"${sel('all', currentWarFilters.attacks)}>All Members</option>
+                <option value="atk1used"${sel('atk1used', currentWarFilters.attacks)}>Attack #1 Used</option>
+                <option value="atk2used"${sel('atk2used', currentWarFilters.attacks)}>Attack #2 Used</option>
+                <option value="atk1unused"${sel('atk1unused', currentWarFilters.attacks)}>Attack #1 Unused</option>
+                <option value="atk2unused"${sel('atk2unused', currentWarFilters.attacks)}>Attack #2 Unused</option>
+            </select>
+        </label>
+        <label class="wd-ctl"><span class="wd-ctl-label">Results</span>
+            <select id="filterPerformance" class="control-base">
+                <option value="all"${sel('all', currentWarFilters.performance)}>All Stars</option>
+                <option value="0-2"${sel('0-2', currentWarFilters.performance)}>0-2 Stars</option>
+                <option value="3-5"${sel('3-5', currentWarFilters.performance)}>3-5 Stars</option>
+                <option value="6"${sel('6', currentWarFilters.performance)}>Perfect (6)</option>
+            </select>
+        </label>
+        <label class="wd-ctl"><span class="wd-ctl-label">Sort</span>
+            <select id="filterSort" class="control-base">
+                <option value="mapPosition"${sel('mapPosition', currentWarFilters.sortBy)}>Map Position</option>
+                <option value="stars"${sel('stars', currentWarFilters.sortBy)}>Total Stars</option>
+            </select>
+        </label>
+        <button type="button" id="resetDetailFilters" class="btn-reset wd-ctl-reset">Reset</button>`;
 
     document.getElementById('toggleClan').onclick = () => { currentWarFilters.selectedClan = 'clan'; renderWarDetail(warData, history); };
     document.getElementById('toggleOpponent').onclick = () => { currentWarFilters.selectedClan = 'opponent'; renderWarDetail(warData, history); };
@@ -486,8 +486,8 @@ export function renderWarDetail(warData, history = []) {
     const togglesContainer = document.getElementById('warDetailToggles');
     if (togglesContainer) {
         togglesContainer.innerHTML = `
-            <button id="showAttacks" class="sub-tab-btn ${currentWarFilters.viewType === 'attacks' ? 'active' : ''} uppercase tracking-wider">Attacks</button>
-            <button id="showDefenses" class="sub-tab-btn ${currentWarFilters.viewType === 'defenses' ? 'active' : ''} uppercase tracking-wider">Defenses</button>
+            <button type="button" id="showAttacks" class="sub-tab-btn ${currentWarFilters.viewType === 'attacks' ? 'active' : ''}" aria-pressed="${currentWarFilters.viewType === 'attacks'}">Attacks</button>
+            <button type="button" id="showDefenses" class="sub-tab-btn ${currentWarFilters.viewType === 'defenses' ? 'active' : ''}" aria-pressed="${currentWarFilters.viewType === 'defenses'}">Defenses</button>
         `;
         document.getElementById('showAttacks').onclick = () => { currentWarFilters.viewType = 'attacks'; renderWarDetail(warData, history); };
         document.getElementById('showDefenses').onclick = () => { currentWarFilters.viewType = 'defenses'; renderWarDetail(warData, history); };
@@ -528,11 +528,14 @@ export function renderWarDetail(warData, history = []) {
         return a.mapPosition - b.mapPosition;
     });
 
-    container.className = "space-y-3";
+    container.className = "wd-results";
+    const side = currentWarFilters.selectedClan === 'clan' ? warData.clan.name : warData.opponent.name;
     container.innerHTML = `
-        <div class="flex items-center justify-between px-1 mb-2">
-            <p class="text-[10px] font-black t-mute uppercase tracking-widest">War Roster</p>
+        <div class="wd-roster-head">
+            <p class="wd-roster-title">War roster · ${esc(side)} · ${currentWarFilters.viewType === 'defenses' ? 'Defenses' : 'Attacks'}</p>
+            <p class="wd-roster-count">${filtered.length} / ${sideMembers.length}</p>
         </div>
-        ${filtered.map(m => renderMemberCard(m, infoInfoMap, warData.teamSize * 2, warAttacksMap)).join('')}`;
+        ${filtered.length
+            ? `<ol class="wd-roster">${filtered.map(m => renderMemberCard(m, infoInfoMap, warData.teamSize * 2, warAttacksMap)).join('')}</ol>`
+            : `<div class="empty-state"><strong>No members match</strong>Change the attack or result filter.</div>`}`;
 }
-
