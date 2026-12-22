@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { labelChips, houseMarkup, renderPlayerProfile } from './player-profile.js';
+import { labelChips, houseMarkup, renderPlayerProfile, displayPartName } from './player-profile.js';
 import { PLAYER_LABELS, HOUSE_PARTS, playerLabelIcon, housePart } from './profile-assets.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -58,10 +58,11 @@ test('house renders layers ground -> walls -> roof -> decoration with local path
     assert.deepEqual(layers.map(m => m[1]), ['ground', 'walls', 'roof', 'decoration']);
     for (const [, , s] of layers) assert.match(s, /^assets\/house\/\d+\.webp$/);
     assert.doesNotMatch(html, /https?:/);
-    const n = id => housePart(id).name;
+    const n = id => displayPartName(housePart(id).name, housePart(id).type);
     const [g, w, r, d] = [82000164, 82000163, 82000032, 82000066].map(n);
     assert.ok(html.includes(`aria-label="Player house: ${r}, ${w}, ${g}, ${d}"`));
     for (const name of [g, w, r, d]) assert.ok(html.includes(name));
+    assert.doesNotMatch(html, />[^<]*(Wwe|Foot|Deco\b)[^<]*</, 'visible text uses display names');
 });
 
 test('missing house part -> remaining layers plus name text, no broken img', () => {
@@ -89,4 +90,18 @@ test('profile dialog panel renders chips and the assembled house', () => {
     assert.match(html, /class="pp-house"/);
     assert.doesNotMatch(html, /ground 82000164/, 'raw id text is gone');
     for (const s of srcs(html)) assert.doesNotMatch(s, /^https?:/);
+});
+
+test('displayPartName: acronyms upper-cased, walls Foot -> Walls, Deco -> Decoration', () => {
+    assert.equal(displayPartName('Wwe 2026 Ground', 'ground'), 'WWE 2026 Ground');
+    assert.equal(displayPartName('Wwe 2026 Foot', 'walls'), 'WWE 2026 Walls');
+    assert.equal(displayPartName('Stone Foot 1', 'walls'), 'Stone Walls 1');
+    assert.equal(displayPartName('Lny 2024 Foot', 'walls'), 'LNY 2024 Walls');
+    assert.equal(displayPartName('Ttrpg Roof', 'roof'), 'TTRPG Roof');
+    assert.equal(displayPartName('Mundane Deco 1', 'decoration'), 'Mundane Decoration 1');
+    assert.equal(displayPartName('Football Foot', 'walls'), 'Football Walls', 'whole words only');
+    assert.equal(displayPartName('Foot Ground', 'ground'), 'Foot Ground', 'Foot only rewritten for walls');
+    const html = houseMarkup({ elements: [{ type: 'walls', id: 82000163 }] });
+    assert.ok(html.includes(displayPartName(housePart(82000163).name, 'walls')));
+    assert.ok(html.includes(`data-part-name="${housePart(82000163).name}"`), 'raw name kept');
 });

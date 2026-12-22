@@ -70,6 +70,12 @@ export function labelChips(labels) {
 }
 
 const HOUSE_ORDER = ['ground', 'walls', 'roof', 'decoration'];
+const PART_ACRONYMS = { Wwe: 'WWE', Lny: 'LNY', Ttrpg: 'TTRPG' };
+// ClashPerk catalog names -> in-game wording. Raw name stays canonical in profile-assets.js.
+export function displayPartName(name, type) {
+    return String(name).split(' ').map(w =>
+        PART_ACRONYMS[w] || (w === 'Deco' ? 'Decoration' : w === 'Foot' && type === 'walls' ? 'Walls' : w)).join(' ');
+}
 const HOUSE_TYPE = { ground: 'Ground', walls: 'Walls', roof: 'Roof', decoration: 'Decoration' };
 // Anchor chain on a fixed 180px stage: walls stand on the ground centre, the
 // roof eave sits on the walls' top face, decoration stands front-right.
@@ -95,7 +101,7 @@ export function houseMarkup(house) {
         if (!el) continue;
         const part = housePart(el.id);
         if (part && part.type === type && HOUSE_ORDER.includes(type)) byType[type] = part;
-        rows.push({ type, label: HOUSE_TYPE[type] || type, name: part?.name || `Part ${el.id}` });
+        rows.push({ type, label: HOUSE_TYPE[type] || type, raw: part?.name || '', name: part ? displayPartName(part.name, type) : `Part ${el.id}` });
     }
     const altOf = type => rows.find(r => r.type === type)?.name || `no ${type}`;
     const alt = `Player house: ${['roof', 'walls', 'ground', 'decoration'].map(altOf).join(', ')}`;
@@ -103,7 +109,7 @@ export function houseMarkup(house) {
     const stage = layers.length
         ? `<div class="pp-house-stage" role="img" aria-label="${esc(alt)}" style="height:${height}px">${layers.map(l => `<img class="pp-house-layer pp-house-${l.type}" src="${esc(l.p.path)}" alt="" width="${l.p.w}" height="${l.p.h}" style="left:${l.left}px;top:${l.top}px">`).join('')}</div>`
         : '';
-    return `<div class="pp-house">${stage}<ul class="pp-house-parts">${rows.map(r => `<li><span class="pp-house-type">${esc(r.label)}</span><span class="pp-house-name">${esc(r.name)}</span></li>`).join('')}</ul></div>`;
+    return `<div class="pp-house">${stage}<ul class="pp-house-parts">${rows.map(r => `<li><span class="pp-house-type">${esc(r.label)}</span><span class="pp-house-name" title="${esc(r.name)}"${r.raw ? ` data-part-name="${esc(r.raw)}"` : ''}>${esc(r.name)}</span></li>`).join('')}</ul></div>`;
 }
 
 function panel(title, content, wide = false) {
