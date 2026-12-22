@@ -4,6 +4,8 @@
 // fallback face. These checks pin the files, their binary header, and the
 // fact that nothing still asks Google Fonts for Outfit/Fredoka.
 import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
 const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
@@ -33,12 +35,18 @@ assert.ok(!/fonts\.googleapis\.com/.test(html), 'index.html still loads Google F
 assert.ok(!/fonts\.googleapis\.com/.test(css), 'style.css still loads Google Fonts');
 assert.ok(!/Outfit|Fredoka/.test(html + css), 'the old Outfit/Fredoka faces are still referenced');
 
+const mustCover = ['·', '—', '–', '’', '“', '”', '€', '£', '¥', '°', '×'];
 // Every non-ASCII glyph the dashboard renders must exist in the shipped font,
 // otherwise the browser silently substitutes a different face mid-sentence.
-const { execFileSync } = await import('node:child_process');
-const missing = execFileSync(
-    'python3',
-    ['-c', `
+// Needs python3 + fontTools; skipped (not failed) on machines without it.
+const hasFontTools = (() => {
+    try { execFileSync('python3', ['-c', 'import fontTools'], { stdio: 'ignore' }); return true; }
+    catch { return false; }
+})();
+test('Clash covers the glyphs the UI uses', { skip: hasFontTools ? false : 'python3 fontTools not installed (pip install fonttools)' }, () => {
+    const missing = execFileSync(
+        'python3',
+        ['-c', `
 import sys, json
 from fontTools.ttLib import TTFont
 font = TTFont('assets/fonts/Clash-Regular.woff2')
@@ -50,14 +58,13 @@ for path in __import__('glob').glob('js/*.js'):
     chars |= set(open(path, encoding='utf-8').read())
 print(json.dumps(sorted(c for c in chars if ord(c) > 127 and ord(c) not in cmap)))
 `],
-    { cwd: new URL('..', import.meta.url), encoding: 'utf8' }
-).trim();
-
-// Arrows and emoji are intentionally left to the system fallback; only flag
-// characters that carry meaning in the copy.
-const mustCover = ['·', '—', '–', '’', '“', '”', '€', '£', '¥', '°', '×'];
-const uncovered = mustCover.filter(c => JSON.parse(missing).includes(c));
-assert.deepEqual(uncovered, [], `Clash is missing glyphs the UI uses: ${uncovered.join(' ')}`);
+        { cwd: new URL('..', import.meta.url), encoding: 'utf8' }
+    ).trim();
+    // Arrows and emoji are intentionally left to the system fallback; only flag
+    // characters that carry meaning in the copy.
+    const uncovered = mustCover.filter(c => JSON.parse(missing).includes(c));
+    assert.deepEqual(uncovered, [], `Clash is missing glyphs the UI uses: ${uncovered.join(' ')}`);
+});
 
 // Profile item tiles are portrait squares (in-game "My Profile" grid): they
 // must stay fluid and never shrink below a 56px tap-sized tile.
