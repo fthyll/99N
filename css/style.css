@@ -1839,4 +1839,22 @@ html[data-theme="day"] #toggleClan .wr-crest,
 html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 /* F3: XP badge light stop darkened so white text passes without the stroke. */
 #playerProfileDialog .pp-xp { background: radial-gradient(circle at 50% 38%, #2a6fcc, #2369c8 55%, #163f8c); }
+/* V1: numbers never break mid-value; shrink instead. */
+.kpi-value { white-space: nowrap; overflow-wrap: normal; font-size: clamp(15px, 4.6vw, 26px); }
+/* V2: two-line label slot so values line up across a row. */
+.kpi-label { min-height: 2.6em; }
+@media (max-width: 479px) { #section-raids .raid-metric .kpi-label { min-height: 3.9em; } }
+/* V3/V4: 768-1279 one attack column; controls wrap onto their own rows. */
+@media (min-width: 640px) and (max-width: 1279px) {
+    #section-war .wd-row:not(.is-def) .wd-attacks { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+    #section-war .wd-controls { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
+    #section-war .wd-ctl-side { grid-column: 1 / -1; }
+}
+/* V6: names wrap at spaces only; an over-long word ellipsizes (full text in title). */
+.warraid-stat { overflow-wrap: normal; }
+.warraid-stat > strong { min-width: 0; overflow-wrap: normal; word-break: normal; }
+.warraid-stat .ws-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.warraid-stat .ws-stars { white-space: nowrap; }
 /* ===== P8-UI-B END ===== */

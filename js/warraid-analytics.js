@@ -68,8 +68,8 @@ export function summarizeRaids(raids = []) {
     });
 }
 
-function stat(label, value, detail) {
-    return `<div class="warraid-stat"><span>${esc(label)}</span><strong>${esc(value)}</strong><small>${esc(detail)}</small></div>`;
+function stat(label, value, detail, html = esc(value)) {
+    return `<div class="warraid-stat"><span>${esc(label)}</span><strong title="${esc(value)}">${html}</strong><small>${esc(detail)}</small></div>`;
 }
 
 export function renderWarRaidAnalytics(wars, raids) {
@@ -95,7 +95,7 @@ export function renderWarRaidAnalytics(wars, raids) {
                 }
             }
             const top = [...players.values()].sort((a, b) => b.stars - a.stars || b.attacks - a.attacks || a.name.localeCompare(b.name))[0];
-            warHost.innerHTML = `<div class="warraid-stats">${stat('Finished wars', fmt(summaries.length), `${results.win} ${results.win === 1 ? 'win' : 'wins'} · ${results.loss} ${results.loss === 1 ? 'loss' : 'losses'} · ${results.draw} ${results.draw === 1 ? 'draw' : 'draws'}`)}${stat('Win rate', winRate == null ? '—' : pct(winRate), 'Draws excluded')}${stat('Attack use', possible ? pct(used / possible) : '—', `${fmt(used)} of ${fmt(possible)} available attacks`)}${stat('Top war stars', top ? `${esc(top.name)} · ${fmt(top.stars)}★` : '—', top ? `${fmt(top.attacks)} attacks across ${fmt(top.wars)} wars` : 'No attack records')}</div><p class="text-xs t-mute mt-2">Only ended wars with archived member attacks are included. Warlog-only summaries and partial wars are excluded.</p>`;
+            warHost.innerHTML = `<div class="warraid-stats">${stat('Finished wars', fmt(summaries.length), `${results.win} ${results.win === 1 ? 'win' : 'wins'} · ${results.loss} ${results.loss === 1 ? 'loss' : 'losses'} · ${results.draw} ${results.draw === 1 ? 'draw' : 'draws'}`)}${stat('Win rate', winRate == null ? '—' : pct(winRate), 'Draws excluded')}${stat('Attack use', possible ? pct(used / possible) : '—', `${fmt(used)} of ${fmt(possible)} available attacks`)}${stat('Top war stars', top ? `${top.name} · ${fmt(top.stars)}★` : '—', top ? `${fmt(top.attacks)} attacks across ${fmt(top.wars)} wars` : 'No attack records', top ? `<span class="ws-name">${esc(top.name)}</span> <span class="ws-stars">· ${fmt(top.stars)}★</span>` : '—')}</div><p class="text-xs t-mute mt-2">Only ended wars with archived member attacks are included. Warlog-only summaries and partial wars are excluded.</p>`;
         }
     }
     if (raidHost) {
