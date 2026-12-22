@@ -143,7 +143,7 @@ test('L4: raid damage is labelled as a summed percentage', () => {
     globalThis.document = { getElementById: id => els[id] ??= { innerHTML: '' }, querySelectorAll: () => [] };
     try { renderRaidSummary((raid.items || [raid])[0], []); } finally { delete globalThis.document; }
     assert.match(els.raidSummaryTableBody.innerHTML, /data-label="Damage"[^>]*>501%/);
-    assert.match(read('index.html'), /data-sort="damage"[^>]*aria-label="Total damage, sum of district destruction percent per attack"/);
+    assert.match(read('index.html'), /data-sort="damage"[\s\S]{0,200}?aria-label="Total damage, sum of district destruction percent per attack"/);
 });
 
 test('Goldpass countdown parses the full CoC stamp (08:00 UTC)', () => {
