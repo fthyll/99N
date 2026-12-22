@@ -257,6 +257,7 @@ node js/profiles.test.mjs       # member filters, trend wording, rankings cap an
 node js/warraid-analytics.test.mjs # war/raid aggregates exclude partial wars
 node js/raidstats.test.mjs      # raid participation, absentees, attendance, dormancy; empty states
 node --test js/league-icons.test.mjs # league name -> Fan Kit emblem; unknown -> text only
+node --test js/html-ids.test.mjs # no duplicate ids; JS error/freshness hosts exist
 node js/importsmoke.test.mjs    # all modules parse without a DOM
 node js/notifier.test.mjs       # embed shapes + state transitions
 python3 scrapers/war_scraper_test.py    # 9 scenarios against a stubbed HTTP layer

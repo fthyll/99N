@@ -25,7 +25,7 @@ export function renderRankings(snapshot, type, scope, limit = 50) {
     }
     const rows = group.items || [];
     if (toggle) toggle.hidden = rows.length <= 50;
-    const freshness = document.getElementById('rankingsFreshness');
+    const freshness = document.getElementById('rankingFreshness');
     const stale = group.stale ? ' · last successful snapshot held after a refresh failure' : '';
     const stamp = group.fetchedAt ? new Date(group.fetchedAt).toLocaleString() : 'Unknown';
     if (freshness) freshness.textContent = `${group.locationName || scope} · ${rows.length} entries · synced ${stamp}${stale}`;

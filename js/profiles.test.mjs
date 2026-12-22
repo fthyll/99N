@@ -43,11 +43,11 @@ renderRankings({ rankings: { players: { global: {
 } } } }, 'players', 'global');
 assert.match(els.rankingsTable.innerHTML, /&lt;Rival&gt;/);
 assert.match(els.rankingsTable.innerHTML, /↑ 2/);
-assert.match(els.rankingsFreshness.textContent, /Global · 1 entries/);
+assert.match(els.rankingFreshness.textContent, /Global · 1 entries/);
 renderRankings({ rankings: { players: { global: { items: [{ rank: 1, name: 'Top' }] } } } }, 'players', 'global');
 assert.match(els.rankingsTable.innerHTML, /—<\/td><\/tr>/);
 renderRankings({ rankings: { players: { global: { items: [], fetchedAt: '2026-11-20T00:00:00Z' } } } }, 'players', 'global');
-assert.match(els.rankingsFreshness.textContent, /global · 0 entries/);
+assert.match(els.rankingFreshness.textContent, /global · 0 entries/);
 const hundredRows = Array.from({length: 100}, (_, rank) => ({rank: rank + 1, name: `P${rank + 1}`}));
 renderRankings({rankings:{players:{global:{items:hundredRows}}}}, 'players', 'global');
 assert.equal((els.rankingsTable.innerHTML.match(/<tr>/g) || []).length, 51); // 50 data rows plus the header.

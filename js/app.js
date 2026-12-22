@@ -440,7 +440,7 @@ async function init() {
         renderWarRaidAnalytics(fullWarHistory, fullRaidHistory);
         setupRaidCalendar();
         handleInitialRoute();
-    } catch (e) { console.error("Could not load raid history.", e); const h = document.getElementById("raidSummaryContent"); if (h && !h.children.length) h.innerHTML = emptyState("raid history"); handleInitialRoute(); }
+    } catch (e) { console.error("Could not load raid history.", e); const h = document.getElementById("raidSummaryTableBody"); if (h && !h.children.length) h.innerHTML = `<tr><td colspan="6">${emptyState("raid history")}</td></tr>`; handleInitialRoute(); }
 }
 
 function setupRaidCalendar() {
