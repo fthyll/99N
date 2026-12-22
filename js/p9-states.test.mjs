@@ -95,3 +95,35 @@ test('archive analytics: undefined keeps the skeleton, [] says empty, null is an
     assert.ok(isError(els.warAnalytics.innerHTML)); clean(els.warAnalytics.innerHTML);
     assert.ok(isError(els.raidAnalytics.innerHTML)); clean(els.raidAnalytics.innerHTML);
 });
+
+test('raids tab: undefined = no weekend archived, null = error, in every host', async () => {
+    const R = await import('./render-raid.js');
+    const hosts = { renderRaidSummary: 'raidSummaryTableBody', renderRaidAttacks: 'raidAttacksTableBody', renderRaidDefenses: 'raidDefensesTableBody' };
+    for (const [fn, id] of Object.entries(hosts)) {
+        document.getElementById(id).innerHTML = '';
+        R[fn](undefined);
+        assert.match(els[id].innerHTML, /No raid weekend archived yet/, fn);
+        R[fn](null);
+        assert.ok(isError(els[id].innerHTML), fn); clean(els[id].innerHTML);
+        assert.match(els[id].innerHTML, /<tr[^>]*><td colspan="\d"/, fn);
+    }
+    R.renderRaidDashboard(undefined);
+    assert.match(els.raidDashboard.innerHTML, /No raid weekend archived yet/);
+    R.renderRaidDashboard(null);
+    assert.ok(isError(els.raidDashboard.innerHTML));
+    assert.equal(els.raidWeekendState.innerHTML, '');
+});
+
+test('raid attendance: [] says none archived, null is an error', async () => {
+    const R = await import('./render-raid.js');
+    R.renderRaidAttendance([], []);
+    assert.match(els.raidAttendanceSummary.innerHTML, /No raid weekend archived yet/);
+    R.renderRaidAttendance(null, []);
+    assert.ok(isError(els.raidAttendanceSummary.innerHTML)); clean(els.raidAttendanceSummary.innerHTML);
+});
+
+test('raids tab: dashboard and summary table start with a skeleton in index.html', () => {
+    const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    assert.match(html, /id="raidDashboard"[^>]*>\s*<div data-skeleton/);
+    assert.match(html, /id="raidSummaryTableBody"[^>]*>\s*<tr[^>]*>\s*<td colspan="6">\s*<div data-skeleton/);
+});

@@ -208,13 +208,12 @@ function switchRaidSubView(subviewId, updateHash = true) {
     document.getElementById('raidDefensesView')?.classList.toggle('hidden', subviewId !== 'defenses');
     document.querySelectorAll('#section-raids .sub-tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById(`raid-subtab-${subviewId}`)?.classList.add('active');
-    const raid = fullRaidHistory[currentRaidIndex];
+    // null tells each host the raid archive failed; undefined = none archived.
+    const raid = raidsFailed ? null : fullRaidHistory[currentRaidIndex];
     renderRaidDashboard(raid, fullRaidHistory);
-    if (raid) {
-        if (subviewId === 'summary') renderRaidSummary(raid, allMembers);
-        else if (subviewId === 'attacks') renderRaidAttacks(raid);
-        else if (subviewId === 'defenses') renderRaidDefenses(raid);
-    }
+    if (subviewId === 'summary') renderRaidSummary(raid, allMembers);
+    else if (subviewId === 'attacks') renderRaidAttacks(raid);
+    else if (subviewId === 'defenses') renderRaidDefenses(raid);
     if (updateHash) setHash(`raids/${subviewId}`);
 }
 
@@ -460,7 +459,7 @@ async function init() {
         renderWarRaidAnalytics(warsFailed ? null : fullWarHistory, fullRaidHistory);
         setupRaidCalendar();
         handleInitialRoute();
-    } catch (e) { loadFailures.push("raid history"); console.error("Could not load raid history.", e); raidsFailed = true; renderWarRaidAnalytics(warsFailed ? null : fullWarHistory, null); const h = document.getElementById("raidSummaryTableBody"); if (h && !h.children.length) h.innerHTML = `<tr><td colspan="6">${emptyState("raid history")}</td></tr>`; handleInitialRoute(); }
+    } catch (e) { loadFailures.push("raid history"); console.error("Could not load raid history.", e); raidsFailed = true; renderWarRaidAnalytics(warsFailed ? null : fullWarHistory, null); switchRaidSubView(document.querySelector('#section-raids .sub-tab-btn.active')?.id.replace('raid-subtab-', '') || 'summary', false); handleInitialRoute(); }
 }
 
 function setupRaidCalendar() {
@@ -550,7 +549,7 @@ function handleInitialRoute() {
     switchView(route.view, false);
     if (route.view === 'stats') {
         renderCharts(warsFailed ? null : fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
-        renderRaidAttendance(fullRaidHistory, allMembers);
+        renderRaidAttendance(raidsFailed ? null : fullRaidHistory, allMembers);
     } else if (route.view === 'raids') switchRaidSubView(route.sub, false);
     else if (route.view === 'war') {
         if (route.detail) loadWarDetail(route.detail, false);
@@ -725,7 +724,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('tab-stats')?.addEventListener('click', () => { 
         switchView('stats'); 
         renderCharts(warsFailed ? null : fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
-        renderRaidAttendance(fullRaidHistory, allMembers);
+        renderRaidAttendance(raidsFailed ? null : fullRaidHistory, allMembers);
     });
     document.getElementById('tab-raids')?.addEventListener('click', () => { switchView('raids'); switchRaidSubView('summary'); });
     document.getElementById('tab-rankings')?.addEventListener('click', () => {

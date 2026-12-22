@@ -1,4 +1,4 @@
-import { getTHImage, esc, parseCoCDate } from './constants.js';
+import { getTHImage, esc, parseCoCDate, errorState } from './constants.js';
 import { raidParticipation, raidAbsentees, raidAttendanceSummary, splitAbsentees } from './raidstats.js';
 // Raid sorting state
 let raidSort = { 
@@ -90,7 +90,8 @@ export function renderRaidDashboard(raid, history = []) {
     const host = document.getElementById('raidDashboard');
     const chip = document.getElementById('raidWeekendState');
     if (!raid) {
-        if (host) host.innerHTML = '<div class="empty-state" role="status"><strong>No raid weekend selected</strong>No raid weekend archived yet.</div>';
+        // null = raid archive failed to load; undefined = nothing archived.
+        if (host) host.innerHTML = raid === null ? errorState('raid history') : NO_RAID;
         if (chip) chip.innerHTML = '';
         return;
     }
@@ -107,6 +108,9 @@ export function renderRaidDashboard(raid, history = []) {
 
 const td = (label, body, cls = '') => `<td data-label="${label}"${cls ? ` class="${cls}"` : ''}>${body}</td>`;
 const emptyRow = (cols, text) => `<tr class="raid-empty"><td colspan="${cols}"><div class="empty-state" role="status">${text}</div></td></tr>`;
+const NO_RAID = '<div class="empty-state" role="status"><strong>No raid weekend archived yet</strong>Raid weekends appear here after the next sync.</div>';
+// Table hosts: null = failed load, undefined = nothing archived.
+const noRaidRow = (cols, raid) => `<tr class="raid-empty"><td colspan="${cols}">${raid === null ? errorState('raid history') : NO_RAID}</td></tr>`;
 
 /**
  * Renders the Raid Summary table.
@@ -114,7 +118,8 @@ const emptyRow = (cols, text) => `<tr class="raid-empty"><td colspan="${cols}"><
 export function renderRaidSummary(raidData, membersLookup = []) {
     const tableBody = document.getElementById('raidSummaryTableBody');
     if (!tableBody) return;
-    if (!raidData || !raidData.members) { tableBody.innerHTML = emptyRow(6, 'No raid data available.'); return; }
+    if (!raidData) { tableBody.innerHTML = noRaidRow(6, raidData); return; }
+    if (!raidData.members) { tableBody.innerHTML = emptyRow(6, 'No raid data available.'); return; }
 
     updateSortHeaders('summary');
 
@@ -199,7 +204,7 @@ ${td(who === 'defender' ? 'Destroyed' : 'Lost', `${esc(r.districtsDestroyed)} / 
 export function renderRaidAttacks(raidData) {
     const tableBody = document.getElementById('raidAttacksTableBody');
     if (!tableBody) return;
-    if (!raidData) return;
+    if (!raidData) { tableBody.innerHTML = noRaidRow(5, raidData); return; }
 
     updateSortHeaders('attacks');
 
@@ -228,7 +233,7 @@ export function renderRaidAttacks(raidData) {
 export function renderRaidDefenses(raidData) {
     const tableBody = document.getElementById('raidDefensesTableBody');
     if (!tableBody) return;
-    if (!raidData) return;
+    if (!raidData) { tableBody.innerHTML = noRaidRow(5, raidData); return; }
 
     updateSortHeaders('defenses');
 
@@ -267,7 +272,7 @@ export function renderRaidAttendance(raids, roster = []) {
     if (!summaryEl) return;
 
     if (!latest || !Array.isArray(latest.members) || !latest.members.length) {
-        summaryEl.innerHTML = `<p class="col-span-full p-6 text-center t-dim italic text-xs">No raid weekend archived yet.</p>`;
+        summaryEl.innerHTML = `<div class="col-span-full">${raids === null ? errorState('raid history') : NO_RAID}</div>`;
         ['raidAbsentList', 'raidIncompleteList', 'raidWorstAbsentees'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.innerHTML = '';
