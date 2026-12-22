@@ -299,7 +299,7 @@ function header(profile, playerName, lastSync) {
     const clanBadge = clan && clan.tag === CLAN_TAG && CLAN_BADGE ? `<img class="pp-clan-badge" src="${esc(CLAN_BADGE)}" alt="" width="40" height="40">` : '';
     const xp = profile.expLevel != null ? `<span class="pp-xp" aria-label="Experience level ${esc(profile.expLevel)}"><span aria-hidden="true">${esc(number(profile.expLevel))}</span></span>` : '';
     const close = '<button type="button" class="pp-close" data-profile-close aria-label="Close player profile"><span aria-hidden="true">×</span></button>';
-    return `<div class="pp-bar"><span class="pp-bar-title">Home Village</span><span class="pp-sync">Synced ${esc(lastSync)}</span>${close}</div>
+    return `<div class="pp-bar"><span class="pp-bar-title">Player Profile</span><span class="pp-sync">Synced ${esc(lastSync)}</span>${close}</div>
 <header class="pp-head">
 <div class="pp-plate">
 <div class="pp-col pp-id">${xp}<div class="pp-id-text"><h2 id="playerProfileTitle" class="pp-name">${esc(playerName)}</h2><p class="pp-tag">${esc(profile.tag || '')}</p>${role ? `<p class="pp-role">${esc(role)}</p>` : ''}</div></div>
