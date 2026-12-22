@@ -1828,3 +1828,15 @@ span.flatpickr-weekday { color: rgb(var(--text-secondary)) !important; }
     .toast { animation: p7-fade var(--dur-card) linear; }
 }
 /* ===== P7-STATES END ===== */
+
+/* ===== P8-UI-B fixes ===== */
+/* F3: score dash and attack stars are treated as TEXT (>= 4.5:1): darker
+   gold ink on paper. --gold itself stays for chart lines/borders. */
+#section-war .wr-dash, #section-war .star.on { color: rgb(var(--gold-text)); }
+/* F3: day-theme crest caption, gradient top stop darkened (5.6:1). */
+html[data-theme="day"] #section-war .wr-side.is-us .wr-crest,
+html[data-theme="day"] #toggleClan .wr-crest,
+html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
+/* F3: XP badge light stop darkened so white text passes without the stroke. */
+#playerProfileDialog .pp-xp { background: radial-gradient(circle at 50% 38%, #2a6fcc, #2369c8 55%, #163f8c); }
+/* ===== P8-UI-B END ===== */
