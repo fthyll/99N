@@ -1,0 +1,601 @@
+{
+ "source": "https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets",
+ "policy": "https://supercell.com/en/fan-content-policy/",
+ "assets": [
+  {
+   "file": "assets/fankit/hud/hud-button-battle.webp",
+   "title": "hud_button_battle",
+   "fankit_id": 166149,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/uAvhXxCH9VwLkXFQdUjJ.png?width=256"
+  },
+  {
+   "file": "assets/fankit/hud/hud-button-build.webp",
+   "title": "hud_button_build",
+   "fankit_id": 166145,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/s96oaMyBX7NLyLAov96D.png?width=256"
+  },
+  {
+   "file": "assets/fankit/hud/hud-button-event-tray.webp",
+   "title": "hud_button_event_tray",
+   "fankit_id": 166144,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/B3S2WshFGxBPTEEaJ7T9.png?width=256"
+  },
+  {
+   "file": "assets/fankit/hud/hud-button-goldpass.webp",
+   "title": "hud_button_goldpass",
+   "fankit_id": 166146,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/BXWWHnr1XkStPzmaDaHS.png?width=256"
+  },
+  {
+   "file": "assets/fankit/hud/hud-button-large-gold.webp",
+   "title": "hud_button_large_gold",
+   "fankit_id": 166147,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/2BR7QegMYS55AvF3JsLF.png?width=256"
+  },
+  {
+   "file": "assets/fankit/hud/hud-button-large.webp",
+   "title": "hud_button_large",
+   "fankit_id": 166148,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/3vCeWu2sHuGpXtQZD3Lu.png?width=256"
+  },
+  {
+   "file": "assets/fankit/hud/hud-button-magic-item.webp",
+   "title": "hud_button_magic_item",
+   "fankit_id": 166150,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/3zXRVDKfn6ukYwVkFpP6.png?width=256"
+  },
+  {
+   "file": "assets/fankit/hud/hud-button-medium.webp",
+   "title": "hud_button_medium",
+   "fankit_id": 166152,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/WeXZ9mjzvgNqgmdf79JW.png?width=256"
+  },
+  {
+   "file": "assets/fankit/hud/hud-button-profile.webp",
+   "title": "hud_button_profile",
+   "fankit_id": 166155,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/RseFUhTUjtz9ZJkSQ9Dz.png?width=256"
+  },
+  {
+   "file": "assets/fankit/hud/hud-button-shop.webp",
+   "title": "hud_button_shop",
+   "fankit_id": 166151,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/wBdRVS6W5Lv3Lm7tpxRd.png?width=256"
+  },
+  {
+   "file": "assets/fankit/hud/hud-button-small.webp",
+   "title": "hud_button_small",
+   "fankit_id": 166153,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/sXM4iUX4Ei378rFEgMxi.png?width=256"
+  },
+  {
+   "file": "assets/fankit/hud/hud-button-social.webp",
+   "title": "hud_button_social",
+   "fankit_id": 166154,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/FDufN5ogvVXyEtos1B9Q.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-bb-league-brass.webp",
+   "title": "Icon_BB_League_Brass",
+   "fankit_id": 63291,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/GLk3qjd4A1jsAF2MVLov.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-bb-league-clay.webp",
+   "title": "Icon_BB_League_Clay",
+   "fankit_id": 63292,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/aaEU21PfYzPTJRdD4KwV.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-bb-league-copper.webp",
+   "title": "Icon_BB_League_Copper",
+   "fankit_id": 63293,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/xeC8PrsXgEXQWN2XGNvc.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-bb-league-diamond.webp",
+   "title": "Icon_BB_League_Diamond",
+   "fankit_id": 63294,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/wTEDW7S6nsGFVEG7itfo.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-bb-league-emerald.webp",
+   "title": "Icon_BB_League_Emerald",
+   "fankit_id": 63282,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/ftRiUAyapdYpTFfNhF8C.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-bb-league-iron.webp",
+   "title": "Icon_BB_League_Iron",
+   "fankit_id": 63283,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/nhjcRDVoKCD5QpxqJcwC.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-bb-league-platinum.webp",
+   "title": "Icon_BB_League_Platinum",
+   "fankit_id": 63284,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/XdQtDZjFtLuiouR8HYiK.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-bb-league-rainbow.webp",
+   "title": "Icon_BB_League_Rainbow",
+   "fankit_id": 63285,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/x4s791ShQpzT83rm94er.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-bb-league-ruby.webp",
+   "title": "Icon_BB_League_Ruby",
+   "fankit_id": 63286,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/2XqfZ1Ey3fuJ6jyZCg2X.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-bb-league-steel.webp",
+   "title": "Icon_BB_League_Steel",
+   "fankit_id": 63287,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/xmmTULL5o2k87KpTFKwh.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-bb-league-stone.webp",
+   "title": "Icon_BB_League_Stone",
+   "fankit_id": 63288,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/JdrtPWDkc4DgJzeZv8P2.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-bb-league-titanium.webp",
+   "title": "Icon_BB_League_Titanium",
+   "fankit_id": 63289,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/TwpowGU7Bg6vC8KZDNSW.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-bb-league-wood.webp",
+   "title": "Icon_BB_League_Wood",
+   "fankit_id": 63290,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/WhTaKuJAsPvyBcopi4Xd.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-bronze-1.webp",
+   "title": "Icon_HV_League_Bronze_1",
+   "fankit_id": 65696,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/Zv6LgJw1WomeAXAGid8r.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-bronze-2.webp",
+   "title": "Icon_HV_League_Bronze_2",
+   "fankit_id": 65697,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/QzqhhtvJNNXmiyY3NeKi.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-bronze-legend.webp",
+   "title": "Icon_HV_League_Bronze-Legend",
+   "fankit_id": 65713,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/umJPQnxQw5GWET5k6mfF.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-champion.webp",
+   "title": "Icon_HV_League_Champion",
+   "fankit_id": 65706,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/i9udnXnRQqqsQwvWzehk.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-crystal-1.webp",
+   "title": "Icon_HV_League_Crystal_1",
+   "fankit_id": 65702,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/phzzQ2qNe1QMwMBm4Gwo.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-crystal-2.webp",
+   "title": "Icon_HV_League_Crystal_2",
+   "fankit_id": 65703,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/2bht1EDBM58j81gEXaPN.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-gold-1.webp",
+   "title": "Icon_HV_League_Gold_1",
+   "fankit_id": 65700,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/Vn2h6DD9aKBKu5Y1d8EF.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-gold-2.webp",
+   "title": "Icon_HV_League_Gold_2",
+   "fankit_id": 65701,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/NHUrLTmG4c3SDqcX5Sbj.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-legend-1.webp",
+   "title": "Icon_HV_League_Legend_1",
+   "fankit_id": 65709,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/16K6BT4Q3KypWQoz3avY.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-legend-2.webp",
+   "title": "Icon_HV_League_Legend_2",
+   "fankit_id": 65710,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/jXRbvBcjFw5Lq3wjtRD9.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-legend-3.webp",
+   "title": "Icon_HV_League_Legend_3",
+   "fankit_id": 65711,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/FdACLRa7wUyq9QKFDgAv.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-legend-4.webp",
+   "title": "Icon_HV_League_Legend_4",
+   "fankit_id": 65712,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/1cNzDhBN6rgfBaMacC4Y.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-master-1.webp",
+   "title": "Icon_HV_League_Master_1",
+   "fankit_id": 65704,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/nHJQyycBKiDrZn7wHe2J.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-master-2.webp",
+   "title": "Icon_HV_League_Master_2",
+   "fankit_id": 65705,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/DJpDPzaKmV4MfvEe2xtu.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-silver-1.webp",
+   "title": "Icon_HV_League_Silver_1",
+   "fankit_id": 65698,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/Dnnpw9ZJMSGh98kJ6ivn.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-silver-2.webp",
+   "title": "Icon_HV_League_Silver_2",
+   "fankit_id": 65699,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/Svzm7i4MckerZS5hn7LF.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-titan-1.webp",
+   "title": "Icon_HV_League_Titan_1",
+   "fankit_id": 65707,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/6jv4XPtqLAze5qgD3GQy.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/icon-hv-league-titan-2.webp",
+   "title": "Icon_HV_League_Titan_2",
+   "fankit_id": 65708,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/rzoS4dQT1XD7CyQiLjSt.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/league-badge-archer.webp",
+   "title": "League_Badge_Archer",
+   "fankit_id": 123479,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/4aUmE7nmGmrjneQ8KGy4.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/league-badge-barbarian.webp",
+   "title": "League_Badge_Barbarian",
+   "fankit_id": 123480,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/QkVNboHQXdpK9TAgqiky.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/league-badge-dragon.webp",
+   "title": "League_Badge_Dragon",
+   "fankit_id": 123475,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/akbCueTYDjEvCC7jQQRt.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/league-badge-electro.webp",
+   "title": "League_Badge_Electro",
+   "fankit_id": 123478,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/x8MhVxpJ31iGQQ1RXg7K.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/league-badge-golem.webp",
+   "title": "League_Badge_Golem",
+   "fankit_id": 123471,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/awxgAHoRCyaa7Bi3qApP.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/league-badge-legend.webp",
+   "title": "League_Badge_Legend",
+   "fankit_id": 123474,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/hUbV3tiAzFkDZZyyUySD.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/league-badge-pekka.webp",
+   "title": "League_Badge_PEKKA",
+   "fankit_id": 123477,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/7vsowARViiL2eXXzSAJ4.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/league-badge-skeleton.webp",
+   "title": "League_Badge_Skeleton",
+   "fankit_id": 123476,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/igi84Wqk5mkVxKCpbViR.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/league-badge-titan.webp",
+   "title": "League_Badge_Titan",
+   "fankit_id": 123472,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/kHQYDiVqV6ARZDGEa9oA.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/league-badge-valyrie.webp",
+   "title": "League_Badge_Valyrie",
+   "fankit_id": 123473,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/F4eDMWZo2ziFug2UeDCZ.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/league-badge-witch.webp",
+   "title": "League_Badge_Witch",
+   "fankit_id": 123482,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/jsYM1WmHfBBG1wmX1tKY.png?width=256"
+  },
+  {
+   "file": "assets/fankit/league/league-badge-wizard.webp",
+   "title": "League_Badge_Wizard",
+   "fankit_id": 123481,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/TZLR3PhjmAt9J5w72wms.png?width=256"
+  },
+  {
+   "file": "assets/fankit/material/material-rock.webp",
+   "title": "Material - Rock",
+   "fankit_id": 168928,
+   "width": 512,
+   "source": "https://media.ffycdn.net/eu/supercell/VJGbyDh98UxuaQSTtCYM.png?width=512"
+  },
+  {
+   "file": "assets/fankit/material/material-wood.webp",
+   "title": "Material - Wood",
+   "fankit_id": 168929,
+   "width": 512,
+   "source": "https://media.ffycdn.net/eu/supercell/UTPvvjMFBgLjq4CjtAH4.png?width=512"
+  },
+  {
+   "file": "assets/fankit/raid/icon-cc-raid-1.webp",
+   "title": "Icon_CC_Raid_1",
+   "fankit_id": 66280,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/Ra6B4dbuqb1XyDt8PHnL.png?width=128"
+  },
+  {
+   "file": "assets/fankit/raid/icon-cc-raid-2.webp",
+   "title": "Icon_CC_Raid_2",
+   "fankit_id": 66281,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/vLWRYvHagkvffGdFFXVs.png?width=128"
+  },
+  {
+   "file": "assets/fankit/raid/icon-cc-resource-capital-trophy.webp",
+   "title": "Icon_CC_Resource_Capital_Trophy",
+   "fankit_id": 66345,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/LdTgirxvfMPfZGBXA6vj.png?width=128"
+  },
+  {
+   "file": "assets/fankit/raid/icon-hv-raid-medal-small.webp",
+   "title": "Icon_HV_Raid_Medal_small",
+   "fankit_id": 66344,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/kJ2JFF1dMrkQKsKTnmJF.png?width=128"
+  },
+  {
+   "file": "assets/fankit/raid/icon-hv-raid-medal.webp",
+   "title": "Icon_HV_Raid_Medal",
+   "fankit_id": 52680,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/VxrQ8oCR25UyCNq3baZC.png?width=128"
+  },
+  {
+   "file": "assets/fankit/raid/starbonus-reward-ui-icon-2stars.webp",
+   "title": "starbonus_reward_ui_icon_2stars",
+   "fankit_id": 168757,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/vcMfmZC2fdQuFRHyCBUU.png?width=128"
+  },
+  {
+   "file": "assets/fankit/raid/starbonus-reward-ui-icon-5stars.webp",
+   "title": "starbonus_reward_ui_icon_5stars",
+   "fankit_id": 168758,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/84xKct2jfk9vLThNuaRi.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/bank-icon-gold.webp",
+   "title": "bank_icon_gold",
+   "fankit_id": 134737,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/dKSZiDkuFZVcP9fndqsW.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-bb-resource-builder-elixir.webp",
+   "title": "Icon_BB_Resource_Builder_Elixir",
+   "fankit_id": 66325,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/jtr2orDgxBcot1e7wVMD.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-bb-resource-builder-gold.webp",
+   "title": "Icon_BB_Resource_Builder_Gold",
+   "fankit_id": 66326,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/ePvmnu5eP1nT2RJgLQGC.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-cc-resource-capital-gold-2.webp",
+   "title": "Icon_CC_Resource_Capital_Gold_2",
+   "fankit_id": 52682,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/wVMHUhKfDLb2MqgLoeni.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-cc-resource-capital-gold-3.webp",
+   "title": "Icon_CC_Resource_Capital_Gold_3",
+   "fankit_id": 52678,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/AuSVkP3WX58hGDgUeMsZ.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-cc-resource-capital-gold-4.webp",
+   "title": "Icon_CC_Resource_Capital_Gold_4",
+   "fankit_id": 66343,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/8PuD1wqoJynXy8z9H7rh.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-cc-resource-capital-gold-big.webp",
+   "title": "Icon_CC_Resource_Capital_Gold_big",
+   "fankit_id": 66278,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/cjEavMAgEXNxbvSyvKAL.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-cc-resource-capital-gold-small.webp",
+   "title": "Icon_CC_Resource_Capital_Gold_small",
+   "fankit_id": 66279,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/aRjnWAdQWV87o4DVYybi.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-cc-resource-capital-trophy.webp",
+   "title": "Icon_CC_Resource_Capital_Trophy",
+   "fankit_id": 66345,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/LdTgirxvfMPfZGBXA6vj.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-hv-resource-dark-elixir-1.webp",
+   "title": "Icon_HV_Resource_Dark_Elixir_1",
+   "fankit_id": 66328,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/n6j4KEJdcJqJurrkvrtU.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-hv-resource-dark-elixir-2.webp",
+   "title": "Icon_HV_Resource_Dark_Elixir_2",
+   "fankit_id": 66327,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/Wx5h5SsBv89NGkfHFziZ.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-hv-resource-elixir-1.webp",
+   "title": "Icon_HV_Resource_Elixir_1",
+   "fankit_id": 66330,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/BV54prjNWJCcjemWQH4G.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-hv-resource-elixir-2.webp",
+   "title": "Icon_HV_Resource_Elixir_2",
+   "fankit_id": 66329,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/9LAh1zushg8e5Luyd8L3.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-hv-resource-gem.webp",
+   "title": "Icon_HV_Resource_Gem",
+   "fankit_id": 66338,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/u7pauwgAjgRLZUNKg3jT.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-hv-resource-gold-1.webp",
+   "title": "Icon_HV_Resource_Gold_1",
+   "fankit_id": 66335,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/9YH5NnM3Ycxvi2wThWCt.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-hv-resource-gold-2.webp",
+   "title": "Icon_HV_Resource_Gold_2",
+   "fankit_id": 66334,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/iNbJM5iFm2AZTSRgc5K5.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-hv-resource-gold-large.webp",
+   "title": "Icon_HV_Resource_Gold_large",
+   "fankit_id": 66333,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/QbXgzWF9y8dibzL8cGAQ.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-hv-resource-gold-medium.webp",
+   "title": "Icon_HV_Resource_Gold_medium",
+   "fankit_id": 66331,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/aSGzK8zezuq3M8eNhix7.png?width=128"
+  },
+  {
+   "file": "assets/fankit/resource/icon-hv-resource-gold-small.webp",
+   "title": "Icon_HV_Resource_Gold_small",
+   "fankit_id": 66332,
+   "width": 128,
+   "source": "https://media.ffycdn.net/eu/supercell/QxL7LpU9CViEM4fN8Adb.png?width=128"
+  },
+  {
+   "file": "assets/fankit/shield/legend-shield.webp",
+   "title": "legend_shield",
+   "fankit_id": 123463,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/WTxgLRjPwvM3RjPQeDFE.png?width=256"
+  },
+  {
+   "file": "assets/fankit/shield/standard-shield.webp",
+   "title": "standard_shield",
+   "fankit_id": 123466,
+   "width": 256,
+   "source": "https://media.ffycdn.net/eu/supercell/JQp7MH8BLnktgv2PY9hf.png?width=256"
+  }
+ ]
+}
