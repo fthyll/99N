@@ -27,10 +27,10 @@ test('archive analytics hosts exist once each', () => {
 });
 
 test('ids that JS writes into exist in index.html', () => {
-    const app = read('./app.js');
-    const raidCatch = app.slice(app.indexOf('Could not load raid history'));
-    const host = raidCatch.match(/getElementById\("([^"]+)"\)/)?.[1];
-    assert.ok(host && ids.includes(host), `raid failure host #${host} missing`);
+    // The raid failure is painted by the render-raid hosts (null = failed load).
+    const raid = read('./render-raid.js');
+    for (const [, id] of raid.matchAll(/getElementById\('([^']+)'\)/g))
+        assert.ok(ids.includes(id), `render-raid reads #${id}, not in index.html`);
     const rankings = read('./render-rankings.js');
     for (const [, id] of rankings.matchAll(/getElementById\('([^']+)'\)/g))
         assert.ok(ids.includes(id), `render-rankings reads #${id}, not in index.html`);

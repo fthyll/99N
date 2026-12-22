@@ -207,7 +207,7 @@
                         </div>
 
                         <!-- Overview metrics (renderWarOverview) -->
-                        <section id="warOverview" class="war-overview" aria-label="War record"></section>
+                        <section id="warOverview" class="war-overview" aria-label="War record"><div data-skeleton aria-busy="true" aria-label="Loading war record"><div class="sk-grid"><div class="sk sk-card"></div><div class="sk sk-card"></div></div></div></section>
 
                         <!-- Toolbar: search, date range, sort, reset + result filter -->
                         <div id="warHistoryControls" class="war-toolbar" role="search" aria-label="Filter wars">
@@ -244,7 +244,7 @@
 
                     <!-- View: War History List -->
                     <div id="warListView">
-                        <div id="warHistoryList" class="war-list"></div>
+                        <div id="warHistoryList" class="war-list"><div data-skeleton aria-busy="true" aria-label="Loading wars"><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div></div>
                     </div>
 
                     <!-- View: War Details (Hidden by default) -->
@@ -473,7 +473,7 @@
                         <div id="raidWeekendState" class="raid-weekend-state" aria-live="polite"></div>
                     </div>
 
-                    <div id="raidDashboard" class="raid-metrics" aria-live="polite"></div>
+                    <div id="raidDashboard" class="raid-metrics" aria-live="polite"><div data-skeleton aria-busy="true" aria-label="Loading raid weekend" class="sk-grid"><div class="sk sk-card"></div><div class="sk sk-card"></div></div></div>
 
                     <div class="raid-view-bar">
                         <div class="raid-subtabs" role="group" aria-label="Raid view">
@@ -497,7 +497,7 @@
                                         <th scope="col" class="raid-sort-btn num" data-sort="damage" data-table="summary"><button type="button" class="th-sort" aria-label="Total damage, sum of district destruction percent per attack" title="Sum of the destruction % of every district attack, not a percentage of anything">Total damage (sum)<span class="th-arrow" aria-hidden="true"></span></button></th>
                                         <th scope="col" class="raid-sort-btn num" data-sort="avgStars" data-table="summary"><button type="button" class="th-sort">Avg Stars<span class="th-arrow" aria-hidden="true"></span></button></th>
                                 </tr></thead>
-                                <tbody id="raidSummaryTableBody"></tbody>
+                                <tbody id="raidSummaryTableBody"><tr class="raid-empty"><td colspan="6"><div data-skeleton aria-busy="true" aria-label="Loading raid summary"><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-line sk-short"></div></div></td></tr></tbody>
                             </table>
                         </div>
                     </div>

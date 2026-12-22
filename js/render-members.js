@@ -1,4 +1,4 @@
-import { roleMap, getTHImage, esc } from './constants.js';
+import { roleMap, getTHImage, esc, errorState } from './constants.js';
 import { leagueIcon } from './league-icons.js';
 
 // Header -> #sortBy option value. Only columns with an existing sort are
@@ -53,7 +53,8 @@ ${profileBtn(m)}
 }
 
 /** Table (>=1024px) and cards (<1024px) from the same list; CSS shows one. */
-export function membersMarkup(list, careers = {}, { sortKey = '', total = list.length } = {}) {
+export function membersMarkup(list, careers = {}, { sortKey = '', total = list?.length } = {}) {
+    if (!list) return errorState('the member roster');
     if (!list.length) {
         return total
             ? '<div class="empty-state" role="status"><strong>No members match</strong>Try another name, Town Hall, role or war preference.<button type="button" class="btn-reset" data-members-reset>Reset filters</button></div>'

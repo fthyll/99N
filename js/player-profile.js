@@ -41,7 +41,10 @@ export function memberProfileFallback(member, career = {}, clan = null) {
     };
 }
 
+// points: undefined = fetch in flight, null = player_trends.json failed.
 export function renderPlayerTrend(points, metric = 'trophies') {
+    if (points === undefined) return '<div data-skeleton aria-busy="true" aria-label="Loading trend"><div class="sk sk-line"></div><div class="sk sk-line sk-short"></div></div>';
+    if (points === null) return '<div class="empty-state" role="status"><strong>Data unavailable</strong>Could not load trend history. <button type="button" class="btn-reset" data-trend-retry>Retry</button></div>';
     const validPoints = (points || []).filter(point => point[metric] != null && point[metric] !== '' && Number.isFinite(Number(point[metric])));
     if (validPoints.length < 2) return '<p class="text-xs t-mute">Not enough archived snapshots for this trend.</p>';
     const values = validPoints.map(point => Number(point[metric]));
@@ -183,7 +186,7 @@ function header(profile, playerName, lastSync) {
 </header>`;
 }
 
-export function renderPlayerProfile(profile, { trend = [], fetchedAt = '' } = {}) {
+export function renderPlayerProfile(profile, { trend, fetchedAt = '' } = {}) {
     if (!profile) return '<div class="p-6"><p role="status">Player profile is not available in the roster or archive.</p><button type="button" class="member-profile-trigger mt-3" data-profile-close>Close</button></div>';
     const playerName = nameOf(profile.name) || 'Player';
     const parsedSync = fetchedAt ? new Date(fetchedAt) : null;
