@@ -1,5 +1,13 @@
 import { esc } from './constants.js';
 import { renderCwlPanel } from './cwl.js';
+import { leagueIcon } from './league-icons.js';
+
+// League name with its Fan Kit emblem; unknown names stay text only.
+const league = name => {
+    const src = leagueIcon(name);
+    const img = src ? `<img src="${esc(src)}" alt="" width="24" height="24" loading="lazy" class="league-icon">` : '';
+    return `<span class="league-name">${img}<span>${esc(name || 'Unranked')}</span></span>`;
+};
 export function renderAbout(clanData, meta = null) {
     const container = document.getElementById('aboutContent'); if (!container || !clanData) return;
     const labelsHtml = (clanData.labels || []).map(l => `<div class="flex items-center gap-1.5 bg-card px-2 py-1 rounded border b-edge"><img src="${esc(l.iconUrls.small)}" class="w-3.5 h-3.5"><span class="text-[8px] md:text-[9px] font-bold t-soft uppercase">${esc(l.name)}</span></div>`).join('');
@@ -39,7 +47,7 @@ export function renderAbout(clanData, meta = null) {
                         War Performance
                     </h3>
                     <div class="space-y-3 md:space-y-4 flex-1">
-                        <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">War League</p><p class="stat-value text-white text-[11px] md:text-xs">${esc(clanData.warLeague?.name || 'Unranked')}</p></div>
+                        <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">War League</p><p class="stat-value text-white text-[11px] md:text-xs">${league(clanData.warLeague?.name)}</p></div>
                         <div class="grid grid-cols-3 gap-2">
                             <div class="text-center p-2 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Victories</p><p class="text-green-500 font-bold text-[11px] md:text-xs">${clanData.warWins}</p></div>
                             <div class="text-center p-2 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Defeats</p><p class="text-red-500 font-bold text-[11px] md:text-xs">${clanData.warLosses}</p></div>
@@ -56,7 +64,7 @@ export function renderAbout(clanData, meta = null) {
                         Clan Capital
                     </h3>
                     <div class="space-y-3 md:space-y-4">
-                        <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Capital League</p><p class="stat-value text-white text-[11px] md:text-xs">${esc(clanData.capitalLeague?.name || 'Unranked')}</p></div>
+                        <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Capital League</p><p class="stat-value text-white text-[11px] md:text-xs">${league(clanData.capitalLeague?.name)}</p></div>
                         <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Capital Hall Level</p><p class="stat-value text-white text-[11px] md:text-xs">Level ${clanData.clanCapital?.capitalHallLevel || 'Unknown'}</p></div>
                         <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Districts Unlocked</p><p class="stat-value text-white text-[11px] md:text-xs">${(clanData.clanCapital?.districts || []).length} Districts</p></div>
                     </div>

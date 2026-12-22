@@ -427,6 +427,10 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .stack > * + * { margin-top: 18px; }
 @media (min-width: 768px) { .stack > * + * { margin-top: 24px; } }
 
+/* League emblem beside the league name (js/league-icons.js) */
+.league-name { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.league-icon { width: 24px; height: 24px; flex: 0 0 24px; object-fit: contain; }
+
 /* Town Hall icon */
 .th-icon { width: 36px; height: 36px; object-fit: contain; border-radius: 8px; }
 @media (min-width: 768px) { .th-icon { width: 44px; height: 44px; } }
