@@ -48,6 +48,7 @@ import { osTheme } from './theme.js';
 import { renderWarOverview } from './render-war.js';
 import { raidWeekendState } from './render-raid.js';
 import { matchesWarQuery, warResult } from './war-history.js';
+import { parseRoute } from './route.js';
 
 // Data-freshness indicator (spec §10): the chip tracks whichever pipeline
 // synced last — the daily clan job (meta.fetchedAt) or the 15m war/raid
@@ -182,7 +183,7 @@ function switchView(viewId, updateHash = true) {
     const target = document.getElementById(`section-${viewId}`);
     if (target) target.classList.remove('hidden-section');
     markActiveTab(document.getElementById(`tab-${viewId}`));
-    if (updateHash) window.location.hash = viewId;
+    if (updateHash) setHash(viewId);
 }
 
 function switchRaidSubView(subviewId, updateHash = true) {
@@ -198,7 +199,7 @@ function switchRaidSubView(subviewId, updateHash = true) {
         else if (subviewId === 'attacks') renderRaidAttacks(raid);
         else if (subviewId === 'defenses') renderRaidDefenses(raid);
     }
-    if (updateHash) window.location.hash = `raids/${subviewId}`;
+    if (updateHash) setHash(`raids/${subviewId}`);
 }
 
 function updateMemberCount(count) {
@@ -523,29 +524,31 @@ function setupWarHistoryPickers() {
 
 function handleInitialRoute() {
     if (latestClanData) renderKpis(latestClanData);
-    const hash = window.location.hash.replace('#', '');
-    if (!hash || hash === 'about') { switchView('about', false); return; }
-    if (hash === 'members') { switchView(hash, false); }
-    else if (hash === 'stats') {
-        switchView('stats', false);
+    const route = parseRoute(window.location.hash);
+    routedHash = window.location.hash;
+    // Unknown hash: show Overview and replace the bad entry (replaceState fires no hashchange).
+    if (route.fallback) { history.replaceState(null, '', '#about'); routedHash = '#about'; }
+    switchView(route.view, false);
+    if (route.view === 'stats') {
         renderCharts(fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
         renderRaidAttendance(fullRaidHistory, allMembers);
+    } else if (route.view === 'raids') switchRaidSubView(route.sub, false);
+    else if (route.view === 'war') {
+        if (route.detail) loadWarDetail(route.detail, false);
+        else showWarList(false);
     }
-    else if (hash.startsWith('raids')) {
-        const parts = hash.split('/');
-        const subview = parts[1] || 'summary';
-        switchView('raids', false);
-        switchRaidSubView(subview, false);
-    }
-    else if (hash.startsWith('war/')) {
-        const parts = hash.split('/');
-        let detailFile = parts[2];
-        if (detailFile && !detailFile.endsWith('.json')) detailFile += '.json';
-        switchView('war', false);
-        if (detailFile) loadWarDetail(detailFile, false); 
-    } else if (hash === 'war') { switchView('war', false); }
-    else if (hash === 'rankings') { switchView('rankings', false); }
 }
+
+// Every programmatic hash write goes through here so the hashchange listener
+// can skip the echo of a view the click handler already rendered.
+let routedHash = null;
+function setHash(h) {
+    routedHash = `#${h}`;
+    window.location.hash = h;
+}
+window.addEventListener('hashchange', () => {
+    if (window.location.hash !== routedHash) handleInitialRoute();
+});
 
 function bindAboutPageEvents() {
     const btn = document.getElementById('viewWarHistoryBtn');
@@ -665,18 +668,18 @@ async function loadWarDetail(filename, updateHash = true) {
         document.getElementById('warDetailView')?.classList.remove('hidden');
         document.getElementById('warHistoryControls')?.classList.add('hidden');
         renderWarDetail(warData, fullWarHistory);
-        if (updateHash) window.location.hash = `war/details/${filename.replace('.json', '')}`;
+        if (updateHash) setHash(`war/details/${filename.replace('.json', '')}`);
     }
 }
 
-function showWarList() {
+function showWarList(updateHash = true) {
     activeWarFilename = null;
     switchView('war', false);
     document.getElementById('warMainHeader')?.classList.remove('hidden');
     document.getElementById('warListView')?.classList.remove('hidden');
     document.getElementById('warDetailView')?.classList.add('hidden');
     document.getElementById('warHistoryControls')?.classList.remove('hidden');
-    window.location.hash = `war`;
+    if (updateHash) setHash('war');
 }
 
 window.loadWarDetail = loadWarDetail;
@@ -810,7 +813,7 @@ document.addEventListener('DOMContentLoaded', () => {
             button.disabled = false;
         }
     });
-    document.getElementById('backToWarList')?.addEventListener('click', showWarList);
+    document.getElementById('backToWarList')?.addEventListener('click', () => showWarList());
     document.getElementById('resetMembersFilters')?.addEventListener('click', () => {
         currentRoleFilter = 'all'; 
         document.querySelectorAll('#section-members .sub-tab-btn').forEach(b => b.classList.remove('active'));
