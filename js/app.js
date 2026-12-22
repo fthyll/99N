@@ -45,6 +45,7 @@ import { CLAN_BADGE } from './clan-assets.js';
 import { thSpread } from './th-spread.js';
 import { osTheme } from './theme.js';
 import { renderWarOverview } from './render-war.js';
+import { raidWeekendState } from './render-raid.js';
 import { matchesWarQuery, warResult } from './war-history.js';
 
 // Data-freshness indicator (spec §10): the chip tracks whichever pipeline
@@ -279,7 +280,7 @@ function renderKpis(clan) {
         ['Donations', donations.toLocaleString(), 'this season (resets per League season)'],
         // Enemy districts destroyed across every capital raided that weekend
         // (sum of attackLog[].districtsDestroyed), not this clan's districts.
-        ['Raid Districts', destroyed ? String(destroyed) : (raid?.raidsCompleted ?? '—'), raid ? `enemy, ${raid.state === 'ongoing' ? 'this' : 'last'} weekend` : 'no raids logged'],
+        ['Raid Districts', raid ? String(raid.enemyDistrictsDestroyed ?? destroyed) : '—', raid ? `enemy, ${raidWeekendState(raid)?.key === 'ongoing' ? 'this' : 'last'} weekend` : 'no raids logged'],
         ['Raid Efficiency', dpa === null ? '—' : `${dpa} d/a`, best ? `top: ${best.name} (${best.stars}★)` : 'attack log empty'],
     ];
     // Career totals from /players — lifetime, unlike the season donations total.

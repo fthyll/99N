@@ -169,7 +169,7 @@ ${td('Player', `<div class="raid-player"><img src="${esc(getTHImage(thLevel))}" 
 ${td('Attacks', `<span class="${full ? '' : 'raid-short'}">${esc(member.attacks)}/${esc(totalPossible)}</span>`, 'num')}
 ${td('Capital gold', `<span class="raid-loot">${esc(num(member.capitalResourcesLooted || 0))}</span><span class="raid-bar" role="img" aria-label="${pct}% of clan loot"><i style="width:${share.ofTop.toFixed(1)}%"></i></span>`, 'num raid-cell-loot')}
 ${td('Stars', esc(member.stars), 'num')}
-${td('Damage', `${esc(member.damage)}%`, 'num')}
+${td('Total damage (sum)', `${esc(member.damage)}%`, 'num')}
 ${td('Avg stars', esc(member.avgStars.toFixed(2)), 'num')}
 </tr>`;
     }).join('');
@@ -293,7 +293,9 @@ export function renderRaidAttendance(raids, roster = []) {
 
     const weekendEl = document.getElementById('raidAttendanceWeekend');
     if (weekendEl) {
-        const state = latest.state === 'ended' ? 'final' : 'in progress';
+        // Derived from endTime, not the file's (often stale) `state`.
+        const st = raidWeekendState(latest);
+        const state = st.key === 'ended' ? 'final' : st.key === 'snapshot' ? 'ended (last snapshot)' : st.key === 'ongoing' ? 'in progress' : 'state unknown';
         weekendEl.textContent = `weekend of ${fmtWeekend(latest)} · ${state}`;
     }
 

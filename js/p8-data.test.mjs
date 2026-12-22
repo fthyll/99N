@@ -20,7 +20,7 @@ const json = (p) => JSON.parse(read(p));
 const app = read('js/app.js');
 
 // Units not fixed yet run as `todo` so each commit stays green; emptied by the last fix.
-const TODO = new Set(['B5', 'B6', 'B7', 'B8', 'L1', 'L3', 'L4', 'Goldpass', 'Stars']);
+const TODO = new Set(['B5', 'B7', 'B8', 'L1', 'L3', 'Goldpass', 'Stars']);
 const test = (name, fn) => nodeTest(name, { todo: TODO.has(name.split(/[: ]/)[0]) }, fn);
 
 function loadWars() {
