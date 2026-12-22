@@ -2,6 +2,7 @@ import { esc, getTHImage } from './constants.js';
 import { COC_ITEM_IMAGES } from './coc-assets.js';
 import { leagueIcon } from './league-icons.js';
 import { CLAN_TAG, CLAN_BADGE } from './clan-assets.js';
+import { playerLabelIcon, housePart } from './profile-assets.js';
 import { formatWIB } from './freshness.js';
 
 const number = value => value == null || value === '' || !Number.isFinite(Number(value))
@@ -54,6 +55,55 @@ export function renderPlayerTrend(points, metric = 'trophies') {
     const lastDate = validPoints.at(-1).date || 'unknown';
     const delta = values.at(-1) - values[0];
     return `<svg class="profile-history-chart" viewBox="0 0 100 40" role="img" aria-label="${esc(metric)} trend across ${values.length} archived snapshots from ${esc(firstDate)} to ${esc(lastDate)}, values ${number(values[0])} to ${number(values.at(-1))}"><polyline points="${coords}" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/><text x="0" y="39" font-size="4" fill="currentColor">${number(min)}</text><text x="100" y="39" text-anchor="end" font-size="4" fill="currentColor">${number(max)}</text></svg><p class="text-xs t-mute">${values.length} valid snapshots · ${esc(firstDate)} to ${esc(lastDate)} · change ${delta > 0 ? '+' : ''}${number(delta)}</p>`;
+}
+
+// In-game profile shows at most 3 labels. Icons are local only; unmapped -> text chip.
+export function labelChips(labels) {
+    const list = (labels || []).filter(label => nameOf(label?.name)).slice(0, 3);
+    if (!list.length) return '<p class="text-xs t-mute mb-3">No labels reported</p>';
+    return `<ul class="pp-labels">${list.map(label => {
+        const name = nameOf(label.name), src = playerLabelIcon(name);
+        return src
+            ? `<li class="pp-label-chip"><span class="pp-label-icon"><img src="${esc(src)}" alt="" width="32" height="32"></span><span class="pp-label-name">${esc(name)}</span></li>`
+            : `<li class="pp-label-chip pp-label-text"><span class="pp-label-name">${esc(name)}</span></li>`;
+    }).join('')}</ul>`;
+}
+
+const HOUSE_ORDER = ['ground', 'walls', 'roof', 'decoration'];
+const HOUSE_TYPE = { ground: 'Ground', walls: 'Walls', roof: 'Roof', decoration: 'Decoration' };
+// Anchor chain on a fixed 180px stage: walls stand on the ground centre, the
+// roof eave sits on the walls' top face, decoration stands front-right.
+// ponytail: per-type anchors tuned on the 25 parts in use; odd shapes may need per-id nudges.
+function houseLayers(parts) {
+    const g = parts.ground || { w: 140, h: 80 }, w = parts.walls || { w: 84, h: 88 };
+    const gc = -g.h / 2, wb = gc + w.w / 4, wt = wb - w.h;
+    const anchors = { ground: [0, 0], walls: [0, wb], roof: [0, wt + w.w / 2 + 4], decoration: [g.w * 0.26, -g.h * 0.16] };
+    const placed = HOUSE_ORDER.filter(type => parts[type]).map(type => {
+        const p = parts[type], [x, bottom] = anchors[type];
+        return { type, p, left: x - p.w / 2, top: bottom - p.h };
+    });
+    const minTop = Math.min(...placed.map(l => l.top)), height = Math.ceil(-minTop);
+    return { height, layers: placed.map(l => ({ ...l, left: Math.round(90 + l.left), top: Math.round(l.top - minTop) })) };
+}
+
+export function houseMarkup(house) {
+    const elements = (house?.elements || []).filter(Boolean);
+    if (!elements.length) return '<p class="text-xs t-mute">No house elements reported</p>';
+    const byType = {}, rows = [];
+    for (const type of [...HOUSE_ORDER, ...elements.map(e => e.type).filter(t => !HOUSE_ORDER.includes(t))]) {
+        const el = elements.find(e => e.type === type);
+        if (!el) continue;
+        const part = housePart(el.id);
+        if (part && part.type === type && HOUSE_ORDER.includes(type)) byType[type] = part;
+        rows.push({ type, label: HOUSE_TYPE[type] || type, name: part?.name || `Part ${el.id}` });
+    }
+    const altOf = type => rows.find(r => r.type === type)?.name || `no ${type}`;
+    const alt = `Player house: ${['roof', 'walls', 'ground', 'decoration'].map(altOf).join(', ')}`;
+    const { height, layers } = Object.keys(byType).length ? houseLayers(byType) : { height: 0, layers: [] };
+    const stage = layers.length
+        ? `<div class="pp-house-stage" role="img" aria-label="${esc(alt)}" style="height:${height}px">${layers.map(l => `<img class="pp-house-layer pp-house-${l.type}" src="${esc(l.p.path)}" alt="" width="${l.p.w}" height="${l.p.h}" style="left:${l.left}px;top:${l.top}px">`).join('')}</div>`
+        : '';
+    return `<div class="pp-house">${stage}<ul class="pp-house-parts">${rows.map(r => `<li><span class="pp-house-type">${esc(r.label)}</span><span class="pp-house-name">${esc(r.name)}</span></li>`).join('')}</ul></div>`;
 }
 
 function panel(title, content, wide = false) {
@@ -197,13 +247,10 @@ export function renderPlayerProfile(profile, { trend, fetchedAt = '' } = {}) {
     const legendContent = legend.currentSeason || legend.bestSeason || legend.legendTrophies
         ? `<dl class="grid grid-cols-2 gap-3">${[['Current season trophies', legend.currentSeason?.trophies], ['Current season rank', legend.currentSeason?.rank], ['Best season trophies', legend.bestSeason?.trophies], ['Best season rank', legend.bestSeason?.rank], ['Legend trophies', legend.legendTrophies], ['Previous season trophies', legend.previousSeason?.trophies]].map(([label, value]) => `<div><dt class="stat-label">${esc(label)}</dt><dd class="stat-value text-xs">${esc(number(value))}</dd></div>`).join('')}</dl>`
         : '<p class="text-xs t-mute">Legend League statistics not reported.</p>';
-    const labels = (profile.labels || []).map(label => esc(nameOf(label.name))).filter(Boolean).join(' · ') || 'No labels reported';
-    const house = profile.playerHouse?.elements || [];
-    const houseText = house.length ? house.map(item => `${esc(item.type)} ${esc(item.id)}`).join(' · ') : 'No house elements reported';
     const trendOptions = ['trophies', 'donations', 'warStars', 'clanCapitalContributions'];
     const c = categoriseItems(profile);
     const th = profile.townHallLevel ? `<figure class="pp-th"><img src="${esc(getTHImage(profile.townHallLevel))}" alt="" width="140" height="140"><figcaption>Town Hall ${esc(profile.townHallLevel)}${profile.townHallWeaponLevel ? ` · Weapon ${esc(profile.townHallWeaponLevel)}` : ''}</figcaption></figure>` : '';
     const army = `<div class="pp-army"><div class="pp-army-side">${th}${tiles('Heroes', c.heroes)}${tiles('Pets', c.pets)}</div><div class="pp-army-main">${tiles('Troops', c.troops)}${tiles('Spells', c.spells)}${tiles('Siege Machines', c.sieges)}</div></div>`;
     const extra = `<div class="pp-army pp-army-bb">${tiles('Hero Equipment', c.equipment)}</div>${c.builder.length ? `<div class="pp-army pp-army-bb">${tiles('Builder Base', c.builder)}</div>` : ''}`;
-    return `<div class="player-profile-content">${head}<div class="pp-body">${army}${extra}<div class="profile-grid">${panel('Career and status', metrics(profile))}${panel('Archived trends', `<label class="stat-label">Metric<select data-trend-metric class="control-base mt-1">${trendOptions.map(field => `<option value="${field}">${field === 'clanCapitalContributions' ? 'Capital contribution' : field === 'warStars' ? 'War stars' : field[0].toUpperCase() + field.slice(1)}</option>`).join('')}</select></label><div data-profile-trend>${renderPlayerTrend(trend)}</div>`, true)}${panel('Legend League', legendContent)}${panel('Labels and Player House', `<p class="text-xs mb-2">${labels}</p><p class="text-xs t-mute">${houseText}</p>`)}${panel('Achievements', achievements(profile.achievements), true)}${panel('Recent battles', battleLog(profile.battleLog, profile.battleLogAvailable, profile.battleLogStale), true)}${panel('Ranked league history', leagueHistory(profile.leagueHistory, profile.leagueHistoryAvailable, profile.leagueHistoryStale), true)}</div></div></div>`;
+    return `<div class="player-profile-content">${head}<div class="pp-body">${army}${extra}<div class="profile-grid">${panel('Career and status', metrics(profile))}${panel('Archived trends', `<label class="stat-label">Metric<select data-trend-metric class="control-base mt-1">${trendOptions.map(field => `<option value="${field}">${field === 'clanCapitalContributions' ? 'Capital contribution' : field === 'warStars' ? 'War stars' : field[0].toUpperCase() + field.slice(1)}</option>`).join('')}</select></label><div data-profile-trend>${renderPlayerTrend(trend)}</div>`, true)}${panel('Legend League', legendContent)}${panel('Labels and Player House', `${labelChips(profile.labels)}${houseMarkup(profile.playerHouse)}`)}${panel('Achievements', achievements(profile.achievements), true)}${panel('Recent battles', battleLog(profile.battleLog, profile.battleLogAvailable, profile.battleLogStale), true)}${panel('Ranked league history', leagueHistory(profile.leagueHistory, profile.leagueHistoryAvailable, profile.leagueHistoryStale), true)}</div></div></div>`;
 }
