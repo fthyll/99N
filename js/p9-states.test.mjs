@@ -173,3 +173,28 @@ test('overview: tab click and init repaint pass the loaded meta, KPI tiles flag 
     assert.match(kpis, /raidsFailed/);
     assert.match(kpis, /Data unavailable/);
 });
+
+test('profile trend: undefined = loading skeleton, [] = not enough snapshots, null = error', async () => {
+    const { renderPlayerTrend, renderPlayerProfile } = await import('./player-profile.js');
+    assert.match(renderPlayerTrend(undefined), /data-skeleton[^>]*aria-label="Loading trend"/);
+    assert.match(renderPlayerTrend([]), /Not enough archived snapshots/);
+    const err = renderPlayerTrend(null);
+    // Retry re-runs the dialog's own trend fetch (app.js [data-trend-retry]).
+    assert.match(err, /Data unavailable/); assert.match(err, /trend history/); clean(err);
+    assert.match(err, /<button type="button" class="btn-reset" data-trend-retry>Retry<\/button>/);
+    const app = readFileSync(new URL('./app.js', import.meta.url), 'utf8');
+    assert.match(app, /closest\('\[data-trend-retry\]'\)/);
+    // The dialog opens before the trend fetch resolves: it must show loading.
+    assert.match(renderPlayerProfile({ tag: '#A', name: 'n' }, { trend: undefined }), /Loading trend/);
+});
+
+test('fetchPlayerTrend: null when player_trends.json fails, [] when the player has none', async () => {
+    const { fetchPlayerTrend } = await import('./api.js');
+    const realFetch = global.fetch;
+    try {
+        global.fetch = async () => { throw new Error('offline'); };
+        assert.equal(await fetchPlayerTrend('#A'), null);
+        global.fetch = async () => ({ ok: true, json: async () => ({ players: {} }) });
+        assert.deepEqual(await fetchPlayerTrend('#A'), []);
+    } finally { global.fetch = realFetch; }
+});

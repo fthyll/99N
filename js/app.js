@@ -715,6 +715,16 @@ function showWarList(updateHash = true) {
 
 window.loadWarDetail = loadWarDetail;
 
+// Profile dialog trend: loading skeleton, then the series, [] or null (error).
+async function loadPlayerTrend(tag) {
+    const host = () => document.querySelector('#playerProfileContent [data-profile-trend]');
+    const metric = () => document.querySelector('#playerProfileContent [data-trend-metric]')?.value;
+    if (host()) host().innerHTML = renderPlayerTrend(undefined);
+    const trend = await fetchPlayerTrend(tag);
+    playerTrendCache.set(tag, trend);
+    if (host() && document.getElementById('playerProfileDialog')?.dataset.playerTag === tag) host().innerHTML = renderPlayerTrend(trend, metric());
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     preRoute(); bindDrawer(); init();
     document.getElementById('tab-about')?.addEventListener('click', () => { switchView('about'); if (latestClanData) { renderAbout(latestClanData, clanMeta); renderKpis(latestClanData); } bindAboutPageEvents(); });
@@ -792,10 +802,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('memberWarPreferenceFilter')?.addEventListener('change', updateDisplay);
     document.getElementById('playerProfileDialog')?.addEventListener('click', event => {
         if (event.target === event.currentTarget || event.target.closest('[data-profile-close]')) event.currentTarget.close();
+        if (event.target.closest('[data-trend-retry]')) loadPlayerTrend(event.currentTarget.dataset.playerTag);
     });
     document.getElementById('playerProfileDialog')?.addEventListener('change', event => {
         if (event.target.matches('[data-trend-metric]')) {
-            const points = playerTrendCache.get(document.getElementById('playerProfileDialog').dataset.playerTag) || [];
+            const points = playerTrendCache.get(document.getElementById('playerProfileDialog').dataset.playerTag);
             document.querySelector('[data-profile-trend]').innerHTML = renderPlayerTrend(points, event.target.value);
         }
     });
@@ -833,16 +844,7 @@ document.addEventListener('DOMContentLoaded', () => {
             button.disabled = false;
             return;
         }
-        try {
-            const trend = await fetchPlayerTrend(tag);
-            playerTrendCache.set(tag, trend);
-            const trendHost = content.querySelector('[data-profile-trend]');
-            if (trendHost) trendHost.innerHTML = renderPlayerTrend(trend);
-        } catch (error) {
-            console.error('Could not load member trend.', error);
-        } finally {
-            button.disabled = false;
-        }
+        try { await loadPlayerTrend(tag); } finally { button.disabled = false; }
     });
     document.getElementById('backToWarList')?.addEventListener('click', () => showWarList());
     document.getElementById('resetMembersFilters')?.addEventListener('click', () => {

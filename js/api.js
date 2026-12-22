@@ -96,7 +96,7 @@ export async function fetchPlayerTrend(tag) {
     try {
         const snapshot = await fetchData('data/player_trends.json');
         return snapshot?.players?.[tag] || [];
-    } catch (e) { console.warn('No player trend data.', e); return []; }
+    } catch (e) { console.warn('No player trend data.', e); return null; }  // null = failed, [] = no history
 }
 
 export async function fetchRankings() {
