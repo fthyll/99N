@@ -1062,3 +1062,130 @@ span.flatpickr-weekday { color: rgb(var(--text-secondary)) !important; }
     table { break-inside: auto; }
     tr, img { break-inside: avoid; }
 }
+/* ===== P5-RAIDS BEGIN ===== */
+/* Raids tab: toolbar + state chip, metric cards, tables (>=768px) that turn
+   into labelled cards below 768px, loot bars, district breakdown. */
+#section-raids .raid-toolbar {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin: 0 0 16px; padding: 12px;
+    background: rgb(var(--bg-secondary)); border: 1px solid rgb(var(--border-color)); border-radius: var(--r-md);
+}
+#section-raids .raid-weekend-label {
+    display: grid; gap: 4px; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--text-secondary));
+}
+#section-raids #raidWeekendCalendar { width: 11rem; min-height: 40px; text-align: center; font-variant-numeric: tabular-nums; }
+#section-raids .raid-weekend-state { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 40px; flex: 1 1 220px; min-width: 0; }
+#section-raids .raid-state {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgb(var(--rim));
+    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgb(var(--on-accent));
+}
+#section-raids .raid-state::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+#section-raids .raid-state-ongoing { background: rgb(var(--accent-green)); }
+#section-raids .raid-state-ended, #section-raids .raid-state-snapshot { background: rgb(var(--bg-elevated)); color: rgb(var(--text-primary)); border-color: rgb(var(--border-color)); }
+#section-raids .raid-state-unknown { background: transparent; color: rgb(var(--text-secondary)); border-color: rgb(var(--border-color)); }
+#section-raids .raid-range { font-size: 13px; font-weight: 700; color: rgb(var(--text-primary)); font-variant-numeric: tabular-nums; }
+#section-raids .raid-state-note { flex-basis: 100%; padding: 4px 8px; border-left: 3px solid rgb(var(--warning)); border-radius: 4px; background: rgb(var(--warning) / .14); font-size: 11px; line-height: 1.35; color: rgb(var(--text-primary)); }
+#section-raids .raid-view-bar .btn-reset { min-height: 40px; }
+
+#section-raids .raid-metrics { display: grid; gap: 10px; margin: 0 0 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 768px) { #section-raids .raid-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { #section-raids .raid-metrics { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+#section-raids .raid-metric { padding: 12px; }
+#section-raids .raid-metric .kpi-label { display: flex; align-items: center; gap: 6px; min-height: 2.6em; }
+#section-raids .raid-metric-icon { width: 20px; height: 20px; flex: 0 0 20px; object-fit: contain; filter: drop-shadow(0 1px 0 rgb(var(--rim) / .5)); }
+#section-raids .raid-metric .kpi-value { font-size: clamp(18px, 1vw + 12px, 24px); }
+#section-raids .raid-metric-loot .kpi-value { color: rgb(var(--gold-text)); }
+
+#section-raids .raid-view-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+#section-raids .raid-subtabs { display: flex; gap: 4px; width: fit-content; max-width: 100%; padding: 4px;
+    background: rgb(var(--bg-secondary)); border: 1px solid rgb(var(--border-color)); border-radius: var(--r-md); }
+
+/* Table (>=768px). No overflow wrapper there, so the header can stick under the topbar. */
+#section-raids .raid-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; color: rgb(var(--text-body)); }
+#section-raids .raid-table th {
+    position: sticky; top: 64px; z-index: 2; height: 40px; padding: 0 10px; text-align: left; white-space: nowrap;
+    background: rgb(var(--bg-secondary)); color: rgb(var(--text-secondary)); border-bottom: 2px solid rgb(var(--border-color));
+    font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+}
+@media (min-width: 1024px) { #section-raids .raid-table th { top: var(--topbar-h); } }
+#section-raids .raid-table th:first-child { border-top-left-radius: var(--r-sm); }
+#section-raids .raid-table th:last-child { border-top-right-radius: var(--r-sm); }
+#section-raids .raid-table th.num { text-align: right; }
+#section-raids .raid-table th[aria-sort] { color: rgb(var(--text-primary)); }
+#section-raids .raid-table th .th-sort { min-height: 32px; padding: 0 4px; margin: 0 -4px; }
+#section-raids .raid-table td { padding: 8px 10px; border-bottom: 1px solid rgb(var(--divider)); vertical-align: middle; }
+#section-raids .raid-table tbody tr:nth-child(even) td { background: rgb(var(--bg-elevated)); }
+#section-raids .raid-table tbody tr:hover td { background: rgb(var(--bg-hover)); }
+#section-raids .raid-table td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: rgb(var(--text-primary)); white-space: nowrap; }
+#section-raids .raid-table tr.raid-empty td { background: transparent; }
+#section-raids .raid-player { display: flex; align-items: center; gap: 10px; min-width: 0; }
+#section-raids .raid-th { width: 32px; height: 32px; flex: 0 0 32px; object-fit: contain; }
+#section-raids .raid-player .mt-name { max-width: 220px; }
+#section-raids .raid-short { color: rgb(var(--warning-text)); }
+#section-raids .raid-loot { color: rgb(var(--gold-text)); font-weight: 700; }
+#section-raids .raid-cell-loot { min-width: 150px; }
+#section-raids .raid-bar { display: block; height: 6px; margin-top: 4px; border-radius: 3px; background: rgb(var(--bg-secondary)); box-shadow: inset 0 0 0 1px rgb(var(--border-color)); overflow: hidden; }
+#section-raids .raid-bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, rgb(var(--accent-gold)), rgb(var(--gold-deep))); }
+#section-raids .raid-clan { display: grid; min-width: 0; }
+#section-raids .raid-clan-name { font-weight: 700; color: rgb(var(--text-primary)); overflow-wrap: anywhere; }
+#section-raids .raid-chip { display: inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+#section-raids .raid-chip.is-win { color: rgb(var(--success-text)); background: rgb(var(--success) / .12); }
+#section-raids .raid-chip.is-lost { color: rgb(var(--danger-text)); background: rgb(var(--danger) / .1); }
+#section-raids .raid-chip.is-partial { color: rgb(var(--warning-text)); background: rgb(var(--warning) / .12); }
+#section-raids .raid-districts { margin-top: 6px; font-size: 12px; }
+#section-raids .raid-districts summary {
+    display: inline-flex; align-items: center; min-height: 32px; padding: 0 8px; margin-left: -8px; border-radius: 6px; cursor: pointer;
+    font-size: 11px; font-weight: 600; color: rgb(var(--text-secondary)); transition: background-color var(--dur-btn) var(--ease), color var(--dur-btn) var(--ease);
+}
+#section-raids .raid-districts summary::-webkit-details-marker { display: none; }
+#section-raids .raid-districts summary::before { content: ''; width: 0; height: 0; margin-right: 8px; border: 5px solid transparent; border-left-color: currentColor; border-right-width: 0; transition: transform var(--dur-btn) var(--ease); }
+#section-raids .raid-districts[open] summary::before { transform: rotate(90deg); }
+#section-raids .raid-districts summary { list-style: none; color: rgb(var(--gold-text)); text-decoration: underline; text-underline-offset: 3px; }
+#section-raids .raid-districts summary:hover { color: rgb(var(--text-primary)); background: rgb(var(--bg-hover)); }
+#section-raids .raid-districts ul { display: grid; gap: 4px; margin: 4px 0 0; padding: 0; list-style: none; }
+#section-raids .raid-districts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; padding: 4px 8px; background: rgb(var(--bg-secondary)); border-radius: 6px; }
+#section-raids .rd-name { font-weight: 700; color: rgb(var(--text-primary)); }
+#section-raids .rd-meta { grid-column: 1; font-size: 11px; color: rgb(var(--text-secondary)); font-variant-numeric: tabular-nums; }
+#section-raids .rd-pct { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-weight: 700; color: rgb(var(--warning-text)); font-variant-numeric: tabular-nums; }
+#section-raids .rd-pct.is-done { color: rgb(var(--success-text)); }
+
+@media (max-width: 1023px) {
+    #section-raids .raid-view-bar .btn-reset, #section-raids #raidWeekendCalendar, #section-raids .raid-districts summary { min-height: 44px; }
+    #section-raids .raid-table th .th-sort { min-height: 44px; }
+}
+
+/* Cards (<768px): each row becomes a card, each cell a labelled line. */
+@media (max-width: 767px) {
+    #section-raids .raid-toolbar { padding: 10px; }
+    #section-raids .raid-weekend-label { flex: 1 1 100%; }
+    #section-raids #raidWeekendCalendar { width: 100%; }
+    #section-raids .raid-view-bar .btn-reset { flex: 1 1 100%; }
+    #section-raids .raid-subtabs { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #section-raids .raid-subtabs .sub-tab-btn { padding-inline: 4px; }
+    #section-raids .raid-table, #section-raids .raid-table tbody, #section-raids .raid-table tr, #section-raids .raid-table td { display: block; }
+    /* Header row becomes a wrap of sort chips, so sorting still works on phones. */
+    #section-raids .raid-table thead { display: block; margin-bottom: 10px; }
+    #section-raids .raid-table thead tr { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; background: transparent; border: 0; }
+    #section-raids .raid-table th { position: static; display: block; height: auto; padding: 0; border: 1px solid rgb(var(--border-color)); border-radius: 999px; background: rgb(var(--bg-secondary)); }
+    #section-raids .raid-table th .th-sort { min-height: 44px; padding: 0 12px; margin: 0; }
+    #section-raids .raid-table th:first-child, #section-raids .raid-table th:last-child { border-radius: 999px; }
+    #section-raids .raid-table th[aria-sort] { background: rgb(var(--accent-gold-lit)); border-color: rgb(var(--rim)); color: rgb(var(--on-accent)); }
+    #section-raids .raid-table tbody { display: grid; gap: 10px; }
+    #section-raids .raid-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 12px; background: rgb(var(--bg-elevated)); border: 1px solid rgb(var(--border-color)); border-radius: var(--r-md); }
+    #section-raids .raid-table tbody tr td, #section-raids .raid-table tbody tr:nth-child(even) td, #section-raids .raid-table tbody tr:hover td { background: rgb(var(--bg-secondary)); }
+    #section-raids .raid-table td { min-width: 0; padding: 6px 8px; border: 0; border-radius: 8px; }
+    #section-raids .raid-table td.num { text-align: left; font-size: 14px; }
+    #section-raids .raid-table td[data-label]::before { content: attr(data-label); display: block; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgb(var(--text-secondary)); }
+    #section-raids .raid-table td.raid-cell-player, #section-raids .raid-table td.raid-cell-clan, #section-raids .raid-table td.raid-cell-loot { grid-column: 1 / -1; }
+    /* Full-width cells first, then the rest pairs up 2x2 with no orphan tile. */
+    #section-raids .raid-table td { order: 2; }
+    #section-raids .raid-table td.raid-cell-player, #section-raids .raid-table td.raid-cell-clan { order: 0; }
+    #section-raids .raid-table td.raid-cell-loot { order: 1; }
+    #section-raids .raid-table td.raid-cell-player, #section-raids .raid-table td.raid-cell-clan,
+    #section-raids .raid-table tbody tr td.raid-cell-player, #section-raids .raid-table tbody tr td.raid-cell-clan { background: transparent; padding: 0; }
+    #section-raids .raid-table td.raid-cell-player::before, #section-raids .raid-table td.raid-cell-clan::before { display: none; }
+    #section-raids .raid-player .mt-name { max-width: none; }
+    #section-raids .raid-table tr.raid-empty { display: block; padding: 0; background: transparent; border: 0; }
+    #section-raids .raid-table tr.raid-empty td { background: transparent; }
+    #section-raids .raid-table tr.raid-empty td::before { display: none; }
+}
+/* ===== P5-RAIDS END ===== */

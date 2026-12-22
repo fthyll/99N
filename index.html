@@ -398,140 +398,84 @@
             <!-- Section: Raids -->
             <div id="section-raids" class="hidden-section">
                 <div class="panel p-3 md:p-6">
-                    <div class="flex flex-col lg:flex-row lg:flex-wrap justify-between items-start lg:items-center gap-y-4 mb-6 px-1">
-                        <div class="panel-head">
-                            <h2>Raids</h2>
-                            <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-                            </button>
-                        </div>
-                        
-                        <div class="flex flex-row items-end gap-2 lg:gap-4 lg:ml-auto order-3 lg:order-2">
-                            <div class="flex flex-col gap-1">
-                                <span class="text-[9px] font-bold t-mute uppercase pl-1">Date</span>
-                                <input type="text" id="raidWeekendCalendar" class="control-base h-8 w-32 sm:w-40 font-mono text-center" placeholder="Select Date...">
-                            </div>
-                            <button id="resetRaidSort" class="btn-reset h-8">Reset</button>
-                        </div>
+                    <div class="panel-head">
+                        <h2>Raids</h2>
+                        <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)" aria-label="Reload raid data">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                        </button>
+                    </div>
 
+                    <!-- Raids toolbar: weekend picker + state chip, reset, sub-tabs -->
+                    <div class="raid-toolbar" role="group" aria-label="Raid weekend">
+                        <label class="raid-weekend-label">Raid weekend
+                            <input type="text" id="raidWeekendCalendar" class="control-base" placeholder="Select date…">
+                        </label>
+                        <div id="raidWeekendState" class="raid-weekend-state" aria-live="polite"></div>
+                    </div>
 
-                        <div class="w-full order-2 lg:order-3 lg:mt-2">
-                            <div class="flex items-center gap-2 p-1 bg-inset rounded-lg border b-edge w-fit">
-                                <button id="raid-subtab-summary" class="sub-tab-btn active">Summary</button>
-                                <button id="raid-subtab-attacks" class="sub-tab-btn uppercase">Attacks</button>
-                                <button id="raid-subtab-defenses" class="sub-tab-btn uppercase">Defenses</button>
-                            </div>
+                    <div id="raidDashboard" class="raid-metrics" aria-live="polite"></div>
+
+                    <div class="raid-view-bar">
+                        <div class="raid-subtabs" role="group" aria-label="Raid view">
+                            <button id="raid-subtab-summary" type="button" class="sub-tab-btn active">Summary</button>
+                            <button id="raid-subtab-attacks" type="button" class="sub-tab-btn">Attacks</button>
+                            <button id="raid-subtab-defenses" type="button" class="sub-tab-btn">Defenses</button>
                         </div>
+                        <button id="resetRaidSort" type="button" class="btn-reset">Reset sort</button>
                     </div>
 
                     <!-- View: Raid Summary -->
                     <div id="raidSummaryView">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="bg-inset text-[10px] font-bold t-mute uppercase tracking-widest border-b b-edge">
-                                        <th class="p-3 cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="name" data-table="summary">
-                                            <div class="flex items-center">
-                                                Player
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg>
-                                            </div>
-                                        </th>
-                                        <th class="p-3 text-center cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="attacks" data-table="summary">
-                                            <div class="flex items-center justify-center">
-                                                Attacks
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg>
-                                            </div>
-                                        </th>
-                                        <th class="p-3 text-center cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="loot" data-table="summary">
-                                            <div class="flex items-center justify-center">
-                                                Capital Gold
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg>
-                                            </div>
-                                        </th>
-                                        <th class="p-3 text-center cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="stars" data-table="summary">
-                                            <div class="flex items-center justify-center">
-                                                Total Stars
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg>
-                                            </div>
-                                        </th>
-                                        <th class="p-3 text-center cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="damage" data-table="summary">
-                                            <div class="flex items-center justify-center">
-                                                Total Damage
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg>
-                                            </div>
-                                        </th>
-                                        <th class="p-3 text-center cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="avgStars" data-table="summary">
-                                            <div class="flex items-center justify-center">
-                                                Avg Stars
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg>
-                                            </div>
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody id="raidSummaryTableBody" class="text-xs md:text-sm">
-                                </tbody>
+                        <div class="raid-table-wrap">
+                            <table class="raid-table">
+                                <caption class="sr-only">Raid weekend: player contributions</caption>
+                                <thead><tr>
+                                        <th scope="col" class="raid-sort-btn" data-sort="name" data-table="summary"><button type="button" class="th-sort">Player<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                        <th scope="col" class="raid-sort-btn num" data-sort="attacks" data-table="summary"><button type="button" class="th-sort">Attacks<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                        <th scope="col" class="raid-sort-btn num" data-sort="loot" data-table="summary"><button type="button" class="th-sort">Capital Gold<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                        <th scope="col" class="raid-sort-btn num" data-sort="stars" data-table="summary"><button type="button" class="th-sort" aria-label="Total stars">Stars<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                        <th scope="col" class="raid-sort-btn num" data-sort="damage" data-table="summary"><button type="button" class="th-sort" aria-label="Total damage">Damage<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                        <th scope="col" class="raid-sort-btn num" data-sort="avgStars" data-table="summary"><button type="button" class="th-sort">Avg Stars<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                </tr></thead>
+                                <tbody id="raidSummaryTableBody"></tbody>
                             </table>
                         </div>
                     </div>
 
                     <!-- View: Raid Attacks -->
                     <div id="raidAttacksView" class="hidden">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="bg-inset text-[10px] font-bold t-mute uppercase tracking-widest border-b b-edge">
-                                                                            <th class="p-3 cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="index" data-table="attacks">
-                                        <div class="flex items-center">Raid # <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg></div>
-                                    </th>
-                                    <th class="p-3 cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="clan" data-table="attacks">
-                                        <div class="flex items-center">Target Clan <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg></div>
-                                    </th>
-                                    <th class="p-3 text-center cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="status" data-table="attacks">
-                                        <div class="flex items-center justify-center">Status <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg></div>
-                                    </th>
-                                    <th class="p-3 text-center cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="attacks" data-table="attacks">
-                                        <div class="flex items-center justify-center">Attacks Used <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg></div>
-                                    </th>
-                                    <th class="p-3 text-center cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="districts" data-table="attacks">
-                                        <div class="flex items-center justify-center">Destroyed Districts <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg></div>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody id="raidAttacksTableBody" class="text-xs md:text-sm">
-                            </tbody>
-                        </table>
+                        <div class="raid-table-wrap">
+                            <table class="raid-table">
+                                <caption class="sr-only">Enemy capitals attacked</caption>
+                                <thead><tr>
+                                        <th scope="col" class="raid-sort-btn num" data-sort="index" data-table="attacks"><button type="button" class="th-sort">Raid #<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                        <th scope="col" class="raid-sort-btn" data-sort="clan" data-table="attacks"><button type="button" class="th-sort">Target Clan<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                        <th scope="col" class="raid-sort-btn" data-sort="status" data-table="attacks"><button type="button" class="th-sort">Status<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                        <th scope="col" class="raid-sort-btn num" data-sort="attacks" data-table="attacks"><button type="button" class="th-sort">Attacks Used<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                        <th scope="col" class="raid-sort-btn num" data-sort="districts" data-table="attacks"><button type="button" class="th-sort" aria-label="Destroyed districts">Destroyed<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                </tr></thead>
+                                <tbody id="raidAttacksTableBody"></tbody>
+                            </table>
                         </div>
                     </div>
 
                     <!-- View: Raid Defenses -->
                     <div id="raidDefensesView" class="hidden">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="bg-inset text-[10px] font-bold t-mute uppercase tracking-widest border-b b-edge">
-                                                                            <th class="p-3 cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="index" data-table="defenses">
-                                        <div class="flex items-center">Raid # <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg></div>
-                                    </th>
-                                    <th class="p-3 cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="clan" data-table="defenses">
-                                        <div class="flex items-center">Attacker Clan <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg></div>
-                                    </th>
-                                    <th class="p-3 text-center cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="status" data-table="defenses">
-                                        <div class="flex items-center justify-center">Status <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg></div>
-                                    </th>
-                                    <th class="p-3 text-center cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="attacks" data-table="defenses">
-                                        <div class="flex items-center justify-center">Attacks Received <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg></div>
-                                    </th>
-                                    <th class="p-3 text-center cursor-pointer hover:text-gold transition-colors raid-sort-btn group" data-sort="districts" data-table="defenses">
-                                        <div class="flex items-center justify-center">Districts Lost <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 ml-1 opacity-20 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg></div>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody id="raidDefensesTableBody" class="text-xs md:text-sm">
-                            </tbody>
-                        </table>
+                        <div class="raid-table-wrap">
+                            <table class="raid-table">
+                                <caption class="sr-only">Defenses of our capital</caption>
+                                <thead><tr>
+                                        <th scope="col" class="raid-sort-btn num" data-sort="index" data-table="defenses"><button type="button" class="th-sort">Raid #<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                        <th scope="col" class="raid-sort-btn" data-sort="clan" data-table="defenses"><button type="button" class="th-sort">Attacker Clan<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                        <th scope="col" class="raid-sort-btn" data-sort="status" data-table="defenses"><button type="button" class="th-sort">Status<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                        <th scope="col" class="raid-sort-btn num" data-sort="attacks" data-table="defenses"><button type="button" class="th-sort">Attacks Received<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                        <th scope="col" class="raid-sort-btn num" data-sort="districts" data-table="defenses"><button type="button" class="th-sort">Districts Lost<span class="th-arrow" aria-hidden="true"></span></button></th>
+                                </tr></thead>
+                                <tbody id="raidDefensesTableBody"></tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
-            </div>
             </div>
         </div>
     </main>
