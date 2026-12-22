@@ -1,4 +1,10 @@
 import { esc } from './constants.js';
+import { leagueIcon } from './league-icons.js';
+
+// Remote badge/league URLs in the snapshot are never rendered: league icons
+// come from the local Fan Kit, clan badges fall back to a decorative shield.
+const SHIELD = 'assets/fankit/shield/standard-shield.webp';
+const PLAYER_TYPES = new Set(['players', 'builderBasePlayers']);
 
 const format = value => value == null || !Number.isFinite(Number(value)) ? '—' : Number(value).toLocaleString();
 const valueFor = (row, type) => {
@@ -13,36 +19,89 @@ const metricFor = type => ({
     builderBaseClans: 'Builder Base points', capitalClans: 'Capital points',
 })[type] || 'Points';
 
+export function rankMedal(rank) {
+    const n = Number(rank);
+    return Number.isInteger(n) ? (['', 'gold', 'silver', 'bronze'][n] || '') : '';
+}
+
+// The API reports previousRank -1 (or 0) for entries that were not ranked before.
+export function rankDelta(rank, previousRank) {
+    const r = rank == null ? NaN : Number(rank), p = previousRank == null ? NaN : Number(previousRank);
+    if (!Number.isFinite(r) || !Number.isFinite(p)) return { dir: 'none', text: '—', label: 'no previous rank' };
+    if (p <= 0) return { dir: 'new', text: 'New', label: 'new entry' };
+    if (p === r) return { dir: 'same', text: '–', label: 'no change' };
+    const n = Math.abs(p - r), places = `${n} place${n === 1 ? '' : 's'}`;
+    return p > r ? { dir: 'up', text: `↑ ${n}`, label: `up ${places}` } : { dir: 'down', text: `↓ ${n}`, label: `down ${places}` };
+}
+
+export function oursKind(row, ours) {
+    if (!ours || !row?.tag) return '';
+    if (ours.clanTag && row.tag === ours.clanTag) return 'clan';
+    if (ours.memberTags?.has(row.tag)) return 'member';
+    if (ours.clanTag && row.clan?.tag === ours.clanTag) return 'member';
+    return '';
+}
+
+// app.js hands over the loaded clan so our clan / members can be highlighted.
+let owners = null;
+export function setRankingOwners(clan) {
+    const list = clan?.memberList || clan?.members || [];
+    owners = { clanTag: clan?.tag || '', memberTags: new Set(list.map(m => m.tag).filter(Boolean)) };
+}
+
+const leagueName = row => row.leagueTier?.name || row.league?.name || row.builderBaseLeague?.name || '';
+const emblem = (row, type) => {
+    if (!PLAYER_TYPES.has(type)) return `<img class="rk-emblem rk-shield" src="${SHIELD}" alt="" width="32" height="32" loading="lazy">`;
+    const name = leagueName(row), src = leagueIcon(name);
+    return src ? `<img class="rk-emblem" src="${esc(src)}" alt="${esc(name)}" width="40" height="40" loading="lazy" title="${esc(name)}">` : '<span class="rk-emblem" aria-hidden="true"></span>';
+};
+const detailFor = (row, type) => {
+    const parts = PLAYER_TYPES.has(type)
+        // League shows as the emblem (alt/title); text only when no local icon exists.
+        ? [row.clan?.name || 'No clan', leagueIcon(leagueName(row)) || leagueName(row) === 'Unranked' ? '' : leagueName(row)]
+        : [row.clanLevel ? `Lv ${row.clanLevel}` : '', row.members ? `${row.members} members` : '', row.location?.name];
+    return parts.filter(Boolean).map(esc).join(' · ') || '<span class="rk-none">—</span>';
+};
+
+export function rankingsMarkup(rows, type, ours) {
+    const players = PLAYER_TYPES.has(type);
+    const unit = esc(metricFor(type));
+    return `<table class="rk-table"><thead><tr><th class="rk-rank" scope="col">Rank</th><th scope="col">${players ? 'Player' : 'Clan'}</th><th class="rk-detail" scope="col">${players ? 'Clan' : 'Details'}</th><th class="num" scope="col">${esc(metricFor(type))}</th><th class="num rk-chg" scope="col">Change</th></tr></thead><tbody>${rows.map(row => {
+        const medal = rankMedal(row.rank), mine = oursKind(row, ours), delta = rankDelta(row.rank, row.previousRank);
+        const cls = ['rk-row', medal && `rk-${medal}`, mine && 'rk-ours'].filter(Boolean).join(' ');
+        const chip = mine ? `<span class="rk-ours-chip">${mine === 'clan' ? 'Our clan' : 'Our member'}</span>` : '';
+        const change = delta.dir === 'none' ? '—' : `<span class="rk-delta rk-${delta.dir}" title="${delta.label}"><span aria-hidden="true">${delta.text}</span><span class="sr-only">${delta.label}</span></span>`;
+        return `<tr class="${cls}"><td class="rk-rank"><span class="rk-pos">${format(row.rank)}</span></td><td class="rk-who"><div class="rk-id">${emblem(row, type)}<div class="rk-names"><span class="rk-name">${esc(row.name || '—')}</span><span class="rk-tag">${esc(row.tag || '')}</span>${chip}</div></div></td><td class="rk-detail">${detailFor(row, type)}</td><td class="rk-val num">${valueFor(row, type)}<span class="rk-unit">${unit}</span></td><td class="rk-chg num">${change}</td></tr>`;
+    }).join('')}</tbody></table>`;
+}
+
+const notice = (title, body) => `<div class="empty-state rk-empty"><strong>${title}</strong>${body}</div>`;
+
 export function renderRankings(snapshot, type, scope, limit = 50) {
     const host = document.getElementById('rankingsTable');
     if (!host) return;
     const toggle = document.getElementById('rankingWindowToggle');
     const group = snapshot?.rankings?.[type]?.[scope];
+    const freshness = document.getElementById('rankingFreshness');
     if (!group) {
         if (toggle) toggle.hidden = true;
-        host.innerHTML = '<p class="py-10 text-center text-sm t-mute">Leaderboard data has not been archived yet. It appears after the next successful daily API sync.</p>';
+        if (freshness && snapshot) freshness.textContent = 'Not archived for this category and location.';
+        host.innerHTML = notice('No leaderboard yet', 'Leaderboard data has not been archived yet. It appears after the next successful daily API sync.');
         return;
     }
     const rows = group.items || [];
     if (toggle) toggle.hidden = rows.length <= 50;
-    const freshness = document.getElementById('rankingFreshness');
     const stale = group.stale ? ' · last successful snapshot held after a refresh failure' : '';
     const stamp = group.fetchedAt ? new Date(group.fetchedAt).toLocaleString() : 'Unknown';
-    if (freshness) freshness.textContent = `${group.locationName || scope} · ${rows.length} entries · synced ${stamp}${stale}`;
+    if (freshness) {
+        freshness.textContent = `${group.locationName || scope} · ${rows.length} entries · synced ${stamp}${stale}`;
+        freshness.dataset && (freshness.dataset.stale = String(Boolean(group.stale)));
+    }
     if (!rows.length) {
-        host.innerHTML = '<p class="py-10 text-center text-sm t-mute">The API returned no ranking entries for this category and location.</p>';
+        host.innerHTML = notice('No entries', 'The API returned no ranking entries for this category and location.');
         return;
     }
     const visibleRows = rows.slice(0, limit);
-    const metric = metricFor(type);
-    host.innerHTML = `<table class="profile-table"><thead><tr><th>Rank</th><th>Name</th><th>Clan</th><th>${esc(metric)}</th><th>Change</th></tr></thead><tbody>${visibleRows.map(row => {
-        const rank = Number(row.rank);
-        const prior = row.previousRank == null ? NaN : Number(row.previousRank);
-        const movement = Number.isFinite(rank) && Number.isFinite(prior) && prior !== rank
-            ? `${prior > rank ? '↑' : '↓'} ${Math.abs(prior - rank)}` : '—';
-        const clanName = row.clan?.name || '';
-        const level = row.clanLevel ? ` · Lv ${row.clanLevel}` : '';
-        const members = row.members ? ` · ${row.members} members` : '';
-        return `<tr><td class="font-mono">${format(row.rank)}</td><td class="font-semibold">${esc(row.name || '—')}<small class="block t-mute font-mono">${esc(row.tag || '')}</small></td><td>${esc(clanName)}${esc(level)}${esc(members)}</td><td class="font-mono">${valueFor(row, type)}</td><td>${esc(movement)}</td></tr>`;
-    }).join('')}</tbody></table>${rows.length > visibleRows.length ? `<p class="text-xs t-mute mt-2">Showing ${visibleRows.length} of ${rows.length} cached entries.</p>` : ''}`;
+    host.innerHTML = rankingsMarkup(visibleRows, type, owners)
+        + (rows.length > visibleRows.length ? `<p class="rk-more">Showing ${visibleRows.length} of ${rows.length} cached entries.</p>` : '');
 }

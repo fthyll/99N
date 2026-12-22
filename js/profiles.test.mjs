@@ -50,10 +50,10 @@ renderRankings({ rankings: { players: { global: { items: [], fetchedAt: '2026-11
 assert.match(els.rankingFreshness.textContent, /global · 0 entries/);
 const hundredRows = Array.from({length: 100}, (_, rank) => ({rank: rank + 1, name: `P${rank + 1}`}));
 renderRankings({rankings:{players:{global:{items:hundredRows}}}}, 'players', 'global');
-assert.equal((els.rankingsTable.innerHTML.match(/<tr>/g) || []).length, 51); // 50 data rows plus the header.
+assert.equal((els.rankingsTable.innerHTML.match(/<tr[ >]/g) || []).length, 51); // 50 data rows plus the header.
 assert.match(els.rankingsTable.innerHTML, /Showing 50 of 100 cached entries/);
 renderRankings({rankings:{players:{global:{items:hundredRows}}}}, 'players', 'global', 200);
-assert.equal((els.rankingsTable.innerHTML.match(/<tr>/g) || []).length, 101);
+assert.equal((els.rankingsTable.innerHTML.match(/<tr[ >]/g) || []).length, 101);
 assert.doesNotMatch(els.rankingsTable.innerHTML, /Showing 100 of 100/);
 renderRankings(null, 'players', 'global');
 assert.match(els.rankingsTable.innerHTML, /next successful daily API sync/);
