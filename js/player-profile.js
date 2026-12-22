@@ -186,7 +186,7 @@ const gameText = s => nameOf(s).replace(/\d{4,}/g, gameNumber);
 const VILLAGES = [
     ['home', 'Home Village', 'assets/fankit/resource/bank-icon-gold.webp'],
     ['builderBase', 'Builder Base', 'assets/fankit/resource/icon-bb-resource-builder-gold.webp'],
-    ['clanCapital', 'Clan Capital', 'assets/fankit/resource/icon-cc-resource-capital-trophy.webp'],
+    ['clanCapital', 'Clan Capital', 'assets/fankit/resource/icon-cc-resource-capital-gold-big.webp'],
 ];
 
 // Fixed game order; an unknown village value is dropped from the tabs, not invented.
@@ -217,7 +217,7 @@ function achievementRow(item) {
     const shown = Math.min(Math.max(value, 0), target);
     const done = stars === 3;
     const info = gameText(item.completionInfo);
-    const right = done ? CHECK : target ? `<div class="achv-progress"><span class="achv-bar" role="progressbar" aria-valuemin="0" aria-valuenow="${shown}" aria-valuemax="${target}" aria-valuetext="${esc(gameNumber(value))} of ${esc(gameNumber(target))}" aria-label="${esc(name)} progress"><span style="width:${percent(value, target).toFixed(1)}%"></span></span><span class="achv-count">${esc(gameNumber(value))} / ${esc(gameNumber(target))}</span></div>` : '';
+    const right = done ? CHECK : target ? `<div class="achv-progress"><span class="achv-bar" role="progressbar" aria-valuemin="0" aria-valuenow="${shown}" aria-valuemax="${target}" aria-valuetext="${esc(gameNumber(value))} of ${esc(gameNumber(target))}" aria-label="${esc(name)} progress"><span style="width:${percent(value, target).toFixed(1)}%"></span><span class="achv-count" aria-hidden="true">${esc(gameNumber(value))} / ${esc(gameNumber(target))}</span></span></div>` : '';
     return `<li class="achv-row${done ? ' is-done' : ''}" data-achv-name="${esc(name)}" data-value="${value}" data-target="${target}"><span class="achv-stars">${[0, 1, 2].map(i => star(i < stars)).join('')}<span class="sr-only">${stars} of 3 stars</span></span><div class="achv-main"><h5 class="achv-title">${esc(name)}</h5><p class="achv-info">${esc(gameText(item.info))}</p></div><div class="achv-side">${info ? `<p class="achv-done-info">${esc(info)}</p>` : ''}${right}</div></li>`;
 }
 

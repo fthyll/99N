@@ -1925,6 +1925,9 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 #playerProfileDialog .achv { --achv-gap: 12px; display: grid; gap: 10px; min-width: 0; }
 #playerProfileDialog .achv-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 #playerProfileDialog .achv-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+/* The dialog scrolls under a sticky .pp-bar (~58px): any scroll-into-view or
+   focus scroll stops below it, so the tab row is never clipped. */
+#playerProfileDialog { scroll-padding-top: 72px; }
 #playerProfileDialog .achv-tab {
     display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; min-width: 0;
     font: 700 14px/1.15 'Clash', system-ui, sans-serif; color: #fff; text-shadow: var(--pp-stroke); text-align: left;
@@ -1939,6 +1942,8 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
     box-shadow: inset 0 2px 0 rgb(0 0 0 / .12);
 }
 #playerProfileDialog .achv-tab img { width: 24px; height: 24px; flex: none; object-fit: contain; }
+/* Capital gold art fills ~60% of its canvas; scale it to match the other two (box stays 24px). */
+#playerProfileDialog .achv-tab img[src$="capital-gold-big.webp"] { scale: 1.5; }
 #playerProfileDialog .achv-tab-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 #playerProfileDialog .achv-tab-count { flex: none; font-size: 12px; font-weight: 400; white-space: nowrap; }
 #playerProfileDialog .achv-panel {
@@ -1987,14 +1992,20 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 }
 #playerProfileDialog .achv-done-info { margin: 0; font-size: 12px; line-height: 1.3; color: #3d434d; text-align: right; text-shadow: none; overflow-wrap: anywhere; }
 /* Check and bar share one fixed slot so the completion text lines up across rows. */
-#playerProfileDialog .achv-check { width: 40px; height: 40px; flex: none; margin-left: 88px; filter: drop-shadow(0 2px 0 rgb(0 0 0 / .25)); }
-#playerProfileDialog .achv-progress { display: grid; gap: 3px; flex: none; width: 128px; justify-items: end; }
+#playerProfileDialog .achv-check { width: 40px; height: 40px; flex: none; margin-left: 120px; filter: drop-shadow(0 2px 0 rgb(0 0 0 / .25)); }
+#playerProfileDialog .achv-progress { flex: none; width: 160px; }
+/* Count sits inside the bar like the game. White text with a dark outline;
+   fill #36861a..#24610e gives white 4.58-7.52:1, track #3d434d 9.96:1. */
 #playerProfileDialog .achv-bar {
-    display: block; width: 100%; height: 12px; overflow: hidden; border-radius: 6px;
+    position: relative; display: block; width: 100%; height: 20px; overflow: hidden; border-radius: 7px;
     background: #3d434d; border: 1px solid #1f1f1f; box-shadow: inset 0 2px 0 rgb(0 0 0 / .3);
 }
-#playerProfileDialog .achv-bar > span { display: block; height: 100%; background: linear-gradient(180deg, #8edb3e, #3e9a1a); box-shadow: inset 0 1px 0 rgb(255 255 255 / .45); }
-#playerProfileDialog .achv-count { font-size: 12px; color: #3d434d; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#playerProfileDialog .achv-bar > span:first-child { display: block; height: 100%; background: linear-gradient(180deg, #36861a, #24610e); box-shadow: inset 0 2px 0 rgb(142 219 62 / .55); }
+#playerProfileDialog .achv-count {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font: 700 12px/1 'Clash', system-ui, sans-serif; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums;
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 1px 0 #000;
+}
 @media (max-width: 640px) {
     #playerProfileDialog .achv-tabs { grid-template-columns: minmax(0, 1fr); }
     #playerProfileDialog .achv-panel { padding: 8px; max-height: none; overflow: visible; }

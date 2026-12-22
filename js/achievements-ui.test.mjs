@@ -39,7 +39,8 @@ test('2-star row: 2 earned + 1 empty, progress % and value / target', () => {
     const pct = (Math.min(a.value, a.target) / a.target * 100).toFixed(1);
     assert.match(r, new RegExp(`role="progressbar"[^>]*aria-valuenow="${Math.min(a.value, a.target)}"[^>]*aria-valuemax="${a.target}"`));
     assert.match(r, new RegExp(`style="width:${pct}%"`));
-    assert.match(r, new RegExp(`>${gameNumber(a.value)} / ${gameNumber(a.target)}<`));
+    assert.match(r, new RegExp(`class="achv-bar"[^>]*><span style="width:${pct}%"></span><span class="achv-count" aria-hidden="true">${gameNumber(a.value)} / ${gameNumber(a.target)}</span></span>`), 'count sits inside the bar');
+    assert.equal(count(r, /achv-count/g), 1, 'no duplicate count below the bar');
     assert.match(r, /class="sr-only">2 of 3 stars</);
     assert.match(r, new RegExp(`data-value="${a.value}" data-target="${a.target}"`));
 });
@@ -73,6 +74,12 @@ test('village tabs: counts for #9090VYJLJ match the raw data', () => {
     assert.match(html, /role="tab" aria-selected="true"[^>]*tabindex="0"[^>]*>[\s\S]*?Home Village/);
     assert.equal(count(html, /aria-selected="false"[^>]*tabindex="-1"/g), 2);
     assert.equal(count(html, /role="tabpanel"[^>]*hidden/g), 2, 'only Home Village visible by default');
+    const icons = [...html.matchAll(/data-achv-tab><img src="([^"]+)" alt="" width="(\d+)" height="(\d+)"/g)].map(m => m.slice(1));
+    assert.deepEqual(icons, [
+        ['assets/fankit/resource/bank-icon-gold.webp', '24', '24'],
+        ['assets/fankit/resource/icon-bb-resource-builder-gold.webp', '24', '24'],
+        ['assets/fankit/resource/icon-cc-resource-capital-gold-big.webp', '24', '24'],
+    ]);
     const home = groups[0];
     assert.match(html, new RegExp(`${home.stars}★ · ${home.done}/${home.items.length}`));
 });
