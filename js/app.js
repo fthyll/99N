@@ -106,7 +106,7 @@ let currentRankingType = 'players';
 let currentRankingScope = 'global';
 let rankingShowAll = false;
 let rankingsControlBound = false;
-let clanMeta = null;           // goldpass / country rank / CWL group
+let clanMeta;                  // goldpass / country rank / CWL group: undefined = loading, null = failed
 let warLogHistory = [];        // summary-only pseudo-wars from /warlog           
 let latestClanData = null;     
 let currentRoleFilter = 'all'; 
@@ -121,7 +121,8 @@ let warHistoryPickers = [];
 let currentRaidIndex = 0;      
 let loadFailures = [];         // labels of data sets the last init() could not load
 let warsFailed = false;        // war index fetch failed: Wars hosts show the error state
-let raidsFailed = false;       // raid index fetch failed: raid hosts show the error state
+let raidsFailed = false;
+let raidsLoaded = false;       // KPI raid tiles say Loading until the raid archive arrives       // raid index fetch failed: raid hosts show the error state
 let clanFailed = false;        // clan snapshot fetch failed: members host shows the error state
 
 /**
@@ -262,7 +263,8 @@ function renderKpis(clan) {
     // Warlog also lists CWL season summaries (1 attack/member, no opponent);
     // the clan-profile W/L/D counters exclude them, so name the scope here.
     const cwl = decided.filter(w => w.attacksPerMember === 1).length;
-    const raid = fullRaidHistory[0];
+    const raid = raidsFailed ? null : fullRaidHistory[0];
+    const raidNote = raidsFailed ? 'Data unavailable: raid history failed to load' : raidsLoaded ? '' : 'Loading…';
     // #4 — raid efficiency: districts per attack + best attacker, straight
     // from the weekend's attackLog (stars credited per district attack).
     let ra = 0; const byTag = {};
@@ -281,13 +283,14 @@ function renderKpis(clan) {
 
     const kpis = [
         ['Members', `${members.length} / 50`, clan.clanLevel ? `Clan level ${clan.clanLevel}` : ''],
-        ['War Win Rate', winRate === null ? '—' : `${winRate}%`, decided.length ? `${wins}W of ${decided.length} wars${cwl ? `, incl. ${cwl} CWL` : ''}` : 'no decided wars yet'],
+        warsFailed ? ['War Win Rate', '—', 'Data unavailable: war history failed to load']
+            : ['War Win Rate', winRate === null ? '—' : `${winRate}%`, decided.length ? `${wins}W of ${decided.length} wars${cwl ? `, incl. ${cwl} CWL` : ''}` : 'no decided wars yet'],
         ['Total Trophies', totalTrophies.toLocaleString(), `avg ${avgTrophy.toLocaleString()}`],
         ['Donations', donations.toLocaleString(), 'this season (resets per League season)'],
         // Enemy districts destroyed across every capital raided that weekend
         // (sum of attackLog[].districtsDestroyed), not this clan's districts.
-        ['Raid Districts', raid ? String(raid.enemyDistrictsDestroyed ?? destroyed) : '—', raid ? `enemy, ${raidWeekendState(raid)?.key === 'ongoing' ? 'this' : 'last'} weekend` : 'no raids logged'],
-        ['Raid Efficiency', dpa === null ? '—' : `${dpa} d/a`, best ? `top: ${best.name} (${best.stars}★)` : 'attack log empty'],
+        ['Raid Districts', raid ? String(raid.enemyDistrictsDestroyed ?? destroyed) : '—', raidNote || (raid ? `enemy, ${raidWeekendState(raid)?.key === 'ongoing' ? 'this' : 'last'} weekend` : 'no raids logged')],
+        ['Raid Efficiency', dpa === null ? '—' : `${dpa} d/a`, raidNote || (best ? `top: ${best.name} (${best.stars}★)` : 'attack log empty')],
     ];
     // Career totals from /players — lifetime, unlike the season donations total.
     const careers = Object.values(playerCareers);
@@ -386,7 +389,7 @@ async function init() {
         renderAbout(latestClanData, clanMeta);
         bindAboutPageEvents();
         updateHeader(clanData.name, CLAN_BADGE);
-    } catch (e) { loadFailures.push("clan data"); console.error("Could not load latest clan data.", e); clanFailed = true; updateDisplay(); const h = document.getElementById("aboutContent"); if (h) h.innerHTML = emptyState("overview"); }
+    } catch (e) { loadFailures.push("clan data"); console.error("Could not load latest clan data.", e); clanFailed = true; latestClanData = null; updateDisplay(); const h = document.getElementById("aboutContent"); if (h) h.innerHTML = emptyState("overview"); }
 
     try {
         const memberIndex = await fetchMembersIndex();
@@ -401,6 +404,22 @@ async function init() {
         });
     } catch (e) { console.warn("Could not setup member date filters.", e); }
 
+    // Optional enrichments, independent of the war archive. Each fetch
+    // resolves null on failure; a null meta renders as a CWL error state.
+    const [careers, profiles, meta] = await Promise.all([
+        fetchPlayerCareers(), fetchPlayerProfiles(), fetchMeta()]);
+    playerCareers = careers?.players || {};
+    playerCareerSnapshotAt = careers?.fetchedAt || '';
+    playerProfiles = profiles?.players || {};
+    playerProfileSnapshotAt = profiles?.fetchedAt || '';
+    latestProfiles = { players: playerProfiles, at: playerProfileSnapshotAt };
+    clanMeta = meta;
+    initFreshness(meta);
+    updateDisplay();
+    // The About page renders before meta arrives, so repaint it now that the
+    // CWL group and league table are known.
+    if (latestClanData) renderAbout(latestClanData, clanMeta);
+
     try {
         const warIndex = await fetchWarIndex();
         warsFailed = false;
@@ -413,19 +432,7 @@ async function init() {
         fullWarHistory = (await Promise.all(warDataPromises)).filter(w => w !== null);
         renderWarRaidAnalytics(fullWarHistory, undefined);
 
-        // Optional enrichments; missing snapshots never block the dashboard.
-        const [careers, profiles, meta, warlog] = await Promise.all([
-            fetchPlayerCareers(), fetchPlayerProfiles(), fetchMeta(), fetchWarLog()]);
-        playerCareers = careers?.players || {};
-        playerCareerSnapshotAt = careers?.fetchedAt || '';
-        playerProfiles = profiles?.players || {};
-        playerProfileSnapshotAt = profiles?.fetchedAt || '';
-        latestProfiles = { players: playerProfiles, at: playerProfileSnapshotAt };
-        clanMeta = meta;
-        initFreshness(meta);
-        // The About page renders before meta arrives, so repaint it now that the
-        // CWL group and league table are known.
-        if (latestClanData) renderAbout(latestClanData, clanMeta);
+        const warlog = await fetchWarLog();
 
         // Warlog = last ~50 finished wars with the authoritative result but no
         // per-player data. A snapshot frozen mid-war is promoted in place from
@@ -459,6 +466,7 @@ async function init() {
         });
         const raidResults = await Promise.all(raidDataPromises);
         fullRaidHistory = raidResults.flat().filter(r => r !== null);
+        raidsLoaded = true;
         renderWarRaidAnalytics(warsFailed ? null : fullWarHistory, fullRaidHistory);
         setupRaidCalendar();
         handleInitialRoute();
@@ -709,7 +717,7 @@ window.loadWarDetail = loadWarDetail;
 
 document.addEventListener('DOMContentLoaded', () => {
     preRoute(); bindDrawer(); init();
-    document.getElementById('tab-about')?.addEventListener('click', () => { switchView('about'); if (latestClanData) { renderAbout(latestClanData); renderKpis(latestClanData); } bindAboutPageEvents(); });
+    document.getElementById('tab-about')?.addEventListener('click', () => { switchView('about'); if (latestClanData) { renderAbout(latestClanData, clanMeta); renderKpis(latestClanData); } bindAboutPageEvents(); });
     document.getElementById('tab-members')?.addEventListener('click', () => {
         switchView('members');
         currentRoleFilter = 'all';

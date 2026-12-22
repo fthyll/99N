@@ -146,3 +146,30 @@ test('rankings fetch does not depend on the war archive loading', () => {
     const warTry = app.slice(app.indexOf('const warIndex = await fetchWarIndex()'), app.indexOf('Could not load war history'));
     assert.doesNotMatch(warTry, /fetchRankings\(/);
 });
+
+test('overview CWL: meta undefined = skeleton, null = error, notInSeason stays a season message', async () => {
+    const { renderAbout } = await import('./render-about.js');
+    const idx = JSON.parse(readFileSync(new URL('../data/clan_stats_index.json', import.meta.url), 'utf8'));
+    const clan = JSON.parse(readFileSync(new URL(`../data/clan_stats/${idx[0]}`, import.meta.url), 'utf8'));
+    renderAbout(clan, undefined);
+    assert.match(els.aboutContent.innerHTML, /aria-label="Loading CWL standings"/);
+    assert.doesNotMatch(els.aboutContent.innerHTML, /Not in a season/);
+    renderAbout(clan, null);
+    assert.ok(isError(els.aboutContent.innerHTML));
+    assert.match(els.aboutContent.innerHTML, /Could not load CWL standings/);
+    assert.doesNotMatch(els.aboutContent.innerHTML, /Not in a season/);
+    renderAbout(clan, { cwl: { state: 'notInSeason' } });
+    assert.match(els.aboutContent.innerHTML, /Not in a season/);
+    clean(els.aboutContent.innerHTML);
+});
+
+test('overview: tab click and init repaint pass the loaded meta, KPI tiles flag failed war/raid loads', () => {
+    const app = readFileSync(new URL('./app.js', import.meta.url), 'utf8');
+    assert.doesNotMatch(app, /renderAbout\(latestClanData\)/);
+    const warTry = app.slice(app.indexOf('const warIndex = await fetchWarIndex()'), app.indexOf('Could not load war history'));
+    assert.doesNotMatch(warTry, /fetchMeta\(/, 'meta must load even when the war archive fails');
+    const kpis = app.slice(app.indexOf('function renderKpis('), app.indexOf('function updateHeader('));
+    assert.match(kpis, /warsFailed/);
+    assert.match(kpis, /raidsFailed/);
+    assert.match(kpis, /Data unavailable/);
+});

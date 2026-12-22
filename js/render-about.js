@@ -1,4 +1,4 @@
-import { esc } from './constants.js';
+import { esc, errorState } from './constants.js';
 import { renderCwlPanel } from './cwl.js';
 import { leagueIcon } from './league-icons.js';
 import { CLAN_BADGE, clanLabelIcon } from './clan-assets.js';
@@ -12,7 +12,13 @@ const league = name => {
 // clan.type is an API enum; the description is free text and stays as written.
 const CLAN_TYPES = { open: 'Open', inviteOnly: 'Invite only', closed: 'Closed' };
 export const clanTypeLabel = type => CLAN_TYPES[type] || (type ? esc(type) : 'Unknown');
-export function renderAbout(clanData, meta = null) {
+// meta: undefined = still loading, null = meta.json failed. Never let either
+// read as "Not in a season".
+const CWL_HEAD = '<h3 class="medieval text-xs md:text-sm font-bold gold mb-4">Clan War League</h3>';
+const cwlBlock = (meta, tag) => meta === undefined
+    ? `${CWL_HEAD}<div data-skeleton aria-busy="true" aria-label="Loading CWL standings"><div class="sk sk-line"></div><div class="sk sk-line sk-short"></div></div>`
+    : meta === null ? CWL_HEAD + errorState('CWL standings') : renderCwlPanel(meta.cwl, tag);
+export function renderAbout(clanData, meta) {
     const container = document.getElementById('aboutContent'); if (!container || !clanData) return;
     // Local copies only (scripts/fetch_clan_assets.py); unmapped labels stay text.
     const labelsHtml = (clanData.labels || []).map(l => { const src = clanLabelIcon(l.name); return `<div class="flex items-center gap-1.5 bg-card px-2 py-1 rounded border b-edge">${src ? `<img src="${esc(src)}" alt="" width="14" height="14" class="w-3.5 h-3.5">` : ''}<span class="text-[8px] md:text-[9px] font-bold t-soft uppercase">${esc(l.name)}</span></div>`; }).join('');
@@ -89,7 +95,7 @@ export function renderAbout(clanData, meta = null) {
             </div>
         </div>
         <div class="bg-inset p-4 md:p-5 rounded-xl border b-edge flex flex-col">
-            ${renderCwlPanel(meta?.cwl, clanData.tag)}
+            ${cwlBlock(meta, clanData.tag)}
         </div>
     </div>`;
 }
