@@ -51,3 +51,12 @@ export function parseCoCDate(dateStr) {
     if (month < 0 || month > 11 || day < 1 || day > 31 || hour > 23 || min > 59 || sec > 59) return null;
     return new Date(Date.UTC(year, month, day, hour, min, sec));
 }
+
+/**
+ * Member-picker dates: one YYYY-MM-DD per clan snapshot, newest first (the
+ * index order). Only these exist; today is never added (B5).
+ */
+export function memberSnapshotDates(index = []) {
+    return (index || []).map(f => String(f).match(/members_(\d{4})(\d{2})(\d{2})\.json$/))
+        .filter(Boolean).map(([, y, m, d]) => `${y}-${m}-${d}`).sort().reverse();
+}

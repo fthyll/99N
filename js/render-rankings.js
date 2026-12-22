@@ -1,5 +1,6 @@
 import { esc } from './constants.js';
 import { leagueIcon } from './league-icons.js';
+import { formatWIB } from './freshness.js';
 
 // Remote badge/league URLs in the snapshot are never rendered: league icons
 // come from the local Fan Kit, clan badges fall back to a decorative shield.
@@ -92,7 +93,8 @@ export function renderRankings(snapshot, type, scope, limit = 50) {
     const rows = group.items || [];
     if (toggle) toggle.hidden = rows.length <= 50;
     const stale = group.stale ? ' · last successful snapshot held after a refresh failure' : '';
-    const stamp = group.fetchedAt ? new Date(group.fetchedAt).toLocaleString() : 'Unknown';
+    const fetched = group.fetchedAt ? new Date(group.fetchedAt) : null;
+    const stamp = fetched && !Number.isNaN(fetched.valueOf()) ? formatWIB(fetched) : 'Unknown';
     if (freshness) {
         freshness.textContent = `${group.locationName || scope} · ${rows.length} entries · synced ${stamp}${stale}`;
         freshness.dataset && (freshness.dataset.stale = String(Boolean(group.stale)));
