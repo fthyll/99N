@@ -140,65 +140,56 @@
             <!-- Section: Members -->
             <div id="section-members" class="hidden-section">
                 <div class="panel p-3 md:p-6">
-                    <!-- Shared Members Header -->
-                    <div class="flex flex-col lg:flex-row lg:flex-wrap justify-between items-start lg:items-center gap-y-4 mb-6 px-1">
-                        <div class="panel-head">
-                            <h2 id="memberTitle">Members</h2>
-                            <span id="memberCount" class="text-[9px] md:text-[10px] font-mono t-mute">0 / 50</span>
-                            <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-                            </button>
-                        </div>                    
-                        <!-- Sub-tabs Row (Mobile: 2nd, Desktop: bottom) -->
-                        <div class="w-full order-2 lg:order-3 lg:mt-2">
-                            <div class="member-role-filters flex items-center gap-2 p-1 bg-inset rounded-lg border b-edge w-fit">
-                                <button data-role="all" class="sub-tab-btn active">All</button>
-                                <button data-role="leader" class="sub-tab-btn uppercase">Leader</button>
-                                <button data-role="coLeader" class="sub-tab-btn uppercase">Co-Leader</button>
-                                <button data-role="admin" class="sub-tab-btn uppercase">Elder</button>
-                                <button data-role="member" class="sub-tab-btn uppercase">Member</button>
-                            </div>
-                        </div>
-
-                        <!-- Header Controls (Mobile: 3rd, Desktop: top-right) -->
-                        <div class="flex flex-row items-end gap-2 lg:gap-4 lg:ml-auto order-3 lg:order-2">
-                            <div class="flex flex-col gap-1">
-                                <span class="text-[9px] font-bold t-mute uppercase pl-1">Date</span>
-                                <input type="text" id="memberDate" class="control-base w-24 sm:w-32 font-mono text-center" placeholder="Select...">
-                            </div>
-                            <div class="flex flex-col gap-1">
-                                <span class="text-[9px] font-bold t-mute uppercase pl-1">Sort</span>
-                                <select id="sortBy" class="control-base h-8 w-28 sm:min-w-[140px]">
-                                    <option value="league" selected>League + Trophies</option>
-                                    <option value="trophies">Trophies Only</option>
-                                    <option value="townHallLevel">Town Hall</option>
-                                    <option value="expLevel">XP Level</option>
-                                    <option value="donations">Donated</option>
-                                    <option value="donationsReceived">Received</option>
-                                    <option value="role">Role</option>
-                                    <option value="net">Net Donations</option>
-                                    <option value="warStars">Career War Stars</option>
-                                    <option value="bestTrophies">Best Trophies</option>
-                                    <option value="builderBaseTrophies">Builder Trophies</option>
-                                </select>
-                            </div>
-                            <button id="resetMembersFilters" class="btn-reset h-8">Reset</button>
-                        </div>
+                    <!-- Members toolbar: title + count, then search / filters / date / sort / reset -->
+                    <div class="members-head panel-head">
+                        <h2 id="memberTitle">Members</h2>
+                        <span id="memberCount" class="member-count" aria-live="polite">0 / 50</span>
+                        <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)" aria-label="Reload member data">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                        </button>
                     </div>
-                    <div class="member-explorer-controls" aria-label="Member search and filters">
+                    <div class="members-toolbar member-explorer-controls" role="search" aria-label="Member search and filters">
                         <label class="member-search-label">Search members
                             <input id="memberSearch" class="control-base" type="search" autocomplete="off" placeholder="Name or player tag">
                         </label>
                         <label>Town Hall
                             <select id="memberTownHallFilter" class="control-base"><option value="">All Town Halls</option></select>
                         </label>
-                        <label>Current war preference
+                        <label>War preference
                             <select id="memberWarPreferenceFilter" class="control-base">
-                                <option value="">Any preference</option><option value="in">Opted in</option><option value="out">Opted out</option><option value="unknown">Not reported</option>
+                                <option value="">Any</option><option value="in">Opted in</option><option value="out">Opted out</option><option value="unknown">Not reported</option>
                             </select>
                         </label>
+                        <label>Snapshot date
+                            <input type="text" id="memberDate" class="control-base" placeholder="Select...">
+                        </label>
+                        <label>Sort by
+                            <select id="sortBy" class="control-base">
+                                    <option value="league" selected>League</option>
+                                    <option value="trophies">Trophies</option>
+                                    <option value="townHallLevel">Town Hall</option>
+                                    <option value="expLevel">XP Level</option>
+                                    <option value="donations">Donated</option>
+                                    <option value="donationsReceived">Received</option>
+                                    <option value="role">Role</option>
+                                    <option value="net">Net Donations</option>
+                                    <option value="warStars">War Stars</option>
+                                    <option value="bestTrophies">Best Trophies</option>
+                                    <option value="builderBaseTrophies">Builder Trophies</option>
+                                </select>
+                        </label>
+                        <button id="resetMembersFilters" type="button" class="btn-reset">Reset</button>
                     </div>
-                    <div id="memberList" class="space-y-2" aria-live="polite"></div>
+                    <div class="member-role-filters" role="group" aria-label="Filter by role">
+                        <button type="button" data-role="all" class="sub-tab-btn active">All</button>
+                        <button type="button" data-role="leader" class="sub-tab-btn">Leader</button>
+                        <button type="button" data-role="coLeader" class="sub-tab-btn">Co-Leader</button>
+                        <button type="button" data-role="admin" class="sub-tab-btn">Elder</button>
+                        <button type="button" data-role="member" class="sub-tab-btn">Member</button>
+                    </div>
+                    <div id="memberList" aria-live="polite"><div data-skeleton aria-busy="true" aria-label="Loading members">
+                        <div class="sk sk-line"></div><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-line sk-short"></div>
+                    </div></div>
                 </div>
             </div>
 

@@ -1,45 +1,72 @@
 import { roleMap, getTHImage, esc } from './constants.js';
-/**
- * Renders the member roster list with league icons and donation stats.
- */
-export function renderMembers(list, careers = {}) {
+import { leagueIcon } from './league-icons.js';
+
+// Header -> #sortBy option value. Only columns with an existing sort are
+// clickable; every sort is descending, as in the select.
+export const SORTABLE_COLUMNS = {
+    townHall: 'townHallLevel', trophies: 'trophies', builder: 'builderBaseTrophies',
+    donations: 'donations', received: 'donationsReceived', warStars: 'warStars',
+};
+
+const num = v => v == null || !Number.isFinite(Number(v)) ? '—' : Number(v).toLocaleString();
+const ROLE_KEYS = new Set(['leader', 'coLeader', 'admin', 'member']);
+const roleChip = role => `<span class="role-chip role-${ROLE_KEYS.has(role) ? role : 'member'}">${esc(roleMap[role] || role || 'Member')}</span>`;
+const leagueName = m => m.leagueTier?.name || m.league?.name || 'Unranked';
+// Remote iconUrls are never used: local Fan Kit badge or nothing.
+const leagueImg = m => {
+    const src = leagueIcon(leagueName(m));
+    return src ? `<img class="league-icon" src="${esc(src)}" alt="" width="36" height="36" loading="lazy" title="${esc(leagueName(m))}">` : '';
+};
+const thImg = lv => `<img class="th-icon" src="${esc(getTHImage(lv))}" alt="" width="44" height="44" loading="lazy">`;
+const profileBtn = m => `<button type="button" class="member-profile-trigger" data-player-tag="${esc(m.tag)}" aria-haspopup="dialog" aria-label="Open profile for ${esc(m.name)}">Profile</button>`;
+
+const TITLES = { townHall: 'Town Hall', warStars: 'Career war stars', builder: 'Builder Base trophies' };
+function head(label, col, sortKey, cls = '') {
+    const key = SORTABLE_COLUMNS[col];
+    const active = key && key === sortKey;
+    const inner = key
+        ? `<button type="button" class="th-sort" data-sort-key="${key}"${TITLES[col] ? ` aria-label="${TITLES[col]}"` : ''}>${label}<span class="th-arrow" aria-hidden="true">${active ? '▼' : ''}</span></button>`
+        : label;
+    return `<th scope="col"${cls ? ` class="${cls}"` : ''}${active ? ' aria-sort="descending"' : ''}>${inner}</th>`;
+}
+
+function row(m, career) {
+    return `<tr>
+<td><div class="mt-player">${leagueImg(m)}<div class="mt-id"><span class="mt-name">${esc(m.name)}</span><span class="mt-tag">${esc(m.tag)} · XP ${num(m.expLevel)}</span></div>${roleChip(m.role)}</div></td>
+<td><span class="mt-th">${thImg(m.townHallLevel)}<span>${num(m.townHallLevel)}</span></span></td>
+<td class="num">${num(m.trophies)}</td>
+<td class="num">${num(m.builderBaseTrophies)}</td>
+<td class="num">${num(m.donations)}</td>
+<td class="num">${num(m.donationsReceived)}</td>
+<td class="num">${num(career?.warStars)}</td>
+<td class="mt-action">${profileBtn(m)}</td>
+</tr>`;
+}
+
+function card(m, career) {
+    const stat = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+    return `<li class="member-card">
+<div class="mc-top">${thImg(m.townHallLevel)}<div class="mt-id"><p class="mt-name">${esc(m.name)}</p><p class="mt-tag">${esc(m.tag)} · TH${num(m.townHallLevel)}</p></div>${roleChip(m.role)}</div>
+<dl class="mc-stats">${stat('Trophies', num(m.trophies))}${stat('War stars', num(career?.warStars))}${stat('Donated', num(m.donations))}${stat('Received', num(m.donationsReceived))}</dl>
+${profileBtn(m)}
+</li>`;
+}
+
+/** Table (>=1024px) and cards (<1024px) from the same list; CSS shows one. */
+export function membersMarkup(list, careers = {}, { sortKey = '', total = list.length } = {}) {
+    if (!list.length) {
+        return total
+            ? '<div class="empty-state" role="status"><strong>No members match</strong>Try another name, Town Hall, role or war preference.<button type="button" class="btn-reset" data-members-reset>Reset filters</button></div>'
+            : '<div class="empty-state" role="status"><strong>No members in this snapshot</strong>Pick another date.</div>';
+    }
+    const thead = `<thead><tr>${head('Player', 'player', sortKey)}${head('TH', 'townHall', sortKey)}${head('Trophies', 'trophies', sortKey, 'num')}${head('Builder', 'builder', sortKey, 'num')}${head('Donated', 'donations', sortKey, 'num')}${head('Received', 'received', sortKey, 'num')}${head('Stars', 'warStars', sortKey, 'num')}<th scope="col"><span class="sr-only">Profile</span></th></tr></thead>`;
+    return `<table class="member-table"><caption class="sr-only">Clan members</caption>${thead}<tbody>${list.map(m => row(m, careers[m.tag])).join('')}</tbody></table>
+<ul class="member-cards" role="list">${list.map(m => card(m, careers[m.tag])).join('')}</ul>`;
+}
+
+export function renderMembers(list, careers = {}, opts = {}) {
     const container = document.getElementById('memberList');
     if (!container) return;
-    if (list.length === 0) {
-        container.innerHTML = `<p class="text-center t-dim py-10 italic">No members found.</p>`;
-        return;
-    }
-    container.innerHTML = list.map(m => {
-        const leagueIcon = m.leagueTier?.iconUrls?.small || m.league?.iconUrls?.small || '';
-        const net = (m.donations || 0) - (m.donationsReceived || 0);
-        const netCls = net > 0 ? 'text-green-500' : net < 0 ? 'text-red-400' : 't-mute';
-        const bbLeague = m.builderBaseLeague?.name || '';
-        return `
-        <div class="flex items-center gap-2 md:gap-3 p-2 md:p-3 bg-card border border-transparent rounded-lg">
-            <img src="${getTHImage(m.townHallLevel)}" class="th-icon">
-            <div class="flex-1 min-w-0">
-                <div class="flex items-baseline gap-1 md:gap-2 truncate">
-                    <span class="font-bold text-[11px] md:text-xs text-white">${esc(m.name)}</span>
-                    <span class="text-[7px] md:text-[8px] t-mute font-mono">XP ${m.expLevel}</span>
-                    ${careers[m.tag]?.warStars != null ? `<span class="text-[7px] md:text-[8px] gold font-mono" title="Career war stars · best trophies ${careers[m.tag].bestTrophies?.toLocaleString() ?? '—'}">★${careers[m.tag].warStars.toLocaleString()}</span>` : ''}
-                </div>
-                <span class="text-[7px] md:text-[8px] gold font-bold uppercase block">${roleMap[m.role]}</span>
-                <div class="flex gap-3 md:gap-4 mt-1 md:mt-1.5">
-                    <div><p class="stat-label">Donated</p><p class="stat-value text-green-500 text-[8px] md:text-[9px]">${m.donations}</p></div>
-                    <div><p class="stat-label">Received</p><p class="stat-value text-red-400 text-[8px] md:text-[9px]">${m.donationsReceived}</p></div>
-                    <div><p class="stat-label">Net</p><p class="stat-value ${netCls} text-[8px] md:text-[9px]">${net > 0 ? '+' : ''}${net}</p></div>
-                </div>
-            </div>
-            <div class="flex flex-col items-center justify-center min-w-[50px] md:min-w-[60px]">
-                ${leagueIcon ? `<img src="${esc(leagueIcon)}" class="w-5 h-5 md:w-6 md:h-6 object-contain mb-1" title="${esc(m.leagueTier?.name || m.league?.name || 'Unranked')}">` : ''}
-                <p class="text-[11px] md:text-xs font-bold text-gold">${m.trophies.toLocaleString()}</p>
-                <p class="text-[7px] md:text-[8px] t-dim uppercase font-bold tracking-tighter">Trophies</p>
-            </div>
-            <div class="flex flex-col items-center justify-center min-w-[50px] md:min-w-[60px]" title="${esc(bbLeague || 'Builder Base')}">
-                <p class="text-[11px] md:text-xs font-bold t-ink">${(m.builderBaseTrophies || 0).toLocaleString()}</p>
-                <p class="text-[7px] md:text-[8px] t-dim uppercase font-bold tracking-tighter">BB</p>
-            </div>
-            <button type="button" class="member-profile-trigger" data-player-tag="${esc(m.tag)}" aria-haspopup="dialog" aria-label="Open profile for ${esc(m.name)}">Profile</button>
-        </div>`;
-    }).join('');
+    container.innerHTML = membersMarkup(list, careers, opts);
+    container.removeAttribute?.('aria-busy');
 }

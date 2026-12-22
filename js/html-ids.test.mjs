@@ -15,6 +15,12 @@ test('index.html has no duplicate ids', () => {
     assert.deepEqual(dupes, []);
 });
 
+test('members toolbar and list hooks exist once each', () => {
+    for (const id of ['memberTitle', 'memberCount', 'memberDate', 'sortBy', 'resetMembersFilters', 'memberSearch',
+        'memberTownHallFilter', 'memberWarPreferenceFilter', 'memberList', 'drawerClose'])
+        assert.equal(ids.filter(x => x === id).length, 1, id);
+});
+
 test('archive analytics hosts exist once each', () => {
     for (const id of ['warAnalytics', 'raidAnalytics'])
         assert.equal(ids.filter(x => x === id).length, 1, id);

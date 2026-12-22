@@ -524,9 +524,11 @@ body .text-gold, body .hover\:text-gold:hover { color: rgb(var(--gold-text)); }
 }
 .sub-tab-btn:hover { color: rgb(var(--text-primary)); background: rgb(var(--bg-hover)); }
 .sub-tab-btn.active { background: linear-gradient(180deg, rgb(var(--accent-gold-lit)), rgb(var(--accent-gold))); color: rgb(var(--on-accent)); box-shadow: inset 0 1px rgb(255 255 255 / .5), 0 1px 0 rgb(var(--rim)); }
+@media (max-width: 1023px) { .sub-tab-btn { min-height: 44px; } }
 @media (max-width: 639px) {
-    .member-role-filters { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
-    .member-role-filters .sub-tab-btn, .sub-tab-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 10px; }
+    #section-members .member-role-filters { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #section-members .member-role-filters .sub-tab-btn { padding-inline: 6px; }
+    .sub-tab-btn { flex: 0 0 auto; padding-inline: 10px; }
 }
 
 /* ============ Buttons ============ */
@@ -593,10 +595,88 @@ select.control-base option { background: rgb(var(--bg-card)); color: rgb(var(--t
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%234E4333' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath stroke-linecap='round' d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: 11px center; background-size: 16px;
 }
-.member-explorer-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0 0 16px; align-items: end; }
-.member-explorer-controls label { display: grid; gap: 6px; color: rgb(var(--text-secondary)); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
-.member-explorer-controls .control-base { width: 100%; min-height: 44px; }
-@media (min-width: 640px) { .member-explorer-controls { grid-template-columns: minmax(200px, 1fr) repeat(2, minmax(145px, 200px)); } }
+/* Members toolbar: search spans the row on small screens; one line from 1280px. */
+.member-explorer-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; align-items: end; }
+.member-explorer-controls label { display: grid; gap: 6px; min-width: 0; color: rgb(var(--text-secondary)); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.member-explorer-controls .control-base { width: 100%; min-width: 0; min-height: 44px; }
+.member-explorer-controls .member-search-label { grid-column: 1 / -1; }
+.member-explorer-controls .btn-reset { min-height: 44px; grid-column: 1 / -1; }
+.member-explorer-controls select.control-base { text-overflow: ellipsis; }
+@media (min-width: 640px) {
+    .member-explorer-controls { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
+    .member-explorer-controls .btn-reset { grid-column: auto; }
+}
+@media (min-width: 1024px) { .member-explorer-controls .control-base, .member-explorer-controls .btn-reset { min-height: 40px; height: 40px; } }
+@media (min-width: 1280px) {
+    .member-explorer-controls { grid-template-columns: minmax(180px, 1.4fr) repeat(4, minmax(150px, 1fr)) auto; }
+    .member-explorer-controls .member-search-label { grid-column: auto; }
+}
+.members-head { margin-bottom: 14px; }
+.member-count { padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+    color: rgb(var(--text-primary)); background: rgb(var(--bg-secondary)); border: 1px solid rgb(var(--border-color)); }
+.members-head .sync-btn { margin: -10px 0 -10px auto; }
+.member-role-filters { display: flex; gap: 4px; width: fit-content; max-width: 100%; margin: 0 0 16px; padding: 4px;
+    background: rgb(var(--bg-secondary)); border: 1px solid rgb(var(--border-color)); border-radius: var(--r-md); }
+
+/* Member table (>=1024px) / cards (<1024px): one render, CSS picks. */
+.member-table { display: none; width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; color: rgb(var(--text-body)); }
+.member-table th {
+    position: sticky; top: var(--topbar-h); z-index: 2; padding: 0 8px; height: 40px; text-align: left;
+    background: rgb(var(--bg-secondary)); color: rgb(var(--text-secondary)); border-bottom: 2px solid rgb(var(--border-color));
+    font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+}
+.member-table th:first-child { border-top-left-radius: var(--r-sm); }
+.member-table th:last-child { border-top-right-radius: var(--r-sm); }
+.member-table td { padding: 6px 8px; border-bottom: 1px solid rgb(var(--divider)); vertical-align: middle; }
+.member-table tbody tr:nth-child(even) td { background: rgb(var(--bg-elevated)); }
+.member-table tbody tr:hover td { background: rgb(var(--bg-hover)); }
+.member-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.member-table td.num { font-weight: 600; color: rgb(var(--text-primary)); }
+.th-sort {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0; margin: 0;
+    border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer;
+    transition: color var(--dur-btn) var(--ease), background-color var(--dur-btn) var(--ease);
+}
+.th-sort:hover { color: rgb(var(--text-primary)); background: rgb(var(--bg-hover)); }
+.member-table th[aria-sort] { color: rgb(var(--text-primary)); }
+.th-arrow { font-size: 8px; }
+.th-arrow:empty { display: none; }
+.member-table th.num { text-align: right; }
+.member-table td:first-child, .member-table th:first-child { padding-left: 12px; }
+.member-table td:last-child, .member-table th:last-child { padding-right: 12px; }
+.mt-player { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; column-gap: 8px; min-width: 0; max-width: 260px; }
+.mt-player > .league-icon { grid-row: span 2; margin: -9px -6px -9px -9px; }
+.mt-player > .role-chip { grid-column: 2; justify-self: start; margin-top: 2px; }
+.mt-player > .mt-id:first-child, .mt-player > .mt-id:first-child + .role-chip { grid-column: 1 / -1; }
+.mt-id { display: grid; min-width: 0; flex: 1 1 auto; }
+.mt-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; font-weight: 700; font-size: 13px; color: rgb(var(--text-primary)); }
+.mt-tag { margin: 0; font-size: 11px; color: rgb(var(--text-secondary)); font-variant-numeric: tabular-nums; }
+.mt-th { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: rgb(var(--text-primary)); font-variant-numeric: tabular-nums; }
+.mt-th .th-icon { width: 36px; height: 36px; }
+.mt-action { text-align: right; width: 1%; }
+.member-table td.mt-action { padding-left: 20px; }
+.role-chip {
+    flex: 0 0 auto; display: inline-block; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    border: 1px solid rgb(var(--rim)); color: rgb(var(--on-accent));
+}
+.role-leader { background: linear-gradient(180deg, rgb(var(--accent-gold-lit)), rgb(var(--accent-gold))); }
+.role-coLeader { background: rgb(var(--accent-gold-lit)); }
+.role-admin { background: rgb(var(--bg-elevated)); color: rgb(var(--text-primary)); border-color: rgb(var(--border-color)); }
+.role-member { background: transparent; color: rgb(var(--text-secondary)); border-color: rgb(var(--border-color)); }
+.member-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .member-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.member-card { display: grid; gap: 10px; min-width: 0; padding: 12px; background: rgb(var(--bg-elevated)); border: 1px solid rgb(var(--border-color)); border-radius: var(--r-md); }
+.mc-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mc-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; }
+.mc-stats > div { min-width: 0; padding: 6px 8px; background: rgb(var(--bg-secondary)); border-radius: 8px; }
+.mc-stats dt { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgb(var(--text-secondary)); }
+.mc-stats dd { margin: 0; font-size: 14px; font-weight: 700; color: rgb(var(--text-primary)); font-variant-numeric: tabular-nums; }
+.member-card .member-profile-trigger { width: 100%; }
+@media (min-width: 1024px) {
+    .member-table { display: table; }
+    .member-cards { display: none; }
+}
 @media (max-width: 1023px) { .content .control-base { min-height: 44px; height: auto; } .btn-reset { min-height: 44px; } }
 
 /* ============ Tooltip ============ */
@@ -828,6 +908,12 @@ html[data-theme="day"] #playerProfileDialog {
     position: absolute; left: 3px; bottom: 3px; min-width: 22px; max-width: calc(100% - 6px); height: 20px; padding: 0 4px;
     display: grid; place-items: center; font-weight: 800; font-size: 12px; line-height: 1; color: #fff;
     background: var(--pp-lvl); border: 1px solid rgb(255 255 255 / .75); border-radius: 5px;
+    box-shadow: 0 0 0 1px var(--pp-outline); z-index: 1;
+}
+/* Clash's lowercase set mixes in capital-height glyphs ("tropHies"), so short
+   labels in the dialog are set in caps. Names and long notes keep their case. */
+#playerProfileDialog :is(.pp-bar-title, .pp-sync, .pp-role, .pp-label, .pp-value, .pp-sub, .pp-title, .pp-note, .pp-th figcaption, .stat-label) {
+    text-transform: uppercase; letter-spacing: .02em;
 }
 #playerProfileDialog .pp-max .pp-lvl { color: var(--pp-gold-ink); background: linear-gradient(180deg, #ffe680, var(--pp-gold)); border-color: #fff6cc; }
 
@@ -918,12 +1004,6 @@ table th, table td { white-space: nowrap; }
 
 /* ============ Empty / error state ============ */
 .empty-state { padding: 32px 16px; text-align: center; color: rgb(var(--text-secondary)); font-size: 13px; }
-    box-shadow: 0 0 0 1px var(--pp-outline); z-index: 1;
-}
-/* Clash's lowercase set mixes in capital-height glyphs ("tropHies"), so short
-   labels in the dialog are set in caps. Names and long notes keep their case. */
-#playerProfileDialog :is(.pp-bar-title, .pp-sync, .pp-role, .pp-label, .pp-value, .pp-sub, .pp-title, .pp-note, .pp-th figcaption, .stat-label) {
-    text-transform: uppercase; letter-spacing: .02em;
 .empty-state strong { display: block; color: rgb(var(--text-primary)); margin-bottom: 6px; font-size: 14px; }
 .empty-state .btn-reset { margin-left: 6px; }
 

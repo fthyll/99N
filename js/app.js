@@ -648,7 +648,7 @@ function updateDisplay() {
         }
         return (b[sortKey] || 0) - (a[sortKey] || 0);
     });
-    renderMembers(filtered, careersForRoster);
+    renderMembers(filtered, careersForRoster, { sortKey, total: allMembers.length });
 }
 
 function setRoleFilter(role, btn) {
@@ -774,6 +774,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     document.getElementById('memberList')?.addEventListener('click', async event => {
+        // Column headers drive the same state as #sortBy, so the two never disagree.
+        const sortBtn = event.target.closest('[data-sort-key]');
+        if (sortBtn) {
+            const key = sortBtn.dataset.sortKey;
+            document.getElementById('sortBy').value = key;
+            updateDisplay();
+            document.querySelector(`#memberList [data-sort-key="${key}"]`)?.focus();
+            return;
+        }
+        if (event.target.closest('[data-members-reset]')) {
+            document.getElementById('resetMembersFilters')?.click();
+            document.getElementById('memberSearch')?.focus();
+            return;
+        }
         const button = event.target.closest('[data-player-tag]');
         if (!button) return;
         const tag = button.dataset.playerTag;
@@ -809,6 +823,9 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('#section-members .sub-tab-btn').forEach(b => b.classList.remove('active'));
         document.querySelector('#section-members [data-role="all"]')?.classList.add('active');
         document.getElementById('sortBy').value = 'league';
+        document.getElementById('memberSearch').value = '';
+        document.getElementById('memberTownHallFilter').value = '';
+        document.getElementById('memberWarPreferenceFilter').value = '';
         updateDisplay();
     });
     document.getElementById('resetWarFilters')?.addEventListener('click', () => {
