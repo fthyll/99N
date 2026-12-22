@@ -1046,6 +1046,12 @@ span.flatpickr-weekday { color: rgb(var(--text-secondary)) !important; }
     .panel h2, .panel h3, .panel h4 { color: #000 !important; }
     table { break-inside: auto; }
     tr, img { break-inside: avoid; }
+    /* Charts: scale the bitmap to the page; drop boxes that never got data. */
+    canvas { max-width: 100% !important; height: auto !important; }
+    .chart-box:not([data-state="ready"]), .chart-card:has(.chart-box[data-state="loading"]) { display: none !important; }
+    .chart-card, .chart-box[data-state="ready"] { break-inside: avoid; }
+    /* Data drawn as CSS backgrounds (TH spread bars, legend swatches, war bars) keeps its fill. */
+    .kpi-bars li i, .chart-swatch, .wd-bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 /* ===== P5-LEFTOVERS BEGIN ===== */
