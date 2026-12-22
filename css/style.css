@@ -616,7 +616,7 @@ select.control-base option { background: rgb(var(--bg-card)); color: rgb(var(--t
 }
 #playerProfileDialog[open] { animation: modal-in var(--dur-modal) var(--ease); }
 @keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
-#playerProfileDialog::backdrop { background: rgb(var(--scrim) / .82); }
+#playerProfileDialog::backdrop { background: rgb(0 0 0 / .72); }
 @media (max-width: 360px) { #playerProfileDialog { width: calc(100vw - 12px); } }
 .player-profile-content { padding: clamp(14px, 3vw, 26px); }
 .player-profile-content .player-profile-content { padding: 0; }
@@ -786,14 +786,14 @@ html[data-theme="day"] #playerProfileDialog {
 
 /* Army: Town Hall + Heroes/Pets/Equipment | Troops/Spells/Sieges. */
 #playerProfileDialog .pp-army {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 12px; padding: 12px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 12px 28px; padding: 12px;
     background: var(--pp-panel); border: 3px solid var(--pp-border); border-radius: 10px;
     box-shadow: inset 0 2px 0 rgb(255 255 255 / .14), inset 0 -3px 0 rgb(0 0 0 / .12);
 }
 #playerProfileDialog .pp-army-bb { grid-template-columns: minmax(0, 1fr); }
 #playerProfileDialog .pp-army-side, #playerProfileDialog .pp-army-main { display: grid; gap: 12px; align-content: start; min-width: 0; }
 #playerProfileDialog .pp-th { margin: 0; text-align: center; }
-#playerProfileDialog .pp-th img { width: min(140px, 60%); height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 4px 0 rgb(0 0 0 / .25)); }
+#playerProfileDialog .pp-th img { display: block; margin: 0 auto 4px; width: min(140px, 60%); height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 4px 0 rgb(0 0 0 / .25)); }
 #playerProfileDialog .pp-th figcaption { font-size: 13px; font-weight: 700; color: var(--pp-ink); text-shadow: var(--pp-stroke); }
 #playerProfileDialog .pp-title { margin: 0 0 8px; font-weight: 800; font-size: 17px; color: var(--pp-ink); text-shadow: var(--pp-stroke-heavy); overflow-wrap: anywhere; }
 #playerProfileDialog .pp-note { margin: 0; font-size: 12px; color: var(--pp-ink-soft); text-shadow: var(--pp-stroke); }
@@ -908,6 +908,12 @@ table th, table td { white-space: nowrap; }
 
 /* ============ Empty / error state ============ */
 .empty-state { padding: 32px 16px; text-align: center; color: rgb(var(--text-secondary)); font-size: 13px; }
+    box-shadow: 0 0 0 1px var(--pp-outline); z-index: 1;
+}
+/* Clash's lowercase set mixes in capital-height glyphs ("tropHies"), so short
+   labels in the dialog are set in caps. Names and long notes keep their case. */
+#playerProfileDialog :is(.pp-bar-title, .pp-sync, .pp-role, .pp-label, .pp-value, .pp-sub, .pp-title, .pp-note, .pp-th figcaption, .stat-label) {
+    text-transform: uppercase; letter-spacing: .02em;
 .empty-state strong { display: block; color: rgb(var(--text-primary)); margin-bottom: 6px; font-size: 14px; }
 .empty-state .btn-reset { margin-left: 6px; }
 
