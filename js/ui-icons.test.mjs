@@ -46,3 +46,11 @@ test('player profile header uses war stars, trophy, donated, received icons', ()
     assert.match(header, /Troops received:/);
 });
 
+test('overview KPIs pass war stars, trophy, donated, clock icons like Capital Gold', () => {
+    const app = read('js/app.js');
+    for (const [label, key] of [['Total Trophies', 'trophy'], ['Donations', 'donated'], ['War Stars \\(career\\)', 'warStars'], ['Goldpass Ends', 'clock']]) {
+        assert.match(app, new RegExp(`\\['${label}',[^\\n]*UI_ICONS\\.${key}\\]`), label);
+    }
+    assert.match(app, /\['Capital Gold',[^\n]*CAPITAL_GOLD\]/);
+});
+
