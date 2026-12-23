@@ -18,3 +18,19 @@ test('bug 1: initFreshness reuses one freshness interval across re-inits', () =>
     assert.doesNotMatch(body, /^\s*setInterval\(paintFreshness/m, 'bare setInterval stacks per init()');
     assert.match(body, /freshTimer \|\|= setInterval\(paintFreshness, 60000\)/);
 });
+
+test('bug 2: stars/margin sorts put CWL season totals after single wars', () => {
+    const now = new Date('2030-01-01T00:00:00Z');
+    const war = (startTime, s, o, extra = {}) => ({ startTime, endTime: '20200101T000000.000Z', clan: { stars: s }, opponent: { stars: o }, ...extra });
+    const season = war('20261201T000000.000Z', 428, 247, { summaryOnly: true, attacksPerMember: 1 });
+    const a = war('20261202T000000.000Z', 104, 103), b = war('20261203T000000.000Z', 90, 60);
+    for (const key of ['stars', 'margin']) {
+        const out = sortWars([season, a, b], key, now);
+        assert.equal(out.at(-1), season, key);
+        assert.equal(out.length, 3, key);
+    }
+    assert.deepEqual(sortWars([season, a, b], 'stars', now).slice(0, 2), [a, b]);
+    assert.deepEqual(sortWars([season, a, b], 'margin', now).slice(0, 2), [b, a]);
+    assert.deepEqual(sortWars([a, season, b], 'newest', now), [b, a, season]);
+    assert.deepEqual(sortWars([a, season, b], 'oldest', now), [season, a, b]);
+});
