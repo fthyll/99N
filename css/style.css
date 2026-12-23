@@ -1,6 +1,6 @@
 /*
  * 99N — Clash of Clans "game material" skin (Phase 3) on the Phase 2 layout.
- * Dark wood shell (sidebar/topbar), parchment content panels, gold headings,
+ * Dark wood shell (header + tab bar), parchment content panels, gold headings,
  * green/gold game accents. No purple. One file on purpose: js/fonts,
  * chartdata, semantic-tokens, shell and village-assets tests read it.
  * Theme switch: <html data-theme="night|day"> (boot script in index.html).
@@ -33,11 +33,15 @@
    DESIGN TOKENS
    Content tokens (--bg-*, --text-*) describe the PARCHMENT surfaces; the
    wood shell re-scopes the same names (see "Shell scope") so every
-   component inside the sidebar/topbar turns light-on-wood automatically.
+   component inside the wood header turns light-on-wood automatically.
    ============================================================ */
 :root {
-    --sidebar-w: 250px;
-    --topbar-h: 72px;
+    /* Header: brand row (scrolls away) + tab row (sticky). --topbar-h is what
+       stays stuck, so sticky table headers sit right under the tabs. */
+    --brand-h: 64px;
+    --tabs-h: 64px;
+    --topbar-h: var(--tabs-h);
+    --shell-pad: 16px;
     --content-max: 1440px;
     --r-sm: 10px;
     --r-md: 12px;
@@ -177,13 +181,10 @@ html[data-theme="day"] {
     --emboss-gold: 0 2px 0 rgb(var(--rim)), 0 3px 6px rgb(0 0 0 / .45);
 }
 
-/* Shell scope: inside the wood sidebar/topbar the content tokens flip to
+/* Shell scope: inside the wood header the content tokens flip to
    light-on-wood, so nav items, the theme toggle, the freshness chip and the
    sync report need no per-component colour rules. */
-/* The sidebar is tall, so cover-scaling enlarges the art's carved rune; a
-   heavier overlay keeps it as grain, not blotches. */
-.sidebar { --wood-overlay-a: .93; }
-.sidebar, .topbar {
+.topbar {
     /* Shell material: plank seams + the Fan Kit wood art scaled to cover
        (it is an isolated plank block, not a tile), under a dark overlay so
        shell text holds contrast regardless of the art. */
@@ -194,7 +195,7 @@ html[data-theme="day"] {
         var(--wood-tex) center / cover no-repeat,
         rgb(var(--wood));
 }
-.sidebar, .topbar, .drawer-backdrop {
+.topbar {
     --text-primary: 255 246 223;        /* #FFF6DF plank ink */
     --text-body: 240 230 206;
     --text-secondary: 226 212 182;
@@ -246,24 +247,9 @@ body {
 .main-col { min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
 .content { flex: 1; min-width: 0; width: 100%; max-width: var(--content-max); margin: 0 auto; padding: 16px 16px 48px; }
 @media (min-width: 768px) { .content { padding: 24px 24px 56px; } }
-@media (min-width: 1024px) {
-    .main-col { margin-left: var(--sidebar-w); }
-    .content { padding: 28px 32px 64px; }
-}
+@media (min-width: 1024px) { .content { padding: 28px 32px 64px; } }
 
-/* ============ Sidebar ============ */
-.sidebar {
-    position: fixed; inset: 0 auto 0 0; z-index: 60;
-    width: var(--sidebar-w); height: 100vh; height: 100dvh;
-    display: flex; flex-direction: column; gap: 6px;
-    padding: 20px 14px 16px;
-    background:
-        var(--wood-shell);
-    border-right: 3px solid rgb(var(--rim));
-    box-shadow: inset -2px 0 rgb(255 255 255 / .06);
-    overflow-y: auto; overscroll-behavior: contain;
-}
-.brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px 18px; border-bottom: 2px solid rgb(var(--rim)); box-shadow: 0 1px 0 rgb(255 255 255 / .08); margin-bottom: 10px; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 auto; }
 .brand-mark {
     width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center;
     border-radius: var(--r-sm);
@@ -280,35 +266,8 @@ body {
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .brand-sub { margin: 2px 0 0; font-size: 11px; color: rgb(var(--gold-text)); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
-.nav-heading { margin: 6px 10px 4px; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--text-dim)); }
-.nav { display: flex; flex-direction: column; gap: 2px; }
-.sidebar-foot { margin-top: auto; padding-top: 12px; border-top: 2px solid rgb(var(--rim)); }
-
-/* Navigation item: gold plate + gold bar marks the active view. */
-.tab-btn {
-    position: relative; display: flex; align-items: center; gap: 12px;
-    width: 100%; min-height: 44px; padding: 10px 12px;
-    border: 0; border-radius: var(--r-sm); background: transparent;
-    color: rgb(var(--text-secondary)); font: inherit; font-size: 14px; font-weight: 500;
-    text-align: left; cursor: pointer;
-    transition: background-color var(--dur-btn) var(--ease), color var(--dur-btn) var(--ease);
-}
-.tab-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
-.tab-btn:hover { background: rgb(var(--bg-hover)); color: rgb(var(--text-primary)); }
-.tab-btn { text-shadow: var(--press); }
-.tab-btn.active {
-    background: linear-gradient(180deg, rgb(var(--accent-gold-lit)), rgb(var(--accent-gold)) 52%, rgb(214 156 30) 53%);
-    color: rgb(var(--on-accent)); font-weight: 700; text-shadow: 0 1px 0 rgb(255 255 255 / .45);
-    box-shadow: inset 0 2px rgb(255 255 255 / .55), inset 0 -2px rgb(0 0 0 / .2), 0 2px 0 rgb(var(--rim));
-}
-.tab-btn.active svg { color: rgb(var(--on-accent)); }
-.tab-btn.active::before {
-    content: ''; position: absolute; left: -14px; top: 8px; bottom: 8px; width: 3px;
-    border-radius: 0 3px 3px 0; background: rgb(var(--accent-gold-lit));
-}
-
 .theme-toggle {
-    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 12px;
+    display: inline-grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0;
     border: 1px solid rgb(var(--border-color)); border-radius: var(--r-sm);
     background: rgb(var(--bg-card)); color: rgb(var(--text-body)); font: inherit; font-size: 13px;
     cursor: pointer; transition: background-color var(--dur-btn) var(--ease), border-color var(--dur-btn) var(--ease);
@@ -316,50 +275,20 @@ body {
 .theme-toggle:hover { background: rgb(var(--bg-hover)); border-color: rgb(var(--text-dim)); }
 html[data-theme="night"] .icon-sun { display: none; }
 html[data-theme="day"] .icon-moon { display: none; }
-
-/* Mobile drawer: off-canvas until #navToggle opens it (js/app.js setDrawer). */
-.drawer-backdrop { position: fixed; inset: 0; z-index: 55; background: rgb(var(--scrim) / .6); }
-.drawer-backdrop[hidden] { display: none; }
-.drawer-close {
-    position: absolute; top: 14px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center;
-    border: 1px solid rgb(var(--border-color)); border-radius: var(--r-sm); background: rgb(var(--bg-card)); color: rgb(var(--text-primary)); cursor: pointer;
-    transition: background-color var(--dur-btn) var(--ease);
-}
-.drawer-close:hover { background: rgb(var(--bg-hover)); }
-@media (min-width: 1024px) { .drawer-close { display: none; } }
-@media (max-width: 1023px) { .sidebar .brand { padding-right: 52px; } }
-@media (max-width: 1023px) {
-    .sidebar {
-        transform: translateX(-100%); visibility: hidden;
-        transition: transform var(--dur-page) var(--ease), visibility 0s linear var(--dur-page);
-        box-shadow: var(--shadow-lg);
-        width: min(var(--sidebar-w), 84vw);
-    }
-    body.drawer-open .sidebar { transform: none; visibility: visible; transition: transform var(--dur-page) var(--ease); }
-    body.drawer-open { overflow: hidden; }
-}
+/* Icon-only in the header; aria-label names it. */
+.theme-toggle-label { display: none; }
 
 /* ============ Topbar ============ */
 .topbar {
-    position: sticky; top: 0; z-index: 40;
-    display: flex; align-items: center; gap: 12px;
-    min-height: 64px; padding: 10px 16px;
-    background:
-        var(--wood-shell);
-    border-bottom: 3px solid rgb(var(--rim));
+    /* Brand row scrolls away, the tab row stays stuck (negative top = brand height). */
+    position: sticky; top: calc(-1 * var(--brand-h)); z-index: 40;
+    background: var(--wood-shell);
     box-shadow: 0 4px 12px -6px rgb(0 0 0 / .6);
 }
-@media (min-width: 1024px) { .topbar { min-height: var(--topbar-h); padding: 12px 32px; } }
-.nav-toggle {
-    display: inline-grid; place-items: center; flex-shrink: 0;
-    width: 44px; height: 44px; border-radius: var(--r-sm);
-    border: 1px solid rgb(var(--border-color)); background: rgb(var(--bg-card));
-    color: rgb(var(--text-primary)); cursor: pointer;
-    transition: background-color var(--dur-btn) var(--ease);
+.topbar-row {
+    display: flex; align-items: center; gap: 12px; height: var(--brand-h);
+    padding: 0 var(--shell-pad);
 }
-.nav-toggle:hover { background: rgb(var(--bg-hover)); }
-@media (min-width: 1024px) { .nav-toggle { display: none; } }
-.topbar-title { min-width: 0; flex: 1; }
 .crumb { margin: 0; font-size: 11px; color: rgb(var(--text-secondary)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .crumb #crumbClan { color: rgb(var(--gold-text)); font-weight: 600; }
 .view-title { margin: 1px 0 0; font-size: 20px; line-height: 1.2; font-weight: 700; color: rgb(var(--accent-gold-lit)); text-shadow: var(--emboss-gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -399,9 +328,6 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
     outline: 2px solid rgb(var(--focus));
     outline-offset: 2px;
 }
-.tab-btn:focus-visible { outline-offset: -2px; }
-/* The active plate is gold, so the light-gold shell ring would vanish on it. */
-.tab-btn.active:focus-visible { outline-color: rgb(var(--on-accent)); }
 
 /* ============ Card (panel) ============ */
 .panel {
@@ -1044,7 +970,7 @@ span.flatpickr-weekday { color: rgb(var(--text-secondary)) !important; }
 @media print {
     @page { margin: 12mm; }
     html, body { background: #fff !important; color: #000 !important; }
-    .sidebar, .topbar, .drawer-backdrop, .theme-toggle, .sync-btn, .btn-reset, .sub-tab-btn,
+    .topbar, .theme-toggle, .sync-btn, .btn-reset, .sub-tab-btn,
     #freshness, .sk, [data-skeleton], .flatpickr-calendar { display: none !important; }
     .main-col { margin: 0 !important; }
     .content { padding: 0 !important; max-width: none; }
@@ -2103,24 +2029,24 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
    Labels: white with a dark stroke + hard shadow, the game's title text. */
 #playerProfileDialog .pp-bar {
     align-items: flex-end; gap: 8px; padding: 8px 8px 0 10px;
-    background: linear-gradient(180deg, #9A958F 0, #7A756F 10px, #6E6862 11px, #5E5955 100%);
-    border-bottom: 0; box-shadow: inset 0 -3px 0 #E9E8E0;
+    background: var(--gt-trough); /* shared tokens: P12-TOPNAV */
+    border-bottom: 0; box-shadow: inset 0 -3px 0 var(--gt-sheet);
 }
 #playerProfileDialog .pp-tabs { display: flex; gap: 6px; min-width: 0; flex: 1 1 auto; overflow-x: auto; scrollbar-width: none; }
 #playerProfileDialog .pp-tabs::-webkit-scrollbar { display: none; }
 #playerProfileDialog .pp-tab {
     flex: 0 0 auto; min-height: 44px; padding: 8px 16px 10px; cursor: pointer;
     border: 2px solid #27251D; border-bottom: 0; border-radius: 10px 10px 0 0;
-    background: linear-gradient(180deg, #898176 0%, #857D72 30%, #7B7369 70%, #756C63 100%);
-    box-shadow: inset 1px 1px 0 #9B9189, inset -1px 0 0 #9B9189;
+    background: var(--gt-idle);
+    box-shadow: var(--gt-idle-bevel);
     font: 700 14px/1.1 'Clash', system-ui, sans-serif; color: #fff; letter-spacing: .01em; white-space: nowrap;
     -webkit-text-stroke: 3px #27251D; paint-order: stroke fill; text-shadow: 0 2px 0 #27251D;
     transition: filter var(--dur-btn, .15s) ease;
 }
 #playerProfileDialog .pp-tab:hover { filter: brightness(1.08); }
 #playerProfileDialog .pp-tab[aria-selected="true"] {
-    background: linear-gradient(180deg, #F3F3EA 0%, #F2F1E7 30%, #EBEAE1 70%, #E9E8E0 100%);
-    box-shadow: inset 0 2px 0 #FFFDF4; padding-top: 11px; margin-top: -3px; position: relative; z-index: 1;
+    background: var(--gt-active);
+    box-shadow: var(--gt-active-bevel); padding-top: 11px; margin-top: -3px; position: relative; z-index: 1;
 }
 #playerProfileDialog .pp-tab:focus-visible { outline: 2px solid var(--pp-gold); outline-offset: -4px; }
 #playerProfileDialog .pp-bar .pp-sync { align-self: center; margin-left: 0; color: #fff; }
@@ -2132,7 +2058,7 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
     -webkit-text-stroke: 3px #27251D; paint-order: stroke fill; text-shadow: 0 2px 0 #27251D;
 }
 /* Active-tab content area carries the cream of the selected tab so the two read as one sheet. */
-#playerProfileDialog .pp-bar + .pp-head { border-top: 8px solid #E9E8E0; }
+#playerProfileDialog .pp-bar + .pp-head { border-top: 8px solid var(--gt-sheet); }
 #playerProfileDialog .pp-panel { min-width: 0; display: grid; gap: 10px; }
 #playerProfileDialog .pp-panel[hidden] { display: none; }
 @media (max-width: 639px) {
@@ -2188,3 +2114,78 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 #resetMembersFilters:hover { border-color: #27251D; color: #fff; background: linear-gradient(180deg, #F3A6A2 0%, #F4B3AC 12%, #EE948A 32%, #E96B68 52%, #E36460 80%, #D85654 100%); }
 #resetMembersFilters:active { transform: translateY(1px); box-shadow: inset 0 2px 0 rgb(255 255 255 / .3), inset 0 -2px 0 #912628, 0 1px 0 #27251D; }
 /* ===== P11-RESET-RED END ===== */
+
+/* ===== P12-TOPNAV ===== */
+/* The dashboard nav = the game's window tab row, same look as the profile
+   dialog (P11-PP-TABS reads these tokens too): dark trough #5E5955, idle tabs
+   taupe #857D72 -> #756C63 with a light inner bevel #9B9189, active tab cream
+   #F2F1E7 -> #E9E8E0 that merges into a cream band along the content edge,
+   outline #27251D. Labels are white with a 3px #27251D stroke + hard shadow,
+   so contrast is white on #27251D (15:1) on any tab fill. */
+:root {
+    --gt-outline: #27251D;
+    --gt-trough: linear-gradient(180deg, #9A958F 0, #7A756F 10px, #6E6862 11px, #5E5955 100%);
+    --gt-idle: linear-gradient(180deg, #898176 0%, #857D72 30%, #7B7369 70%, #756C63 100%);
+    --gt-idle-bevel: inset 1px 1px 0 #9B9189, inset -1px 0 0 #9B9189;
+    --gt-active: linear-gradient(180deg, #F3F3EA 0%, #F2F1E7 30%, #EBEAE1 70%, #E9E8E0 100%);
+    --gt-active-bevel: inset 0 2px 0 #FFFDF4;
+    --gt-sheet: #E9E8E0;
+}
+@media (min-width: 1024px) { :root { --shell-pad: max(32px, calc((100vw - var(--content-max)) / 2 + 32px)); } }
+.topbar .nav {
+    display: flex; align-items: flex-end; gap: 6px; height: var(--tabs-h);
+    padding: 4px var(--shell-pad) 0; scroll-padding-inline: var(--shell-pad);
+    background: var(--gt-trough);
+    border-top: 2px solid var(--gt-outline);
+    /* Cream band = top edge of the sheet the active tab belongs to, then the outline. */
+    box-shadow: inset 0 -8px 0 var(--gt-sheet), 0 2px 0 var(--gt-outline), 0 5px 8px -3px rgb(0 0 0 / .4);
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none;
+    overscroll-behavior-x: contain;
+}
+.topbar .nav::-webkit-scrollbar { display: none; }
+.topbar .tab-btn {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    min-width: 96px; min-height: 44px; height: 44px; margin-bottom: 8px; padding: 0 18px 2px; cursor: pointer;
+    scroll-snap-align: start;
+    border: 2px solid var(--gt-outline); border-bottom: 0; border-radius: 10px 10px 0 0;
+    background: var(--gt-idle); box-shadow: var(--gt-idle-bevel);
+    font: 700 15px/1.1 'Clash', system-ui, sans-serif; color: #fff; letter-spacing: .01em; white-space: nowrap;
+    -webkit-text-stroke: 3px var(--gt-outline); paint-order: stroke fill; text-shadow: 0 2px 0 var(--gt-outline);
+    transition: filter var(--dur-btn) var(--ease);
+}
+/* Game tabs carry no icons; the SVGs are aria-hidden, so nothing is lost. */
+.topbar .tab-btn svg { display: none; }
+.topbar .tab-btn:hover { filter: brightness(1.08); }
+.topbar .tab-btn.active {
+    background: var(--gt-active); box-shadow: var(--gt-active-bevel);
+    /* Taller than idle tabs and sitting on the band: tab + band read as one sheet. */
+    /* Rises 3px above idle tabs and runs down over the band: tab + band = one sheet. */
+    height: 58px; margin-bottom: 0; padding-bottom: 12px; position: relative; z-index: 1;
+}
+.topbar .tab-btn:hover.active { filter: none; }
+/* Ring inside the tab, measured against the tab fill: white on taupe 4.06:1,
+   #27251D on cream 12.5:1 (gold would be 2.9:1 on taupe, dark 2.98:1). */
+.topbar .tab-btn:focus-visible { outline: 2px solid #fff; outline-offset: -6px; border-radius: 10px 10px 0 0; }
+.topbar .tab-btn.active:focus-visible { outline-color: var(--gt-outline); }
+.topbar .brand-title { font-size: 18px; }
+@media (max-width: 639px) {
+    :root { --brand-h: 60px; --tabs-h: 58px; --shell-pad: 10px; }
+    .topbar-row { gap: 8px; }
+    .topbar-actions { gap: 6px; }
+    .topbar .brand { gap: 8px; }
+    .topbar .brand-sub { display: none; }
+    .topbar .brand-title { font-size: 16px; }
+    .topbar .nav { gap: 4px; padding-top: 2px; padding-inline-end: 32px;
+        /* Right fade says "more tabs"; the end padding lets the last tab scroll clear of it. */
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+    .topbar .tab-btn { min-width: 0; height: 44px; margin-bottom: 8px; padding: 0 12px 2px; font-size: 13px; -webkit-text-stroke-width: 2.5px; }
+    .topbar .tab-btn.active { height: 56px; margin-bottom: 0; padding-bottom: 12px; }
+}
+@media (max-width: 359px) {
+    .topbar .brand-mark { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .topbar .tab-btn { transition: none; }
+}
+/* ===== P12-TOPNAV END ===== */

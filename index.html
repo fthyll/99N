@@ -68,18 +68,39 @@
 <body>
 <div class="app-shell">
 
-    <!-- ============ Sidebar: fixed on desktop, off-canvas drawer below 1024px ============ -->
-    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
-        <button id="drawerClose" class="drawer-close" type="button" aria-label="Close menu"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <div class="brand">
-            <span class="brand-mark"><img id="clanBadge" class="brand-badge" alt="Clan Badge"></span>
-            <div class="brand-text">
-                <h1 id="pageTitle" class="brand-title">Dashboard</h1>
-                <p class="brand-sub">Clan War Stats</p>
+    <div class="main-col">
+    <!-- ============ Header: brand, freshness, refresh, theme; then the in-game window tab row ============ -->
+    <header class="topbar">
+        <div class="topbar-row">
+            <div class="brand">
+                <span class="brand-mark"><img id="clanBadge" class="brand-badge" alt="Clan Badge"></span>
+                <div class="brand-text">
+                    <h1 id="pageTitle" class="brand-title">Dashboard</h1>
+                    <p class="brand-sub">Clan War Stats</p>
+                </div>
+            </div>
+            <div class="topbar-title sr-only">
+                <p class="crumb"><span id="crumbClan">99N</span><span aria-hidden="true"> / </span><span class="crumb-page">Dashboard</span></p>
+                <p id="viewTitle" class="view-title">Overview</p>
+            </div>
+            <div class="topbar-actions">
+                <div id="freshness" class="freshness" role="status" aria-live="polite" title="Last successful API sync">
+                    <span class="fresh-dot"></span>
+                    <span class="fresh-text">
+                        <span class="fresh-label">Checking data…</span>
+                        <span class="fresh-sub"></span>
+                    </span>
+                </div>
+                <button type="button" onclick="window.syncData()" class="sync-btn topbar-sync" title="Reload data (refreshed every 15 min by GitHub Actions)" aria-label="Reload dashboard data">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                </button>
+                <button id="themeToggle" class="theme-toggle" aria-label="Switch day/night theme" title="Toggle day / night">
+                    <svg class="icon-moon w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                    <svg class="icon-sun w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <span class="theme-toggle-label">Theme</span>
+                </button>
             </div>
         </div>
-
-        <p class="nav-heading" aria-hidden="true">Main menu</p>
         <nav class="nav" aria-label="Dashboard sections">
             <button id="tab-about" class="tab-btn" aria-controls="section-about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</button>
             <button id="tab-members" class="tab-btn" aria-controls="section-members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4zm6-4a3 3 0 11-3-3"/></svg>Members</button>
@@ -88,39 +109,6 @@
             <button id="tab-stats" class="tab-btn" aria-controls="section-stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 20V10m5.5 10V4m5.5 16v-8m5 8l.01-12"/></svg>Stats</button>
             <button id="tab-rankings" class="tab-btn" aria-controls="section-rankings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-7-7h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v7a2 2 0 002 2zm2-6l3 3 3-4 3 2"/></svg>Rankings</button>
         </nav>
-
-        <div class="sidebar-foot">
-            <button id="themeToggle" class="theme-toggle" aria-label="Switch day/night theme" title="Toggle day / night">
-                <svg class="icon-moon w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-                <svg class="icon-sun w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-                <span class="theme-toggle-label">Theme</span>
-            </button>
-        </div>
-    </aside>
-    <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
-
-    <div class="main-col">
-    <!-- ============ Topbar: view title, clan identity, real freshness, refresh ============ -->
-    <header class="topbar">
-        <button id="navToggle" class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-        <div class="topbar-title">
-            <p class="crumb"><span id="crumbClan">99N</span><span aria-hidden="true"> / </span><span class="crumb-page">Dashboard</span></p>
-            <p id="viewTitle" class="view-title">Overview</p>
-        </div>
-        <div class="topbar-actions">
-            <div id="freshness" class="freshness" role="status" aria-live="polite" title="Last successful API sync">
-                <span class="fresh-dot"></span>
-                <span class="fresh-text">
-                    <span class="fresh-label">Checking data…</span>
-                    <span class="fresh-sub"></span>
-                </span>
-            </div>
-            <button type="button" onclick="window.syncData()" class="sync-btn topbar-sync" title="Reload data (refreshed every 15 min by GitHub Actions)" aria-label="Reload dashboard data">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-            </button>
-        </div>
     </header>
 
     <!-- ============ Content ============ -->
