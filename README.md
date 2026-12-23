@@ -330,6 +330,7 @@ node --test js/raids-ui.test.mjs # Raids tab: weekend state chip, metric cards, 
 node --test js/raid-img-alt.test.mjs # every <img> from render-raid.js has alt (empty when the TH number is also text)
 node --test js/rankings-ui.test.mjs # Rankings: gold/silver/bronze for 1-3, rank delta text, our clan/member highlight, local images, escaping
 node --test js/chartscale.test.mjs # paddedDomain(): data-driven y-axis instead of a fixed 0-100 band
+node --test js/claninfo.test.mjs # Overview clan card = in-game clan info: identity, member pill, label tiles, detail rows, requirement pills, one View War History, escaping, scoped CSS
 node --test js/semantic-tokens.test.mjs # six semantic text/border roles exist; no gray-* classes in js/ or live in style.css
 node --test js/panel-head.test.mjs # every section header uses the single .panel-head pattern
 node --test js/leftovers.test.mjs # TH spread bars, OS theme follow, no hotlinked clan art, one refresh per view on mobile, role filter row

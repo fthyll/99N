@@ -379,8 +379,7 @@ async function init() {
     updateDisplay();
     // The About page renders before meta arrives, so repaint it now that the
     // CWL group and league table are known.
-    if (latestClanData) renderAbout(latestClanData, clanMeta);
-
+    if (latestClanData) { renderAbout(latestClanData, clanMeta); bindAboutPageEvents(); }
     try {
         const warIndex = await fetchWarIndex();
         warsFailed = false;
