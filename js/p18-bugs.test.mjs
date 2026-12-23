@@ -65,3 +65,9 @@ test('bug 4: player location rankings explain International is not a country', (
     assert.equal(option.disabled, false, 'country clans keep the option');
     delete global.document;
 });
+
+test('bugs 5+6: clipped names carry a title with the full escaped name', () => {
+    const html = rankingsMarkup([{ rank: 1, name: 'A"<b>', tag: '#T' }], 'clans', {});
+    assert.match(html, /<span class="rk-name" title="A&quot;&lt;b&gt;">/);
+    assert.match(src('./render-war.js'), /<p class="wd-member-name" title="\$\{esc\(m\.name\)\}">/);
+});

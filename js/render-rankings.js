@@ -76,7 +76,7 @@ export function rankingsMarkup(rows, type, ours) {
         const cls = ['rk-row', medal && `rk-${medal}`, mine && 'rk-ours'].filter(Boolean).join(' ');
         const chip = mine ? `<span class="rk-ours-chip">${mine === 'clan' ? 'Our clan' : 'Our member'}</span>` : '';
         const change = delta.dir === 'none' ? '—' : `<span class="rk-delta rk-${delta.dir}" title="${delta.label}"><span aria-hidden="true">${delta.text}</span><span class="sr-only">${delta.label}</span></span>`;
-        return `<tr class="${cls}"><td class="rk-rank"><span class="rk-pos">${format(row.rank)}</span></td><td class="rk-who"><div class="rk-id">${emblem(row, type)}<div class="rk-names"><span class="rk-name">${esc(row.name || '—')}</span><span class="rk-tag">${esc(row.tag || '')}</span>${chip}</div></div></td><td class="rk-detail">${detailFor(row, type)}</td><td class="rk-val num">${valueFor(row, type)}<span class="rk-unit">${unit}</span></td><td class="rk-chg num">${change}</td></tr>`;
+        return `<tr class="${cls}"><td class="rk-rank"><span class="rk-pos">${format(row.rank)}</span></td><td class="rk-who"><div class="rk-id">${emblem(row, type)}<div class="rk-names"><span class="rk-name" title="${esc(row.name || '')}">${esc(row.name || '—')}</span><span class="rk-tag">${esc(row.tag || '')}</span>${chip}</div></div></td><td class="rk-detail">${detailFor(row, type)}</td><td class="rk-val num">${valueFor(row, type)}<span class="rk-unit">${unit}</span></td><td class="rk-chg num">${change}</td></tr>`;
     }).join('')}</tbody></table>`;
 }
 
