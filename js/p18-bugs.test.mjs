@@ -71,3 +71,9 @@ test('bugs 5+6: clipped names carry a title with the full escaped name', () => {
     assert.match(html, /<span class="rk-name" title="A&quot;&lt;b&gt;">/);
     assert.match(src('./render-war.js'), /<p class="wd-member-name" title="\$\{esc\(m\.name\)\}">/);
 });
+
+test('Stats reload button has an aria-label like the others', () => {
+    const btns = src('../index.html').match(/<button[^>]*window\.syncData\(\)[^>]*>/g);
+    assert.equal(btns.length, 7);
+    for (const b of btns) assert.match(b, /aria-label="/, b);
+});
