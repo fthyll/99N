@@ -34,3 +34,12 @@ test('bug 2: stars/margin sorts put CWL season totals after single wars', () => 
     assert.deepEqual(sortWars([a, season, b], 'newest', now), [b, a, season]);
     assert.deepEqual(sortWars([a, season, b], 'oldest', now), [season, a, b]);
 });
+
+test('bug 3: unknown war detail falls back to #war with a message', () => {
+    const body = fnBody(src('./app.js'), 'loadWarDetail');
+    assert.match(body, /else\s*{/);
+    assert.match(body, /showWarList\(false\)/);
+    assert.match(body, /history\.replaceState\(null, '', '#war'\)/);
+    assert.match(body, /routedHash = '#war'/);
+    assert.match(body, /War not found/);
+});

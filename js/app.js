@@ -682,6 +682,12 @@ async function loadWarDetail(filename, updateHash = true) {
         document.getElementById('warHistoryControls')?.classList.add('hidden');
         renderWarDetail(warData, fullWarHistory);
         if (updateHash) setHash(`war/details/${filename.replace('.json', '')}`);
+    } else {
+        // Stale or mistyped deep link: show the list and drop the bad hash.
+        showWarList(false);
+        history.replaceState(null, '', '#war');
+        routedHash = '#war';
+        if (!warsFailed) toast('War not found · showing war history');
     }
 }
 
