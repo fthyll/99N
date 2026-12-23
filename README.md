@@ -2,36 +2,36 @@
 
 Clash of Clans clan dashboard for **99N (#2J0YP2LQL)**. A Python scraper runs on GitHub Actions, commits JSON snapshots to this repo, and the static frontend (GitHub Pages) renders them — no backend needed.
 
+Live: https://fthyll.github.io/99N/
+
 ## Tabs
 
 | Tab | What it shows | Data source |
 |---|---|---|
-| Overview | KPI strip + clan card, war/capital league, join requirements, **CWL standings** | latest member snapshot + indices |
-| Members | Roster with donations, trophies, role filters, **any historical date** | daily snapshots |
-| Wars | War list + per-player attack/defense breakdown, win probability, cleanup needed | war snapshots |
-| Raids | Capital raid weekends: attacks, defenses, loot per player | raid logs |
-| Stats | Stars-trend line, top-25 star breakdown, conversion-rate bars (finished wars only), **raid attendance** | war + raid snapshots |
-| Rankings | Leaderboards: Home Village and Builder Base players, clans and Clan Capital, global or your clan's location | daily API sync |
+| Overview | KPI strip, clan card (type, labels, league emblems), war record, capital, join requirements, **CWL standings**, TH spread | latest member snapshot + indices |
+| Members | Toolbar (search, TH, war preference, snapshot date, sort, role filter), sortable table on desktop, cards on mobile, **any archived date** | daily snapshots |
+| Wars | Record overview (incl. CWL), history cards with result chip, stars and destruction, war detail with per-attack roster | war snapshots + warlog |
+| Raids | Weekend metrics, sortable summary/attacks/defenses tables, per-district breakdown | raid logs |
+| Stats | Stars trend, stars breakdown, conversion rates, war/raid analytics, **raid attendance** | war + raid snapshots |
+| Rankings | Leaderboards with gold/silver/bronze for 1–3, rank deltas, our clan highlighted | daily API sync |
 
-## Screenshots (War Room, night theme)
+Clicking **Profile** on any member opens the player profile: XP, clan, league, donations, army tiles with level badges (gold at max), labels, **Player House**, an in-game style **Achievements** list, trends, battle log and league history.
 
-| Overview — KPI strip + clan card | Members — roster with Net & Builder Base |
+## Screenshots (night theme)
+
+| Overview | Members |
 |---|---|
 | ![Overview](demo-images/warroom_overview.png) | ![Members](demo-images/warroom_members.png) |
-| **Wars — history & results** | **Stats — trend & conversion** |
+| **Wars** | **Stats** |
 | ![Wars](demo-images/warroom_wars.png) | ![Stats](demo-images/warroom_stats.png) |
-| **Raids — participant attacks, loot & damage** | **Rankings — leaderboards** |
+| **Raids** | **Rankings** |
 | ![Raids](demo-images/warroom_raids.png) | ![Rankings](demo-images/warroom_rankings.png) |
-| **Player profile — items with icons** | |
+| **Player profile** | |
 | ![Profile](demo-images/warroom_profile.png) | |
 
-Captured on 2026-11-24 from the local dashboard at 1440×1080, using the
-repository's actual archived JSON snapshots. The Stats screenshot selects
-**This Month**, which falls back to **Previous War** when the month has no wars.
-The profile screenshot opens a roster member and shows the item icons beside
-troop, spell, hero and hero-equipment names. The stale-data indicator reflects
-the age of these snapshots; no live API data or synthetic TH19 members were
-added for the screenshots.
+Captured on 2026-12-23 from the local dashboard at 1440×1000 using the
+repository's archived JSON snapshots. Nothing synthetic was added for the
+screenshots.
 
 ## Town Hall assets
 
@@ -53,17 +53,44 @@ covers weight `400 500`, Bold covers `600 900`; `font-display: swap` keeps
 text visible while the files load. Chart.js text gets the family set
 explicitly in `js/charts.js`, because canvas text does not inherit it.
 
-Clash is a wide display face. The profile item tiles are therefore 250px
-minimum with 13px names — at the old 155px/16px sizing the names wrapped
-mid-word.
+Clash is a wide display face. Small labels are set in uppercase so its
+mixed-case glyphs stay legible, and numbers use `tabular-nums` so columns line
+up.
+
+## Local assets — nothing is hotlinked
+
+The browser loads only files from this repo (plus `cdn.tailwindcss.com`, see
+below). Every remote image the API hands out is downloaded once into
+`assets/` by a script and mapped by a generated module:
+
+| Folder | What | Source | Regenerate |
+|---|---|---|---|
+| `assets/coc/` | troop, spell, hero, pet, equipment icons | coc.guide, Fandom fallback | `python3 scripts/fetch_coc_assets.py` |
+| `assets/clan/` | clan badge, clan label icons | `api-assets.clashofclans.com` | `python3 scripts/fetch_clan_assets.py` |
+| `assets/labels/`, `assets/house/` | player label icons, Player House parts | API label URLs; house parts from ClashPerk's public asset host (frame 0 of animated WebPs) | `python3 scripts/fetch_profile_assets.py` |
+| `assets/fankit/` | league emblems, resources, raid medals, HUD buttons, wood texture | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each file's source |
+| `assets/vendor/` | Chart.js 4.4.7, flatpickr 4.6.13 | jsDelivr (pinned versions) | replace by hand |
+| `assets/fonts/` | Clash WOFF2 | self-hosted | — |
+
+Re-run the matching script when the roster brings a new item, label, badge or
+house part; the generated module stops a name from rendering as a broken
+`<img>` (it falls back to text). Each asset folder has a README naming its
+source.
+
+Game art is used under the
+[Supercell Fan Content Policy](https://supercell.com/en/fan-content-policy/):
+*This material is unofficial and is not endorsed by Supercell.* Non-commercial.
+
+Tailwind is still the CDN runtime (`cdn.tailwindcss.com`). Self-hosting it
+needs a build step, which this repo deliberately does not have.
 
 ## Player profile item icons
 
-Troops, spells, heroes and hero equipment in the player profile show a small
-icon (22×22 CSS pixels) next to their name. The images live in `assets/coc/`
-as WebP, and `js/coc-assets.js` maps an item name to its file — 160 entries,
-which covers every item the current roster snapshot carries, including the
-Miner Squad and Healer Squad pets.
+Troops, spells, heroes, pets, siege machines and hero equipment show as
+square tiles (minimum 56px) in the profile, with the level badge bottom-left
+and a gold badge at max level. The images live in `assets/coc/` as WebP, and
+`js/coc-assets.js` maps an item name to its file — 162 entries, which covers
+every item the current roster snapshot carries.
 
 `scripts/fetch_coc_assets.py` regenerates the pack: it reads coc.guide's game
 data, resolves each display name to an image path the site serves (HTTP 200),
@@ -161,16 +188,40 @@ webhook URL is never stored in the repo; it lives in `.env`/Actions secrets:
 PYTHONPATH=scrapers python3 scrapers/broadcast.py --text "War jam 20:00!" --title "War Reminder" --color gold
 ```
 
-## Theme system
+## Theme and layout
 
-The UI ("War Room") is one palette contract with two value sets, selected by `<html data-theme="night|day">`:
+The skin is Clash wood (sidebar, top bar) + parchment panels + gold accents,
+one palette contract with two value sets selected by `<html data-theme="night|day">`:
 
-- Every color is a CSS custom property in `css/style.css` (night = navy onyx + Clash gold, day = cool paper + bronze). Token *names* are stable; only values swap, so no `dark:` variants exist anywhere in the markup.
-- Tailwind utilities (`text-gold`, `bg-gray-800`, even `text-white`) resolve to those vars through `tailwind.config` in `index.html`; Chart.js resolves them at draw time via `chartTheme()` in `js/charts.js` and re-renders when you toggle.
-- The toggle (sidebar/top bar) persists to `localStorage.coc-theme`; a boot script in `<head>` applies the stored theme — or the OS `prefers-color-scheme` — before first paint, so there is no flash.
-- Contrast is WCAG-checked per theme (≥4.5:1 for all text pairs).
+- Every color is a CSS custom property in `css/style.css`. Token *names* are stable; only values swap, so no `dark:` variants exist anywhere in the markup. `js/shell.test.mjs` pins the wood/parchment values and fails on any purple token.
+- Tailwind utilities resolve to those vars through `tailwind.config` in `index.html`; Chart.js resolves them at draw time via `chartTheme()` in `js/charts.js` and re-renders on toggle.
+- Text color goes through six semantic roles (`.t-ink`, `.t-soft`, `.t-mute`, `.t-dim`, `.b-line`, `.b-edge`), never raw `gray-*` classes — `js/semantic-tokens.test.mjs` enforces it.
+- The player profile dialog has its own scoped `--pp-*` tokens: the in-game periwinkle "My Profile" look, darkened where the game's colors fail contrast.
+- The theme follows the OS (`prefers-color-scheme`, live) until the user picks one; the choice persists in `localStorage.coc-theme`. A boot script in `<head>` applies it before first paint, so there is no flash.
+- Contrast is measured per theme: every text pair ≥ 4.5:1.
 
-**Layout**: 236px sticky sidebar ≥1024px, collapsing to a scrollable top bar on mobile. The Overview KPI strip (`renderKpis` in `js/app.js`) is derived entirely from data the app already fetched — nothing extra hits the network; the win-rate card is governed by the same `warEnded` guard as the Wars tab.
+**Layout**: 250px fixed sidebar and 72px top bar from 1024px up. Below that the
+sidebar becomes a drawer (menu button, close button, Esc, backdrop or picking a
+tab closes it; focus is trapped inside while open and returns to the menu
+button). Tap targets are ≥ 44px under 1024px.
+
+**Routing**: the hash is the source of truth. `js/route.js` (`parseRoute`)
+maps it to a view, so deep links (`#rankings`, `#war/details/...`,
+`#raids/attacks`), reload, and back/forward all land on the right view; an
+unknown hash falls back to Overview and replaces the history entry.
+
+**States**: every data host follows one rule — `undefined` = still loading
+(skeleton), `[]` = loaded but empty (says what is empty), `null` = the fetch
+failed (*Data unavailable* + a 44px Retry). Refresh reports its real outcome in
+a toast (`js/toast.js`); nothing claims a live API sync, because the page only
+re-reads committed JSON.
+
+**Motion and print**: durations are tokens (180–600ms) and drop to zero under
+`prefers-reduced-motion`. Print hides the sidebar, shows every section, resizes
+the Stats charts to the page on `beforeprint`, and omits chart cards that never
+drew.
+
+The Overview KPI strip (`renderKpis` in `js/app.js`) is derived entirely from data the app already fetched — nothing extra hits the network. Its war record counts archive + warlog **including CWL** (the API's own `result` wins over a star comparison, so a CWL season tie is a draw), while the War Performance card shows the clan-profile counters, which exclude CWL; both say so in their captions.
 
 ## Setup
 
@@ -267,9 +318,20 @@ node --test js/members-ui.test.mjs # members table/cards: header sort keys = #so
 node --test js/motion.test.mjs # spec §6 motion tokens, no transition: all, reduced-motion zeroes them
 node --test js/p9-states.test.mjs # loading/empty/error per host: [] says what is empty, null = Data unavailable + 44px Retry
 node --test js/toast.test.mjs  # toasts: max 3, dismiss, 4s auto-dismiss + hover/focus pause, error=alert+Retry, inert text, honest refresh copy
+node --test js/war-history.test.mjs # Wars tab: result/type derivation, overview metrics, search + sort, escaped card markup, local images
+node --test js/raids-ui.test.mjs # Raids tab: weekend state chip, metric cards, loot shares, district breakdown, mobile-card labels
+node --test js/raid-img-alt.test.mjs # every <img> from render-raid.js has alt (empty when the TH number is also text)
+node --test js/rankings-ui.test.mjs # Rankings: gold/silver/bronze for 1-3, rank delta text, our clan/member highlight, local images, escaping
+node --test js/chartscale.test.mjs # paddedDomain(): data-driven y-axis instead of a fixed 0-100 band
+node --test js/semantic-tokens.test.mjs # six semantic text/border roles exist; no gray-* classes in js/ or live in style.css
+node --test js/panel-head.test.mjs # every section header uses the single .panel-head pattern
+node --test js/leftovers.test.mjs # TH spread bars, OS theme follow, no hotlinked clan art, one refresh per view on mobile, role filter row
 node js/importsmoke.test.mjs    # all modules parse without a DOM
 node js/notifier.test.mjs       # embed shapes + state transitions
 python3 scrapers/war_scraper_test.py    # 9 scenarios against a stubbed HTTP layer
+python3 scrapers/raid_scraper_test.py   # raid scraper failure handling
+python3 scrapers/player_scraper_test.py # career stats snapshot + index
+python3 scrapers/meta_rankings_test.py  # leaderboard rankings in meta.json
 python3 scrapers/watchdog_test.py      # 14 checks: thresholds, independent age checks, alerting
 python3 scrapers/clan_scraper_test.py   # a failed fetch exits non-zero and writes nothing
 python3 scrapers/cwl_scraper_test.py    # the 15m writer touches only the cwl key
@@ -449,7 +511,7 @@ PYTHONPATH=scrapers GITHUB_REPOSITORY=fthyll/99N python3 scrapers/watchdog.py
 
 ## Win probability — what it actually is
 
-`calculateWinProbability` in `js/render.js` projects the remaining attacks of both sides from each attacker's month-to-date star average, with town-hall gap caps (4+ TH levels below target ≈ 1–2 stars max), a defense-insurance bonus when ahead, and volatility that grows as attacks run out. It uses finished wars only for the MTD input. Treat it as a weighted heuristic, not a calibrated model — no backtest exists.
+`calculateWinProbability` in `js/render-war.js` projects the remaining attacks of both sides from each attacker's month-to-date star average, with town-hall gap caps (4+ TH levels below target ≈ 1–2 stars max), a defense-insurance bonus when ahead, and volatility that grows as attacks run out. It uses finished wars only for the MTD input. Treat it as a weighted heuristic, not a calibrated model — no backtest exists.
 
 ## Stats — why the three bottom panels can go blank
 
@@ -468,6 +530,14 @@ fallback is legible instead of silent.
 
 Changing the default range to *This Week* would also have stopped the blank
 panels, but it hides the real state of the data rather than reporting it.
+
+**CWL season rows are left out of the stars trend.** The warlog stores a CWL
+season as one row with stars summed over every round (131★ across the season),
+but the trend divides by a single war's maximum (team size × 3 = 90). That
+plotted a 145.6% point and stretched the y-axis to 160. Those rows stay in the
+win/loss record; the trend caption says *CWL season totals excluded*. The y-axis
+itself comes from `paddedDomain()` in `js/chartscale.js`, so a 90–100% trend is
+not flattened into a fixed 0–100 band.
 
 ## Scrapers must fail loudly
 
@@ -498,14 +568,13 @@ tables follow the charts rather than exposing raw attack data.
 
 ## The refresh button says what it did
 
-The refresh buttons already existed on four tabs and re-fetch everything with
-cache-busting. What they did not do was say anything — and on a stale dashboard
-that silence is misleading, because re-downloading identical files cannot change
-anything. It reads as a broken button when the truth is that the fix is never on
-the page.
+One refresh button sits in the top bar (and in each section header on desktop);
+all re-fetch everything with cache-busting. Re-downloading identical files cannot
+change anything, so silence would read as a broken button — the page has to say
+what actually happened.
 
 So `js/refresh.js` compares the newest sync heartbeat against what this tab was
-already showing and reports one of four outcomes in the freshness chip:
+already showing and writes the outcome into the freshness chip:
 
 | Outcome | Message |
 |---|---|
@@ -514,21 +583,22 @@ already showing and reports one of four outcomes in the freshness chip:
 | no heartbeat | *No sync heartbeat found, so there is nothing to compare against.* |
 | load threw | *Refresh failed to load — the committed data could not be read.* |
 
-The buttons themselves were originally on three of the five tabs, so landing on
-Overview — the default view — showed nothing to press. All five now carry one, and
-`js/syncbtn.test.mjs` holds that as an invariant: it reads the tab list out of the
-nav and fails if any tab lacks a button, so a sixth tab cannot quietly reintroduce
-the hole. Overview's button lives inside the `renderAbout` template, since that
-section is rendered from JS rather than written into `index.html`.
+`js/toast.js` (`refreshToast`) reports the same reload as a toast:
+*Data reloaded · snapshot <WIB time> · new data / no new data since last
+check*, or *Reload failed — could not load <data sets>* with a Retry button. It
+never says "synced": the page only re-reads committed JSON.
+
+`js/syncbtn.test.mjs`
+holds the invariant that every view has a reachable refresh control, so a new
+tab cannot quietly ship without one.
 
 The heartbeat stamp is the honest signal: the workflows write it only when real
 data changed, so it cannot advance without a commit. The first load is not
 reported as an update — there is nothing to compare against, and claiming one
 would be a lie that fires on every fresh page load.
 
-The chip is `aria-live="polite"`, so the message is announced rather than only
-drawn. It hides itself after 9 s, so it can never be mistaken for the sync state
-shown beside it.
+Toasts live in a `role="status"` region (errors use `role="alert"`), so they are
+announced, auto-dismiss after 4 s, and pause while hovered or focused.
 
 ## Retries
 
