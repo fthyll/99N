@@ -8,7 +8,7 @@ const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const els = {};
 global.document = { getElementById: id => (els[id] ??= { innerHTML: '' }), querySelectorAll: () => [] };
 const { renderAbout } = await import('./render-about.js');
-const { leagueIcon } = await import('./league-icons.js');
+const { warLeagueIcon } = await import('./league-icons.js');
 const { clanLabelIcon } = await import('./clan-assets.js');
 const idx = JSON.parse(read('data/clan_stats_index.json'));
 const snap = () => JSON.parse(read(`data/clan_stats/${idx[0]}`));
@@ -40,7 +40,7 @@ test('details box: label tiles with local icons + key/value rows', () => {
     assert.match(c, /Location:<\/dt><dd>International<\/dd>/);
     assert.match(c, /Language:<\/dt><dd>English<\/dd>/);
     assert.match(c, /War Frequency:<\/dt><dd>Always<\/dd>/);
-    assert.ok(c.includes(`src="${leagueIcon(clan.warLeague.name)}"`), 'war league emblem');
+    assert.ok(c.includes(`src="${warLeagueIcon(clan.warLeague.name)}"`), 'war league = per-tier CWL trophy');
     assert.ok(c.includes(clan.warLeague.name));
 });
 

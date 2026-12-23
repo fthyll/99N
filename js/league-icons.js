@@ -33,3 +33,15 @@ export function leagueIcon(name) {
     const m = n.match(/^(\w+) league\b/);
     return m && FAMILY[m[1]] ? DIR + FAMILY[m[1]] : null;
 }
+
+// Clan War League name -> the per-tier war trophy from the Clash of Clans Wiki
+// (File:WarSilverII.png etc., mirrored to assets/war-league/). Unlike the Fan
+// Kit home-league emblems, these DO differ per tier, so the numeral is used.
+const ROMAN = { i: 1, ii: 2, iii: 3 };
+export function warLeagueIcon(name) {
+    if (typeof name !== 'string') return null;
+    const n = name.trim().toLowerCase();
+    if (n === 'legend league') return 'assets/war-league/legend-1.webp';
+    const m = n.match(/^(bronze|silver|gold|crystal|master|champion|titan) league (i{1,3})$/);
+    return m ? `assets/war-league/${m[1]}-${ROMAN[m[2]]}.webp` : null;
+}

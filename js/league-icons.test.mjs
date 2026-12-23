@@ -49,3 +49,24 @@ test('every returned path exists on disk', () => {
         assert.ok(existsSync(join(ROOT, p)), p);
     }
 });
+
+test('war league names map to the per-tier CWL trophy (Fandom WarSilverII etc.)', async () => {
+    const { warLeagueIcon } = await import('./league-icons.js');
+    assert.equal(warLeagueIcon('Silver League II'), 'assets/war-league/silver-2.webp');
+    assert.equal(warLeagueIcon('Bronze League III'), 'assets/war-league/bronze-3.webp');
+    assert.equal(warLeagueIcon('Champion League I'), 'assets/war-league/champion-1.webp');
+    assert.equal(warLeagueIcon('Titan League III'), 'assets/war-league/titan-3.webp');
+    assert.equal(warLeagueIcon('Legend League'), 'assets/war-league/legend-1.webp');
+    assert.equal(warLeagueIcon('Unranked'), null);
+    assert.equal(warLeagueIcon(undefined), null);
+    for (const t of ['bronze', 'silver', 'gold', 'crystal', 'master', 'champion', 'titan'])
+        for (const r of ['I', 'II', 'III']) assert.ok(existsSync(join(ROOT, warLeagueIcon(`${t[0].toUpperCase()}${t.slice(1)} League ${r}`))), `${t} ${r}`);
+});
+
+test('the Overview shows the war-league trophy for War League, the capital emblem stays', async () => {
+    const { readFileSync } = await import('node:fs');
+    const src = readFileSync(join(ROOT, 'js/render-about.js'), 'utf8');
+    assert.match(src, /warLeague\(c\.warLeague\?\.name\)/, 'clan card row');
+    assert.match(src, /warLeague\(clanData\.warLeague\?\.name\)/, 'War Performance card');
+    assert.match(src, /league\(clanData\.capitalLeague\?\.name\)/, 'capital keeps the family emblem');
+});

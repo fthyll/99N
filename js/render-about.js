@@ -1,16 +1,18 @@
 import { esc, errorState, getTHImage } from './constants.js';
 import { uiIcon } from './ui-icons.js';
 import { renderCwlPanel } from './cwl.js';
-import { leagueIcon } from './league-icons.js';
+import { leagueIcon, warLeagueIcon } from './league-icons.js';
 import { CLAN_BADGE, clanLabelIcon } from './clan-assets.js';
 import { SCENERIES, getScenery, loadSceneryId } from './scenery.js';
 
 // League name with its Fan Kit emblem; unknown names stay text only.
-const league = name => {
-    const src = leagueIcon(name);
+const league = (name, icon = leagueIcon) => {
+    const src = icon(name);
     const img = src ? `<img src="${esc(src)}" alt="" width="36" height="36" loading="lazy" class="league-icon">` : '';
     return `<span class="league-name">${img}<span>${esc(name || 'Unranked')}</span></span>`;
 };
+// War League uses the per-tier CWL trophy; Capital League keeps the family emblem.
+const warLeague = name => league(name, warLeagueIcon);
 // clan.type is an API enum; the description is free text and stays as written.
 const CLAN_TYPES = { open: 'Open', inviteOnly: 'Invite only', closed: 'Closed' };
 export const clanTypeLabel = type => CLAN_TYPES[type] || (type ? esc(type) : 'Unknown');
@@ -71,7 +73,7 @@ function clanCard(c) {
                     <dl class="ci-rows">
                         ${row('Location:', esc(c.location?.name || 'Unknown'))}
                         ${row('Language:', esc(c.chatLanguage?.name || 'Not set'))}
-                        ${row('War League:', league(c.warLeague?.name))}
+                        ${row('War League:', warLeague(c.warLeague?.name))}
                         ${row('War Frequency:', freq)}
                     </dl>
                 </div>
@@ -102,7 +104,7 @@ export function renderAbout(clanData, meta) {
                     </h3>
                     <p class="text-[10px] t-mute -mt-3 mb-3">Clan profile counters · regular wars, CWL excluded</p>
                     <div class="space-y-3 md:space-y-4 flex-1">
-                        <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">War League</p><p class="stat-value text-white text-[11px] md:text-xs">${league(clanData.warLeague?.name)}</p></div>
+                        <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">War League</p><p class="stat-value text-white text-[11px] md:text-xs">${warLeague(clanData.warLeague?.name)}</p></div>
                         <div class="grid grid-cols-3 gap-2">
                             <div class="wdl-tile text-center bg-card rounded-lg flex flex-col justify-center"><p class="stat-label">Wins</p><p class="text-green-500 font-bold text-[11px] md:text-xs">${clanData.warWins}</p></div>
                             <div class="wdl-tile text-center bg-card rounded-lg flex flex-col justify-center"><p class="stat-label">Losses</p><p class="text-red-500 font-bold text-[11px] md:text-xs">${clanData.warLosses}</p></div>
