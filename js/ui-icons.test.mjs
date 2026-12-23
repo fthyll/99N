@@ -54,3 +54,16 @@ test('overview KPIs pass war stars, trophy, donated, clock icons like Capital Go
     assert.match(app, /\['Capital Gold',[^\n]*CAPITAL_GOLD\]/);
 });
 
+test('members table headers and cards carry the stat icons once per header', () => {
+    const m = { tag: '#P1', name: 'A', role: 'member', townHallLevel: 17, trophies: 1, donations: 2, donationsReceived: 3 };
+    const out = membersMarkup([m, { ...m, tag: '#P2' }], { '#P1': { warStars: 5 } }, { total: 2 });
+    const thead = out.slice(out.indexOf('<thead'), out.indexOf('</thead>'));
+    const tbody = out.slice(out.indexOf('<tbody'), out.indexOf('</tbody>'));
+    const cards = out.slice(out.indexOf('<ul class="member-cards"'));
+    for (const k of ['trophy', 'warStars', 'donated', 'received']) {
+        assert.ok(thead.includes(`src="${UI_ICONS[k]}"`), `th ${k}`);
+        assert.ok(!tbody.includes(UI_ICONS[k]), `no row icon ${k}`);
+        assert.equal(cards.split(`src="${UI_ICONS[k]}"`).length - 1, 2, `card ${k}`);
+    }
+});
+
