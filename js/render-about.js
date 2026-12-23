@@ -1,4 +1,5 @@
-import { esc, errorState } from './constants.js';
+import { esc, errorState, getTHImage } from './constants.js';
+import { uiIcon } from './ui-icons.js';
 import { renderCwlPanel } from './cwl.js';
 import { leagueIcon } from './league-icons.js';
 import { CLAN_BADGE, clanLabelIcon } from './clan-assets.js';
@@ -18,37 +19,63 @@ const CWL_HEAD = '<h3 class="medieval text-xs md:text-sm font-bold gold mb-4">Cl
 const cwlBlock = (meta, tag) => meta === undefined
     ? `${CWL_HEAD}<div data-skeleton aria-busy="true" aria-label="Loading CWL standings"><div class="sk sk-line"></div><div class="sk sk-line sk-short"></div></div>`
     : meta === null ? CWL_HEAD + errorState('CWL standings') : renderCwlPanel(meta.cwl, tag);
+// In-game "clan info" card (P13-CLANINFO). The game's subtitle strings differ
+// from clanTypeLabel(), which other views and tests pin, so they live here.
+const CARD_TYPES = { open: 'Anyone can join', inviteOnly: 'Invite only', closed: 'Closed' };
+const WAR_FREQ = { always: 'Always', moreThanOncePerWeek: 'More than once per week', oncePerWeek: 'Once per week',
+    lessThanOncePerWeek: 'Rarely', never: 'Never', unknown: 'Not set' };
+const PEOPLE = '<svg class="ci-people" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.5" r="3.6"/><path d="M2 20c0-4 3.1-6.6 7-6.6s7 2.6 7 6.6z"/><circle cx="16.5" cy="8.5" r="3"/><path d="M14.6 13.3c3.9-.6 7.4 1.8 7.4 5.7h-4.4c0-2.3-1.1-4.3-3-5.7z"/></svg>';
+const row = (k, v) => `<div class="ci-row"><dt>${k}</dt><dd>${v}</dd></div>`;
+const pill = (sr, icon, value) => `<li class="ci-pill"><span class="sr-only">${sr}</span>${icon}<span class="ci-pill-val">${esc(value)}</span></li>`;
+function clanCard(c) {
+    const count = Array.isArray(c.memberList) ? c.memberList.length : (c.members ?? 0);
+    // Local copies only (scripts/fetch_clan_assets.py); unmapped labels stay a text tile.
+    const tiles = (c.labels || []).map(l => { const src = clanLabelIcon(l.name);
+        return src ? `<li class="ci-tile"><img src="${esc(src)}" alt="" width="64" height="64"><span class="sr-only">${esc(l.name)}</span></li>`
+            : `<li class="ci-tile ci-tile-text">${esc(l.name)}</li>`; }).join('');
+    const freq = WAR_FREQ[c.warFrequency] || esc(c.warFrequency || 'Not set');
+    const th = c.requiredTownhallLevel;
+    return `<div class="ci-card">
+            <div class="ci-banner">
+                <div class="ci-id">
+                    <div class="ci-badge">${CLAN_BADGE ? `<img src="${esc(CLAN_BADGE)}" alt="" width="88" height="88">` : ''}<span class="ci-level" aria-label="Clan level ${esc(c.clanLevel)}">${esc(c.clanLevel)}</span></div>
+                    <div class="ci-title">
+                        <h2 class="ci-name">${esc(c.name)}</h2>
+                        <p class="ci-type">${CARD_TYPES[c.type] || esc(c.type || 'Unknown')}</p>
+                        <p class="ci-tag">${esc(c.tag)}</p>
+                    </div>
+                    <p class="ci-members" aria-label="${count} of 50 members"><span aria-hidden="true">${count}/50</span>${PEOPLE}</p>
+                </div>
+                <p class="ci-desc">${esc(c.description || '').replace(/\r?\n/g, '<br>')}</p>
+            </div>
+            <div class="ci-body">
+                <div class="ci-details">
+                    <ul class="ci-tiles" aria-label="Clan labels">${tiles}</ul>
+                    <dl class="ci-rows">
+                        ${row('Location:', esc(c.location?.name || 'Unknown'))}
+                        ${row('Language:', esc(c.chatLanguage?.name || 'Not set'))}
+                        ${row('War League:', league(c.warLeague?.name))}
+                        ${row('War Frequency:', freq)}
+                    </dl>
+                </div>
+                <h3 class="ci-req-head">Minimum Requirements:</h3>
+                <ul class="ci-pills">
+                    ${pill('Home Village trophies:', uiIcon('trophy', 28, 'ci-pill-icon'), (c.requiredTrophies ?? 0).toLocaleString())}
+                    ${pill('Builder Base trophies:', '<span class="ci-pill-abbr" aria-hidden="true">BB</span>', (c.requiredBuilderBaseTrophies ?? 0).toLocaleString())}
+                    ${pill('Town Hall level:', th ? `<img class="ci-pill-icon ci-th" src="${esc(getTHImage(th))}" alt="" width="40" height="40">` : '', th ? th : 'Any')}
+                </ul>
+                <div class="ci-actions"><button id="viewWarHistoryBtn" type="button" class="ci-btn">View War History</button></div>
+            </div>
+        </div><!-- /ci-card -->`;
+}
 export function renderAbout(clanData, meta) {
     const container = document.getElementById('aboutContent'); if (!container || !clanData) return;
-    // Local copies only (scripts/fetch_clan_assets.py); unmapped labels stay text.
-    const labelsHtml = (clanData.labels || []).map(l => { const src = clanLabelIcon(l.name); return `<div class="flex items-center gap-1.5 bg-card px-2 py-1 rounded border b-edge">${src ? `<img src="${esc(src)}" alt="" width="14" height="14" class="w-3.5 h-3.5">` : ''}<span class="text-[8px] md:text-[9px] font-bold t-soft uppercase">${esc(l.name)}</span></div>`; }).join('');
     container.innerHTML = `<div class="panel p-4 md:p-6 stack">
         <!-- The topbar already shows "Overview" and the one refresh control;
              the heading stays for screen-reader structure only. -->
         <div class="sr-only"><div class="panel-head"><h2>Overview</h2></div></div>
-        <div class="bg-inset p-4 md:p-6 rounded-xl border b-edge">
-            <div class="flex flex-col md:flex-row gap-6 md:gap-8 items-start">
-                <div class="flex-1 space-y-4 w-full">
-                    <div class="flex items-center gap-4">
-                        ${CLAN_BADGE ? `<img src="${esc(CLAN_BADGE)}" alt="" width="80" height="80" class="w-16 h-16 md:w-20 md:h-20">` : ''}
-                        <div>
-                            <h2 class="medieval text-xl md:text-2xl font-bold gold">${esc(clanData.name)}</h2>
-                            <div class="flex items-center gap-2 mt-1"><span class="text-[10px] md:text-xs font-mono t-mute">${esc(clanData.tag)}</span></div>
-                        </div>
-                    </div>
-                    <p class="text-[11px] md:text-sm t-ink leading-relaxed italic">${esc(clanData.description)}</p>
-                </div>
-                <div class="grid grid-cols-2 gap-x-4 md:gap-x-8 gap-y-4 w-full md:w-auto md:min-w-[350px]">
-                    <div><p class="stat-label">Location</p><p class="stat-value text-[11px] md:text-xs">${esc(clanData.location?.name || 'Unknown')}</p></div>
-                    <div><p class="stat-label">Language</p><p class="stat-value text-[11px] md:text-xs">${esc(clanData.chatLanguage?.name || 'English')}</p></div>
-                    <div><p class="stat-label">Clan Level</p><p class="stat-value text-gold text-[11px] md:text-xs">${clanData.clanLevel}</p></div>
-                    <div><p class="stat-label">Type</p><p class="stat-value text-[11px] md:text-xs">${clanTypeLabel(clanData.type)}</p></div>
-                    <div><p class="stat-label">Family Friendly</p><p class="stat-value text-[11px] md:text-xs">${clanData.isFamilyFriendly ? 'Yes' : 'No'}</p></div>
-                    <div class="col-span-2"><p class="stat-label mb-2">Clan Labels</p><div class="flex flex-wrap gap-2">${labelsHtml}</div></div>
-                </div>
-            </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        ${clanCard(clanData)}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-inset p-4 md:p-5 rounded-xl border b-edge flex flex-col justify-between min-h-[250px] md:min-h-[300px]">
                 <div class="flex-1 flex flex-col">
                     <h3 class="medieval text-xs md:text-sm font-bold gold mb-4 flex items-center gap-2">
@@ -63,7 +90,6 @@ export function renderAbout(clanData, meta) {
                             <div class="wdl-tile text-center bg-card rounded-lg flex flex-col justify-center"><p class="stat-label">Losses</p><p class="text-red-500 font-bold text-[11px] md:text-xs">${clanData.warLosses}</p></div>
                             <div class="wdl-tile text-center bg-card rounded-lg flex flex-col justify-center"><p class="stat-label">Draws</p><p class="t-mute font-bold text-[11px] md:text-xs">${clanData.warTies}</p></div>
                         </div>
-                        <button id="viewWarHistoryBtn" class="w-full py-2 bg-card border b-edge rounded h-[58px] text-[9px] md:text-[10px] font-bold uppercase hover:border-gold transition-colors">View War History <span class="ml-1" aria-hidden="true">›</span></button>
                     </div>
                 </div>
             </div>
@@ -77,19 +103,6 @@ export function renderAbout(clanData, meta) {
                         <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Capital League</p><p class="stat-value text-white text-[11px] md:text-xs">${league(clanData.capitalLeague?.name)}</p></div>
                         <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Capital Hall Level</p><p class="stat-value text-white text-[11px] md:text-xs">Level ${clanData.clanCapital?.capitalHallLevel || 'Unknown'}</p></div>
                         <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Districts Unlocked</p><p class="stat-value text-white text-[11px] md:text-xs">${(clanData.clanCapital?.districts || []).length} Districts</p></div>
-                    </div>
-                </div>
-            </div>
-            <div class="bg-inset p-4 md:p-5 rounded-xl border b-edge flex flex-col justify-between min-h-[250px] md:min-h-[300px]">
-                <div>
-                    <h3 class="medieval text-xs md:text-sm font-bold gold mb-4 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                        Join Requirements
-                    </h3>
-                    <div class="space-y-3 md:space-y-4">
-                        <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Required Trophies</p><p class="stat-value text-white text-[11px] md:text-xs">${clanData.requiredTrophies.toLocaleString()}</p></div>
-                        <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Min. Town Hall</p><p class="stat-value text-white text-[11px] md:text-xs">TH${clanData.requiredTownhallLevel}</p></div>
-                        <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Builder Trophies</p><p class="stat-value text-white text-[11px] md:text-xs">${clanData.requiredBuilderBaseTrophies.toLocaleString()}</p></div>
                     </div>
                 </div>
             </div>
