@@ -2147,3 +2147,28 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
     #playerProfileDialog .pp-tab { padding-inline: 3px; font-size: 10px; letter-spacing: 0; -webkit-text-stroke-width: 2px; }
 }
 /* ===== P11-PP-TABS END ===== */
+
+/* ===== P11-LABELS-HOUSE ===== */
+/* Labels and Player House, tidied:
+   - chips share one width on one grid (no ragged 2+1 wrap), label in caps
+     because Clash's mixed-case set prints "PusHing";
+   - house and its parts list sit side by side in a 2-column grid, stacking
+     below 480px of viewport;
+   - each part row puts the type above the name so names never clip. */
+#playerProfileDialog .pp-labels { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0 0 14px; }
+#playerProfileDialog .pp-label-chip { width: 100%; padding: 4px 12px 4px 4px; border-radius: 12px; }
+#playerProfileDialog .pp-label-name { text-transform: uppercase; letter-spacing: .02em; font-size: 11px; font-weight: 700; overflow-wrap: normal; }
+#playerProfileDialog .pp-house {
+    display: grid; grid-template-columns: minmax(150px, 200px) minmax(0, 1fr); align-items: center; gap: 12px 16px;
+    padding: 10px; border-radius: 10px; background: var(--pp-panel-deep); box-shadow: inset 0 0 0 2px var(--pp-divider);
+}
+#playerProfileDialog .pp-house-stage { width: 100%; max-width: 180px; margin: 0 auto; background: radial-gradient(ellipse at 50% 85%, rgb(255 255 255 / .12), transparent 65%); }
+#playerProfileDialog .pp-house-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+#playerProfileDialog .pp-house-parts li { flex-direction: column; justify-content: center; align-items: flex-start; gap: 1px; padding: 6px 8px; min-width: 0; }
+#playerProfileDialog .pp-house-type { font-size: 10px; opacity: 1; color: #c9cff2; }
+#playerProfileDialog .pp-house-name { text-align: left; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: normal; font-size: 12px; line-height: 1.2; }
+@media (max-width: 479px) {
+    #playerProfileDialog .pp-labels { grid-template-columns: minmax(0, 1fr); }
+    #playerProfileDialog .pp-house { grid-template-columns: minmax(0, 1fr); }
+}
+/* ===== P11-LABELS-HOUSE END ===== */

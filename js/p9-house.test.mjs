@@ -106,3 +106,16 @@ test('displayPartName: acronyms upper-cased, walls Foot -> Walls, Deco -> Decora
     assert.ok(html.includes(displayPartName(housePart(82000163).name, 'walls')));
     assert.ok(html.includes(`data-part-name="${housePart(82000163).name}"`), 'raw name kept');
 });
+
+test('labels + house panel is tidy: equal chips, caps labels, stacked parts rows (CSS contract)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+    const block = css.slice(css.indexOf('/* ===== P11-LABELS-HOUSE ===== */'), css.indexOf('/* ===== P11-LABELS-HOUSE END ===== */'));
+    assert.ok(block.length > 40, 'P11-LABELS-HOUSE block exists');
+    assert.match(block, /\.pp-labels\s*\{[^}]*grid-template-columns: repeat\(auto-fit, minmax\(/, 'chips share one width');
+    assert.match(renderPlayerProfile(vey), /<section class="profile-panel pp-card profile-wide"><h3 class="pp-title">Labels and Player House/, 'full-width panel: chips on one row');
+    assert.match(block, /\.pp-label-name\s*\{[^}]*text-transform: uppercase/, 'caps: Clash mixed-case glyphs');
+    assert.match(block, /\.pp-house\s*\{[^}]*display: grid/, 'house + parts in a grid');
+    assert.match(block, /\.pp-house-parts li\s*\{[^}]*flex-direction: column/, 'type above name, no clipping');
+    assert.match(block, /\.pp-house-name\s*\{[^}]*white-space: normal/, 'part names wrap instead of ellipsis');
+});

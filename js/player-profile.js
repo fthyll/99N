@@ -339,7 +339,7 @@ export function renderPlayerProfile(profile, { trend, fetchedAt = '' } = {}) {
     const extra = `<div class="pp-army pp-army-bb">${tiles('Hero Equipment', c.equipment)}</div>${c.builder.length ? `<div class="pp-army pp-army-bb">${tiles('Builder Base', c.builder)}</div>` : ''}`;
     const trendPanel = panel('Archived trends', `<label class="stat-label">Metric<select data-trend-metric class="control-base mt-1">${trendOptions.map(field => `<option value="${field}">${field === 'clanCapitalContributions' ? 'Capital contribution' : field === 'warStars' ? 'War stars' : field[0].toUpperCase() + field.slice(1)}</option>`).join('')}</select></label><div data-profile-trend>${renderPlayerTrend(trend)}</div>`, true);
     const bodies = {
-        profile: `${army}${extra}<div class="profile-grid">${panel('Career and status', metrics(profile))}${panel('Legend League', legendContent)}${panel('Labels and Player House', `${labelChips(profile.labels)}${houseMarkup(profile.playerHouse)}`)}</div>`,
+        profile: `${army}${extra}<div class="profile-grid">${panel('Career and status', metrics(profile))}${panel('Legend League', legendContent)}${panel('Labels and Player House', `${labelChips(profile.labels)}${houseMarkup(profile.playerHouse)}`, true)}</div>`,
         achievements: `<div class="profile-grid">${panel('Achievements', achievements(profile.achievements), true)}</div>`,
         battles: `<div class="profile-grid">${panel('Recent battles', battleLog(profile.battleLog, profile.battleLogAvailable, profile.battleLogStale), true)}${panel('Ranked league history', leagueHistory(profile.leagueHistory, profile.leagueHistoryAvailable, profile.leagueHistoryStale), true)}</div>`,
         trends: `<div class="profile-grid">${trendPanel}</div>`,
