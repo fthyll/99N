@@ -286,14 +286,10 @@ function renderKpis(clan) {
     host.classList.add('about-with-kpis');
 }
 
-function updateHeader(name, badgeUrl, clanLevel) {
+function updateHeader(name, badgeUrl) {
     const title = document.getElementById('pageTitle');
     const badge = document.getElementById('clanBadge');
     if (title) title.innerText = name;
-    // Clan level on the game's blue star, like the XP star on a player plate.
-    // Decorative (aria-hidden): the level is also stated in the Overview card.
-    const level = document.getElementById('brandLevel');
-    if (level) { level.textContent = clanLevel ? String(clanLevel) : ''; level.hidden = !clanLevel; }
     const crumb = document.getElementById('crumbClan');
     if (crumb && name) crumb.textContent = name;
     if (badge && badgeUrl) {
@@ -353,7 +349,7 @@ async function init() {
         updateDisplay();
         renderAbout(latestClanData, clanMeta);
         bindAboutPageEvents();
-        updateHeader(clanData.name, CLAN_BADGE, clanData.clanLevel);
+        updateHeader(clanData.name, CLAN_BADGE);
     } catch (e) { loadFailures.push("clan data"); console.error("Could not load latest clan data.", e); clanFailed = true; latestClanData = null; updateDisplay(); const h = document.getElementById("aboutContent"); if (h) h.innerHTML = emptyState("overview"); }
 
     try {
