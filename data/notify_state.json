@@ -1,11 +1,11 @@
 {
     "clan": {
         "donations": {
-            "lastSeen": "20261216",
-            "received": 1967,
-            "total": 1967
+            "lastSeen": "20261222",
+            "received": 2351,
+            "total": 2351
         },
-        "lastSnapshot": "members_20261216.json",
+        "lastSnapshot": "members_20261222.json",
         "memberTags": [
             "#88GLRP9LQ",
             "#9090VYJLJ",
@@ -99,6 +99,10 @@
         "20261211T070000.000Z": {
             "loot": 334568,
             "state": "ongoing"
+        },
+        "20261218T070000.000Z": {
+            "loot": 58634,
+            "state": "ongoing"
         }
     },
     "war": {
@@ -181,6 +185,11 @@
             "clanStars": 74,
             "opponentStars": 70,
             "state": "inWar"
+        },
+        "20261217T120503.000Z": {
+            "clanStars": 89,
+            "opponentStars": 90,
+            "state": "warEnded"
         }
     }
 }
