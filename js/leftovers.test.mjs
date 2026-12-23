@@ -114,3 +114,20 @@ test('Members Reset = in-game red button (sampled), scoped to #resetMembersFilte
     assert.doesNotMatch(rule, /(^|[\s,}])\.btn-reset\s*\{/, 'shared .btn-reset (Retry etc.) untouched');
     assert.match(rule, /color: #fff/i);
 });
+
+test('Wars result filter = same in-game tab buttons as the role filter (green active, orange idle)', () => {
+    const rule = css.slice(css.indexOf('/* ===== P12-WAR-RESULTS ===== */'), css.indexOf('/* ===== P12-WAR-RESULTS END ===== */'));
+    assert.ok(rule.length > 40, 'P12-WAR-RESULTS block exists');
+    assert.match(rule, /#section-war \.wt-results \.sub-tab-btn\s*\{/);
+    assert.match(rule, /#section-war \.wt-results \.sub-tab-btn\.active\s*\{/);
+    assert.match(rule, /var\(--gb-orange\)/); assert.match(rule, /var\(--gb-green\)/);
+    // Role filter reads the same tokens: one source for both.
+    const role = css.slice(css.indexOf('/* ===== P11-ROLE-TABS ===== */'), css.indexOf('/* ===== P11-ROLE-TABS END ===== */'));
+    assert.match(role, /var\(--gb-orange\)/); assert.match(role, /var\(--gb-green\)/);
+    const html = read('index.html');
+    const bar = html.slice(html.indexOf('class="wt-results"'), html.indexOf('</div>', html.indexOf('class="wt-results"')));
+    assert.match(bar, /data-war-filter="all"[^>]*aria-pressed="true"/);
+    for (const f of ['victory', 'loss', 'draw']) assert.match(bar, new RegExp(`data-war-filter="${f}"[^>]*aria-pressed="false"`), f);
+    const app = read('js/app.js');
+    assert.match(app, /function setWarResultFilter[\s\S]*?\.wt-results \.sub-tab-btn[\s\S]*?aria-pressed/, 'scoped to the result bar, sets aria-pressed');
+});

@@ -1988,23 +1988,31 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
    idle tabs orange  #F7CC76 / #F9D99D -> #E0883E, lip #A15324;
    all share outline #27251D and a white label with a dark stroke.
    The tray behind them is dropped: the game shows separate buttons. */
+:root {
+    --gb-outline: #27251D;
+    --gb-orange: linear-gradient(180deg, #F7CC76 0%, #F9D99D 12%, #F6C886 40%, #EC9748 72%, #E0883E 100%);
+    --gb-orange-hover: linear-gradient(180deg, #F9D99D 0%, #FBE3B2 12%, #F8D196 40%, #F0A55A 72%, #E6964B 100%);
+    --gb-orange-lip: #A15324;
+    --gb-green: linear-gradient(180deg, #DCF09F 0%, #C1E27F 35%, #95CC47 70%, #86BC40 100%);
+    --gb-green-lip: #5F8A2F;
+}
 #section-members .member-role-filters { background: none; border: 0; padding: 0 0 3px; gap: 6px; }
 #section-members .member-role-filters .sub-tab-btn {
     min-height: 44px; padding-inline: 14px; border-radius: 10px;
-    border: 2px solid #27251D;
-    background: linear-gradient(180deg, #F7CC76 0%, #F9D99D 12%, #F6C886 40%, #EC9748 72%, #E0883E 100%);
-    box-shadow: inset 0 2px 0 rgb(255 255 255 / .5), inset 0 -4px 0 #A15324, 0 2px 0 #27251D;
+    border: 2px solid var(--gb-outline);
+    background: var(--gb-orange);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / .5), inset 0 -4px 0 var(--gb-orange-lip), 0 2px 0 var(--gb-outline);
     color: #fff; font-weight: 700; letter-spacing: .02em;
-    -webkit-text-stroke: 3px #27251D; paint-order: stroke fill;
-    text-shadow: 0 2px 0 #27251D;
+    -webkit-text-stroke: 3px var(--gb-outline); paint-order: stroke fill;
+    text-shadow: 0 2px 0 var(--gb-outline);
 }
 #section-members .member-role-filters .sub-tab-btn:hover {
-    color: #fff; background: linear-gradient(180deg, #F9D99D 0%, #FBE3B2 12%, #F8D196 40%, #F0A55A 72%, #E6964B 100%);
+    color: #fff; background: var(--gb-orange-hover);
 }
 #section-members .member-role-filters .sub-tab-btn.active {
-    background: linear-gradient(180deg, #DCF09F 0%, #C1E27F 35%, #95CC47 70%, #86BC40 100%);
+    background: var(--gb-green);
     /* Pressed in: shorter lip + 2px down, so "selected" is not colour-only. */
-    box-shadow: inset 0 2px 0 rgb(255 255 255 / .55), inset 0 -2px 0 #5F8A2F, 0 0 0 #27251D;
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / .55), inset 0 -2px 0 var(--gb-green-lip), 0 0 0 var(--gb-outline);
     transform: translateY(2px);
 }
 #section-members .member-role-filters .sub-tab-btn:active { transform: translateY(1px); }
@@ -2252,3 +2260,30 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
     .topbar .brand-title { font-size: 17px; }
 }
 /* ===== P12-BRAND END ===== */
+
+/* ===== P12-WAR-RESULTS ===== */
+/* Wars result filter = the same in-game tab buttons as the Members role
+   filter (shared --gb-* tokens in P11-ROLE-TABS): green active, pressed in;
+   orange idle; separate buttons, no tray. */
+#section-war .wt-results { background: none; border: 0; padding: 0 0 3px; gap: 6px; }
+#section-war .wt-results .sub-tab-btn {
+    min-height: 44px; padding-inline: 14px; border-radius: 10px;
+    border: 2px solid var(--gb-outline);
+    background: var(--gb-orange);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / .5), inset 0 -4px 0 var(--gb-orange-lip), 0 2px 0 var(--gb-outline);
+    color: #fff; font-weight: 700; letter-spacing: .02em;
+    -webkit-text-stroke: 3px var(--gb-outline); paint-order: stroke fill;
+    text-shadow: 0 2px 0 var(--gb-outline);
+}
+#section-war .wt-results .sub-tab-btn:hover { color: #fff; background: var(--gb-orange-hover); }
+#section-war .wt-results .sub-tab-btn.active {
+    background: var(--gb-green);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / .55), inset 0 -2px 0 var(--gb-green-lip), 0 0 0 var(--gb-outline);
+    transform: translateY(2px);
+}
+#section-war .wt-results .sub-tab-btn:active { transform: translateY(1px); }
+@media (max-width: 639px) {
+    #section-war .wt-results { gap: 3px; }
+    #section-war .wt-results .sub-tab-btn { padding-inline: 4px; font-size: 11px; letter-spacing: 0; -webkit-text-stroke-width: 2.5px; }
+}
+/* ===== P12-WAR-RESULTS END ===== */

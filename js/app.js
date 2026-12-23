@@ -646,8 +646,8 @@ function setRoleFilter(role, btn) {
 
 function setWarResultFilter(filter, btn) {
     currentWarFilter = filter;
-    document.querySelectorAll('#section-war .sub-tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('#section-war .wt-results .sub-tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+    btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
     filterWarHistory();
 }
 
@@ -691,17 +691,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('tab-about')?.addEventListener('click', () => { switchView('about'); if (latestClanData) { renderAbout(latestClanData, clanMeta); renderKpis(latestClanData); } bindAboutPageEvents(); });
     document.getElementById('tab-members')?.addEventListener('click', () => {
         switchView('members');
-        currentRoleFilter = 'all';
-        document.querySelectorAll('#section-members .sub-tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelector('#section-members [data-role="all"]')?.classList.add('active');
-        updateDisplay();
+        const all = document.querySelector('#section-members [data-role="all"]');
+        if (all) setRoleFilter('all', all); else { currentRoleFilter = 'all'; updateDisplay(); }
     });
     document.getElementById('tab-war')?.addEventListener('click', () => { 
         showWarList();
-        currentWarFilter = 'all';
-        document.querySelectorAll('#section-war .sub-tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelector('#section-war [data-war-filter="all"]')?.classList.add('active');
-        filterWarHistory();
+        const all = document.querySelector('#section-war .wt-results [data-war-filter="all"]');
+        if (all) setWarResultFilter('all', all); else { currentWarFilter = 'all'; filterWarHistory(); }
     });
     document.getElementById('tab-stats')?.addEventListener('click', () => { 
         switchView('stats'); 
@@ -809,14 +805,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     document.getElementById('backToWarList')?.addEventListener('click', () => showWarList());
     document.getElementById('resetMembersFilters')?.addEventListener('click', () => {
-        currentRoleFilter = 'all'; 
-        document.querySelectorAll('#section-members .sub-tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelector('#section-members [data-role="all"]')?.classList.add('active');
         document.getElementById('sortBy').value = 'league';
         document.getElementById('memberSearch').value = '';
         document.getElementById('memberTownHallFilter').value = '';
         document.getElementById('memberWarPreferenceFilter').value = '';
-        updateDisplay();
+        const all = document.querySelector('#section-members [data-role="all"]');
+        if (all) setRoleFilter('all', all); else { currentRoleFilter = 'all'; updateDisplay(); }
     });
     document.getElementById('resetWarFilters')?.addEventListener('click', () => {
         const start = document.getElementById('warStartDate');
@@ -827,9 +821,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const sort = document.getElementById('warSort'); if (sort) sort.value = 'newest';
         warHistoryPickers.forEach(p => { p.clear(); p.set('minDate', null); p.set('maxDate', null); });
         currentWarFilter = 'all';
-        document.querySelectorAll('#section-war .sub-tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelector('#section-war [data-war-filter="all"]')?.classList.add('active');
-        filterWarHistory();
+        const allWar = document.querySelector('#section-war .wt-results [data-war-filter="all"]');
+        if (allWar) setWarResultFilter('all', allWar); else filterWarHistory();
     });
     document.querySelectorAll('#section-members .sub-tab-btn').forEach(btn => { 
         if (btn.hasAttribute('data-role')) {
