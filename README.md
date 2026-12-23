@@ -190,7 +190,7 @@ PYTHONPATH=scrapers python3 scrapers/broadcast.py --text "War jam 20:00!" --titl
 
 ## Theme and layout
 
-The skin is Clash wood (sidebar, top bar) + parchment panels + gold accents,
+The skin is Clash wood (header) + parchment panels + gold accents,
 one palette contract with two value sets selected by `<html data-theme="night|day">`:
 
 - Every color is a CSS custom property in `css/style.css`. Token *names* are stable; only values swap, so no `dark:` variants exist anywhere in the markup. `js/shell.test.mjs` pins the wood/parchment values and fails on any purple token.
@@ -200,10 +200,15 @@ one palette contract with two value sets selected by `<html data-theme="night|da
 - The theme follows the OS (`prefers-color-scheme`, live) until the user picks one; the choice persists in `localStorage.coc-theme`. A boot script in `<head>` applies it before first paint, so there is no flash.
 - Contrast is measured per theme: every text pair ≥ 4.5:1.
 
-**Layout**: 250px fixed sidebar and 72px top bar from 1024px up. Below that the
-sidebar becomes a drawer (menu button, close button, Esc, backdrop or picking a
-tab closes it; focus is trapped inside while open and returns to the menu
-button). Tap targets are ≥ 44px under 1024px.
+**Layout**: no sidebar. A wood header (clan badge + name on the left; freshness
+chip, refresh and theme toggle on the right) sits over a horizontal tab row
+styled as the game's window tab bar, the same look as the player profile dialog
+(shared `--gt-*` tokens in the `P12-TOPNAV` CSS block): taupe idle tabs, a cream
+active tab that merges into the cream band above the content, white outlined
+labels. The brand row scrolls away; the tab row stays stuck at the top. Below
+640px the row scrolls sideways (scroll-snap, right-edge fade) and the active tab
+is scrolled into view on every route change, so all six tabs stay reachable
+without a menu. Tabs and header controls are ≥ 44px.
 
 **Routing**: the hash is the source of truth. `js/route.js` (`parseRoute`)
 maps it to a view, so deep links (`#rankings`, `#war/details/...`,
@@ -217,7 +222,7 @@ a toast (`js/toast.js`); nothing claims a live API sync, because the page only
 re-reads committed JSON.
 
 **Motion and print**: durations are tokens (180–600ms) and drop to zero under
-`prefers-reduced-motion`. Print hides the sidebar, shows every section, resizes
+`prefers-reduced-motion`. Print hides the header and tab bar, shows every section, resizes
 the Stats charts to the page on `beforeprint`, and omits chart cards that never
 drew.
 
@@ -302,7 +307,7 @@ node js/cwl.test.mjs            # league table, out-of-season vs failed-lookup w
 node js/chartdata.test.mjs      # chart text twins are labelled, sr-only, and actually filled
 node js/refresh.test.mjs        # what a refresh reports: changed, unchanged, no stamp, failure
 node js/syncbtn.test.mjs        # every tab in the nav has a working refresh button
-node js/shell.test.mjs          # sidebar drawer/topbar markup contract, wood/parchment/gold tokens in both themes, no purple
+node js/shell.test.mjs          # top tab bar shell (no sidebar/drawer, 6 tabs in order, P12-TOPNAV colours), wood/parchment/gold tokens in both themes, no purple
 node js/freshness.test.mjs      # live/stale thresholds and the "3h ago" sub-label
 node js/player-trends.test.mjs  # trend series order; zero and missing values stay distinct
 node js/player-snapshots.test.mjs # archived snapshot dirs parse into dated trends
@@ -314,7 +319,7 @@ node js/warraid-analytics.test.mjs # war/raid aggregates exclude partial wars
 node js/raidstats.test.mjs      # raid participation, absentees, attendance, dormancy; empty states
 node --test js/league-icons.test.mjs # league name -> Fan Kit emblem; unknown -> text only
 node --test js/html-ids.test.mjs # no duplicate ids; JS error/freshness hosts exist
-node --test js/members-ui.test.mjs # members table/cards: header sort keys = #sortBy values, escaping, local images, empty state, clan type label, drawer close
+node --test js/members-ui.test.mjs # members table/cards: header sort keys = #sortBy values, escaping, local images, empty state, clan type label
 node --test js/motion.test.mjs # spec §6 motion tokens, no transition: all, reduced-motion zeroes them
 node --test js/p9-states.test.mjs # loading/empty/error per host: [] says what is empty, null = Data unavailable + 44px Retry
 node --test js/toast.test.mjs  # toasts: max 3, dismiss, 4s auto-dismiss + hover/focus pause, error=alert+Retry, inert text, honest refresh copy

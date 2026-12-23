@@ -17,7 +17,7 @@ test('index.html has no duplicate ids', () => {
 
 test('members toolbar and list hooks exist once each', () => {
     for (const id of ['memberTitle', 'memberCount', 'memberDate', 'sortBy', 'resetMembersFilters', 'memberSearch',
-        'memberTownHallFilter', 'memberWarPreferenceFilter', 'memberList', 'drawerClose'])
+        'memberTownHallFilter', 'memberWarPreferenceFilter', 'memberList', 'pageTitle', 'clanBadge', 'viewTitle', 'crumbClan', 'themeToggle'])
         assert.equal(ids.filter(x => x === id).length, 1, id);
 });
 

@@ -65,7 +65,7 @@ test('clan type renders as a label, unknown values stay escaped text', () => {
 test('members markup keeps every hook app.js reads, plus a loading skeleton', () => {
     const app = readFileSync(new URL('./app.js', import.meta.url), 'utf8');
     for (const id of ['memberTitle', 'memberCount', 'memberDate', 'sortBy', 'resetMembersFilters', 'memberSearch',
-        'memberTownHallFilter', 'memberWarPreferenceFilter', 'memberList', 'drawerClose']) {
+        'memberTownHallFilter', 'memberWarPreferenceFilter', 'memberList']) {
         assert.equal((html.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1, id);
         if (id !== 'memberTitle') assert.ok(app.includes(id), `app.js no longer reads #${id}`);
     }
@@ -73,5 +73,5 @@ test('members markup keeps every hook app.js reads, plus a loading skeleton', ()
     assert.match(list, /data-skeleton[^>]*aria-busy="true"/);
     for (const role of ['all', 'leader', 'coLeader', 'admin', 'member'])
         assert.match(html, new RegExp(`data-role="${role}"`));
-    assert.match(html, /id="drawerClose"[^>]*aria-label="Close menu"/);
+    assert.doesNotMatch(html, /id="drawerClose"/, 'the drawer is gone (P12 top tab bar)');
 });

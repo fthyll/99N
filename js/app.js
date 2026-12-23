@@ -143,56 +143,16 @@ function markActiveTab(tab) {
     // that is not on screen.
     const title = document.getElementById('viewTitle');
     if (title && tab) title.textContent = tab.textContent.trim();
-}
-
-/*
- * Mobile drawer. Below 1024px the sidebar is off-canvas; `inert` keeps its
- * buttons out of the tab order and away from screen readers while closed, so
- * keyboard users never tab into an invisible menu. Desktop never sets inert.
- */
-const drawerMq = window.matchMedia('(max-width: 1023px)');
-function setDrawer(open) {
-    const sidebar = document.getElementById('sidebar');
-    const toggle = document.getElementById('navToggle');
-    const backdrop = document.getElementById('drawerBackdrop');
-    if (!sidebar || !toggle || !backdrop) return;
-    const mobile = drawerMq.matches;
-    const on = mobile && open;
-    document.body.classList.toggle('drawer-open', on);
-    sidebar.inert = mobile && !on;
-    // Open drawer is modal: everything behind it (topbar + main) leaves the tab order.
-    const behind = document.querySelector('.main-col');
-    if (behind) behind.inert = on;
-    backdrop.hidden = !on;
-    toggle.setAttribute('aria-expanded', String(on));
-    toggle.setAttribute('aria-label', on ? 'Close navigation' : 'Open navigation');
-    if (on) (sidebar.querySelector('.tab-btn.active') || sidebar.querySelector('.tab-btn'))?.focus();
-}
-function bindDrawer() {
-    const toggle = document.getElementById('navToggle');
-    if (!toggle) return;
-    toggle.addEventListener('click', () => setDrawer(!document.body.classList.contains('drawer-open')));
-    document.getElementById('drawerBackdrop')?.addEventListener('click', () => { setDrawer(false); toggle.focus(); });
-    document.getElementById('drawerClose')?.addEventListener('click', () => { setDrawer(false); toggle.focus(); });
-    document.addEventListener('keydown', e => {
-        if (!document.body.classList.contains('drawer-open')) return;
-        if (e.key === 'Escape') { setDrawer(false); toggle.focus(); return; }
-        if (e.key !== 'Tab') return;
-        // Cycle Tab/Shift+Tab inside the drawer.
-        const items = [...document.querySelectorAll('#sidebar button, #sidebar a[href], #sidebar select, #sidebar input')]
-            .filter(el => !el.disabled && el.offsetParent !== null);
-        if (!items.length) return;
-        const first = items[0], last = items[items.length - 1];
-        const inside = document.getElementById('sidebar').contains(document.activeElement);
-        if (e.shiftKey && (document.activeElement === first || !inside)) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
-    });
-    // Close after navigation: every tab click lands here after its own handler.
-    document.querySelectorAll('#sidebar .tab-btn').forEach(b => b.addEventListener('click', () => {
-        if (document.body.classList.contains('drawer-open')) { setDrawer(false); toggle.focus(); }
-    }));
-    drawerMq.addEventListener('change', () => setDrawer(false));
-    setDrawer(false);
+    // Narrow screens scroll the tab row sideways. A tab that is cut off (or
+    // under the 32px right fade) is scrolled to the row's start, which is a
+    // scroll-snap point, so snapping cannot pull it back. scrollIntoView would
+    // also scroll the window, so the row is scrolled directly.
+    const nav = tab?.closest?.('.nav');
+    if (nav && nav.scrollWidth > nav.clientWidth) {
+        const n = nav.getBoundingClientRect(), r = tab.getBoundingClientRect();
+        const pad = parseFloat(getComputedStyle(nav).scrollPaddingInlineStart) || 0;
+        if (r.left < n.left + pad || r.right > n.right - 32) nav.scrollLeft += r.left - n.left - pad;
+    }
 }
 
 function switchView(viewId, updateHash = true) {
@@ -726,7 +686,7 @@ async function loadPlayerTrend(tag) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    preRoute(); bindDrawer(); init();
+    preRoute(); init();
     document.getElementById('tab-about')?.addEventListener('click', () => { switchView('about'); if (latestClanData) { renderAbout(latestClanData, clanMeta); renderKpis(latestClanData); } bindAboutPageEvents(); });
     document.getElementById('tab-members')?.addEventListener('click', () => {
         switchView('members');

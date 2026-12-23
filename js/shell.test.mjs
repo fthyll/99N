@@ -1,5 +1,5 @@
 // Run: node js/shell.test.mjs
-// Phase 2 shell contract: the drawer/topbar markup js/app.js drives, and the
+// Shell contract (P12 top tab bar): the header/nav markup js/app.js drives, and the
 // spec §2.2 tokens in both themes. A renamed id or a dropped token fails here
 // instead of silently un-styling the page.
 import { test } from 'node:test';
@@ -10,12 +10,47 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
 const app = readFileSync(new URL('./app.js', import.meta.url), 'utf8');
 
-test('drawer markup matches what setDrawer() reads', () => {
-    assert.match(html, /<aside id="sidebar"/);
-    assert.match(html, /id="navToggle"[^>]*aria-controls="sidebar"[^>]*aria-expanded="false"/);
-    assert.match(html, /id="drawerBackdrop"[^>]*hidden/);
-    for (const id of ['sidebar', 'navToggle', 'drawerBackdrop', 'viewTitle', 'crumbClan'])
+const TABS = ['about', 'members', 'war', 'raids', 'stats', 'rankings'];
+const header = html.slice(html.indexOf('<header class="topbar"'), html.indexOf('</header>'));
+const live = css.replace(/\/\*[\s\S]*?\*\//g, '');
+
+test('P12 shell: no sidebar, drawer or hamburger left anywhere', () => {
+    assert.doesNotMatch(html, /<aside\b/);
+    for (const id of ['sidebar', 'navToggle', 'drawerClose', 'drawerBackdrop'])
+        assert.ok(!html.includes(`id="${id}"`) && !app.includes(`'${id}'`), `#${id} still present`);
+    assert.doesNotMatch(app, /setDrawer|bindDrawer|drawer-open/);
+    assert.doesNotMatch(live, /\.sidebar|\.drawer-|\.nav-toggle|--sidebar-w/);
+    for (const id of ['viewTitle', 'crumbClan', 'pageTitle', 'clanBadge', 'themeToggle'])
         assert.ok(app.includes(`'${id}'`), `app.js no longer reads #${id}`);
+});
+
+test('P12 shell: header holds brand, actions and the 6-tab nav in order', () => {
+    assert.match(header, /id="clanBadge"/);
+    assert.match(header, /<h1 id="pageTitle"/);
+    assert.match(header, /id="themeToggle"/);
+    const nav = header.slice(header.indexOf('<nav class="nav"'), header.indexOf('</nav>'));
+    assert.ok(nav.length > 0, 'nav.nav is not inside the header');
+    assert.match(nav, /aria-label="Dashboard sections"/);
+    const btns = [...nav.matchAll(/<button id="tab-([a-z]+)" class="tab-btn" aria-controls="section-([a-z]+)"/g)];
+    assert.deepEqual(btns.map(m => m[1]), TABS);
+    for (const m of btns) assert.equal(m[1], m[2]);
+    // aria-current=page is the one active marker, set by markActiveTab().
+    assert.match(app, /function markActiveTab[\s\S]*?setAttribute\('aria-current', 'page'\)/);
+});
+
+test('P12-TOPNAV block: in-game window tab colours, 44px tabs, print hides the bar', () => {
+    const block = css.slice(css.indexOf('/* ===== P12-TOPNAV ===== */'), css.indexOf('/* ===== P12-TOPNAV END ===== */'));
+    assert.ok(block.length > 100, 'P12-TOPNAV block missing');
+    for (const hex of ['#5E5955', '#857D72', '#756C63', '#9B9189', '#F2F1E7', '#E9E8E0', '#27251D'])
+        assert.match(block, new RegExp(hex, 'i'), hex);
+    assert.match(block, /\.tab-btn[^{]*\{[^}]*min-height: 44px/);
+    assert.match(block, /\.nav[^{]*\{[^}]*overflow-x: auto[^}]*scroll-snap-type: x/);
+    // The profile dialog tabs read the same shared tokens.
+    const pp = css.slice(css.indexOf('/* ===== P11-PP-TABS ===== */'), css.indexOf('/* ===== P11-PP-TABS END ===== */'));
+    assert.match(pp, /var\(--gt-idle\)/);
+    assert.match(pp, /var\(--gt-active\)/);
+    const print = css.slice(css.indexOf('@media print'));
+    assert.match(print, /\.topbar[^{]*\{[^}]*display: none/);
 });
 
 test('topbar carries the real freshness chip and a refresh control', () => {
@@ -35,7 +70,6 @@ test('game-material tokens are defined for both themes (no purple)', () => {
     const night = css.match(/html\[data-theme="night"\] \{([^}]*)\}/)[1];
     assert.match(night, /--wood:\s*51 41 31;/);        // #33291F
     assert.match(night, /--bg-card:\s*238 234 222;/);  // #EEEADE parchment
-    const live = css.replace(/\/\*[\s\S]*?\*\//g, '');
     assert.ok(!/accent-purple|139 92 246|167 139 250|124 58 237/.test(live), 'purple accent is back');
 });
 
