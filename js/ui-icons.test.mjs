@@ -67,3 +67,15 @@ test('members table headers and cards carry the stat icons once per header', () 
     }
 });
 
+test('war card score uses the war stars icon and keeps the aria-label', () => {
+    const war = { state: 'inWar', endTime: '20991231T000000.000Z', teamSize: 15,
+        clan: { name: 'Us', tag: '#A', stars: 10, destructionPercentage: 50, members: [] },
+        opponent: { name: 'Them', tag: '#B', stars: 7, destructionPercentage: 40, members: [] } };
+    const html = getWarSummaryHtml(war, new Date('2026-01-01T00:00:00Z'));
+    assert.match(html, /aria-label="Stars 10 to 7"/);
+    assert.ok(html.includes(`src="${UI_ICONS.warStars}"`));
+    assert.doesNotMatch(html, /wr-dash[^>]*>★/);
+    assert.ok(html.includes(`src="${UI_ICONS.clock}"`), 'countdown clock');
+    assert.doesNotMatch(html, /src="https?:/);
+});
+
