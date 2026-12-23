@@ -767,12 +767,6 @@ html[data-theme="day"] #playerProfileDialog {
 #playerProfileDialog .pp-value { margin: 2px 0 0; font-size: 16px; font-weight: 800; color: var(--pp-ink); text-shadow: var(--pp-stroke-heavy); overflow-wrap: anywhere; }
 #playerProfileDialog .pp-sub { margin: 2px 0 0; font-size: 12px; color: var(--pp-ink-soft); text-shadow: var(--pp-stroke); }
 #playerProfileDialog .pp-stars { position: relative; display: inline-flex; align-items: center; margin-top: 4px; padding-left: 14px; }
-#playerProfileDialog .pp-star {
-    position: absolute; left: 0; top: 50%; z-index: 1; width: 32px; height: 32px; transform: translateY(-50%);
-    background: linear-gradient(180deg, #ffe066, #f0a420);
-    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-    filter: drop-shadow(0 1px 0 var(--pp-outline));
-}
 #playerProfileDialog .pp-pill {
     display: inline-block; min-width: 72px; padding: 4px 14px; text-align: center; font-weight: 800; font-size: 15px;
     color: #fff; text-shadow: var(--pp-stroke); background: var(--pp-navy); border-radius: 8px;
@@ -2189,3 +2183,28 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
     .topbar .tab-btn { transition: none; }
 }
 /* ===== P12-TOPNAV END ===== */
+
+/* ===== P12-ICONS ===== */
+/* Fan Kit UI icons (js/ui-icons.js). Raster art keeps its own colours: no filters. */
+.ui-icon { display: inline-block; flex: none; object-fit: contain; vertical-align: middle; }
+#playerProfileDialog .pp-star-icon { position: absolute; left: 0; top: 50%; z-index: 1; width: 32px; height: 32px; transform: translateY(-50%); }
+#playerProfileDialog .pp-trophy-line { display: flex; align-items: center; gap: 4px; }
+#playerProfileDialog .pp-strip-icon { width: 24px; height: 24px; margin-right: 6px; }
+#playerProfileDialog .pp-trophy-line .ui-icon { width: 20px; height: 20px; }
+/* KPI cards without an icon keep the icon slot so every label starts at the same x. */
+.kpi-icon-gap { display: inline-block; width: 14px; height: 14px; margin-right: 4px; }
+#memberList .mt-th-icon { width: 18px; height: 18px; }
+#memberList .mc-stat-icon { width: 16px; height: 16px; margin-right: 4px; vertical-align: -3px; }
+#section-war .wr-countdown { display: inline-flex; align-items: center; gap: 4px; }
+#section-war .wr-clock { width: 16px; height: 16px; }
+#section-war .wr-dash { display: inline-block; margin: 0 6px; font-size: inherit; vertical-align: middle; text-shadow: none; }
+#section-war .wr-star-icon { width: 24px; height: 24px; vertical-align: -2px; }
+.sub-tab-btn:has(> .sub-tab-icon) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.sub-tab-icon { width: 18px; height: 18px; }
+/* Search: Fan Kit magnifier replaces the SVG glyph (108x160 art, kept in ratio). #memberDate's calendar rule is untouched. */
+#memberSearch[type="search"], #warSearch[type="search"] {
+    padding-left: 34px;
+    background-image: url('../assets/ui/search.webp');
+    background-repeat: no-repeat; background-position: 12px center; background-size: auto 20px;
+}
+/* ===== P12-ICONS END ===== */

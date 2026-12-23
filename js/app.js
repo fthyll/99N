@@ -43,6 +43,7 @@ import { filterMembers, memberProfileFallback, renderPlayerProfile, renderPlayer
 import { renderRankings, setRankingOwners } from './render-rankings.js';
 import { renderWarRaidAnalytics } from './warraid-analytics.js';
 import { CLAN_BADGE } from './clan-assets.js';
+import { UI_ICONS } from './ui-icons.js';
 import { thSpread } from './th-spread.js';
 import { osTheme } from './theme.js';
 import { renderWarOverview } from './render-war.js';
@@ -245,8 +246,8 @@ function renderKpis(clan) {
         ['Members', `${members.length} / 50`, clan.clanLevel ? `Clan level ${clan.clanLevel}` : ''],
         warsFailed ? ['War Win Rate', '—', 'Data unavailable: war history failed to load']
             : ['War Win Rate', winRate === null ? '—' : `${winRate}%`, decided.length ? `${wins}W of ${decided.length} wars${cwl ? `, incl. ${cwl} CWL` : ''}` : 'no decided wars yet'],
-        ['Total Trophies', totalTrophies.toLocaleString(), `avg ${avgTrophy.toLocaleString()}`],
-        ['Donations', donations.toLocaleString(), 'this season'],
+        ['Total Trophies', totalTrophies.toLocaleString(), `avg ${avgTrophy.toLocaleString()}`, UI_ICONS.trophy],
+        ['Donations', donations.toLocaleString(), 'this season', UI_ICONS.donated],
         // Enemy districts destroyed across every capital raided that weekend
         // (sum of attackLog[].districtsDestroyed), not this clan's districts.
         ['Raid Districts', raid ? String(raid.enemyDistrictsDestroyed ?? destroyed) : '—', raidNote || (raid ? `enemy, ${raidWeekendState(raid)?.key === 'ongoing' ? 'this' : 'last'} weekend` : 'no raids logged')],
@@ -257,7 +258,7 @@ function renderKpis(clan) {
     if (careers.length) {
         const stars = careers.reduce((s, p) => s + (p.warStars || 0), 0);
         const cap = careers.reduce((s, p) => s + (p.clanCapitalContributions || 0), 0);
-        kpis.push(['War Stars (career)', stars.toLocaleString(), `${careers.length} members tracked`]);
+        kpis.push(['War Stars (career)', stars.toLocaleString(), `${careers.length} members tracked`, UI_ICONS.warStars]);
         kpis.push(['Capital Gold', cap.toLocaleString(), 'donated to capital, lifetime', CAPITAL_GOLD]);
     }
     if (clanMeta?.countryRank?.rank) {
@@ -266,13 +267,13 @@ function renderKpis(clan) {
     if (clanMeta?.goldpass?.endTime) {
         const end = parseCoCDate(clanMeta.goldpass.endTime);
         const days = end ? Math.max(0, Math.ceil((end - new Date()) / 86400000)) : null;
-        if (end) kpis.push(['Goldpass Ends', `${days}d`, end.toISOString().slice(0,10)]);
+        if (end) kpis.push(['Goldpass Ends', `${days}d`, end.toISOString().slice(0,10), UI_ICONS.clock]);
     }
     const grid = document.createElement('div');
     grid.className = 'kpi-grid';
     grid.innerHTML = kpis.map(([label, value, sub, icon]) => `
         <div class="kpi">
-            <p class="kpi-label">${icon ? `<img class="kpi-icon" src="${esc(icon)}" alt="" aria-hidden="true" width="14" height="14" loading="lazy">` : ''}${esc(label)}</p>
+            <p class="kpi-label">${icon ? `<img class="kpi-icon" src="${esc(icon)}" alt="" aria-hidden="true" width="14" height="14" loading="lazy">` : '<span class="kpi-icon kpi-icon-gap" aria-hidden="true"></span>'}${esc(label)}</p>
             <p class="kpi-value">${esc(String(value))}</p>
             <p class="kpi-sub" title="${esc(sub)}">${esc(sub)}</p>
         </div>`).join('') + `

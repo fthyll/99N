@@ -1,5 +1,6 @@
 import { roleMap, getTHImage, esc, errorState } from './constants.js';
 import { leagueIcon } from './league-icons.js';
+import { uiIcon } from './ui-icons.js';
 
 // Header -> #sortBy option value. Only columns with an existing sort are
 // clickable; every sort is descending, as in the select.
@@ -20,9 +21,12 @@ const leagueImg = m => {
 const thImg = lv => `<img class="th-icon" src="${esc(getTHImage(lv))}" alt="" width="44" height="44" loading="lazy">`;
 const profileBtn = m => `<button type="button" class="member-profile-trigger" data-player-tag="${esc(m.tag)}" aria-haspopup="dialog" aria-label="Open profile for ${esc(m.name)}">Profile</button>`;
 
+// Header/stat icons are decorative (alt=""); the text label stays.
+const COL_ICONS = { trophies: 'trophy', warStars: 'warStars', donations: 'donated', received: 'received' };
 const TITLES = { townHall: 'Town Hall', warStars: 'Career war stars', builder: 'Builder Base trophies' };
 function head(label, col, sortKey, cls = '') {
     const key = SORTABLE_COLUMNS[col];
+    if (COL_ICONS[col]) label = uiIcon(COL_ICONS[col], 18, 'ui-icon mt-th-icon') + label;
     const active = key && key === sortKey;
     const inner = key
         ? `<button type="button" class="th-sort" data-sort-key="${key}"${TITLES[col] ? ` aria-label="${TITLES[col]}"` : ''}>${label}<span class="th-arrow" aria-hidden="true">${active ? '▼' : ''}</span></button>`
@@ -44,10 +48,10 @@ function row(m, career) {
 }
 
 function card(m, career) {
-    const stat = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+    const stat = (label, value, icon) => `<div><dt>${uiIcon(icon, 16, 'ui-icon mc-stat-icon')}${label}</dt><dd>${value}</dd></div>`;
     return `<li class="member-card">
 <div class="mc-top">${thImg(m.townHallLevel)}<div class="mt-id"><p class="mt-name">${esc(m.name)}</p><p class="mt-tag">${esc(m.tag)} · TH${num(m.townHallLevel)}</p></div>${roleChip(m.role)}</div>
-<dl class="mc-stats">${stat('Trophies', num(m.trophies))}${stat('War stars', num(career?.warStars))}${stat('Donated', num(m.donations))}${stat('Received', num(m.donationsReceived))}</dl>
+<dl class="mc-stats">${stat('Trophies', num(m.trophies), 'trophy')}${stat('War stars', num(career?.warStars), 'warStars')}${stat('Donated', num(m.donations), 'donated')}${stat('Received', num(m.donationsReceived), 'received')}</dl>
 ${profileBtn(m)}
 </li>`;
 }

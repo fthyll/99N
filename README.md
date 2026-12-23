@@ -69,6 +69,7 @@ below). Every remote image the API hands out is downloaded once into
 | `assets/clan/` | clan badge, clan label icons | `api-assets.clashofclans.com` | `python3 scripts/fetch_clan_assets.py` |
 | `assets/labels/`, `assets/house/` | player label icons, Player House parts | API label URLs; house parts from ClashPerk's public asset host (frame 0 of animated WebPs) | `python3 scripts/fetch_profile_assets.py` |
 | `assets/fankit/` | league emblems, resources, raid medals, HUD buttons, wood texture | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each file's source |
+| `assets/ui/` | UI icons: war stars, trophy, donated, clan castle, defense, clock, search | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets), supplied by the owner | `README.md` there; replace by hand |
 | `assets/vendor/` | Chart.js 4.4.7, flatpickr 4.6.13 | jsDelivr (pinned versions) | replace by hand |
 | `assets/fonts/` | Clash WOFF2 | self-hosted | — |
 
@@ -317,6 +318,7 @@ node --test js/p9-house.test.mjs # player labels as local-icon chips (max 3, tex
 node --test js/achievements-ui.test.mjs # profile achievements: star arc, check vs progress bar, village tab counts from real data, space-grouped numbers, escaping
 node js/warraid-analytics.test.mjs # war/raid aggregates exclude partial wars
 node js/raidstats.test.mjs      # raid participation, absentees, attendance, dormancy; empty states
+node --test js/ui-icons.test.mjs # Fan Kit UI icons: WebP files, decorative alt="", profile/members/war markup, local magnifier
 node --test js/league-icons.test.mjs # league name -> Fan Kit emblem; unknown -> text only
 node --test js/html-ids.test.mjs # no duplicate ids; JS error/freshness hosts exist
 node --test js/members-ui.test.mjs # members table/cards: header sort keys = #sortBy values, escaping, local images, empty state, clan type label

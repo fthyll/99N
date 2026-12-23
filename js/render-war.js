@@ -1,6 +1,7 @@
 import { getTHImage, parseCoCDate, esc, errorState } from './constants.js';
 import { clanBadge } from './clan-badges.js';
 import { warResult, warType, warOverview, sortWars } from './war-history.js';
+import { uiIcon } from './ui-icons.js';
 
 /**
  * Returns a simple string label for TH differentials.
@@ -154,9 +155,9 @@ export function getWarSummaryHtml(war, now) {
                 </div>
             </div>
             <div class="wr-score">
-                ${countdownTarget ? `<p id="cd-${esc(war.filename || 'detail')}" class="wr-countdown">${getCountdown(countdownTarget)}</p>` : ''}
+                ${countdownTarget ? `<p class="wr-countdown">${uiIcon('clock', 16, 'ui-icon wr-clock')}<span id="cd-${esc(war.filename || 'detail')}">${getCountdown(countdownTarget)}</span></p>` : ''}
                 <p class="wr-result uppercase tracking-widest leading-none">${resultLabel}</p>
-                <p class="wr-stars" aria-label="Stars ${stars(war.clan.stars)} to ${stars(war.opponent.stars)}">${stars(war.clan.stars)}<span class="wr-dash" aria-hidden="true">★</span>${stars(war.opponent.stars)}</p>
+                <p class="wr-stars" aria-label="Stars ${stars(war.clan.stars)} to ${stars(war.opponent.stars)}">${stars(war.clan.stars)}<span class="wr-dash">${uiIcon('warStars', 24, 'ui-icon wr-star-icon')}</span>${stars(war.opponent.stars)}</p>
                 ${season ? '<p class="wr-dest">season star totals</p>' : `<p class="wr-dest">${pct1(war.clan.destructionPercentage)}% <span class="wr-vs">vs</span> ${pct1(war.opponent.destructionPercentage)}%</p>`}
             </div>
             <div class="wr-side is-them">
@@ -507,7 +508,7 @@ export function renderWarDetail(warData, history = []) {
     if (togglesContainer) {
         togglesContainer.innerHTML = `
             <button type="button" id="showAttacks" class="sub-tab-btn ${currentWarFilters.viewType === 'attacks' ? 'active' : ''}" aria-pressed="${currentWarFilters.viewType === 'attacks'}">Attacks</button>
-            <button type="button" id="showDefenses" class="sub-tab-btn ${currentWarFilters.viewType === 'defenses' ? 'active' : ''}" aria-pressed="${currentWarFilters.viewType === 'defenses'}">Defenses</button>
+            <button type="button" id="showDefenses" class="sub-tab-btn ${currentWarFilters.viewType === 'defenses' ? 'active' : ''}" aria-pressed="${currentWarFilters.viewType === 'defenses'}">${uiIcon('defense', 18, 'ui-icon sub-tab-icon')}Defenses</button>
         `;
         document.getElementById('showAttacks').onclick = () => { currentWarFilters.viewType = 'attacks'; renderWarDetail(warData, history); };
         document.getElementById('showDefenses').onclick = () => { currentWarFilters.viewType = 'defenses'; renderWarDetail(warData, history); };
