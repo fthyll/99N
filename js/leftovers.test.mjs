@@ -88,3 +88,11 @@ test('#memberDate has a calendar affordance', () => {
 test('fonts test skips (not fails) without fontTools', () => {
     assert.match(read('js/fonts.test.mjs'), /skip/);
 });
+
+test('Profile button is the in-game green button (sampled from the reference)', () => {
+    const rule = css.slice(css.indexOf('/* ===== P11-PROFILE-BTN ===== */'), css.indexOf('/* ===== P11-PROFILE-BTN END ===== */'));
+    assert.ok(rule.length > 40, 'P11-PROFILE-BTN block exists');
+    for (const hex of ['#DCF09F', '#86BC40', '#5F8A2F', '#27251D']) assert.match(rule, new RegExp(hex, 'i'), hex);
+    assert.match(rule, /color: #fff/i, 'white label');
+    assert.match(rule, /-webkit-text-stroke/, 'outlined label');
+});

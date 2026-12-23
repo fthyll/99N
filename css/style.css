@@ -2044,3 +2044,20 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 /* F4: raid player names keep a readable minimum at 768-1279 (full name in title). */
 @media (min-width: 768px) { #section-raids .raid-table td.raid-cell-player { min-width: 11rem; } }
 /* ===== P10-QA END ===== */
+
+/* ===== P11-PROFILE-BTN ===== */
+/* Profile button = the in-game green button. Colours sampled from the user's
+   reference: face #DCF09F -> #86BC40, bottom lip #5F8A2F, outline #27251D.
+   White label with a dark stroke; contrast is carried by the stroke
+   (white on #27251D = 15.6:1), as in the game. */
+.member-profile-trigger {
+    border: 2px solid #27251D;
+    background: linear-gradient(180deg, #DCF09F 0%, #C1E27F 35%, #95CC47 70%, #86BC40 100%);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / .55), inset 0 -4px 0 #5F8A2F, 0 2px 0 #27251D;
+    color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .02em;
+    -webkit-text-stroke: 3px #27251D; paint-order: stroke fill;
+    text-shadow: 0 2px 0 #27251D;
+}
+.member-profile-trigger:hover { background: linear-gradient(180deg, #E6F6B4 0%, #CDEA8C 35%, #A2D457 70%, #93C84B 100%); color: #fff; }
+.member-profile-trigger:active { box-shadow: inset 0 2px 0 rgb(255 255 255 / .35), inset 0 -2px 0 #5F8A2F, 0 1px 0 #27251D; transform: translateY(1px); }
+/* ===== P11-PROFILE-BTN END ===== */
