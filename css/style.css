@@ -2294,7 +2294,7 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
    #9A9994 with engraved dividers (#6A686B over #D0D0D0), framed label tiles,
    requirement pills, blue game button (#4E90CA body, #93BFE2 gloss).
    All white text carries the shared #27251D stroke (15.3:1 white vs stroke).
-   Banner art: a Fan Kit scenery the user picks (P14-SCENERY); this sampled
+   Banner art: a loading screen the user picks (P15-LOADING); this sampled
    sky gradient is the fallback. Same skin in night and day, as in-game. */
 #aboutContent {
     --ci-sheet: #C1C1B7;
@@ -2407,76 +2407,84 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
     #aboutContent .ci-btn:active { transform: none; }
 }
 /* ===== P13-CLANINFO END ===== */
-/* ===== P14-SCENERY ===== */
-/* Clan card banner = a Supercell Fan Kit scenery (assets/scenery/, picked in
-   #sceneryDialog, stored as 'coc-scenery'). render-about.js sets
-   --ci-scenery inline from SCENERIES; unset -> the P13 sampled sky gradient.
-   The .15 -> .55 black overlay keeps the white #27251D-stroked text legible
-   on the brightest sceneries (stroke alone is 15.3:1 against the fill). */
+/* ===== P15-LOADING ===== */
+/* Clan card banner = a Clash of Clans loading screen (assets/loading/, picked in
+   #loadingDialog, stored as 'coc-loading-bg'). render-about.js sets
+   --ci-loading inline from LOADING_SCREENS; unset -> the P13 sampled sky gradient.
+   Loading screens are brighter than the P14 art: the .45 -> .70 black overlay
+   keeps white text >= 5.4:1 against the composited band mean on the 3 brightest
+   (2024-clash-games, lny-2026, painter; was 2.55:1 at .15 -> .55), and the
+   #27251D stroke adds 15.3:1 locally. Key art is framed at center 35%. */
 #aboutContent .ci-banner {
-    --ci-overlay: linear-gradient(180deg, rgb(0 0 0 / .15), rgb(0 0 0 / .55));
-    /* Inline style overrides background-image with var(--ci-overlay), var(--ci-scenery). */
+    --ci-overlay: linear-gradient(180deg, rgb(0 0 0 / .45), rgb(0 0 0 / .7));
+    /* Inline style overrides background-image with var(--ci-overlay), var(--ci-loading). */
     background: var(--ci-overlay), linear-gradient(180deg, #19338A 0%, #2B4FA8 55%, #2E5E7A 100%);
-    background-size: cover; background-position: center; background-color: #19338A;
+    background-size: cover; background-position: center 35%; background-color: #19338A;
 }
 #aboutContent .ci-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-#aboutContent .sc-btn, #sceneryDialog .sc-close {
+#aboutContent .lb-btn, #loadingDialog .lb-close {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
     min-height: 44px; min-width: 44px; border: 2px solid var(--gb-outline); border-radius: 10px;
     color: #fff; font: 700 15px/1 'Clash', system-ui, sans-serif;
     -webkit-text-stroke: 3px var(--gb-outline); paint-order: stroke fill; text-shadow: 0 2px 0 var(--gb-outline);
     transition: filter var(--dur-btn, .12s) ease-out, transform var(--dur-btn, .12s) ease-out;
 }
-#aboutContent .sc-btn {
+#aboutContent .lb-btn {
     padding: 4px 12px; background: var(--gb-green);
     box-shadow: inset 0 2px 0 rgb(255 255 255 / .5), inset 0 -4px 0 var(--gb-green-lip), 0 2px 0 var(--gb-outline);
 }
-#aboutContent .sc-icon { width: 22px; height: 22px; fill: #fff; stroke: var(--gb-outline); stroke-width: 1.6; paint-order: stroke fill; flex: none; }
-#aboutContent .sc-btn:hover, #sceneryDialog .sc-close:hover { filter: brightness(1.08); }
-#aboutContent .sc-btn:active { transform: translateY(2px); }
-#aboutContent .sc-btn:focus-visible, #sceneryDialog .sc-close:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--gb-outline); }
+#aboutContent .lb-icon { width: 22px; height: 22px; fill: #fff; stroke: var(--gb-outline); stroke-width: 1.6; paint-order: stroke fill; flex: none; }
+#aboutContent .lb-btn:hover, #loadingDialog .lb-close:hover { filter: brightness(1.08); }
+#aboutContent .lb-btn:active { transform: translateY(2px); }
+#aboutContent .lb-btn:focus-visible, #loadingDialog .lb-close:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--gb-outline); }
 
 /* Picker window: cream sheet + taupe trough bar from the P12 game tabs. */
-#sceneryDialog {
+#loadingDialog {
     width: min(880px, calc(100vw - 24px)); max-width: none; max-height: min(86vh, 860px);
     padding: 0; border: 3px solid var(--gt-outline); border-radius: 16px; overflow: hidden;
     background: var(--gt-sheet); color: var(--gt-outline); box-shadow: 0 4px 0 var(--gt-outline), 0 20px 50px rgb(0 0 0 / .45);
 }
-#sceneryDialog[open] { display: flex; flex-direction: column; }
-#sceneryDialog::backdrop { background: rgb(0 0 0 / .72); }
-#sceneryDialog .sc-window { display: flex; flex-direction: column; min-height: 0; flex: 1; }
-#sceneryDialog .sc-bar { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; background: var(--gt-trough); border-bottom: 2px solid var(--gt-outline); }
-#sceneryDialog .sc-title {
+#loadingDialog[open] { display: flex; flex-direction: column; }
+#loadingDialog::backdrop { background: rgb(0 0 0 / .72); }
+#loadingDialog .lb-window { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+#loadingDialog .lb-bar { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; background: var(--gt-trough); border-bottom: 2px solid var(--gt-outline); }
+#loadingDialog .lb-title {
     margin: 0; flex: 1; color: #fff; font: 700 clamp(18px, 2.4vw, 24px)/1.1 'Clash', system-ui, sans-serif;
     -webkit-text-stroke: 3px var(--gt-outline); paint-order: stroke fill; text-shadow: 0 2px 0 var(--gt-outline);
 }
-#sceneryDialog .sc-close {
+#loadingDialog .lb-close {
     flex: 0 0 44px; width: 44px; height: 44px; padding: 0; font-size: 30px; border-color: #fff;
     background: linear-gradient(180deg, #d9473c, #c8302a); box-shadow: 0 0 0 1px var(--gt-outline), inset 0 -3px 0 rgb(0 0 0 / .25);
 }
-#sceneryDialog .sc-grid {
-    list-style: none; margin: 0; padding: 14px; overflow-y: auto; overscroll-behavior: contain; min-height: 0;
+#loadingDialog .lb-scroll { padding: 4px 14px 14px; overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+#loadingDialog .lb-year {
+    margin: 12px 2px 8px; color: #fff; font: 700 18px/1.1 'Clash', system-ui, sans-serif;
+    -webkit-text-stroke: 3px var(--gt-outline); paint-order: stroke fill; text-shadow: 0 2px 0 var(--gt-outline);
+}
+#loadingDialog .lb-grid {
+    list-style: none; margin: 0; padding: 0;
     display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px;
 }
-#sceneryDialog .sc-tile {
-    display: flex; flex-direction: column; width: 100%; min-height: 44px; padding: 4px; gap: 4px; cursor: pointer;
+#loadingDialog .lb-tile {
+    display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 44px; padding: 4px; gap: 4px; cursor: pointer;
     border: 2px solid var(--gt-outline); border-radius: 12px; background: #fff; color: var(--gt-outline);
     box-shadow: 0 2px 0 var(--gt-outline); transition: box-shadow var(--dur-btn, .12s) ease-out, transform var(--dur-btn, .12s) ease-out;
 }
-#sceneryDialog .sc-tile img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 8px; background: #9A9994; }
-#sceneryDialog .sc-name { font: 700 13px/1.25 'Clash', system-ui, sans-serif; text-align: center; padding: 2px 2px 4px; overflow-wrap: anywhere; }
-#sceneryDialog .sc-tile:hover { transform: translateY(-1px); }
-#sceneryDialog .sc-tile[aria-pressed="true"] { border-color: var(--gb-green-lip); background: #DCF09F; box-shadow: 0 0 0 3px #86BC40, 0 2px 0 var(--gt-outline); }
-#sceneryDialog .sc-tile:focus-visible { outline: 3px solid var(--gt-outline); outline-offset: 3px; }
+#loadingDialog .lb-tile img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 8px; background: #9A9994; }
+#loadingDialog .lb-name { font: 700 13px/1.25 'Clash', system-ui, sans-serif; text-align: center; padding: 2px 2px 4px; overflow-wrap: anywhere; }
+#loadingDialog .lb-tile:hover { transform: translateY(-1px); }
+#loadingDialog .lb-tile[aria-pressed="true"] { border-color: var(--gb-green-lip); background: #DCF09F; box-shadow: 0 0 0 3px #86BC40, 0 2px 0 var(--gt-outline); }
+#loadingDialog .lb-tile:focus-visible { outline: 3px solid var(--gt-outline); outline-offset: 3px; }
 @media (max-width: 767px) {
     #aboutContent .ci-side { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; }
     #aboutContent .ci-members { grid-column: auto; }
-    #sceneryDialog { width: calc(100vw - 16px); max-height: calc(100dvh - 32px); }
-    #sceneryDialog .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; }
-    #sceneryDialog .sc-name { font-size: 12px; }
+    #loadingDialog { width: calc(100vw - 16px); max-height: calc(100dvh - 32px); }
+    #loadingDialog .lb-scroll { padding: 2px 10px 10px; }
+    #loadingDialog .lb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    #loadingDialog .lb-name { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    #aboutContent .sc-btn, #sceneryDialog .sc-close, #sceneryDialog .sc-tile { transition: none; }
-    #aboutContent .sc-btn:active, #sceneryDialog .sc-tile:hover { transform: none; }
+    #aboutContent .lb-btn, #loadingDialog .lb-close, #loadingDialog .lb-tile { transition: none; }
+    #aboutContent .lb-btn:active, #loadingDialog .lb-tile:hover { transform: none; }
 }
-/* ===== P14-SCENERY END ===== */
+/* ===== P15-LOADING END ===== */
