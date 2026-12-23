@@ -1226,6 +1226,9 @@ span.flatpickr-weekday { color: rgb(var(--text-secondary)) !important; }
 }
 #section-war .wr-side.is-them .wr-crest { background: rgb(var(--bg-secondary)) linear-gradient(180deg, rgb(var(--bg-secondary)), rgb(var(--border-color))); color: rgb(var(--text-primary)); }
 #section-war .wr-crest.is-sm { width: 24px; height: 24px; font-size: 11px; border-width: 1px; border-radius: 7px 7px 9px 9px; }
+/* A real badge is its own shape: drop the plate's frame, keep the box size. */
+#section-war img.wr-crest.is-badge,
+#section-war .wr-side.is-them img.wr-crest.is-badge { background: none; border: 0; border-radius: 0; box-shadow: none; object-fit: contain; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .35)); }
 #section-war .wr-score { display: grid; justify-items: center; gap: 3px; text-align: center; min-width: 96px; }
 #section-war .wr-countdown { margin: 0; font-size: 11px; font-weight: 700; color: rgb(var(--gold-text)); font-variant-numeric: tabular-nums; }
 #section-war .wr-result {

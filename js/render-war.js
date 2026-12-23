@@ -1,4 +1,5 @@
 import { getTHImage, parseCoCDate, esc, errorState } from './constants.js';
+import { clanBadge } from './clan-badges.js';
 import { warResult, warType, warOverview, sortWars } from './war-history.js';
 
 /**
@@ -88,10 +89,12 @@ let currentWarFilters = {
     strategy: 'Mirror'
 };
 
-// Clan crest stand-in. Badges exist only as remote api-assets URLs, and the
-// dashboard never hotlinks, so a lettered plate takes their place.
-// ponytail: initials only; upgrade path is badges mirrored into assets/.
-function crest(name, cls = 'wr-crest') {
+// Clan crest: the clan's real badge, mirrored locally by
+// scripts/fetch_clan_badges.py (never hotlinked). A clan with no local file
+// (new opponent before the script re-runs) keeps the lettered plate.
+function crest(name, cls = 'wr-crest', tag = null) {
+    const src = tag ? clanBadge(tag) : null;
+    if (src) return `<img class="${cls} is-badge" src="${esc(src)}" alt="" width="36" height="36" loading="lazy" decoding="async">`;
     const ch = [...String(name || '').replace(/[^\p{L}\p{N}]/gu, '')][0] || '?';
     return `<span class="${cls}" aria-hidden="true">${esc(ch.toUpperCase())}</span>`;
 }
@@ -144,7 +147,7 @@ export function getWarSummaryHtml(war, now) {
         </div>
         <div class="wr-body">
             <div class="wr-side is-us">
-                ${crest(war.clan.name)}
+                ${crest(war.clan.name, 'wr-crest', war.clan.tag)}
                 <div class="wr-side-text">
                     <p class="wr-name" title="${esc(war.clan.name)}">${esc(war.clan.name)}</p>
                     <p class="wr-sub">${atkLine(clanAttacks)}</p>
@@ -161,7 +164,7 @@ export function getWarSummaryHtml(war, now) {
                     <p class="wr-name" title="${esc(oppName)}">${esc(oppName)}</p>
                     <p class="wr-sub">${atkLine(opponentAttacks)}</p>
                 </div>
-                ${crest(oppName)}
+                ${crest(oppName, 'wr-crest', war.opponent.tag)}
             </div>
         </div>
     </article>`;
@@ -451,16 +454,16 @@ export function renderWarDetail(warData, history = []) {
     ].join('');
 
     const sel = (v, cur) => (v === cur ? ' selected' : '');
-    const sideBtn = (id, key, name) => `
+    const sideBtn = (id, key, name, tag) => `
         <button type="button" id="${id}" class="wd-side-btn" aria-pressed="${currentWarFilters.selectedClan === key}">
-            ${crest(name, 'wr-crest is-sm')}<span class="wd-side-name" title="${esc(name)}">${esc(name)}</span>
+            ${crest(name, 'wr-crest is-sm', tag)}<span class="wd-side-name" title="${esc(name)}">${esc(name)}</span>
         </button>`;
     controlsContainer.innerHTML = `
         <div class="wd-ctl wd-ctl-side">
             <span class="wd-ctl-label" id="wdSideLabel">Side</span>
             <div class="wd-side-group" role="group" aria-labelledby="wdSideLabel">
-                ${sideBtn('toggleClan', 'clan', warData.clan.name)}
-                ${sideBtn('toggleOpponent', 'opponent', warData.opponent.name)}
+                ${sideBtn('toggleClan', 'clan', warData.clan.name, warData.clan.tag)}
+                ${sideBtn('toggleOpponent', 'opponent', warData.opponent.name, warData.opponent.tag)}
             </div>
         </div>
         <label class="wd-ctl"><span class="wd-ctl-label">Attacks</span>

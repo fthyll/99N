@@ -78,6 +78,25 @@ test('war card: escaped names, no remote badge, result chip, type and date', () 
     assert.match(cwl, /CWL season/);
 });
 
+test('war card crests: local clan badges, letter plate only when no local badge', async () => {
+    const { CLAN_BADGES } = await import('./clan-badges.js');
+    const { existsSync } = await import('node:fs');
+    const tags = Object.keys(CLAN_BADGES);
+    assert.ok(tags.includes('#2J0YP2LQL'), 'our clan badge is mapped');
+    for (const t of tags) assert.ok(existsSync(new URL(`../${CLAN_BADGES[t]}`, import.meta.url)), `${t} badge file exists`);
+    const opp = tags.find(t => t !== '#2J0YP2LQL');
+    const w = war(30, 20);
+    w.clan.tag = '#2J0YP2LQL';
+    w.opponent.tag = opp;
+    const out = getWarSummaryHtml(w, new Date('2026-12-10T00:00:00Z'));
+    assert.match(out, new RegExp(`<img[^>]*class="wr-crest[^"]*"[^>]*src="${CLAN_BADGES['#2J0YP2LQL']}"`));
+    assert.match(out, new RegExp(`src="${CLAN_BADGES[opp]}"`));
+    assert.doesNotMatch(out, /src="https?:/);
+    // Unknown tag (no local file) keeps the lettered plate.
+    const u = war(30, 20); u.opponent.tag = '#NOPE'; u.opponent.name = 'Zeta';
+    assert.match(getWarSummaryHtml(u, new Date()), /<span class="wr-crest" aria-hidden="true">Z<\/span>/);
+});
+
 test('attack row: local TH icon, star glyphs with label, destruction bar, no transition-all', () => {
     const out = renderAtkSmall({ defenderTag: '#D', stars: 2, destructionPercentage: 87, order: 3 },
         { '#D': { name: PAYLOAD, th: 17, pos: 4 } }, false, 16);
