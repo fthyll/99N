@@ -2172,3 +2172,19 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
     #playerProfileDialog .pp-house { grid-template-columns: minmax(0, 1fr); }
 }
 /* ===== P11-LABELS-HOUSE END ===== */
+
+/* ===== P11-RESET-RED ===== */
+/* Members Reset = the game's red button (sampled from the user's close-X
+   reference): face #EE908C / #E45956 -> #D14644, lip #912628, outline #27251D,
+   white label with a dark stroke. Scoped to this one button; the shared
+   .btn-reset (Retry, other tabs) is unchanged. */
+#resetMembersFilters {
+    border: 2px solid #27251D; border-radius: 10px;
+    background: linear-gradient(180deg, #EE908C 0%, #F0A29A 12%, #EA8276 32%, #E45956 52%, #DE534F 80%, #D14644 100%);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / .4), inset 0 -4px 0 #912628, 0 2px 0 #27251D;
+    color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .04em;
+    -webkit-text-stroke: 3px #27251D; paint-order: stroke fill; text-shadow: 0 2px 0 #27251D;
+}
+#resetMembersFilters:hover { border-color: #27251D; color: #fff; background: linear-gradient(180deg, #F3A6A2 0%, #F4B3AC 12%, #EE948A 32%, #E96B68 52%, #E36460 80%, #D85654 100%); }
+#resetMembersFilters:active { transform: translateY(1px); box-shadow: inset 0 2px 0 rgb(255 255 255 / .3), inset 0 -2px 0 #912628, 0 1px 0 #27251D; }
+/* ===== P11-RESET-RED END ===== */
