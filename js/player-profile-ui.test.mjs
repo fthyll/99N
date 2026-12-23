@@ -3,7 +3,7 @@
 // with level badges, category split, no hotlinked images, escaping.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { renderPlayerProfile, categoriseItems } from './player-profile.js';
@@ -50,6 +50,9 @@ test('header carries name, tag, XP, role, war stars and donations', () => {
     assert.match(header, /id="playerProfileTitle"[^>]*>VEY&amp;x</);
     assert.match(header, /#9090VYJLJ/);
     assert.match(header, /class="pp-xp"[^>]*>[\s\S]*?302/);
+    // The XP badge is the game's own blue starburst art (local file), number drawn on top.
+    assert.match(header, /class="pp-xp"[^>]*>\s*<img[^>]*src="assets\/xp\/xp-badge\.webp"[^>]*alt=""/);
+    assert.ok(existsSync(join(ROOT, 'assets/xp/xp-badge.webp')), 'xp badge art exists');
     assert.match(header, /Leader/);
     assert.match(header, /War Stars Won:[\s\S]*?732/);
     assert.match(header, /Troops donated:[\s\S]*?1,649/);
