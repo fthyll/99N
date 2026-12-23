@@ -69,7 +69,7 @@ below). Every remote image the API hands out is downloaded once into
 | `assets/clan/` | clan badge, clan label icons | `api-assets.clashofclans.com` | `python3 scripts/fetch_clan_assets.py` |
 | `assets/labels/`, `assets/house/` | player label icons, Player House parts | API label URLs; house parts from ClashPerk's public asset host (frame 0 of animated WebPs) | `python3 scripts/fetch_profile_assets.py` |
 | `assets/fankit/` | league emblems, resources, raid medals, HUD buttons, wood texture | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each file's source |
-| `assets/scenery/` | 74 scenery panoramas for the Overview clan card banner (user-picked, kept in localStorage `coc-scenery`) | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each Fan Kit id; `python3 scripts/sync_scenery_manifest.py` regenerates `js/scenery.js` |
+| `assets/loading/` | 97 loading screens for the Overview clan card banner (user-picked, kept in localStorage `coc-loading-bg`, default Town Hall 19), 960px WebP | [Clash of Clans Wiki: Loading Screens](https://clashofclans.fandom.com/wiki/Loading_Screens) (Supercell game art) | `manifest.json` lists each wiki file + source URL; `python3 scripts/sync_loading_manifest.py` regenerates `js/loading-screens.js` |
 | `assets/ui/` | UI icons: war stars, trophy, donated, clan castle, defense, clock, search | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets), supplied by the owner | `README.md` there; replace by hand |
 | `assets/vendor/` | Chart.js 4.4.7, flatpickr 4.6.13 | jsDelivr (pinned versions) | replace by hand |
 | `assets/fonts/` | Clash WOFF2 | self-hosted | — |
@@ -332,7 +332,7 @@ node --test js/raid-img-alt.test.mjs # every <img> from render-raid.js has alt (
 node --test js/rankings-ui.test.mjs # Rankings: gold/silver/bronze for 1-3, rank delta text, our clan/member highlight, local images, escaping
 node --test js/chartscale.test.mjs # paddedDomain(): data-driven y-axis instead of a fixed 0-100 band
 node --test js/claninfo.test.mjs # Overview clan card = in-game clan info: identity, member pill, label tiles, detail rows, requirement pills, one View War History, escaping, scoped CSS
-node --test js/scenery.test.mjs # clan card banner scenery: 74 local WebP in sync with manifest.json, Classic default, stored choice survives repaint, picker dialog tiles, throwing localStorage, no hotlinks
+node --test js/loading-screens.test.mjs # clan card banner loading screen: 97 local WebP in sync with manifest.json, Town Hall 19 default, coc-scenery migrated away, stored choice survives repaint, year-grouped picker tiles, throwing localStorage, no hotlinks
 node --test js/semantic-tokens.test.mjs # six semantic text/border roles exist; no gray-* classes in js/ or live in style.css
 node --test js/panel-head.test.mjs # every section header uses the single .panel-head pattern
 node --test js/leftovers.test.mjs # TH spread bars, OS theme follow, no hotlinked clan art, one refresh per view on mobile, role filter row

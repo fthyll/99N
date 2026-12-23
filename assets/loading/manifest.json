@@ -1,0 +1,972 @@
+[
+ {
+  "id": "2026-anime-fury",
+  "name": "2026 Anime Fury",
+  "file": "assets/loading/2026-anime-fury.webp",
+  "year": 2026,
+  "wikiFile": "File:2026 Anime Fury Loading Screen.jpg",
+  "width": 10000,
+  "height": 4617,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/2/2b/2026_Anime_Fury_Loading_Screen.jpg"
+ },
+ {
+  "id": "2026-barbarian-odyssey",
+  "name": "2026 Barbarian Odyssey",
+  "file": "assets/loading/2026-barbarian-odyssey.webp",
+  "year": 2026,
+  "wikiFile": "File:2026 Barbarian Odyssey Loading Screen.jpg",
+  "width": 5128,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/d/db/2026_Barbarian_Odyssey_Loading_Screen.jpg"
+ },
+ {
+  "id": "2026-desert-nights",
+  "name": "2026 Desert Nights",
+  "file": "assets/loading/2026-desert-nights.webp",
+  "year": 2026,
+  "wikiFile": "File:2026 Desert Nights Loading Screen.jpg",
+  "width": 5128,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/6/63/2026_Desert_Nights_Loading_Screen.jpg"
+ },
+ {
+  "id": "dragon-escape-2026",
+  "name": "2026 Dragon Escape",
+  "file": "assets/loading/dragon-escape-2026.webp",
+  "year": 2026,
+  "wikiFile": "File:Dragon Escape 2026 Loading Screen.jpg",
+  "width": 5128,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/e/e3/Dragon_Escape_2026_Loading_Screen.jpg"
+ },
+ {
+  "id": "2026-football",
+  "name": "2026 Football",
+  "file": "assets/loading/2026-football.webp",
+  "year": 2026,
+  "wikiFile": "File:2026 Football Loading Screen.jpg",
+  "width": 2562,
+  "height": 1180,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/0/07/2026_Football_Loading_Screen.jpg"
+ },
+ {
+  "id": "2026-hammer-jam",
+  "name": "2026 Hammer Jam",
+  "file": "assets/loading/2026-hammer-jam.webp",
+  "year": 2026,
+  "wikiFile": "File:2026 Hammer Jam Loading Screen.jpg",
+  "width": 5128,
+  "height": 2969,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/c/c9/2026_Hammer_Jam_Loading_Screen.jpg"
+ },
+ {
+  "id": "lny-2026",
+  "name": "2026 Lunar New Year",
+  "file": "assets/loading/lny-2026.webp",
+  "year": 2026,
+  "wikiFile": "File:LNY 2026 Loading Screen.jpg",
+  "width": 5128,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/5/5d/LNY_2026_Loading_Screen.jpg"
+ },
+ {
+  "id": "2026-portal-panic",
+  "name": "2026 Portal Panic",
+  "file": "assets/loading/2026-portal-panic.webp",
+  "year": 2026,
+  "wikiFile": "File:2026 Portal Panic Loading Screen.jpg",
+  "width": 5128,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/9/90/2026_Portal_Panic_Loading_Screen.jpg"
+ },
+ {
+  "id": "2026-search-for-cena",
+  "name": "2026 Search for Cena",
+  "file": "assets/loading/2026-search-for-cena.webp",
+  "year": 2026,
+  "wikiFile": "File:2026 Search for Cena Loading Screen.jpg",
+  "width": 5128,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/0/06/2026_Search_for_Cena_Loading_Screen.jpg"
+ },
+ {
+  "id": "2026-skeleton-kingdom",
+  "name": "2026 Skeleton Kingdom",
+  "file": "assets/loading/2026-skeleton-kingdom.webp",
+  "year": 2026,
+  "wikiFile": "File:2026 Skeleton Kingdom Loading Screen.jpg",
+  "width": 5128,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/3/3f/2026_Skeleton_Kingdom_Loading_Screen.jpg"
+ },
+ {
+  "id": "2026-sound-of-clash",
+  "name": "2026 Sound of Clash",
+  "file": "assets/loading/2026-sound-of-clash.webp",
+  "year": 2026,
+  "wikiFile": "File:2026 Sound of Clash Loading Screen.jpg",
+  "width": 5244,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/c/c1/2026_Sound_of_Clash_Loading_Screen.jpg"
+ },
+ {
+  "id": "2026-the-awesome-quest",
+  "name": "2026 The Awesome Quest",
+  "file": "assets/loading/2026-the-awesome-quest.webp",
+  "year": 2026,
+  "wikiFile": "File:2026 The Awesome Quest Loading Screen.jpg",
+  "width": 2598,
+  "height": 1496,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/5/57/2026_The_Awesome_Quest_Loading_Screen.jpg"
+ },
+ {
+  "id": "2026-winter-hunt",
+  "name": "2026 Winter Hunt",
+  "file": "assets/loading/2026-winter-hunt.webp",
+  "year": 2026,
+  "wikiFile": "File:2026 Winter Hunt Loading Screen.jpg",
+  "width": 5128,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/f/f9/2026_Winter_Hunt_Loading_Screen.jpg"
+ },
+ {
+  "id": "2025-action",
+  "name": "2025 Action",
+  "file": "assets/loading/2025-action.webp",
+  "year": 2025,
+  "wikiFile": "File:2025 Action Loading Screen.jpg",
+  "width": 5128,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/b/bd/2025_Action_Loading_Screen.jpg"
+ },
+ {
+  "id": "2025-clash-a-rama",
+  "name": "2025 Clash A Rama",
+  "file": "assets/loading/2025-clash-a-rama.webp",
+  "year": 2025,
+  "wikiFile": "File:2025 Clash-A-Rama Loading Screen.jpg",
+  "width": 5128,
+  "height": 2886,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/1/11/2025_Clash-A-Rama_Loading_Screen.jpg"
+ },
+ {
+  "id": "2025-cosmic-cursed",
+  "name": "2025 Cosmic Cursed",
+  "file": "assets/loading/2025-cosmic-cursed.webp",
+  "year": 2025,
+  "wikiFile": "File:2025 Cosmic Cursed Loading Screen.png",
+  "width": 2048,
+  "height": 946,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/0/0c/2025_Cosmic_Cursed_Loading_Screen.png"
+ },
+ {
+  "id": "2025-dark-days",
+  "name": "2025 Dark Days",
+  "file": "assets/loading/2025-dark-days.webp",
+  "year": 2025,
+  "wikiFile": "File:2025 Dark Days Loading Screen.jpg",
+  "width": 5128,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/d/d5/2025_Dark_Days_Loading_Screen.jpg"
+ },
+ {
+  "id": "2025-frost-age",
+  "name": "2025 Frost Age",
+  "file": "assets/loading/2025-frost-age.webp",
+  "year": 2025,
+  "wikiFile": "File:2025 Frost Age Loading Screen.jpg",
+  "width": 5244,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/1/1f/2025_Frost_Age_Loading_Screen.jpg"
+ },
+ {
+  "id": "2025-hammer-jam",
+  "name": "2025 Hammer Jam",
+  "file": "assets/loading/2025-hammer-jam.webp",
+  "year": 2025,
+  "wikiFile": "File:2025 Hammer Jam Loading Screen.jpg",
+  "width": 5244,
+  "height": 2939,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/1/1c/2025_Hammer_Jam_Loading_Screen.jpg"
+ },
+ {
+  "id": "2025-japan",
+  "name": "2025 Japan",
+  "file": "assets/loading/2025-japan.webp",
+  "year": 2025,
+  "wikiFile": "File:2025 Japan Loading Screen.jpg",
+  "width": 5128,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/7/79/2025_Japan_Loading_Screen.jpg"
+ },
+ {
+  "id": "2025-wwe",
+  "name": "2025 WWE",
+  "file": "assets/loading/2025-wwe.webp",
+  "year": 2025,
+  "wikiFile": "File:2025 WWE Loading Screen.jpg",
+  "width": 5128,
+  "height": 2886,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/a/af/2025_WWE_Loading_Screen.jpg"
+ },
+ {
+  "id": "202502",
+  "name": "February 2025",
+  "file": "assets/loading/202502.webp",
+  "year": 2025,
+  "wikiFile": "File:202502 Loading Scrren.jpg",
+  "width": 5127,
+  "height": 2467,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/b/bf/202502_Loading_Scrren.jpg"
+ },
+ {
+  "id": "202501",
+  "name": "January 2025",
+  "file": "assets/loading/202501.webp",
+  "year": 2025,
+  "wikiFile": "File:202501 Loading Screen.png",
+  "width": 2048,
+  "height": 946,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/a/aa/202501_Loading_Screen.png"
+ },
+ {
+  "id": "202507",
+  "name": "July 2025",
+  "file": "assets/loading/202507.webp",
+  "year": 2025,
+  "wikiFile": "File:202507 Loading Screen.jpg",
+  "width": 5128,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/2/25/202507_Loading_Screen.jpg"
+ },
+ {
+  "id": "202509",
+  "name": "September 2025",
+  "file": "assets/loading/202509.webp",
+  "year": 2025,
+  "wikiFile": "File:202509 Loading Screen.jpg",
+  "width": 5128,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/7/73/202509_Loading_Screen.jpg"
+ },
+ {
+  "id": "2024-anime",
+  "name": "2024 Anime",
+  "file": "assets/loading/2024-anime.webp",
+  "year": 2024,
+  "wikiFile": "File:2024 Anime Loading Screen.jpg",
+  "width": 1920,
+  "height": 888,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/d/d9/2024_Anime_Loading_Screen.jpg"
+ },
+ {
+  "id": "2024-clash-games",
+  "name": "2024 Clash Games",
+  "file": "assets/loading/2024-clash-games.webp",
+  "year": 2024,
+  "wikiFile": "File:2024 Clash Games Loading Screen.jpg",
+  "width": 5982,
+  "height": 2758,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/7/7b/2024_Clash_Games_Loading_Screen.jpg"
+ },
+ {
+  "id": "2024-egypt",
+  "name": "2024 Egypt",
+  "file": "assets/loading/2024-egypt.webp",
+  "year": 2024,
+  "wikiFile": "File:2024 Egypt Loading Screen.jpg",
+  "width": 5224,
+  "height": 2406,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/1/10/2024_Egypt_Loading_Screen.jpg"
+ },
+ {
+  "id": "2024-haaland",
+  "name": "2024 Haaland",
+  "file": "assets/loading/2024-haaland.webp",
+  "year": 2024,
+  "wikiFile": "File:2024 Haaland Loading Screen.jpg",
+  "width": 4000,
+  "height": 2668,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/5/52/2024_Haaland_Loading_Screen.jpg"
+ },
+ {
+  "id": "2024-haaland-2",
+  "name": "2024 Haaland (2)",
+  "file": "assets/loading/2024-haaland-2.webp",
+  "year": 2024,
+  "wikiFile": "File:2024 Haaland Loading Screen 2.jpg",
+  "width": 3840,
+  "height": 1769,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/2/2a/2024_Haaland_Loading_Screen_2.jpg"
+ },
+ {
+  "id": "2024-halloween",
+  "name": "2024 Halloween",
+  "file": "assets/loading/2024-halloween.webp",
+  "year": 2024,
+  "wikiFile": "File:2024 Halloween Loading Screen.jpg",
+  "width": 1681,
+  "height": 974,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/d/d7/2024_Halloween_Loading_Screen.jpg"
+ },
+ {
+  "id": "lny-2024",
+  "name": "2024 Lunar New Year",
+  "file": "assets/loading/lny-2024.webp",
+  "year": 2024,
+  "wikiFile": "File:LNY 2024 Loading Screen.jpg",
+  "width": 4712,
+  "height": 2160,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/2/2e/LNY_2024_Loading_Screen.jpg"
+ },
+ {
+  "id": "2024-of-the-north",
+  "name": "2024 Of the North",
+  "file": "assets/loading/2024-of-the-north.webp",
+  "year": 2024,
+  "wikiFile": "File:2024 Loading Screen of the North.jpg",
+  "width": 10000,
+  "height": 4617,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/e/e8/2024_Loading_Screen_of_the_North.jpg"
+ },
+ {
+  "id": "2024-space",
+  "name": "2024 Space",
+  "file": "assets/loading/2024-space.webp",
+  "year": 2024,
+  "wikiFile": "File:2024 Space Loading Screen.png",
+  "width": 1920,
+  "height": 1080,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/a/a6/2024_Space_Loading_Screen.png"
+ },
+ {
+  "id": "2024-tabletop-rpg",
+  "name": "2024 Tabletop RPG",
+  "file": "assets/loading/2024-tabletop-rpg.webp",
+  "year": 2024,
+  "wikiFile": "File:2024 Tabletop RPG Loading Screen.jpg",
+  "width": 1080,
+  "height": 498,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/a/af/2024_Tabletop_RPG_Loading_Screen.jpg"
+ },
+ {
+  "id": "2024-th17",
+  "name": "2024 TH17",
+  "file": "assets/loading/2024-th17.webp",
+  "year": 2024,
+  "wikiFile": "File:2024 TH17 Loading Screen.jpg",
+  "width": 5128,
+  "height": 2969,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/a/ae/2024_TH17_Loading_Screen.jpg"
+ },
+ {
+  "id": "2024-war-machine",
+  "name": "2024 War Machine",
+  "file": "assets/loading/2024-war-machine.webp",
+  "year": 2024,
+  "wikiFile": "File:2024 War Machine Loading Screen.jpg",
+  "width": 5128,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/0/01/2024_War_Machine_Loading_Screen.jpg"
+ },
+ {
+  "id": "2024-wild-west",
+  "name": "2024 Wild West",
+  "file": "assets/loading/2024-wild-west.webp",
+  "year": 2024,
+  "wikiFile": "File:2024 Wild West Loading Screen.jpg",
+  "width": 5000,
+  "height": 3500,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/5/5f/2024_Wild_West_Loading_Screen.jpg"
+ },
+ {
+  "id": "2023-clashmas",
+  "name": "2023 Clashmas",
+  "file": "assets/loading/2023-clashmas.webp",
+  "year": 2023,
+  "wikiFile": "File:2023 Clashmas Loading Screen.png",
+  "width": 2048,
+  "height": 946,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/1/16/2023_Clashmas_Loading_Screen.png"
+ },
+ {
+  "id": "july-2023-goblin-season-part-2",
+  "name": "2023 Goblin Season (Part 2)",
+  "file": "assets/loading/july-2023-goblin-season-part-2.webp",
+  "year": 2023,
+  "wikiFile": "File:Clash of Clans July 2023 Loading Screen Goblin Season part 2.png",
+  "width": 2048,
+  "height": 946,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/3/39/Clash_of_Clans_July_2023_Loading_Screen_Goblin_Season_part_2.png"
+ },
+ {
+  "id": "2023-halloween",
+  "name": "2023 Halloween",
+  "file": "assets/loading/2023-halloween.webp",
+  "year": 2023,
+  "wikiFile": "File:2023 Halloween Loading Screen.png",
+  "width": 2048,
+  "height": 946,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/6/6a/2023_Halloween_Loading_Screen.png"
+ },
+ {
+  "id": "2023-halloween-2",
+  "name": "2023 Halloween (2)",
+  "file": "assets/loading/2023-halloween-2.webp",
+  "year": 2023,
+  "wikiFile": "File:2023 Halloween Loading Screen 2.png",
+  "width": 2048,
+  "height": 946,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/b/b2/2023_Halloween_Loading_Screen_2.png"
+ },
+ {
+  "id": "2023-hammer-jam",
+  "name": "2023 Hammer Jam",
+  "file": "assets/loading/2023-hammer-jam.webp",
+  "year": 2023,
+  "wikiFile": "File:2023 Hammer Jam Loading Screen.png",
+  "width": 1920,
+  "height": 946,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/4/4f/2023_Hammer_Jam_Loading_Screen.png"
+ },
+ {
+  "id": "lny-2023",
+  "name": "2023 Lunar New Year",
+  "file": "assets/loading/lny-2023.webp",
+  "year": 2023,
+  "wikiFile": "File:LNY 2023 Loading Screen.jpg",
+  "width": 7597,
+  "height": 3500,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/8/89/LNY_2023_Loading_Screen.jpg"
+ },
+ {
+  "id": "2023-november",
+  "name": "2023 November",
+  "file": "assets/loading/2023-november.webp",
+  "year": 2023,
+  "wikiFile": "File:2023 November Loading Screen.png",
+  "width": 2048,
+  "height": 946,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/2/28/2023_November_Loading_Screen.png"
+ },
+ {
+  "id": "valentines-2023",
+  "name": "Valentines 2023",
+  "file": "assets/loading/valentines-2023.webp",
+  "year": 2023,
+  "wikiFile": "File:Valentines 2023 Loading Screen.jpg",
+  "width": 2048,
+  "height": 946,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/9/99/Valentines_2023_Loading_Screen.jpg"
+ },
+ {
+  "id": "halloween-2022",
+  "name": "2022 Halloween",
+  "file": "assets/loading/halloween-2022.webp",
+  "year": 2022,
+  "wikiFile": "File:Loading-Halloween 2022.jpg",
+  "width": 4096,
+  "height": 2182,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/c/ca/Loading-Halloween_2022.jpg"
+ },
+ {
+  "id": "winter-2022",
+  "name": "2022 Winter",
+  "file": "assets/loading/winter-2022.webp",
+  "year": 2022,
+  "wikiFile": "File:Winter 2022 Loading Screen.jpg",
+  "width": 4096,
+  "height": 2751,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/1/10/Winter_2022_Loading_Screen.jpg"
+ },
+ {
+  "id": "2021-halloween",
+  "name": "2021 Halloween",
+  "file": "assets/loading/2021-halloween.webp",
+  "year": 2021,
+  "wikiFile": "File:2021 Halloween loading screen.jpeg",
+  "width": 2880,
+  "height": 1318,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/e/ed/2021_Halloween_loading_screen.jpeg"
+ },
+ {
+  "id": "april-2021",
+  "name": "April 2021",
+  "file": "assets/loading/april-2021.webp",
+  "year": 2021,
+  "wikiFile": "File:April 2021 Loading Screen.jpg",
+  "width": 6000,
+  "height": 2768,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/2/2b/April_2021_Loading_Screen.jpg"
+ },
+ {
+  "id": "lunar-new-year-2021",
+  "name": "Lunar New Year 2021",
+  "file": "assets/loading/lunar-new-year-2021.webp",
+  "year": 2021,
+  "wikiFile": "File:Lunar new Year 2021.jpg",
+  "width": 2048,
+  "height": 946,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/d/d9/Lunar_new_Year_2021.jpg"
+ },
+ {
+  "id": "2020",
+  "name": "2020",
+  "file": "assets/loading/2020.webp",
+  "year": 2020,
+  "wikiFile": "File:2020 Loading Screen.jpg",
+  "width": 7000,
+  "height": 3235,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/1/10/2020_Loading_Screen.jpg"
+ },
+ {
+  "id": "christmas-2020",
+  "name": "Christmas 2020",
+  "file": "assets/loading/christmas-2020.webp",
+  "year": 2020,
+  "wikiFile": "File:Christmas 2020 Loading Screen.jpg",
+  "width": 1598,
+  "height": 739,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/7/70/Christmas_2020_Loading_Screen.jpg"
+ },
+ {
+  "id": "halloween-2020",
+  "name": "Halloween 2020",
+  "file": "assets/loading/halloween-2020.webp",
+  "year": 2020,
+  "wikiFile": "File:Halloween 2020 Loading Screen.jpg",
+  "width": 7000,
+  "height": 3235,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/3/30/Halloween_2020_Loading_Screen.jpg"
+ },
+ {
+  "id": "2019-1",
+  "name": "2019",
+  "file": "assets/loading/2019-1.webp",
+  "year": 2019,
+  "wikiFile": "File:2019 Loading Screen 1.jpg",
+  "width": 1920,
+  "height": 887,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/e/e5/2019_Loading_Screen_1.jpg"
+ },
+ {
+  "id": "2019-2-2",
+  "name": "2019 (2)",
+  "file": "assets/loading/2019-2-2.webp",
+  "year": 2019,
+  "wikiFile": "File:2019 Loading Screen 2, 2.jpg",
+  "width": 2000,
+  "height": 924,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/3/36/2019_Loading_Screen_2%2C_2.jpg"
+ },
+ {
+  "id": "christmas-2019",
+  "name": "Christmas 2019",
+  "file": "assets/loading/christmas-2019.webp",
+  "year": 2019,
+  "wikiFile": "File:Christmas 2019 Loading Screen.jpg",
+  "width": 1700,
+  "height": 886,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/c/c5/Christmas_2019_Loading_Screen.jpg"
+ },
+ {
+  "id": "christmas-2019-2",
+  "name": "Christmas 2019 (2)",
+  "file": "assets/loading/christmas-2019-2.webp",
+  "year": 2019,
+  "wikiFile": "File:Christmas 2019 Loading Screen 2.jpg",
+  "width": 2048,
+  "height": 1188,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/c/ce/Christmas_2019_Loading_Screen_2.jpg"
+ },
+ {
+  "id": "lunar-new-year-2019",
+  "name": "Lunar New Year 2019",
+  "file": "assets/loading/lunar-new-year-2019.webp",
+  "year": 2019,
+  "wikiFile": "File:Lunar New Year 2019 Loading Screen.jpg",
+  "width": 5683,
+  "height": 3200,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/f/fb/Lunar_New_Year_2019_Loading_Screen.jpg"
+ },
+ {
+  "id": "2018",
+  "name": "2018",
+  "file": "assets/loading/2018.webp",
+  "year": 2018,
+  "wikiFile": "File:2018 Loading Screen.jpg",
+  "width": 1574,
+  "height": 886,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/3/3a/2018_Loading_Screen.jpg"
+ },
+ {
+  "id": "lunar-new-year-2018",
+  "name": "Lunar New Year 2018",
+  "file": "assets/loading/lunar-new-year-2018.webp",
+  "year": 2018,
+  "wikiFile": "File:Lunar New Year 2018 Loading Screen.jpg",
+  "width": 4096,
+  "height": 3072,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/8/84/Lunar_New_Year_2018_Loading_Screen.jpg"
+ },
+ {
+  "id": "th12-2018",
+  "name": "TH12 2018",
+  "file": "assets/loading/th12-2018.webp",
+  "year": 2018,
+  "wikiFile": "File:TH12 2018 Loading Screen.jpg",
+  "width": 1574,
+  "height": 1076,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/0/03/TH12_2018_Loading_Screen.jpg"
+ },
+ {
+  "id": "builder-base-2017",
+  "name": "Builder Base 2017",
+  "file": "assets/loading/builder-base-2017.webp",
+  "year": 2017,
+  "wikiFile": "File:Builder Base 2017 Loading Screen.jpg",
+  "width": 2049,
+  "height": 1153,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/c/c8/Builder_Base_2017_Loading_Screen.jpg"
+ },
+ {
+  "id": "christmas-2017",
+  "name": "Christmas 2017",
+  "file": "assets/loading/christmas-2017.webp",
+  "year": 2017,
+  "wikiFile": "File:Christmas 2017 Loading Screen.jpg",
+  "width": 2047,
+  "height": 1153,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/8/8d/Christmas_2017_Loading_Screen.jpg"
+ },
+ {
+  "id": "halloween-2017",
+  "name": "Halloween 2017",
+  "file": "assets/loading/halloween-2017.webp",
+  "year": 2017,
+  "wikiFile": "File:Halloween 2017 Loading Screen.jpg",
+  "width": 3840,
+  "height": 2160,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/d/d0/Halloween_2017_Loading_Screen.jpg"
+ },
+ {
+  "id": "2016-2017-red-ios",
+  "name": "2016\u20132017 (RED)",
+  "file": "assets/loading/2016-2017-red-ios.webp",
+  "year": 2016,
+  "wikiFile": "File:2016-2017 (RED) Loading Screen iOS.png",
+  "width": 1024,
+  "height": 768,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/2/24/2016-2017_%28RED%29_Loading_Screen_iOS.png"
+ },
+ {
+  "id": "2015",
+  "name": "2015",
+  "file": "assets/loading/2015.webp",
+  "year": 2015,
+  "wikiFile": "File:2015 Loading Screen.jpg",
+  "width": 1078,
+  "height": 828,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/b/bf/2015_Loading_Screen.jpg"
+ },
+ {
+  "id": "christmas-2015",
+  "name": "Christmas 2015",
+  "file": "assets/loading/christmas-2015.webp",
+  "year": 2015,
+  "wikiFile": "File:Christmas 2015 Loading Screen.jpg",
+  "width": 6000,
+  "height": 4500,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/f/fc/Christmas_2015_Loading_Screen.jpg"
+ },
+ {
+  "id": "halloween-2015",
+  "name": "Halloween 2015",
+  "file": "assets/loading/halloween-2015.webp",
+  "year": 2015,
+  "wikiFile": "File:Halloween 2015 Loading Screen.jpg",
+  "width": 1920,
+  "height": 1440,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/1/1b/Halloween_2015_Loading_Screen.jpg"
+ },
+ {
+  "id": "2014",
+  "name": "2014",
+  "file": "assets/loading/2014.webp",
+  "year": 2014,
+  "wikiFile": "File:2014 Loading Screen.jpg",
+  "width": 1333,
+  "height": 828,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/5/5c/2014_Loading_Screen.jpg"
+ },
+ {
+  "id": "2014-red-ios",
+  "name": "2014 (RED)",
+  "file": "assets/loading/2014-red-ios.webp",
+  "year": 2014,
+  "wikiFile": "File:2014 (RED) Loading Screen iOS.png",
+  "width": 1257,
+  "height": 768,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/9/98/2014_%28RED%29_Loading_Screen_iOS.png"
+ },
+ {
+  "id": "christmas-2014",
+  "name": "Christmas 2014",
+  "file": "assets/loading/christmas-2014.webp",
+  "year": 2014,
+  "wikiFile": "File:Christmas 2014 Loading Screen.jpg",
+  "width": 1328,
+  "height": 828,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/d/d6/Christmas_2014_Loading_Screen.jpg"
+ },
+ {
+  "id": "halloween-2014",
+  "name": "Halloween 2014",
+  "file": "assets/loading/halloween-2014.webp",
+  "year": 2014,
+  "wikiFile": "File:Halloween 2014 Loading Screen.jpg",
+  "width": 1346,
+  "height": 828,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/5/5c/Halloween_2014_Loading_Screen.jpg"
+ },
+ {
+  "id": "2013",
+  "name": "2013",
+  "file": "assets/loading/2013.webp",
+  "year": 2013,
+  "wikiFile": "File:2013 Loading Screen.png",
+  "width": 1467,
+  "height": 897,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/5/59/2013_Loading_Screen.png"
+ },
+ {
+  "id": "christmas-2013",
+  "name": "Christmas 2013",
+  "file": "assets/loading/christmas-2013.webp",
+  "year": 2013,
+  "wikiFile": "File:Christmas 2013 Loading Screen.jpg",
+  "width": 1328,
+  "height": 828,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/5/56/Christmas_2013_Loading_Screen.jpg"
+ },
+ {
+  "id": "halloween-2013",
+  "name": "Halloween 2013",
+  "file": "assets/loading/halloween-2013.webp",
+  "year": 2013,
+  "wikiFile": "File:Halloween 2013 Loading Screen.jpg",
+  "width": 1324,
+  "height": 828,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/f/fb/Halloween_2013_Loading_Screen.jpg"
+ },
+ {
+  "id": "2012",
+  "name": "2012",
+  "file": "assets/loading/2012.webp",
+  "year": 2012,
+  "wikiFile": "File:2012 Loading Screen.jpg",
+  "width": 1088,
+  "height": 828,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/1/10/2012_Loading_Screen.jpg"
+ },
+ {
+  "id": "2012-halloween",
+  "name": "2012 Halloween",
+  "file": "assets/loading/2012-halloween.webp",
+  "year": 2012,
+  "wikiFile": "File:2012 Halloween Loading Screen.jpg",
+  "width": 1087,
+  "height": 828,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/4/47/2012_Halloween_Loading_Screen.jpg"
+ },
+ {
+  "id": "11th-clashiversary",
+  "name": "11th Clashiversary",
+  "file": "assets/loading/11th-clashiversary.webp",
+  "year": null,
+  "wikiFile": "File:11th Clashiversary Loading Screen.jpg",
+  "width": 8059,
+  "height": 3721,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/1/10/11th_Clashiversary_Loading_Screen.jpg"
+ },
+ {
+  "id": "14th-clashiversary",
+  "name": "14th Clashiversary",
+  "file": "assets/loading/14th-clashiversary.webp",
+  "year": null,
+  "wikiFile": "File:14th Clashiversary Loading Screen.jpg",
+  "width": 5128,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/6/6f/14th_Clashiversary_Loading_Screen.jpg"
+ },
+ {
+  "id": "9th-clashiversary",
+  "name": "9th Clashiversary",
+  "file": "assets/loading/9th-clashiversary.webp",
+  "year": null,
+  "wikiFile": "File:9th Clashiversary Loading Screen.jpg",
+  "width": 4096,
+  "height": 1892,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/4/40/9th_Clashiversary_Loading_Screen.jpg"
+ },
+ {
+  "id": "beta",
+  "name": "Beta",
+  "file": "assets/loading/beta.webp",
+  "year": null,
+  "wikiFile": "File:Beta Loading Screen.jpg",
+  "width": 1098,
+  "height": 828,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/1/1c/Beta_Loading_Screen.jpg"
+ },
+ {
+  "id": "books-of-clash",
+  "name": "Books of Clash",
+  "file": "assets/loading/books-of-clash.webp",
+  "year": null,
+  "wikiFile": "File:Books of Clash Loading Screen.jpg",
+  "width": 5000,
+  "height": 2310,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/6/64/Books_of_Clash_Loading_Screen.jpg"
+ },
+ {
+  "id": "builder-base-2-0",
+  "name": "Builder Base 2.0",
+  "file": "assets/loading/builder-base-2-0.webp",
+  "year": null,
+  "wikiFile": "File:Builder Base 2.0 Loading Screen.jpg",
+  "width": 4096,
+  "height": 1886,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/2/29/Builder_Base_2.0_Loading_Screen.jpg"
+ },
+ {
+  "id": "chess-season",
+  "name": "Chess Season",
+  "file": "assets/loading/chess-season.webp",
+  "year": null,
+  "wikiFile": "File:Clash of Clans Chess Season Loading Screen.jpg",
+  "width": 2560,
+  "height": 1179,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/4/4b/Clash_of_Clans_Chess_Season_Loading_Screen.jpg"
+ },
+ {
+  "id": "clan-capital",
+  "name": "Clan Capital",
+  "file": "assets/loading/clan-capital.webp",
+  "year": null,
+  "wikiFile": "File:Clan Capital Loading Screen.jpg",
+  "width": 1920,
+  "height": 886,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/9/95/Clan_Capital_Loading_Screen.jpg"
+ },
+ {
+  "id": "clash-fest",
+  "name": "Clash Fest",
+  "file": "assets/loading/clash-fest.webp",
+  "year": null,
+  "wikiFile": "File:Clash Fest Loading Screen.jpg",
+  "width": 2000,
+  "height": 1066,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/4/4a/Clash_Fest_Loading_Screen.jpg"
+ },
+ {
+  "id": "craft-event",
+  "name": "Craft Event",
+  "file": "assets/loading/craft-event.webp",
+  "year": null,
+  "wikiFile": "File:Craft Event Loading Screen.jpg",
+  "width": 5244,
+  "height": 2950,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/a/a3/Craft_Event_Loading_Screen.jpg"
+ },
+ {
+  "id": "dark-ages",
+  "name": "Dark Ages",
+  "file": "assets/loading/dark-ages.webp",
+  "year": null,
+  "wikiFile": "File:Dark Ages Loading Screen.jpg",
+  "width": 7600,
+  "height": 3500,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/1/16/Dark_Ages_Loading_Screen.jpg"
+ },
+ {
+  "id": "dark-ages-2",
+  "name": "Dark Ages (2)",
+  "file": "assets/loading/dark-ages-2.webp",
+  "year": null,
+  "wikiFile": "File:Dark Ages Loading Screen 2.jpg",
+  "width": 7602,
+  "height": 3500,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/5/53/Dark_Ages_Loading_Screen_2.jpg"
+ },
+ {
+  "id": "goblin-season",
+  "name": "Goblin Season",
+  "file": "assets/loading/goblin-season.webp",
+  "year": null,
+  "wikiFile": "File:Goblin Season Loading Screen.jpg",
+  "width": 7200,
+  "height": 3316,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/a/a9/Goblin_Season_Loading_Screen.jpg"
+ },
+ {
+  "id": "painter",
+  "name": "Painter Theme",
+  "file": "assets/loading/painter.webp",
+  "year": null,
+  "wikiFile": "File:Painter Theme Screen.png",
+  "width": 2048,
+  "height": 946,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/1/11/Painter_Theme_Screen.png"
+ },
+ {
+  "id": "pixel",
+  "name": "Pixel",
+  "file": "assets/loading/pixel.webp",
+  "year": null,
+  "wikiFile": "File:Pixel Loading Screen.jpg",
+  "width": 3115,
+  "height": 1345,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/a/a1/Pixel_Loading_Screen.jpg"
+ },
+ {
+  "id": "th15",
+  "name": "TH15",
+  "file": "assets/loading/th15.webp",
+  "year": null,
+  "wikiFile": "File:TH15 Loading Screen.jpg",
+  "width": 7588,
+  "height": 3500,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/9/99/TH15_Loading_Screen.jpg"
+ },
+ {
+  "id": "town-hall-16",
+  "name": "Town Hall 16",
+  "file": "assets/loading/town-hall-16.webp",
+  "year": null,
+  "wikiFile": "File:Town Hall 16 Loading Screen.jpg",
+  "width": 5000,
+  "height": 3071,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/5/5a/Town_Hall_16_Loading_Screen.jpg"
+ },
+ {
+  "id": "town-hall-18",
+  "name": "Town Hall 18",
+  "file": "assets/loading/town-hall-18.webp",
+  "year": null,
+  "wikiFile": "File:Town Hall 18 Loading Screen.jpg",
+  "width": 2048,
+  "height": 945,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/4/49/Town_Hall_18_Loading_Screen.jpg"
+ },
+ {
+  "id": "town-hall-19",
+  "name": "Town Hall 19",
+  "file": "assets/loading/town-hall-19.webp",
+  "year": null,
+  "wikiFile": "File:Town Hall 19 Loading Screen.jpg",
+  "width": 4000,
+  "height": 2317,
+  "source": "https://static.wikia.nocookie.net/clashofclans/images/0/04/Town_Hall_19_Loading_Screen.jpg"
+ }
+]
