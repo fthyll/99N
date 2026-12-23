@@ -3,6 +3,7 @@ import { uiIcon } from './ui-icons.js';
 import { renderCwlPanel } from './cwl.js';
 import { leagueIcon } from './league-icons.js';
 import { CLAN_BADGE, clanLabelIcon } from './clan-assets.js';
+import { SCENERIES, getScenery, loadSceneryId } from './scenery.js';
 
 // League name with its Fan Kit emblem; unknown names stay text only.
 const league = name => {
@@ -25,9 +26,22 @@ const CARD_TYPES = { open: 'Anyone can join', inviteOnly: 'Invite only', closed:
 const WAR_FREQ = { always: 'Always', moreThanOncePerWeek: 'More than once per week', oncePerWeek: 'Once per week',
     lessThanOncePerWeek: 'Rarely', never: 'Never', unknown: 'Not set' };
 const PEOPLE = '<svg class="ci-people" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.5" r="3.6"/><path d="M2 20c0-4 3.1-6.6 7-6.6s7 2.6 7 6.6z"/><circle cx="16.5" cy="8.5" r="3"/><path d="M14.6 13.3c3.9-.6 7.4 1.8 7.4 5.7h-4.4c0-2.3-1.1-4.3-3-5.7z"/></svg>';
+// Banner art (P14-SCENERY): path comes from SCENERIES only, never from storage text.
+// The url() is consumed in the same inline style: a url() inside a custom property
+// resolves against the stylesheet that uses it (css/) in Chrome, not the page.
+export const sceneryStyle = sc => sc ? ` style="${esc(`--ci-scenery:url('${sc.file}');background-image:var(--ci-overlay),var(--ci-scenery)`)}"` : '';
+const LANDSCAPE = '<svg class="sc-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><circle cx="8" cy="9" r="2"/><path d="M2.8 18.5 9 12l4 4 3-3 5.2 5.5z"/></svg>';
+export function sceneryDialog(currentId) {
+    const tiles = SCENERIES.map(s => `<li><button type="button" class="sc-tile" data-scenery="${esc(s.id)}" aria-pressed="${s.id === currentId}"><img src="${esc(s.file)}" alt="" loading="lazy" decoding="async" width="960" height="540"><span class="sc-name">${esc(s.name)}</span></button></li>`).join('');
+    return `<dialog id="sceneryDialog" class="sc-dialog" aria-labelledby="sceneryTitle"><div class="sc-window">
+        <div class="sc-bar"><h2 id="sceneryTitle" class="sc-title">Choose scenery</h2><button type="button" class="sc-close" data-scenery-close aria-label="Close"><span aria-hidden="true">×</span></button></div>
+        <ul class="sc-grid">${tiles}</ul>
+    </div></dialog>`;
+}
 const row = (k, v) => `<div class="ci-row"><dt>${k}</dt><dd>${v}</dd></div>`;
 const pill = (sr, icon, value) => `<li class="ci-pill"><span class="sr-only">${sr}</span>${icon}<span class="ci-pill-val">${esc(value)}</span></li>`;
 function clanCard(c) {
+    const sceneryId = loadSceneryId();
     const count = Array.isArray(c.memberList) ? c.memberList.length : (c.members ?? 0);
     // Local copies only (scripts/fetch_clan_assets.py); unmapped labels stay a text tile.
     const tiles = (c.labels || []).map(l => { const src = clanLabelIcon(l.name);
@@ -36,7 +50,7 @@ function clanCard(c) {
     const freq = WAR_FREQ[c.warFrequency] || esc(c.warFrequency || 'Not set');
     const th = c.requiredTownhallLevel;
     return `<div class="ci-card">
-            <div class="ci-banner">
+            <div class="ci-banner"${sceneryStyle(getScenery(sceneryId))}>
                 <div class="ci-id">
                     <div class="ci-badge">${CLAN_BADGE ? `<img src="${esc(CLAN_BADGE)}" alt="" width="88" height="88">` : ''}<span class="ci-level" aria-label="Clan level ${esc(c.clanLevel)}">${esc(c.clanLevel)}</span></div>
                     <div class="ci-title">
@@ -44,7 +58,10 @@ function clanCard(c) {
                         <p class="ci-type">${CARD_TYPES[c.type] || esc(c.type || 'Unknown')}</p>
                         <p class="ci-tag">${esc(c.tag)}</p>
                     </div>
-                    <p class="ci-members" aria-label="${count} of 50 members"><span aria-hidden="true">${count}/50</span>${PEOPLE}</p>
+                    <div class="ci-side">
+                        <p class="ci-members" aria-label="${count} of 50 members"><span aria-hidden="true">${count}/50</span>${PEOPLE}</p>
+                        <button id="sceneryBtn" type="button" class="sc-btn" aria-haspopup="dialog" aria-controls="sceneryDialog">${LANDSCAPE}<span>Scenery</span></button>
+                    </div>
                 </div>
                 <p class="ci-desc">${esc(c.description || '').replace(/\r?\n/g, '<br>')}</p>
             </div>
@@ -66,7 +83,8 @@ function clanCard(c) {
                 </ul>
                 <div class="ci-actions"><button id="viewWarHistoryBtn" type="button" class="ci-btn">View War History</button></div>
             </div>
-        </div><!-- /ci-card -->`;
+        </div><!-- /ci-card -->
+        ${sceneryDialog(sceneryId)}`;
 }
 export function renderAbout(clanData, meta) {
     const container = document.getElementById('aboutContent'); if (!container || !clanData) return;

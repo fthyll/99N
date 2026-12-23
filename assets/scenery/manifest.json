@@ -1,0 +1,594 @@
+[
+ {
+  "id": "10th-clashiversary",
+  "name": "10th Clashiversary",
+  "file": "assets/scenery/10th-clashiversary.webp",
+  "fankitId": 54329,
+  "fankitTitle": "Scenery_Ingame_10th_Clashiversary",
+  "source": "https://media.ffycdn.net/eu/supercell/skcAePNz2ViXHLdJPbFS.png?width=1280"
+ },
+ {
+  "id": "9th-clashiversary",
+  "name": "9th Clashiversary",
+  "file": "assets/scenery/9th-clashiversary.webp",
+  "fankitId": 66072,
+  "fankitTitle": "Scenery_Ingame_9th_Clashiversary",
+  "source": "https://media.ffycdn.net/eu/supercell/WE5c4WuMFhaHoBf2xtM9.png?width=1280"
+ },
+ {
+  "id": "anime-fury",
+  "name": "Anime Fury",
+  "file": "assets/scenery/anime-fury.webp",
+  "fankitId": 156060,
+  "fankitTitle": "Anime_Fury_Scenery",
+  "source": "https://media.ffycdn.net/eu/supercell/NTinqrTaPdL8ZNd3Yf7V.png?width=1280"
+ },
+ {
+  "id": "autumn",
+  "name": "Autumn",
+  "file": "assets/scenery/autumn.webp",
+  "fankitId": 66192,
+  "fankitTitle": "Scenery_Ingame_Autumn",
+  "source": "https://media.ffycdn.net/eu/supercell/FMiauaNqYkkDNskAbnDB.png?width=1280"
+ },
+ {
+  "id": "books-of-clash",
+  "name": "Books of Clash",
+  "file": "assets/scenery/books-of-clash.webp",
+  "fankitId": 54331,
+  "fankitTitle": "Scenery_Ingame_Books_of_Clash",
+  "source": "https://media.ffycdn.net/eu/supercell/KZpayxbfLwjwjfXMaT7P.png?width=1280"
+ },
+ {
+  "id": "champion",
+  "name": "Champion",
+  "file": "assets/scenery/champion.webp",
+  "fankitId": 66103,
+  "fankitTitle": "Scenery_Ingame_Champion",
+  "source": "https://media.ffycdn.net/eu/supercell/S433bPp5kTvAzgzHzPTn.png?width=1280"
+ },
+ {
+  "id": "chess",
+  "name": "Chess",
+  "file": "assets/scenery/chess.webp",
+  "fankitId": 66097,
+  "fankitTitle": "Scenery_Ingame_Chess",
+  "source": "https://media.ffycdn.net/eu/supercell/YMqg1MyjqZtqNkSVPpW7.png?width=1280"
+ },
+ {
+  "id": "clash-desert-nights",
+  "name": "Clash Desert Nights",
+  "file": "assets/scenery/clash-desert-nights.webp",
+  "fankitId": 126558,
+  "fankitTitle": "Clash_Desert_Nights_Scenery",
+  "source": "https://media.ffycdn.net/eu/supercell/puCXaD3Q2pe4t2Ct3e5G.png?width=1280"
+ },
+ {
+  "id": "clash-fest",
+  "name": "Clash Fest",
+  "file": "assets/scenery/clash-fest.webp",
+  "fankitId": 66093,
+  "fankitTitle": "Scenery_Ingame_Clash_Fest",
+  "source": "https://media.ffycdn.net/eu/supercell/xjkaoxEZML7RJdy6vRGV.png?width=1280"
+ },
+ {
+  "id": "clash-of-titans",
+  "name": "Clash of Titans",
+  "file": "assets/scenery/clash-of-titans.webp",
+  "fankitId": 166896,
+  "fankitTitle": "Clash_of_Titans_Scenery",
+  "source": "https://media.ffycdn.net/eu/supercell/oHfwgAQQBP7PQsKCJP73.png?width=1280"
+ },
+ {
+  "id": "clasharama",
+  "name": "Clash-A-Rama",
+  "file": "assets/scenery/clasharama.webp",
+  "fankitId": 102896,
+  "fankitTitle": "Scenery_Clasharama",
+  "source": "https://media.ffycdn.net/eu/supercell/QPtevfDhDnDSbtnWe31Z.png?width=1280"
+ },
+ {
+  "id": "clash-a-rama-default",
+  "name": "Clash-A-Rama (Default)",
+  "file": "assets/scenery/clash-a-rama-default.webp",
+  "fankitId": 103481,
+  "fankitTitle": "Clash-A-Rama_Default_Scenery",
+  "source": "https://media.ffycdn.net/eu/supercell/YbsfQtQwGJa9qrFxfdWC.png?width=1280"
+ },
+ {
+  "id": "clashmas-24",
+  "name": "Clashmas 2024",
+  "file": "assets/scenery/clashmas-24.webp",
+  "fankitId": 85896,
+  "fankitTitle": "Clashmas_24_Scenery",
+  "source": "https://media.ffycdn.net/eu/supercell/NEwn1rmYv1d6YMjoWnP7.jpg?width=1280"
+ },
+ {
+  "id": "clashoween24",
+  "name": "Clashoween 2024",
+  "file": "assets/scenery/clashoween24.webp",
+  "fankitId": 79696,
+  "fankitTitle": "Clashoween24_Scenery_Full_Overview",
+  "source": "https://media.ffycdn.net/eu/supercell/ozm34VCa2dEU9kdy332Q.png?width=1280"
+ },
+ {
+  "id": "clashy-constructs",
+  "name": "Clashy Constructs",
+  "file": "assets/scenery/clashy-constructs.webp",
+  "fankitId": 66084,
+  "fankitTitle": "Scenery_Ingame_Clashy_Constructs",
+  "source": "https://media.ffycdn.net/eu/supercell/P7Y2ftrZFX2EjwWt4FQv.png?width=1280"
+ },
+ {
+  "id": "classic",
+  "name": "Classic",
+  "file": "assets/scenery/classic.webp",
+  "fankitId": 66108,
+  "fankitTitle": "Scenery_Ingame_Classic",
+  "source": "https://media.ffycdn.net/eu/supercell/vJfLDn6i6aLhcEjU3Ucj.png?width=1280"
+ },
+ {
+  "id": "classic-war",
+  "name": "Classic (War)",
+  "file": "assets/scenery/classic-war.webp",
+  "fankitId": 66105,
+  "fankitTitle": "Scenery_Ingame_Classic_War",
+  "source": "https://media.ffycdn.net/eu/supercell/gAmPLVzMqVBS5DMJSLoT.png?width=1280"
+ },
+ {
+  "id": "classic-caves",
+  "name": "Classic Caves",
+  "file": "assets/scenery/classic-caves.webp",
+  "fankitId": 66111,
+  "fankitTitle": "Scenery_Ingame_Classic_Caves",
+  "source": "https://media.ffycdn.net/eu/supercell/jgnAoz8dbfh17qNnPVqn.png?width=1280"
+ },
+ {
+  "id": "classic-meteor-scenery-a",
+  "name": "Classic Meteor A",
+  "file": "assets/scenery/classic-meteor-scenery-a.webp",
+  "fankitId": 127028,
+  "fankitTitle": "Classic_Meteor_Scenery_A",
+  "source": "https://media.ffycdn.net/eu/supercell/gq2mBJ3AMEvnYMAYZcjh.jpg?width=1280"
+ },
+ {
+  "id": "classic-meteor-scenery-b",
+  "name": "Classic Meteor B",
+  "file": "assets/scenery/classic-meteor-scenery-b.webp",
+  "fankitId": 127026,
+  "fankitTitle": "Classic_Meteor_Scenery_B",
+  "source": "https://media.ffycdn.net/eu/supercell/45VNXWe2Pxfb1CVcSE6Y.jpg?width=1280"
+ },
+ {
+  "id": "classic-meteor-scenery-c",
+  "name": "Classic Meteor C",
+  "file": "assets/scenery/classic-meteor-scenery-c.webp",
+  "fankitId": 127027,
+  "fankitTitle": "Classic_Meteor_Scenery_C",
+  "source": "https://media.ffycdn.net/eu/supercell/MSpfuiyZ72v9VjfziMwK.jpg?width=1280"
+ },
+ {
+  "id": "cosmic-curse",
+  "name": "Cosmic Curse",
+  "file": "assets/scenery/cosmic-curse.webp",
+  "fankitId": 113390,
+  "fankitTitle": "CoC_Scenery_Cosmic-Curse_Screenshot",
+  "source": "https://media.ffycdn.net/eu/supercell/RqsGdowBowL1uvADZwMo.png?width=1280"
+ },
+ {
+  "id": "cosmiccurse-portalpanic",
+  "name": "Cosmic Curse: Portal Panic",
+  "file": "assets/scenery/cosmiccurse-portalpanic.webp",
+  "fankitId": 164924,
+  "fankitTitle": "scenery_cosmiccurse_portalpanic",
+  "source": "https://media.ffycdn.net/eu/supercell/py17BKdTkvnKTcL57aTi.jpg?width=1280"
+ },
+ {
+  "id": "crystal-caverns",
+  "name": "Crystal Caverns",
+  "file": "assets/scenery/crystal-caverns.webp",
+  "fankitId": 66109,
+  "fankitTitle": "Scenery_Ingame_Crystal_Caverns",
+  "source": "https://media.ffycdn.net/eu/supercell/1gKsWBhPNcVcRTxah7hv.png?width=1280"
+ },
+ {
+  "id": "screenshot-cyberclash",
+  "name": "Cyber Clash",
+  "file": "assets/scenery/screenshot-cyberclash.webp",
+  "fankitId": 100451,
+  "fankitTitle": "scenery_screenshot_cyberclash",
+  "source": "https://media.ffycdn.net/eu/supercell/Nyhr8e6PakVEgD9q7T8C.png?width=1280"
+ },
+ {
+  "id": "darkages",
+  "name": "Dark Ages",
+  "file": "assets/scenery/darkages.webp",
+  "fankitId": 54341,
+  "fankitTitle": "CoC_DarkAges_Complete",
+  "source": "https://media.ffycdn.net/eu/supercell/Q7KjHvGN8r9ckNfGdXau.png?width=1280"
+ },
+ {
+  "id": "darkdays",
+  "name": "Dark Days",
+  "file": "assets/scenery/darkdays.webp",
+  "fankitId": 97699,
+  "fankitTitle": "DarkDays_25_Scenery_1",
+  "source": "https://media.ffycdn.net/eu/supercell/mcMGuzofnDAZFyxt6snp.jpg?width=1280"
+ },
+ {
+  "id": "dragon-escape",
+  "name": "Dragon Escape",
+  "file": "assets/scenery/dragon-escape.webp",
+  "fankitId": 136042,
+  "fankitTitle": "CoC_Scenery_Dragon_Escape",
+  "source": "https://media.ffycdn.net/eu/supercell/91e6VBQFA9ownKBRJ7xe.jpg?width=1280"
+ },
+ {
+  "id": "dragon-palace",
+  "name": "Dragon Palace",
+  "file": "assets/scenery/dragon-palace.webp",
+  "fankitId": 67124,
+  "fankitTitle": "Scenery_Ingame_Dragon_Palace",
+  "source": "https://media.ffycdn.net/eu/supercell/FXgd9DdUNo1Xdr8vLNcf.png?width=1280"
+ },
+ {
+  "id": "egypt",
+  "name": "Egypt",
+  "file": "assets/scenery/egypt.webp",
+  "fankitId": 70568,
+  "fankitTitle": "Scenery_Ingame_HV_Egypt_Scenery",
+  "source": "https://media.ffycdn.net/eu/supercell/6szYcRFJyifggUJ3SwCu.png?width=1280"
+ },
+ {
+  "id": "epic-jungle",
+  "name": "Epic Jungle",
+  "file": "assets/scenery/epic-jungle.webp",
+  "fankitId": 66090,
+  "fankitTitle": "Scenery_Ingame_Epic_Jungle",
+  "source": "https://media.ffycdn.net/eu/supercell/5XqdehwnsFjqtKS6fyuv.png?width=1280"
+ },
+ {
+  "id": "epic-magic",
+  "name": "Epic Magic",
+  "file": "assets/scenery/epic-magic.webp",
+  "fankitId": 66094,
+  "fankitTitle": "Scenery_Ingame_Epic_Magic",
+  "source": "https://media.ffycdn.net/eu/supercell/TiLPapyd6NseP8ZG8fS4.png?width=1280"
+ },
+ {
+  "id": "epic-winter",
+  "name": "Epic Winter",
+  "file": "assets/scenery/epic-winter.webp",
+  "fankitId": 66082,
+  "fankitTitle": "Scenery_Ingame_Epic_Winter",
+  "source": "https://media.ffycdn.net/eu/supercell/wLvdXGZuvbNzv3FCk6FB.png?width=1280"
+ },
+ {
+  "id": "fire-ice",
+  "name": "Fire & Ice",
+  "file": "assets/scenery/fire-ice.webp",
+  "fankitId": 86849,
+  "fankitTitle": "Scenery_Fire_&_Ice",
+  "source": "https://media.ffycdn.net/eu/supercell/bhrstLZM3cd5azhkPy5o.png?width=1280"
+ },
+ {
+  "id": "frostage",
+  "name": "Frost Age",
+  "file": "assets/scenery/frostage.webp",
+  "fankitId": 124239,
+  "fankitTitle": "Scenery_FrostAge_Screenshot",
+  "source": "https://media.ffycdn.net/eu/supercell/QxrMcvVtXidHThL2nKgZ.png?width=1280"
+ },
+ {
+  "id": "future",
+  "name": "Future",
+  "file": "assets/scenery/future.webp",
+  "fankitId": 64202,
+  "fankitTitle": "Scenery_Ingame_Future",
+  "source": "https://media.ffycdn.net/eu/supercell/UY6aaUafXZ5L3S8N3DDQ.png?width=1280"
+ },
+ {
+  "id": "ghost",
+  "name": "Ghost",
+  "file": "assets/scenery/ghost.webp",
+  "fankitId": 64266,
+  "fankitTitle": "Scenery_Ingame_Ghost",
+  "source": "https://media.ffycdn.net/eu/supercell/U5higAU43YhjWs6BMZga.png?width=1280"
+ },
+ {
+  "id": "gingerbread",
+  "name": "Gingerbread",
+  "file": "assets/scenery/gingerbread.webp",
+  "fankitId": 64055,
+  "fankitTitle": "Scenery_Ingame_Gingerbread",
+  "source": "https://media.ffycdn.net/eu/supercell/xWwcyKJf5mDoTRB9drGt.png?width=1280"
+ },
+ {
+  "id": "goblin-caves",
+  "name": "Goblin Caves",
+  "file": "assets/scenery/goblin-caves.webp",
+  "fankitId": 66098,
+  "fankitTitle": "Scenery_Ingame_Goblin_Caves",
+  "source": "https://media.ffycdn.net/eu/supercell/ewduPoAVqAHPeBWRwPHn.png?width=1280"
+ },
+ {
+  "id": "hog-mountain",
+  "name": "Hog Mountain",
+  "file": "assets/scenery/hog-mountain.webp",
+  "fankitId": 66089,
+  "fankitTitle": "Scenery_Ingame_Hog_Mountain",
+  "source": "https://media.ffycdn.net/eu/supercell/EvYMnrgTt6cSa8RhvdFD.png?width=1280"
+ },
+ {
+  "id": "inferno",
+  "name": "Inferno",
+  "file": "assets/scenery/inferno.webp",
+  "fankitId": 66104,
+  "fankitTitle": "Scenery_Ingame_Inferno",
+  "source": "https://media.ffycdn.net/eu/supercell/ZGrPHfdytQCJV2pSHg8D.png?width=1280"
+ },
+ {
+  "id": "jolly",
+  "name": "Jolly",
+  "file": "assets/scenery/jolly.webp",
+  "fankitId": 54335,
+  "fankitTitle": "Scenery_Ingame_Jolly",
+  "source": "https://media.ffycdn.net/eu/supercell/twVdvWEP7JzAH5Spx4gk.png?width=1280"
+ },
+ {
+  "id": "jungle",
+  "name": "Jungle",
+  "file": "assets/scenery/jungle.webp",
+  "fankitId": 66086,
+  "fankitTitle": "Scenery_Ingame_Jungle",
+  "source": "https://media.ffycdn.net/eu/supercell/yrF1jbwFrSuKSgGXGSjM.png?width=1280"
+ },
+ {
+  "id": "justice",
+  "name": "Justice",
+  "file": "assets/scenery/justice.webp",
+  "fankitId": 85681,
+  "fankitTitle": "Justice_Scenery",
+  "source": "https://media.ffycdn.net/eu/supercell/jWWEZg6uWX2rQxGEV4ey.png?width=1280"
+ },
+ {
+  "id": "lny2025",
+  "name": "Lunar New Year 2025",
+  "file": "assets/scenery/lny2025.webp",
+  "fankitId": 88352,
+  "fankitTitle": "LNY2025_Scenery_Showcase_Full",
+  "source": "https://media.ffycdn.net/eu/supercell/TAqguBgToqFbqh4iY8nd.jpg?width=1280"
+ },
+ {
+  "id": "lny26",
+  "name": "Lunar New Year 2026",
+  "file": "assets/scenery/lny26.webp",
+  "fankitId": 131877,
+  "fankitTitle": "Scenery_LNY26",
+  "source": "https://media.ffycdn.net/eu/supercell/2K4JT63G8rtedHfZuDw4.png?width=1280"
+ },
+ {
+  "id": "magic",
+  "name": "Magic",
+  "file": "assets/scenery/magic.webp",
+  "fankitId": 66085,
+  "fankitTitle": "Scenery_Ingame_Magic",
+  "source": "https://media.ffycdn.net/eu/supercell/r4ehxq7ugtSScf9cSWFw.png?width=1280"
+ },
+ {
+  "id": "magic-theatre",
+  "name": "Magic Theatre",
+  "file": "assets/scenery/magic-theatre.webp",
+  "fankitId": 54349,
+  "fankitTitle": "Scenery_Ingame_Magic_Theatre",
+  "source": "https://media.ffycdn.net/eu/supercell/M6bHPokdDWmmkRorHcVr.png?width=1280"
+ },
+ {
+  "id": "painter",
+  "name": "Painter",
+  "file": "assets/scenery/painter.webp",
+  "fankitId": 54340,
+  "fankitTitle": "Scenery_Ingame_Painter",
+  "source": "https://media.ffycdn.net/eu/supercell/hRPqR1nD5qSqgQwzMfqb.png?width=1280"
+ },
+ {
+  "id": "pirate",
+  "name": "Pirate",
+  "file": "assets/scenery/pirate.webp",
+  "fankitId": 66083,
+  "fankitTitle": "Scenery_Ingame_Pirate",
+  "source": "https://media.ffycdn.net/eu/supercell/puzQp52AZjb88cdTHH3K.png?width=1280"
+ },
+ {
+  "id": "pixel",
+  "name": "Pixel",
+  "file": "assets/scenery/pixel.webp",
+  "fankitId": 66092,
+  "fankitTitle": "Scenery_Ingame_Pixel",
+  "source": "https://media.ffycdn.net/eu/supercell/gTx2GpnrKaKxwFPezafe.png?width=1280"
+ },
+ {
+  "id": "primal",
+  "name": "Primal",
+  "file": "assets/scenery/primal.webp",
+  "fankitId": 66078,
+  "fankitTitle": "Scenery_Ingame_Primal",
+  "source": "https://media.ffycdn.net/eu/supercell/gsSdxsWAYrNKunjUhT9b.png?width=1280"
+ },
+ {
+  "id": "pumpkin-graveyard",
+  "name": "Pumpkin Graveyard",
+  "file": "assets/scenery/pumpkin-graveyard.webp",
+  "fankitId": 66091,
+  "fankitTitle": "Scenery_Ingame_Pumpkin_Graveyard",
+  "source": "https://media.ffycdn.net/eu/supercell/TCNQ2DNEaQZbVu4zTiUd.png?width=1280"
+ },
+ {
+  "id": "pumpkin-graveyard-original",
+  "name": "Pumpkin Graveyard (Original)",
+  "file": "assets/scenery/pumpkin-graveyard-original.webp",
+  "fankitId": 66075,
+  "fankitTitle": "Scenery_Ingame_Pumpkin_Graveyard_Original",
+  "source": "https://media.ffycdn.net/eu/supercell/TaAr73Ud4r8hu3EdWqgh.png?width=1280"
+ },
+ {
+  "id": "royale",
+  "name": "Royale",
+  "file": "assets/scenery/royale.webp",
+  "fankitId": 66080,
+  "fankitTitle": "Scenery_Ingame_Royale",
+  "source": "https://media.ffycdn.net/eu/supercell/z2KJ4jcM4RaA1hFE32sj.png?width=1280"
+ },
+ {
+  "id": "ruined-kingdom-war",
+  "name": "Ruined Kingdom (War)",
+  "file": "assets/scenery/ruined-kingdom-war.webp",
+  "fankitId": 123083,
+  "fankitTitle": "Ruined_Kingdom_War_Scenery",
+  "source": "https://media.ffycdn.net/eu/supercell/fim6YWCwbwCLncQ3gy8x.png?width=1280"
+ },
+ {
+  "id": "shadow",
+  "name": "Shadow",
+  "file": "assets/scenery/shadow.webp",
+  "fankitId": 66079,
+  "fankitTitle": "Scenery_Ingame_Shadow",
+  "source": "https://media.ffycdn.net/eu/supercell/VAkzrk2STRmubC3VDbqK.png?width=1280"
+ },
+ {
+  "id": "skeleton-kingdom",
+  "name": "Skeleton Kingdom",
+  "file": "assets/scenery/skeleton-kingdom.webp",
+  "fankitId": 151644,
+  "fankitTitle": "Scenery_Skeleton_Kingdom",
+  "source": "https://media.ffycdn.net/eu/supercell/CHXKTAo4q7YL5oTxMqmJ.png?width=1280"
+ },
+ {
+  "id": "snow-day",
+  "name": "Snow Day",
+  "file": "assets/scenery/snow-day.webp",
+  "fankitId": 66076,
+  "fankitTitle": "Scenery_Ingame_Snow_Day",
+  "source": "https://media.ffycdn.net/eu/supercell/mL3CpeqttNTdBWogxzu3.png?width=1280"
+ },
+ {
+  "id": "sound-of-clash",
+  "name": "Sound of Clash",
+  "file": "assets/scenery/sound-of-clash.webp",
+  "fankitId": 147426,
+  "fankitTitle": "CoC_Scenery_Sound_of_Clash",
+  "source": "https://media.ffycdn.net/eu/supercell/YLXkGLHNG4BNHjQEBNJE.png?width=1280"
+ },
+ {
+  "id": "space",
+  "name": "Space",
+  "file": "assets/scenery/space.webp",
+  "fankitId": 68374,
+  "fankitTitle": "Scenery_Ingame_Space_Scenery",
+  "source": "https://media.ffycdn.net/eu/supercell/BeSZVNbvonYU8k2WtZye.png?width=1280"
+ },
+ {
+  "id": "spooky",
+  "name": "Spooky",
+  "file": "assets/scenery/spooky.webp",
+  "fankitId": 54336,
+  "fankitTitle": "Scenery_Ingame_Spooky",
+  "source": "https://media.ffycdn.net/eu/supercell/rNAYngvuCMRZFwKxEEVQ.png?width=1280"
+ },
+ {
+  "id": "summer",
+  "name": "Summer",
+  "file": "assets/scenery/summer.webp",
+  "fankitId": 66081,
+  "fankitTitle": "Scenery_Ingame_Summer",
+  "source": "https://media.ffycdn.net/eu/supercell/RhMbLkrHpZBt3jhLv8MQ.png?width=1280"
+ },
+ {
+  "id": "war26-tarnished-titans",
+  "name": "Tarnished Titans (War)",
+  "file": "assets/scenery/war26-tarnished-titans.webp",
+  "fankitId": 166899,
+  "fankitTitle": "coc_scenery_war26_Tarnished_Titans",
+  "source": "https://media.ffycdn.net/eu/supercell/CVb8uxvgqKb6ANtoms9i.png?width=1280"
+ },
+ {
+  "id": "the-awesome-quest",
+  "name": "The Awesome Quest",
+  "file": "assets/scenery/the-awesome-quest.webp",
+  "fankitId": 160076,
+  "fankitTitle": "the_awesome_quest_scenery",
+  "source": "https://media.ffycdn.net/eu/supercell/V2YtknXVxmthyAqV84xY.png?width=1280"
+ },
+ {
+  "id": "the-winter-hunt",
+  "name": "The Winter Hunt",
+  "file": "assets/scenery/the-winter-hunt.webp",
+  "fankitId": 168634,
+  "fankitTitle": "The_Winter_Hunt_scenery",
+  "source": "https://media.ffycdn.net/eu/supercell/TDqdWAQ4BdmLuYa3cGd8.png?width=1280"
+ },
+ {
+  "id": "tiger-mountain",
+  "name": "Tiger Mountain",
+  "file": "assets/scenery/tiger-mountain.webp",
+  "fankitId": 66077,
+  "fankitTitle": "Scenery_Ingame_Tiger_Mountain",
+  "source": "https://media.ffycdn.net/eu/supercell/X8rG2XiNm9PE4Bn5yjgQ.jpg?width=1280"
+ },
+ {
+  "id": "ttrpg-scenery-2024",
+  "name": "TTRPG 2024",
+  "file": "assets/scenery/ttrpg-scenery-2024.webp",
+  "fankitId": 78918,
+  "fankitTitle": "TTRPG_Scenery_2024",
+  "source": "https://media.ffycdn.net/eu/supercell/3ZCnUoy68B7XhePxfMTH.png?width=1280"
+ },
+ {
+  "id": "war-arena",
+  "name": "War Arena",
+  "file": "assets/scenery/war-arena.webp",
+  "fankitId": 54345,
+  "fankitTitle": "Scenery_Ingame_War_Arena",
+  "source": "https://media.ffycdn.net/eu/supercell/kHMVsJVmK6q5G8QqBxvt.png?width=1280"
+ },
+ {
+  "id": "war-machine",
+  "name": "War Machine",
+  "file": "assets/scenery/war-machine.webp",
+  "fankitId": 85679,
+  "fankitTitle": "War_Machine_Scenery",
+  "source": "https://media.ffycdn.net/eu/supercell/pRr5AsJvUtZNXebU1Xue.png?width=1280"
+ },
+ {
+  "id": "wastelands",
+  "name": "Wastelands",
+  "file": "assets/scenery/wastelands.webp",
+  "fankitId": 122980,
+  "fankitTitle": "Wastelands_TH18_Scenery",
+  "source": "https://media.ffycdn.net/eu/supercell/h8HAu7QaZ2ehfv4Ggf3y.png?width=1280"
+ },
+ {
+  "id": "wild-west",
+  "name": "Wild West",
+  "file": "assets/scenery/wild-west.webp",
+  "fankitId": 73574,
+  "fankitTitle": "Scenery_Wild_West_Ingame_Scenery",
+  "source": "https://media.ffycdn.net/eu/supercell/Nx17rtk5unWdpZwxDrVF.png?width=1280"
+ },
+ {
+  "id": "winter",
+  "name": "Winter",
+  "file": "assets/scenery/winter.webp",
+  "fankitId": 66087,
+  "fankitTitle": "Scenery_Ingame_Winter",
+  "source": "https://media.ffycdn.net/eu/supercell/WwcjZm8a7NEfTuieRWZy.png?width=1280"
+ },
+ {
+  "id": "wwe26",
+  "name": "WWE 2026",
+  "file": "assets/scenery/wwe26.webp",
+  "fankitId": 162968,
+  "fankitTitle": "wwe26_scenery",
+  "source": "https://media.ffycdn.net/eu/supercell/xb6xk7meX5vFxvGeLKGe.png?width=1280"
+ }
+]

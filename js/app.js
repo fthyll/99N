@@ -38,6 +38,7 @@ import { renderCharts } from './charts.js';
 import { raidParticipation, raidAbsentees, raidAttendanceSummary } from './raidstats.js';
 import { freshness, newestTimestamp } from './freshness.js';
 import { refreshOutcome } from './refresh.js';
+import { getScenery, saveSceneryId } from './scenery.js';
 import { createToaster, refreshToast } from './toast.js';
 import { filterMembers, memberProfileFallback, renderPlayerProfile, renderPlayerTrend } from './player-profile.js';
 import { renderRankings, setRankingOwners } from './render-rankings.js';
@@ -542,6 +543,26 @@ window.addEventListener('hashchange', () => {
 function bindAboutPageEvents() {
     const btn = document.getElementById('viewWarHistoryBtn');
     if (btn) btn.onclick = () => { switchView('war'); };
+    // Scenery picker (P14-SCENERY): both nodes are re-created by every renderAbout().
+    const pick = document.getElementById('sceneryBtn');
+    const dialog = document.getElementById('sceneryDialog');
+    if (!pick || !dialog) return;
+    pick.onclick = () => {
+        dialog.showModal();
+        dialog.querySelector('.sc-tile[aria-pressed="true"]')?.focus();
+    };
+    dialog.onclose = () => pick.focus();
+    dialog.onclick = event => {
+        if (event.target === dialog || event.target.closest('[data-scenery-close]')) { dialog.close(); return; }
+        const tile = event.target.closest('.sc-tile');
+        if (!tile) return;
+        const sc = getScenery(tile.dataset.scenery);
+        if (!sc) return;
+        saveSceneryId(sc.id);
+        document.querySelector('#aboutContent .ci-banner')?.style.setProperty('--ci-scenery', `url('${sc.file}')`);
+        dialog.querySelectorAll('.sc-tile').forEach(t => t.setAttribute('aria-pressed', String(t === tile)));
+        dialog.close();
+    };
 }
 
 async function handleMemberDateChange(dateValue, shouldFetch = true) {
