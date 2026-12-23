@@ -41,8 +41,14 @@ test('P12 shell: header holds brand, actions and the 6-tab nav in order', () => 
 test('P12-TOPNAV block: in-game window tab colours, 44px tabs, print hides the bar', () => {
     const block = css.slice(css.indexOf('/* ===== P12-TOPNAV ===== */'), css.indexOf('/* ===== P12-TOPNAV END ===== */'));
     assert.ok(block.length > 100, 'P12-TOPNAV block missing');
-    for (const hex of ['#5E5955', '#857D72', '#756C63', '#9B9189', '#F2F1E7', '#E9E8E0', '#27251D'])
+    for (const hex of ['#857D72', '#756C63', '#9B9189', '#F2F1E7', '#E9E8E0', '#27251D'])
         assert.match(block, new RegExp(hex, 'i'), hex);
+    // Trough is the shell's dark wood brown, not the grey #5E5955 of the dialog reference.
+    assert.match(block, /--gt-trough:[^;]*#33291F/i);
+    assert.doesNotMatch(block.match(/--gt-trough:[^;]*;/)[0], /#5E5955/i);
+    // The cream band spans the content column only (aligned to the panel), not edge to edge.
+    assert.doesNotMatch(block, /\.topbar \.nav\s*\{[^}]*inset 0 -8px 0 var\(--gt-sheet\)/, 'no full-bleed band on the nav');
+    assert.match(block, /\.topbar::after\s*\{[^}]*left: var\(--band-inset\)[^}]*right: var\(--band-inset\)/, 'band on the non-scrolling header, panel-aligned');
     assert.match(block, /\.tab-btn[^{]*\{[^}]*min-height: 44px/);
     assert.match(block, /\.nav[^{]*\{[^}]*overflow-x: auto[^}]*scroll-snap-type: x/);
     // The profile dialog tabs read the same shared tokens.

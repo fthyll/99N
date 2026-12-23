@@ -245,9 +245,9 @@ body {
 /* ============ App shell ============ */
 .app-shell { min-height: 100vh; }
 .main-col { min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
-.content { flex: 1; min-width: 0; width: 100%; max-width: var(--content-max); margin: 0 auto; padding: 16px 16px 48px; }
-@media (min-width: 768px) { .content { padding: 24px 24px 56px; } }
-@media (min-width: 1024px) { .content { padding: 28px 32px 64px; } }
+.content { flex: 1; min-width: 0; width: 100%; max-width: var(--content-max); margin: 0 auto; padding: 16px var(--content-pad, 16px) 48px; }
+@media (min-width: 768px) { :root { --content-pad: 24px; } .content { padding-top: 24px; padding-bottom: 56px; } }
+@media (min-width: 1024px) { :root { --content-pad: 32px; } .content { padding-top: 28px; padding-bottom: 64px; } }
 
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 auto; }
 .brand-mark {
@@ -2111,14 +2111,17 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 
 /* ===== P12-TOPNAV ===== */
 /* The dashboard nav = the game's window tab row, same look as the profile
-   dialog (P11-PP-TABS reads these tokens too): dark trough #5E5955, idle tabs
+   dialog (P11-PP-TABS reads these tokens too; colours sampled from the tab
+   reference) with the trough in the shell's dark wood (#423629 -> #33291F) so
+   the bar reads brown, not grey; idle tabs
    taupe #857D72 -> #756C63 with a light inner bevel #9B9189, active tab cream
-   #F2F1E7 -> #E9E8E0 that merges into a cream band along the content edge,
+   #F2F1E7 -> #E9E8E0 that merges into a cream band along the content edge
+   (band spans the content column only, flush with the panel below),
    outline #27251D. Labels are white with a 3px #27251D stroke + hard shadow,
    so contrast is white on #27251D (15:1) on any tab fill. */
 :root {
     --gt-outline: #27251D;
-    --gt-trough: linear-gradient(180deg, #9A958F 0, #7A756F 10px, #6E6862 11px, #5E5955 100%);
+    --gt-trough: linear-gradient(180deg, #5A4A39 0, #423629 10px, #3A2F24 11px, #33291F 100%);
     --gt-idle: linear-gradient(180deg, #898176 0%, #857D72 30%, #7B7369 70%, #756C63 100%);
     --gt-idle-bevel: inset 1px 1px 0 #9B9189, inset -1px 0 0 #9B9189;
     --gt-active: linear-gradient(180deg, #F3F3EA 0%, #F2F1E7 30%, #EBEAE1 70%, #E9E8E0 100%);
@@ -2126,15 +2129,30 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
     --gt-sheet: #E9E8E0;
 }
 @media (min-width: 1024px) { :root { --shell-pad: max(32px, calc((100vw - var(--content-max)) / 2 + 32px)); } }
+/* Panel edge inside the full-width nav: centred content column + its padding. */
+:root { --band-inset: calc(max(0px, (100% - var(--content-max)) / 2) + var(--content-pad, 16px)); }
 .topbar .nav {
+    position: relative;
     display: flex; align-items: flex-end; gap: 6px; height: var(--tabs-h);
-    padding: 4px var(--shell-pad) 0; scroll-padding-inline: var(--shell-pad);
+    padding: 4px var(--band-inset) 0; scroll-padding-inline: var(--band-inset);
     background: var(--gt-trough);
     border-top: 2px solid var(--gt-outline);
-    /* Cream band = top edge of the sheet the active tab belongs to, then the outline. */
-    box-shadow: inset 0 -8px 0 var(--gt-sheet), 0 2px 0 var(--gt-outline), 0 5px 8px -3px rgb(0 0 0 / .4);
+    /* No hard outline under the bar: it would cut a line under the active tab
+       and the band. The soft drop shadow alone lifts the bar off the page. */
+    box-shadow: 0 5px 8px -3px rgb(0 0 0 / .4);
     overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none;
     overscroll-behavior-x: contain;
+}
+/* Cream band = top edge of the sheet the active tab sits on. It spans the
+   content column only (exactly the panel's left/right edges), with the frame
+   line on its ends, so tab -> band -> panel read as one piece instead of a
+   full-bleed stripe. Drawn on the non-scrolling header (not inside the
+   sideways-scrolling tab row) so it stays put on mobile.
+   --band-inset = the content column's left edge in the full-width bar. */
+.topbar::after {
+    content: ""; position: absolute; left: var(--band-inset); right: var(--band-inset); bottom: 0; height: 8px; z-index: 1;
+    background: var(--gt-sheet); border: 2px solid var(--gt-outline); border-bottom: 0; border-radius: 6px 6px 0 0;
+    pointer-events: none;
 }
 .topbar .nav::-webkit-scrollbar { display: none; }
 .topbar .tab-btn {
@@ -2152,9 +2170,8 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 .topbar .tab-btn:hover { filter: brightness(1.08); }
 .topbar .tab-btn.active {
     background: var(--gt-active); box-shadow: var(--gt-active-bevel);
-    /* Taller than idle tabs and sitting on the band: tab + band read as one sheet. */
-    /* Rises 3px above idle tabs and runs down over the band: tab + band = one sheet. */
-    height: 58px; margin-bottom: 0; padding-bottom: 12px; position: relative; z-index: 1;
+    /* Rises above idle tabs and runs down onto the band: tab -> band = one sheet. */
+    height: 58px; margin-bottom: 0; padding-bottom: 12px; position: relative; z-index: 2;
 }
 .topbar .tab-btn:hover.active { filter: none; }
 /* Ring inside the tab, measured against the tab fill: white on taupe 4.06:1,
