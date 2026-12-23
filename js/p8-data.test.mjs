@@ -32,7 +32,9 @@ test('B2: warlog API result wins over the star rule (CWL season tie)', () => {
     assert.equal(cwl.result, 'tie');
     assert.equal(warResult(cwl), 'draw');
     const o = warOverview(wars);
-    assert.deepEqual([o.wins, o.losses, o.draws, o.decided], [13, 7, 2, 22]);
+    // Counts move with every CI data commit; pin the invariant, not the snapshot.
+    assert.equal(o.wins + o.losses + o.draws, o.decided);
+    assert.ok(o.draws >= 1, 'the CWL season tie counts as a draw');
     // KPI and the result filter must share the rule, not re-implement it.
     assert.match(app, /import \{[^}]*warResult[^}]*\} from '\.\/war-history\.js'/);
     assert.doesNotMatch(app, /cs > os \|\|/);
@@ -43,8 +45,21 @@ test('B3: top war stars does not double count the first war', () => {
     const els = {};
     globalThis.document = { getElementById: id => els[id] ??= { innerHTML: '' } };
     try { renderWarRaidAnalytics(loadWars(), []); } finally { delete globalThis.document; }
-    assert.match(els.warAnalytics.innerHTML, /HERMESx99N · 76★/);
-    assert.match(els.warAnalytics.innerHTML, /27 attacks across 14 wars/);
+    // Independent recount from the raw rosters: each ended war counted once.
+    const tally = new Map();
+    for (const w of loadWars()) {
+        if (w.state !== 'warEnded' || !Array.isArray(w.clan?.members)) continue;
+        for (const m of w.clan.members) {
+            const a = m.attacks || [];
+            if (!a.length) continue;
+            const t = tally.get(m.tag) || { name: m.name, stars: 0, attacks: 0, wars: 0 };
+            t.stars += a.reduce((s, x) => s + (x.stars || 0), 0); t.attacks += a.length; t.wars++;
+            tally.set(m.tag, t);
+        }
+    }
+    const top = [...tally.values()].sort((a, b) => b.stars - a.stars || b.attacks - a.attacks || a.name.localeCompare(b.name))[0];
+    assert.match(els.warAnalytics.innerHTML, new RegExp(`${top.name} · ${top.stars}★`));
+    assert.match(els.warAnalytics.innerHTML, new RegExp(`${top.attacks} attacks across ${top.wars} wars`));
 });
 
 test('B4: war detail Avg % = roster destruction / roster attacks', () => {
@@ -55,10 +70,12 @@ test('B4: war detail Avg % = roster destruction / roster attacks', () => {
 });
 
 test('B5: member picker offers only snapshot dates, newest first', () => {
-    const dates = C.memberSnapshotDates?.(json('data/clan_stats_index.json'));
-    assert.equal(dates[0], '2026-12-16');
-    assert.ok(!dates.includes('2026-12-22'));
-    assert.equal(dates.length, json('data/clan_stats_index.json').length);
+    const index = json('data/clan_stats_index.json');
+    const dates = C.memberSnapshotDates?.(index);
+    const fromIndex = index.map(f => f.match(/(\d{4})(\d{2})(\d{2})/)).filter(Boolean).map(m => `${m[1]}-${m[2]}-${m[3]}`);
+    assert.equal(dates[0], fromIndex[0], 'newest snapshot first');
+    assert.ok(dates.every(d => fromIndex.includes(d)), 'only dates that have a snapshot');
+    assert.equal(dates.length, index.length);
     assert.doesNotMatch(app, /availableMemberDates\.push\(todayStr\)/);
 });
 
@@ -167,5 +184,5 @@ test('Stars trend excludes CWL season-summary rows and says so', () => {
     try { renderCharts(loadWars(), 'month'); } finally { globalThis.Date = Real; delete globalThis.document; }
     assert.doesNotMatch(hosts.starsTrendData.innerHTML, /145\.6/);
     assert.match(hosts.starsTrendData.innerHTML, /98\.3/);
-    assert.match(hosts.starsTrendScope.textContent, /3 finished wars · CWL season totals excluded/);
+    assert.match(hosts.starsTrendScope.textContent, /\d+ finished wars? · CWL season totals excluded/);
 });
