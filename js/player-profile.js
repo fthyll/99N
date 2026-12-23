@@ -4,6 +4,7 @@ import { leagueIcon } from './league-icons.js';
 import { CLAN_TAG, CLAN_BADGE } from './clan-assets.js';
 import { playerLabelIcon, housePart } from './profile-assets.js';
 import { formatWIB } from './freshness.js';
+import { uiIcon } from './ui-icons.js';
 
 const number = value => value == null || value === '' || !Number.isFinite(Number(value))
     ? '—' : Number(value).toLocaleString();
@@ -311,13 +312,13 @@ function header(profile, playerName, lastSync) {
 <header class="pp-head">
 <div class="pp-plate">
 <div class="pp-col pp-id">${xp}<div class="pp-id-text"><h2 id="playerProfileTitle" class="pp-name">${esc(playerName)}</h2><p class="pp-tag">${esc(profile.tag || '')}</p>${role ? `<p class="pp-role">${esc(role)}</p>` : ''}</div></div>
-<div class="pp-col pp-clan">${clan ? `<p class="pp-clan-name">${clanBadge}<span>${esc(nameOf(clan.name))}</span></p>${clan.clanLevel ? `<p class="pp-sub">Clan level ${esc(number(clan.clanLevel))}</p>` : ''}` : profile.clanUnknown ? '<p class="pp-sub">—</p>' : '<p class="pp-sub">Not in a clan</p>'}<p class="pp-label">War Stars Won:</p><span class="pp-stars"><span class="pp-star" aria-hidden="true"></span>${pill(profile.warStars)}</span></div>
+<div class="pp-col pp-clan">${clan ? `<p class="pp-clan-name">${clanBadge}<span>${esc(nameOf(clan.name))}</span></p>${clan.clanLevel ? `<p class="pp-sub">Clan level ${esc(number(clan.clanLevel))}</p>` : ''}` : profile.clanUnknown ? '<p class="pp-sub">—</p>' : '<p class="pp-sub">Not in a clan</p>'}<p class="pp-label">War Stars Won:</p><span class="pp-stars">${uiIcon('warStars', 32, 'ui-icon pp-star-icon')}${pill(profile.warStars)}</span></div>
 <div class="pp-col pp-league">
-<div class="pp-sub-panel pp-sub-lit">${leagueSrc ? `<img class="pp-league-icon" src="${esc(leagueSrc)}" alt="" width="56" height="56">` : ''}<div><p class="pp-label">Current League:</p><p class="pp-value">${esc(league)}</p><p class="pp-sub">${esc(number(profile.trophies))} trophies</p></div></div>
-<div class="pp-sub-panel pp-sub-deep"><div><p class="pp-label">All-time best:</p><p class="pp-value">${esc(number(profile.bestTrophies))} trophies</p></div></div>
+<div class="pp-sub-panel pp-sub-lit">${leagueSrc ? `<img class="pp-league-icon" src="${esc(leagueSrc)}" alt="" width="56" height="56">` : ''}<div><p class="pp-label">Current League:</p><p class="pp-value">${esc(league)}</p><p class="pp-sub pp-trophy-line">${uiIcon('trophy', 18)}${esc(number(profile.trophies))} trophies</p></div></div>
+<div class="pp-sub-panel pp-sub-deep"><div><p class="pp-label">All-time best:</p><p class="pp-value pp-trophy-line">${uiIcon('trophy', 24)}${esc(number(profile.bestTrophies))} trophies</p></div></div>
 </div>
 </div>
-<div class="pp-strip"><p><span class="pp-label">Troops donated:</span>${pill(profile.donations, ' pp-pill-deep')}</p><p><span class="pp-label">Troops received:</span>${pill(profile.donationsReceived, ' pp-pill-deep')}</p></div>
+<div class="pp-strip"><p>${uiIcon('donated', 26, 'ui-icon pp-strip-icon')}<span class="pp-label">Troops donated:</span>${pill(profile.donations, ' pp-pill-deep')}</p><p>${uiIcon('received', 26, 'ui-icon pp-strip-icon')}<span class="pp-label">Troops received:</span>${pill(profile.donationsReceived, ' pp-pill-deep')}</p></div>
 </header>`;
 }
 

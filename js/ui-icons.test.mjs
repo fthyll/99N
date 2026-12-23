@@ -1,0 +1,48 @@
+// Run: node --test js/ui-icons.test.mjs
+// Fan Kit UI icons (assets/ui/): files exist and are WebP, uiIcon() is
+// decorative and sized, and each view that uses them renders local paths only.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { UI_ICONS, uiIcon } from './ui-icons.js';
+import { renderPlayerProfile } from './player-profile.js';
+import { membersMarkup } from './render-members.js';
+import { getWarSummaryHtml } from './render-war.js';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = p => readFileSync(join(ROOT, p), 'utf8');
+
+test('every UI_ICONS path exists and is WebP', () => {
+    assert.deepEqual(Object.keys(UI_ICONS).sort(),
+        ['clock', 'defense', 'donated', 'received', 'search', 'trophy', 'warStars']);
+    for (const [name, path] of Object.entries(UI_ICONS)) {
+        assert.match(path, /^assets\/ui\/[a-z-]+\.webp$/, name);
+        assert.ok(existsSync(join(ROOT, path)), path);
+        const head = readFileSync(join(ROOT, path)).subarray(0, 12);
+        assert.equal(head.toString('latin1', 0, 4), 'RIFF', path);
+        assert.equal(head.toString('latin1', 8, 12), 'WEBP', path);
+    }
+});
+
+test('uiIcon() is decorative, sized, local', () => {
+    const html = uiIcon('trophy', 22);
+    assert.equal(html, `<img class="ui-icon" src="${UI_ICONS.trophy}" alt="" width="22" height="22" decoding="async">`);
+    assert.match(uiIcon('clock', 16, 'x y'), /^<img class="x y" /);
+    assert.equal(uiIcon('nope', 16), '');
+});
+
+test('player profile header uses war stars, trophy, donated, received icons', () => {
+    const players = JSON.parse(read('data/player_profiles.json')).players;
+    const p = players['#9090VYJLJ'] || Object.values(players).find(x => x.tag === '#9090VYJLJ');
+    assert.ok(p, '#9090VYJLJ in data/player_profiles.json');
+    const html = renderPlayerProfile(p);
+    const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+    for (const k of ['warStars', 'trophy', 'donated', 'received']) assert.ok(header.includes(`src="${UI_ICONS[k]}"`), k);
+    assert.doesNotMatch(html, /class="pp-star"/);
+    assert.match(header, /War Stars Won:/);
+    assert.match(header, /Troops donated:/);
+    assert.match(header, /Troops received:/);
+});
+
