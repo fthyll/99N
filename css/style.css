@@ -2188,7 +2188,10 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 .ui-icon { display: inline-block; flex: none; object-fit: contain; vertical-align: middle; }
 #playerProfileDialog .pp-star-icon { position: absolute; left: 0; top: 50%; z-index: 1; width: 32px; height: 32px; transform: translateY(-50%); }
 #playerProfileDialog .pp-trophy-line { display: flex; align-items: center; gap: 4px; }
-#playerProfileDialog .pp-strip-icon { width: 26px; height: 26px; margin-right: 6px; }
+#playerProfileDialog .pp-strip-icon { width: 24px; height: 24px; margin-right: 6px; }
+#playerProfileDialog .pp-trophy-line .ui-icon { width: 20px; height: 20px; }
+/* KPI cards without an icon keep the icon slot so every label starts at the same x. */
+.kpi-icon-gap { display: inline-block; width: 14px; height: 14px; margin-right: 4px; }
 #memberList .mt-th-icon { width: 18px; height: 18px; }
 #memberList .mc-stat-icon { width: 16px; height: 16px; margin-right: 4px; vertical-align: -3px; }
 #section-war .wr-countdown { display: inline-flex; align-items: center; gap: 4px; }

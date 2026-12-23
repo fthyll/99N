@@ -313,7 +313,7 @@ function renderKpis(clan) {
     grid.className = 'kpi-grid';
     grid.innerHTML = kpis.map(([label, value, sub, icon]) => `
         <div class="kpi">
-            <p class="kpi-label">${icon ? `<img class="kpi-icon" src="${esc(icon)}" alt="" aria-hidden="true" width="14" height="14" loading="lazy">` : ''}${esc(label)}</p>
+            <p class="kpi-label">${icon ? `<img class="kpi-icon" src="${esc(icon)}" alt="" aria-hidden="true" width="14" height="14" loading="lazy">` : '<span class="kpi-icon kpi-icon-gap" aria-hidden="true"></span>'}${esc(label)}</p>
             <p class="kpi-value">${esc(String(value))}</p>
             <p class="kpi-sub" title="${esc(sub)}">${esc(sub)}</p>
         </div>`).join('') + `
