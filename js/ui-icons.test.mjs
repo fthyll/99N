@@ -79,3 +79,20 @@ test('war card score uses the war stars icon and keeps the aria-label', () => {
     assert.doesNotMatch(html, /src="https?:/);
 });
 
+test('search inputs use the local magnifier; raid defenses tab has the shield', () => {
+    const css = read('css/style.css');
+    const block = css.slice(css.indexOf('/* ===== P12-ICONS ===== */'), css.indexOf('/* ===== P12-ICONS END ===== */'));
+    assert.ok(block.length > 30, 'P12-ICONS block');
+    assert.match(block, /#memberSearch[^{]*\{[^}]*url\(['"]?\.\.\/assets\/ui\/search\.webp/);
+    assert.match(block, /#warSearch[^{]*\{[^}]*url\(['"]?\.\.\/assets\/ui\/search\.webp/);
+    const html = read('index.html');
+    assert.match(html, /id="raid-subtab-defenses"[^>]*><img class="ui-icon[^"]*" src="assets\/ui\/defense\.webp" alt=""/);
+    assert.match(read('js/render-war.js'), /id="showDefenses"[^`]*\$\{uiIcon\('defense'/);
+});
+
+test('assets/ui is documented with the Fan Content Policy notice', () => {
+    const doc = read('assets/ui/README.md');
+    assert.match(doc, /This material is unofficial and is not endorsed by Supercell\./);
+    assert.match(doc, /fankit\.supercell\.com/);
+    for (const p of Object.values(UI_ICONS)) assert.ok(doc.includes(p.split('/').pop()), p);
+});

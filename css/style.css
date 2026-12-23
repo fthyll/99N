@@ -2197,4 +2197,10 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 #section-war .wr-star-icon { width: 24px; height: 24px; vertical-align: -2px; }
 .sub-tab-btn:has(> .sub-tab-icon) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .sub-tab-icon { width: 18px; height: 18px; }
+/* Search: Fan Kit magnifier replaces the SVG glyph (108x160 art, kept in ratio). #memberDate's calendar rule is untouched. */
+#memberSearch[type="search"], #warSearch[type="search"] {
+    padding-left: 34px;
+    background-image: url('../assets/ui/search.webp');
+    background-repeat: no-repeat; background-position: 12px center; background-size: auto 20px;
+}
 /* ===== P12-ICONS END ===== */
