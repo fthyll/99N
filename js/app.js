@@ -57,6 +57,7 @@ import { parseRoute } from './route.js';
 // heartbeats — shown in WIB. Re-rendered on a 60s tick so "X ago" stays honest
 // in a tab left open, without any extra network or commits.
 let freshnessAt = null;   // newest sync timestamp across sources
+let freshTimer = null;    // one 60s tick for the tab's life; init() reruns on every Reload
 function paintFreshness() {
     const el = document.getElementById('freshness');
     if (!el) return;
@@ -72,7 +73,7 @@ async function initFreshness(meta) {
     const [w, r] = await Promise.all([fetchSync('war'), fetchSync('raid')]);
     freshnessAt = newestTimestamp(meta?.fetchedAt, w?.fetchedAt, r?.fetchedAt);
     paintFreshness();
-    setInterval(paintFreshness, 60000);
+    freshTimer ||= setInterval(paintFreshness, 60000);
 }
 
 // Refresh feedback goes to a toast (js/toast.js). syncReport() reads the
