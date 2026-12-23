@@ -96,3 +96,12 @@ test('Profile button is the in-game green button (sampled from the reference)', 
     assert.match(rule, /color: #fff/i, 'white label');
     assert.match(rule, /-webkit-text-stroke/, 'outlined label');
 });
+
+test('Members role filter = in-game tab buttons: green active, orange idle (sampled)', () => {
+    const rule = css.slice(css.indexOf('/* ===== P11-ROLE-TABS ===== */'), css.indexOf('/* ===== P11-ROLE-TABS END ===== */'));
+    assert.ok(rule.length > 40, 'P11-ROLE-TABS block exists');
+    for (const hex of ['#F7CC76', '#E0883E', '#A15324', '#27251D', '#DCF09F', '#86BC40', '#5F8A2F']) assert.match(rule, new RegExp(hex, 'i'), hex);
+    assert.match(rule, /member-role-filters \.sub-tab-btn\.active/);
+    assert.match(rule, /-webkit-text-stroke/);
+    assert.match(rule, /color: #fff/i);
+});

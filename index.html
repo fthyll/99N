@@ -181,11 +181,11 @@
                         <button id="resetMembersFilters" type="button" class="btn-reset">Reset</button>
                     </div>
                     <div class="member-role-filters" role="group" aria-label="Filter by role">
-                        <button type="button" data-role="all" class="sub-tab-btn active">All</button>
-                        <button type="button" data-role="leader" class="sub-tab-btn">Leader</button>
-                        <button type="button" data-role="coLeader" class="sub-tab-btn">Co-Leader</button>
-                        <button type="button" data-role="admin" class="sub-tab-btn">Elder</button>
-                        <button type="button" data-role="member" class="sub-tab-btn">Member</button>
+                        <button type="button" data-role="all" class="sub-tab-btn active" aria-pressed="true">All</button>
+                        <button type="button" data-role="leader" class="sub-tab-btn" aria-pressed="false">Leader</button>
+                        <button type="button" data-role="coLeader" class="sub-tab-btn" aria-pressed="false">Co-Leader</button>
+                        <button type="button" data-role="admin" class="sub-tab-btn" aria-pressed="false">Elder</button>
+                        <button type="button" data-role="member" class="sub-tab-btn" aria-pressed="false">Member</button>
                     </div>
                     <div id="memberList" aria-live="polite"><div data-skeleton aria-busy="true" aria-label="Loading members">
                         <div class="sk sk-line"></div><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-line sk-short"></div>

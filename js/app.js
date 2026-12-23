@@ -679,8 +679,8 @@ function updateDisplay() {
 
 function setRoleFilter(role, btn) {
     currentRoleFilter = role;
-    document.querySelectorAll('#section-members .sub-tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active'); updateDisplay();
+    document.querySelectorAll('#section-members .sub-tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+    btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true'); updateDisplay();
 }
 
 function setWarResultFilter(filter, btn) {

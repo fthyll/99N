@@ -2061,3 +2061,36 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 .member-profile-trigger:hover { background: linear-gradient(180deg, #E6F6B4 0%, #CDEA8C 35%, #A2D457 70%, #93C84B 100%); color: #fff; }
 .member-profile-trigger:active { box-shadow: inset 0 2px 0 rgb(255 255 255 / .35), inset 0 -2px 0 #5F8A2F, 0 1px 0 #27251D; transform: translateY(1px); }
 /* ===== P11-PROFILE-BTN END ===== */
+
+/* ===== P11-ROLE-TABS ===== */
+/* Members role filter = the game's tab buttons (sampled from the reference):
+   active tab green  #DCF09F -> #86BC40, lip #5F8A2F (same as Profile button);
+   idle tabs orange  #F7CC76 / #F9D99D -> #E0883E, lip #A15324;
+   all share outline #27251D and a white label with a dark stroke.
+   The tray behind them is dropped: the game shows separate buttons. */
+#section-members .member-role-filters { background: none; border: 0; padding: 0 0 3px; gap: 6px; }
+#section-members .member-role-filters .sub-tab-btn {
+    min-height: 44px; padding-inline: 14px; border-radius: 10px;
+    border: 2px solid #27251D;
+    background: linear-gradient(180deg, #F7CC76 0%, #F9D99D 12%, #F6C886 40%, #EC9748 72%, #E0883E 100%);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / .5), inset 0 -4px 0 #A15324, 0 2px 0 #27251D;
+    color: #fff; font-weight: 700; letter-spacing: .02em;
+    -webkit-text-stroke: 3px #27251D; paint-order: stroke fill;
+    text-shadow: 0 2px 0 #27251D;
+}
+#section-members .member-role-filters .sub-tab-btn:hover {
+    color: #fff; background: linear-gradient(180deg, #F9D99D 0%, #FBE3B2 12%, #F8D196 40%, #F0A55A 72%, #E6964B 100%);
+}
+#section-members .member-role-filters .sub-tab-btn.active {
+    background: linear-gradient(180deg, #DCF09F 0%, #C1E27F 35%, #95CC47 70%, #86BC40 100%);
+    /* Pressed in: shorter lip + 2px down, so "selected" is not colour-only. */
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / .55), inset 0 -2px 0 #5F8A2F, 0 0 0 #27251D;
+    transform: translateY(2px);
+}
+#section-members .member-role-filters .sub-tab-btn:active { transform: translateY(1px); }
+/* Mobile: tighter buttons so all five fit at 390px (320px keeps the existing scroll + fade). */
+@media (max-width: 639px) {
+    #section-members .member-role-filters { gap: 2px; }
+    #section-members .member-role-filters .sub-tab-btn { flex: 1 0 auto; padding-inline: 5px; font-size: 11px; letter-spacing: 0; -webkit-text-stroke-width: 2.5px; }
+}
+/* ===== P11-ROLE-TABS END ===== */
