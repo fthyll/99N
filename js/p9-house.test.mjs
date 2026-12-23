@@ -86,7 +86,7 @@ test('XSS payloads in label names and house fields stay inert', () => {
 test('profile dialog panel renders chips and the assembled house', () => {
     const html = renderPlayerProfile(vey);
     assert.match(html, /Labels and Player House/);
-    assert.match(html, /<span class="pp-bar-title">Player Profile<\/span>/, 'bar title does not duplicate the village tab');
+    assert.match(html, /<span class="pp-bar-title sr-only">Player Profile<\/span>/, 'bar title does not duplicate the village tab');
     assert.match(html, /class="pp-labels"/);
     assert.match(html, /class="pp-house"/);
     assert.doesNotMatch(html, /ground 82000164/, 'raw id text is gone');

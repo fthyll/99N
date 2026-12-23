@@ -102,3 +102,24 @@ test('limited fallback profile still renders the game header', () => {
     assert.match(html, /War Stars Won:[\s\S]*?22/);
     assert.match(html, /Detailed player profile was not archived/);
 });
+
+test('dialog tabs: Profile / Achievements / Battles / Trends, in-game tab bar, one panel visible', () => {
+    const html = renderPlayerProfile(profile);
+    const bar = html.slice(html.indexOf('<div class="pp-tabs"'), html.indexOf('</div>', html.indexOf('<div class="pp-tabs"')));
+    const tabs = [...bar.matchAll(/role="tab"[^>]*id="pp-tab-([a-z]+)"/g)].map(m => m[1]);
+    assert.deepEqual(tabs, ['profile', 'achievements', 'battles', 'trends']);
+    assert.match(bar, /role="tablist"/);
+    assert.match(bar, /id="pp-tab-profile"[^>]*aria-selected="true"/);
+    assert.match(html, /data-profile-close/, 'close button stays in the bar');
+    for (const t of tabs) assert.match(html, new RegExp(`role="tabpanel" id="pp-panel-${t}" aria-labelledby="pp-tab-${t}"`), t);
+    // Only Profile is visible on open; the others carry hidden.
+    assert.doesNotMatch(html, /id="pp-panel-profile"[^>]*hidden/);
+    for (const t of ['achievements', 'battles', 'trends']) assert.match(html, new RegExp(`id="pp-panel-${t}"[^>]*hidden`), t);
+    // Content lands in the right panel.
+    const panel = id => { const s = html.indexOf(`id="pp-panel-${id}"`); return html.slice(s, html.indexOf('id="pp-panel-', s + 10) > 0 ? html.indexOf('id="pp-panel-', s + 10) : undefined); };
+    assert.match(panel('profile'), /<h3 class="pp-title">Troops<\/h3>/);
+    assert.match(panel('achievements'), /<h3 class="pp-title">Achievements<\/h3>/);
+    assert.match(panel('battles'), /Recent battles/);
+    assert.match(panel('battles'), /Ranked league history/);
+    assert.match(panel('trends'), /data-trend-metric/);
+});

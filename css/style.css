@@ -2094,3 +2094,56 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
     #section-members .member-role-filters .sub-tab-btn { flex: 1 0 auto; padding-inline: 5px; font-size: 11px; letter-spacing: 0; -webkit-text-stroke-width: 2.5px; }
 }
 /* ===== P11-ROLE-TABS END ===== */
+
+/* ===== P11-PP-TABS ===== */
+/* Player profile top bar = the game's window tab row (sampled from the user's
+   reference): dark trough #5E5955, idle tabs taupe #857D72 -> #756C63 with a
+   light inner bevel, active tab cream #F2F1E7 -> #E9E8E0 that merges into the
+   content below, red close square #D14644 -> #912628, all outlined #27251D.
+   Labels: white with a dark stroke + hard shadow, the game's title text. */
+#playerProfileDialog .pp-bar {
+    align-items: flex-end; gap: 8px; padding: 8px 8px 0 10px;
+    background: linear-gradient(180deg, #9A958F 0, #7A756F 10px, #6E6862 11px, #5E5955 100%);
+    border-bottom: 0; box-shadow: inset 0 -3px 0 #E9E8E0;
+}
+#playerProfileDialog .pp-tabs { display: flex; gap: 6px; min-width: 0; flex: 1 1 auto; overflow-x: auto; scrollbar-width: none; }
+#playerProfileDialog .pp-tabs::-webkit-scrollbar { display: none; }
+#playerProfileDialog .pp-tab {
+    flex: 0 0 auto; min-height: 44px; padding: 8px 16px 10px; cursor: pointer;
+    border: 2px solid #27251D; border-bottom: 0; border-radius: 10px 10px 0 0;
+    background: linear-gradient(180deg, #898176 0%, #857D72 30%, #7B7369 70%, #756C63 100%);
+    box-shadow: inset 1px 1px 0 #9B9189, inset -1px 0 0 #9B9189;
+    font: 700 14px/1.1 'Clash', system-ui, sans-serif; color: #fff; letter-spacing: .01em; white-space: nowrap;
+    -webkit-text-stroke: 3px #27251D; paint-order: stroke fill; text-shadow: 0 2px 0 #27251D;
+    transition: filter var(--dur-btn, .15s) ease;
+}
+#playerProfileDialog .pp-tab:hover { filter: brightness(1.08); }
+#playerProfileDialog .pp-tab[aria-selected="true"] {
+    background: linear-gradient(180deg, #F3F3EA 0%, #F2F1E7 30%, #EBEAE1 70%, #E9E8E0 100%);
+    box-shadow: inset 0 2px 0 #FFFDF4; padding-top: 11px; margin-top: -3px; position: relative; z-index: 1;
+}
+#playerProfileDialog .pp-tab:focus-visible { outline: 2px solid var(--pp-gold); outline-offset: -4px; }
+#playerProfileDialog .pp-bar .pp-sync { align-self: center; margin-left: 0; color: #fff; }
+#playerProfileDialog .pp-bar .pp-close {
+    align-self: center; margin-bottom: 4px; box-sizing: border-box; flex: 0 0 44px; width: 44px; height: 44px;
+    background: linear-gradient(180deg, #EC4B4E 0%, #D14644 45%, #B23032 80%, #912628 100%);
+    border: 2px solid #27251D; border-radius: 10px;
+    box-shadow: inset 0 0 0 2px #F0918C55, inset 0 2px 0 rgb(255 255 255 / .35), 0 2px 0 #27251D;
+    -webkit-text-stroke: 3px #27251D; paint-order: stroke fill; text-shadow: 0 2px 0 #27251D;
+}
+/* Active-tab content area carries the cream of the selected tab so the two read as one sheet. */
+#playerProfileDialog .pp-bar + .pp-head { border-top: 8px solid #E9E8E0; }
+#playerProfileDialog .pp-panel { min-width: 0; display: grid; gap: 10px; }
+#playerProfileDialog .pp-panel[hidden] { display: none; }
+@media (max-width: 639px) {
+    #playerProfileDialog .pp-bar { flex-wrap: wrap; padding: 6px 6px 0; }
+    #playerProfileDialog .pp-bar .pp-sync { order: -1; flex: 1 1 auto; font-size: 11px; }
+    #playerProfileDialog .pp-bar .pp-close { order: -1; margin-bottom: 0; }
+    #playerProfileDialog .pp-tabs { flex-basis: 100%; gap: 3px; }
+    #playerProfileDialog .pp-tab { flex: 1 1 auto; min-width: 0; padding: 8px 6px 10px; font-size: 12px; -webkit-text-stroke-width: 2.5px; }
+}
+@media (max-width: 359px) {
+    #playerProfileDialog .pp-tabs { gap: 2px; }
+    #playerProfileDialog .pp-tab { padding-inline: 3px; font-size: 10px; letter-spacing: 0; -webkit-text-stroke-width: 2px; }
+}
+/* ===== P11-PP-TABS END ===== */

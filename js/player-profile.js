@@ -230,27 +230,31 @@ export function achievementsMarkup(items) {
 }
 const achievements = achievementsMarkup;
 
-// Tab behaviour (WAI-ARIA tabs, automatic activation). Delegated once on the
-// document because the dialog body is re-rendered with innerHTML on every open.
+// Tab behaviour (WAI-ARIA tabs, automatic activation) for both tab rows in the
+// dialog: the section tabs in the bar ([data-pp-tab]) and the achievements
+// village tabs ([data-achv-tab]). Delegated once on the document because the
+// dialog body is re-rendered with innerHTML on every open.
+const TAB_SEL = '[data-achv-tab], [data-pp-tab]';
 function selectAchvTab(tab, focus) {
-    const list = tab.closest('[role="tablist"]'), root = list.parentElement;
+    const list = tab.closest('[role="tablist"]');
+    const scope = tab.closest('#playerProfileDialog') || list.parentElement;
     for (const t of list.querySelectorAll('[role="tab"]')) {
         const on = t === tab;
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
-        root.querySelector(`#${t.getAttribute('aria-controls')}`)?.toggleAttribute('hidden', !on);
+        scope.querySelector(`#${t.getAttribute('aria-controls')}`)?.toggleAttribute('hidden', !on);
     }
     if (focus) tab.focus();
 }
 if (typeof document !== 'undefined' && typeof document.addEventListener === 'function' && typeof Element !== 'undefined') {
     document.addEventListener('click', e => {
-        const tab = e.target instanceof Element && e.target.closest('[data-achv-tab]');
+        const tab = e.target instanceof Element && e.target.closest(TAB_SEL);
         if (tab) selectAchvTab(tab, false);
     });
     document.addEventListener('keydown', e => {
-        const tab = e.target instanceof Element && e.target.closest('[data-achv-tab]');
+        const tab = e.target instanceof Element && e.target.closest(TAB_SEL);
         if (!tab) return;
-        const tabs = [...tab.parentElement.querySelectorAll('[data-achv-tab]')];
+        const tabs = [...tab.parentElement.querySelectorAll('[role="tab"]')];
         const i = tabs.indexOf(tab);
         const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
         if (next === undefined) return;
@@ -284,6 +288,9 @@ function limitedProfile(profile, trend) {
 }
 
 const ROLES = { leader: 'Leader', coLeader: 'Co-leader', admin: 'Elder', member: 'Member' };
+// Dialog tabs, in order. The header plate stays visible above every tab.
+const PP_TABS = [['profile', 'Profile'], ['achievements', 'Achievements'], ['battles', 'Battles'], ['trends', 'Trends']];
+const ppPanel = (id, body, i) => `<div class="pp-panel" role="tabpanel" id="pp-panel-${id}" aria-labelledby="pp-tab-${id}" tabindex="0"${i ? ' hidden' : ''}>${body}</div>`;
 const pill = (value, extra = '') => `<span class="pp-pill${extra}">${esc(number(value))}</span>`;
 
 // Header plate modelled on the in-game "My Profile" screen: identity | clan +
@@ -299,7 +306,8 @@ function header(profile, playerName, lastSync) {
     const clanBadge = clan && clan.tag === CLAN_TAG && CLAN_BADGE ? `<img class="pp-clan-badge" src="${esc(CLAN_BADGE)}" alt="" width="40" height="40">` : '';
     const xp = profile.expLevel != null ? `<span class="pp-xp" aria-label="Experience level ${esc(profile.expLevel)}"><img src="assets/xp/xp-badge.webp" alt="" width="64" height="67" decoding="async"><span aria-hidden="true">${esc(number(profile.expLevel))}</span></span>` : '';
     const close = '<button type="button" class="pp-close" data-profile-close aria-label="Close player profile"><span aria-hidden="true">×</span></button>';
-    return `<div class="pp-bar"><span class="pp-bar-title">Player Profile</span><span class="pp-sync">Synced ${esc(lastSync)}</span>${close}</div>
+    const tabs = `<div class="pp-tabs" role="tablist" aria-label="Player profile sections">${PP_TABS.map(([id, label], i) => `<button type="button" role="tab" class="pp-tab" id="pp-tab-${id}" aria-controls="pp-panel-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-pp-tab>${label}</button>`).join('')}</div>`;
+    return `<div class="pp-bar"><span class="pp-bar-title sr-only">Player Profile</span>${tabs}<span class="pp-sync">Synced ${esc(lastSync)}</span>${close}</div>
 <header class="pp-head">
 <div class="pp-plate">
 <div class="pp-col pp-id">${xp}<div class="pp-id-text"><h2 id="playerProfileTitle" class="pp-name">${esc(playerName)}</h2><p class="pp-tag">${esc(profile.tag || '')}</p>${role ? `<p class="pp-role">${esc(role)}</p>` : ''}</div></div>
@@ -329,5 +337,12 @@ export function renderPlayerProfile(profile, { trend, fetchedAt = '' } = {}) {
     const th = profile.townHallLevel ? `<figure class="pp-th"><img src="${esc(getTHImage(profile.townHallLevel))}" alt="" width="140" height="140"><figcaption>Town Hall ${esc(profile.townHallLevel)}${profile.townHallWeaponLevel ? ` · Weapon ${esc(profile.townHallWeaponLevel)}` : ''}</figcaption></figure>` : '';
     const army = `<div class="pp-army"><div class="pp-army-side">${th}${tiles('Heroes', c.heroes)}${tiles('Pets', c.pets)}</div><div class="pp-army-main">${tiles('Troops', c.troops)}${tiles('Spells', c.spells)}${tiles('Siege Machines', c.sieges)}</div></div>`;
     const extra = `<div class="pp-army pp-army-bb">${tiles('Hero Equipment', c.equipment)}</div>${c.builder.length ? `<div class="pp-army pp-army-bb">${tiles('Builder Base', c.builder)}</div>` : ''}`;
-    return `<div class="player-profile-content">${head}<div class="pp-body">${army}${extra}<div class="profile-grid">${panel('Career and status', metrics(profile))}${panel('Archived trends', `<label class="stat-label">Metric<select data-trend-metric class="control-base mt-1">${trendOptions.map(field => `<option value="${field}">${field === 'clanCapitalContributions' ? 'Capital contribution' : field === 'warStars' ? 'War stars' : field[0].toUpperCase() + field.slice(1)}</option>`).join('')}</select></label><div data-profile-trend>${renderPlayerTrend(trend)}</div>`, true)}${panel('Legend League', legendContent)}${panel('Labels and Player House', `${labelChips(profile.labels)}${houseMarkup(profile.playerHouse)}`)}${panel('Achievements', achievements(profile.achievements), true)}${panel('Recent battles', battleLog(profile.battleLog, profile.battleLogAvailable, profile.battleLogStale), true)}${panel('Ranked league history', leagueHistory(profile.leagueHistory, profile.leagueHistoryAvailable, profile.leagueHistoryStale), true)}</div></div></div>`;
+    const trendPanel = panel('Archived trends', `<label class="stat-label">Metric<select data-trend-metric class="control-base mt-1">${trendOptions.map(field => `<option value="${field}">${field === 'clanCapitalContributions' ? 'Capital contribution' : field === 'warStars' ? 'War stars' : field[0].toUpperCase() + field.slice(1)}</option>`).join('')}</select></label><div data-profile-trend>${renderPlayerTrend(trend)}</div>`, true);
+    const bodies = {
+        profile: `${army}${extra}<div class="profile-grid">${panel('Career and status', metrics(profile))}${panel('Legend League', legendContent)}${panel('Labels and Player House', `${labelChips(profile.labels)}${houseMarkup(profile.playerHouse)}`)}</div>`,
+        achievements: `<div class="profile-grid">${panel('Achievements', achievements(profile.achievements), true)}</div>`,
+        battles: `<div class="profile-grid">${panel('Recent battles', battleLog(profile.battleLog, profile.battleLogAvailable, profile.battleLogStale), true)}${panel('Ranked league history', leagueHistory(profile.leagueHistory, profile.leagueHistoryAvailable, profile.leagueHistoryStale), true)}</div>`,
+        trends: `<div class="profile-grid">${trendPanel}</div>`,
+    };
+    return `<div class="player-profile-content">${head}<div class="pp-body">${PP_TABS.map(([id], i) => ppPanel(id, bodies[id], i)).join('')}</div></div>`;
 }
