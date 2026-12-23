@@ -61,7 +61,7 @@ function clanCard(c) {
                 <h3 class="ci-req-head">Minimum Requirements:</h3>
                 <ul class="ci-pills">
                     ${pill('Home Village trophies:', uiIcon('trophy', 28, 'ci-pill-icon'), (c.requiredTrophies ?? 0).toLocaleString())}
-                    ${pill('Builder Base trophies:', '<span class="ci-pill-abbr" aria-hidden="true">BB</span>', (c.requiredBuilderBaseTrophies ?? 0).toLocaleString())}
+                    ${pill('Builder Base trophies:', '<img class="ci-pill-icon" src="assets/fankit/league/icon-bb-league-wood.webp" alt="" width="26" height="26" decoding="async">', (c.requiredBuilderBaseTrophies ?? 0).toLocaleString())}
                     ${pill('Town Hall level:', th ? `<img class="ci-pill-icon ci-th" src="${esc(getTHImage(th))}" alt="" width="40" height="40">` : '', th ? th : 'Any')}
                 </ul>
                 <div class="ci-actions"><button id="viewWarHistoryBtn" type="button" class="ci-btn">View War History</button></div>
