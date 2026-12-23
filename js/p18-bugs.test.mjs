@@ -43,3 +43,25 @@ test('bug 3: unknown war detail falls back to #war with a message', () => {
     assert.match(body, /routedHash = '#war'/);
     assert.match(body, /War not found/);
 });
+
+test('bug 4: player location rankings explain International is not a country', () => {
+    const els = {};
+    const option = { disabled: false, title: '' };
+    global.document = {
+        getElementById: id => els[id] ??= { innerHTML: '', textContent: '', hidden: false, dataset: {} },
+        querySelector: sel => (sel === '#rankingScope option[value="clanLocation"]' ? option : null),
+    };
+    const snap = { rankings: { players: { global: { items: [] } }, clans: { global: { items: [] }, clanLocation: { items: [] } } } };
+    setRankingOwners({ tag: '#X', memberList: [], location: { id: 32000006, name: 'International', isCountry: false } });
+    renderRankings(snap, 'players', 'clanLocation');
+    assert.match(els.rankingsTable.innerHTML, /only available for countries/);
+    assert.match(els.rankingsTable.innerHTML, /International/);
+    assert.doesNotMatch(els.rankingsTable.innerHTML, /next successful daily API sync/);
+    assert.equal(option.disabled, true);
+    renderRankings(snap, 'clans', 'global');
+    assert.equal(option.disabled, false, 'clan rankings exist for International');
+    setRankingOwners({ tag: '#X', memberList: [], location: { id: 32000107, name: 'Indonesia', isCountry: true } });
+    renderRankings(snap, 'players', 'global');
+    assert.equal(option.disabled, false, 'country clans keep the option');
+    delete global.document;
+});

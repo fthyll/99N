@@ -47,8 +47,12 @@ export function oursKind(row, ours) {
 let owners = null;
 export function setRankingOwners(clan) {
     const list = clan?.memberList || clan?.members || [];
-    owners = { clanTag: clan?.tag || '', memberTags: new Set(list.map(m => m.tag).filter(Boolean)) };
+    owners = { clanTag: clan?.tag || '', memberTags: new Set(list.map(m => m.tag).filter(Boolean)), location: clan?.location || null };
 }
+
+// The API ranks players only per country; a non-country clan location
+// (e.g. International) has clan leaderboards but never player ones.
+const noPlayerLocation = type => PLAYER_TYPES.has(type) && owners?.location?.isCountry === false;
 
 const leagueName = row => row.leagueTier?.name || row.league?.name || row.builderBaseLeague?.name || '';
 const emblem = (row, type) => {
@@ -93,6 +97,17 @@ export function renderRankings(snapshot, type, scope, limit = 50) {
     }
     const group = snapshot?.rankings?.[type]?.[scope];
     const freshness = document.getElementById('rankingFreshness');
+    const locOption = document.querySelector?.('#rankingScope option[value="clanLocation"]');
+    if (locOption) {
+        locOption.disabled = noPlayerLocation(type);
+        locOption.title = locOption.disabled ? 'Player location rankings exist only for countries' : '';
+    }
+    if (!group && scope === 'clanLocation' && noPlayerLocation(type)) {
+        if (toggle) toggle.hidden = true;
+        if (freshness) freshness.textContent = 'Not available for this location.';
+        host.innerHTML = notice('Not available for this location', `Location rankings are only available for countries; this clan's location is ${esc(owners.location.name || 'not a country')}.`);
+        return;
+    }
     if (!group) {
         if (toggle) toggle.hidden = true;
         if (freshness && snapshot) freshness.textContent = 'Not archived for this category and location.';
