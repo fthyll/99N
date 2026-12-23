@@ -2225,3 +2225,41 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
     background-repeat: no-repeat; background-position: 12px center; background-size: auto 20px;
 }
 /* ===== P12-ICONS END ===== */
+
+/* ===== P12-BRAND ===== */
+/* Header brand = the game's player identity plate (user's reference): beige
+   rounded tile with a dark frame holding the clan badge, the level on the
+   blue XP-star art overhanging the tile's top-left corner, and the name in
+   white with a heavy dark stroke + hard shadow; sub-line in the same style. */
+.topbar .brand { gap: 14px; }
+.topbar .brand-mark {
+    position: relative; width: 48px; height: 48px; border-radius: 12px;
+    background: linear-gradient(180deg, #F3F3EA 0%, #E9E8E0 60%, #D9D6C9 100%);
+    border: 3px solid #27251D;
+    box-shadow: inset 0 2px 0 #FFFDF4, inset 0 -3px 0 rgb(0 0 0 / .12), 0 2px 0 #27251D;
+    margin-left: 10px;
+}
+.topbar .brand-badge { width: 40px; height: 40px; }
+.topbar .brand-level {
+    position: absolute; left: -12px; top: -8px; z-index: 1;
+    display: grid; place-items: center; width: 30px; height: 32px;
+    background: url('../assets/xp/xp-badge.webp') center / contain no-repeat;
+    font: 700 12px/1 'Clash', system-ui, sans-serif; color: #fff;
+    -webkit-text-stroke: 3px #10284f; paint-order: stroke fill; text-shadow: 0 1px 0 #10284f;
+    filter: drop-shadow(0 1px 0 #27251D);
+}
+.topbar .brand-title {
+    color: #fff; font-size: 20px; text-shadow: 0 2px 0 #27251D;
+    -webkit-text-stroke: 4px #27251D; paint-order: stroke fill;
+}
+.topbar .brand-sub {
+    color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+    -webkit-text-stroke: 2.5px #27251D; paint-order: stroke fill; text-shadow: 0 1px 0 #27251D;
+}
+@media (max-width: 639px) {
+    .topbar .brand-mark { width: 44px; height: 44px; margin-left: 8px; }
+    .topbar .brand-badge { width: 36px; height: 36px; }
+    .topbar .brand-level { left: -10px; top: -7px; width: 26px; height: 28px; font-size: 11px; }
+    .topbar .brand-title { font-size: 17px; }
+}
+/* ===== P12-BRAND END ===== */

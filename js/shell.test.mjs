@@ -93,3 +93,15 @@ test('legacy names read by tailwind.config and charts.js stay defined', () => {
 test('no transition: all', () => {
     assert.ok(!/transition:\s*all\b/.test(css.replace(/\/\*[\s\S]*?\*\//g, '')));
 });
+
+test('brand = in-game identity plate: beige tile with the badge, clan-level star on its corner, white stroked name', () => {
+    const top = html.slice(html.indexOf('<header class="topbar"'), html.indexOf('</header>'));
+    assert.match(top, /class="brand-mark"[\s\S]*?id="clanBadge"/);
+    assert.match(top, /id="brandLevel"[^>]*class="brand-level"[^>]*aria-hidden="true"/, 'level star slot on the tile');
+    const block = css.slice(css.indexOf('/* ===== P12-BRAND ===== */'), css.indexOf('/* ===== P12-BRAND END ===== */'));
+    assert.ok(block.length > 40, 'P12-BRAND block exists');
+    assert.match(block, /\.brand-mark\s*\{[^}]*#E9E8E0/i, 'beige game tile');
+    assert.match(block, /\.brand-level\s*\{[^}]*xp-badge\.webp/, 'level sits on the game XP star art');
+    assert.match(block, /\.brand-title\s*\{[^}]*color: #fff[^}]*-webkit-text-stroke/i, 'white outlined name');
+    assert.match(app, /brandLevel/, 'app.js fills the clan level');
+});
