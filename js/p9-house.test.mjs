@@ -12,7 +12,8 @@ import { PLAYER_LABELS, HOUSE_PARTS, playerLabelIcon, housePart } from './profil
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAYLOAD = '<img src=x onerror=alert(1)>';
 const players = Object.values(JSON.parse(readFileSync(join(ROOT, 'data/player_profiles.json'), 'utf8')).players);
-const vey = players.find(p => p.tag === '#9090VYJLJ');
+// Pinned copy of #9090VYJLJ: live data may drop a label or the player.
+const vey = JSON.parse(readFileSync(join(ROOT, 'js/fixtures/player-9090VYJLJ.json'), 'utf8'));
 const srcs = html => [...html.matchAll(/\bsrc="([^"]*)"/g)].map(m => m[1]);
 
 test('every generated path exists on disk and is a WebP', () => {

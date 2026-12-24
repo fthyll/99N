@@ -11,7 +11,9 @@ import { achievementsMarkup, groupAchievements, gameNumber } from './player-prof
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAYLOAD = '<img src=x onerror=alert(1)>';
 const players = JSON.parse(readFileSync(join(ROOT, 'data', 'player_profiles.json'), 'utf8')).players;
-const vey = Object.values(players).find(p => p.tag === '#9090VYJLJ');
+// Pinned copy of #9090VYJLJ (battleLog dropped) so live data commits cannot
+// flip a star count or remove the player; the live sweep below stays live.
+const vey = JSON.parse(readFileSync(join(ROOT, 'js', 'fixtures', 'player-9090VYJLJ.json'), 'utf8'));
 const pick = name => vey.achievements.find(a => a.name === name);
 const row = (html, name) => {
     const at = html.indexOf(`data-achv-name="${name}"`);
