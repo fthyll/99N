@@ -9,6 +9,10 @@ export const CARD_W = 1200;
 export const CARD_H = 630;
 const PAD = 50, COL_W = 560;
 const fmt = n => Math.trunc(Number(n) || 0).toLocaleString('en-US');
+// Clash glyphs average ~0.66em wide (measured in Chrome); shrink to fit `max`
+// deterministically so preview and PNG agree, then ellipsis is the last resort.
+const fitSize = (text, size, max, min = Math.round(size * 0.6)) =>
+    Math.max(min, Math.min(size, Math.floor(max / (String(text).length * 0.66 || 1))));
 
 export function layout(data, design, { hero = 'none', bg = '' } = {}) {
     const ops = [];
@@ -32,37 +36,40 @@ export function layout(data, design, { hero = 'none', bg = '' } = {}) {
     // Header: TH, name, subline with the clan badge.
     plate(cx, 40, COL_W, 140, 18);
     img(data.th?.img, cx + 14, 50, 120, 120);
-    t(data.name, cx + 148, 92, 56, { max: COL_W - 168 });
+    t(data.name, cx + 148, 80, fitSize(data.name, 52, COL_W - 168, 32), { max: COL_W - 168 });
     const sub = [data.tag, data.role].filter(Boolean).join('  ·  ');
-    t(sub, cx + 148, 146, 24, { weight: 500, max: 230 });
+    t(sub, cx + 148, 122, 22, { weight: 500, max: COL_W - 168 });
     if (data.clan) {
-        img(data.clan.badge, cx + 388, 126, 40, 40);
-        t(data.clan.name, cx + 434, 146, 24, { weight: 500, max: 110 });
+        const bx = data.clan.badge ? cx + 186 : cx + 148;
+        img(data.clan.badge, cx + 148, 140, 32, 32);
+        t(data.clan.name, bx, 157, 22, { weight: 500, max: COL_W - (bx - cx) - 20 });
     }
 
     if (data.type === 'profile') {
         plate(cx, 200, COL_W, 180);
         img(data.league?.icon, cx + 16, 210, 160, 160);
         const tx = data.league?.icon ? cx + 196 : cx + 24;
-        t(fmt(data.trophies), tx, 270, 96, { color: design.accent });
+        t(fmt(data.trophies), tx, 270, fitSize(fmt(data.trophies), 96, COL_W - (tx - cx) - 20), { color: design.accent });
         t(data.league?.name || '', tx, 346, 26, { weight: 500, max: COL_W - (tx - cx) - 20 });
         const gap = 16, w = (COL_W - gap * 3) / 4;
         data.stats.forEach((s, i) => {
             const x = cx + i * (w + gap);
             plate(x, 400, w, 170, 14);
             img(s.icon, x + w / 2 - 28, 412, 56, 56);
-            t(fmt(s.value), x + w / 2, 500, 36, { align: 'center', max: w - 12 });
-            t(s.label, x + w / 2, 546, 20, { align: 'center', weight: 500, max: w - 12 });
+            t(fmt(s.value), x + w / 2, 500, fitSize(fmt(s.value), 36, w - 16), { align: 'center', max: w - 12 });
+            t(s.label, x + w / 2, 546, fitSize(s.label, 18, w - 16), { align: 'center', weight: 500, max: w - 12 });
         });
     } else {
         const heroes = data.heroes.slice(0, 7);
-        const gap = 8, w = (COL_W - gap * 6) / 7;
+        // Columns spread over the real hero count so 3-digit levels fit.
+        const n = Math.max(heroes.length, 5), gap = 8, w = (COL_W - 24 - gap * (n - 1)) / n;
+        const icon = Math.min(w - 8, 80), x0 = cx + 12 + (COL_W - 24 - (n * w + gap * (n - 1))) / 2;
         plate(cx, 200, COL_W, 150);
         heroes.forEach((hr, i) => {
-            const x = cx + i * (w + gap);
-            img(hr.icon, x + 6, 212, w - 12, w - 12);
-            t(`${hr.level}/${hr.max}`, x + w / 2, 312, 18, { align: 'center', max: w - 2 });
-            t(hr.level >= hr.max && hr.max ? 'MAX' : '', x + w / 2, 334, 14, { align: 'center', color: design.accent });
+            const x = x0 + i * (w + gap), label = hr.level >= hr.max && hr.max ? `${hr.level} MAX` : `${hr.level}/${hr.max}`;
+            img(hr.icon, x + (w - icon) / 2, 214, icon, icon);
+            t(label, x + w / 2, 214 + icon + 24, fitSize(label, 22, w - 4, 12), { align: 'center', max: w - 2,
+                color: label.endsWith('MAX') ? design.accent : '#ffffff' });
         });
         if (!heroes.length) t('No heroes yet', cx + COL_W / 2, 275, 28, { align: 'center' });
         plate(cx, 370, COL_W, 210);
@@ -74,7 +81,7 @@ export function layout(data, design, { hero = 'none', bg = '' } = {}) {
             if (g.pct > 0) ops.push({ op: 'rect', x: cx + 20, y: y + 32, w: (COL_W - 40) * g.pct / 100, h: 18, radius: 9, fill: design.bar });
         });
     }
-    t('99N  ·  fthyll.github.io/99N', cx + 6, 604, 18, { weight: 500 });
+    t('99N  ·  fthyll.github.io/99N', cx + 6, 598, 18, { weight: 500 });
     if (design.frame) ops.push({ op: 'rect', x: design.frameW / 2, y: design.frameW / 2, w: CARD_W - design.frameW, h: CARD_H - design.frameW,
         radius: design.radius, fill: null, stroke: design.frame, lineWidth: design.frameW });
     return ops;

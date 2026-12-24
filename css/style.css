@@ -2525,6 +2525,7 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 #section-cards .cs-thumb .cs-card { transform: scale(calc(100cqw / 1200px)); }
 @supports not (width: 1cqw) { #section-cards .cs-thumb .cs-card { transform: scale(.13); } }
 #section-cards .cs-stage { min-width: 0; }
+@media (min-width: 1024px) { #section-cards .cs-stage { position: sticky; top: calc(var(--topbar-h, 56px) + 16px); align-self: start; } }
 #section-cards .cs-preview { position: relative; width: 100%; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 12px; background: #1b140d; box-shadow: var(--shadow-md); }
 #section-cards .cs-preview > .cs-card { transform: scale(var(--cs-scale, .5)); }
 #section-cards .cs-card { position: absolute; left: 0; top: 0; width: 1200px; height: 630px; transform-origin: 0 0; overflow: hidden; border-radius: 18px; font-family: 'Clash', system-ui, sans-serif; pointer-events: none; }
@@ -2547,7 +2548,8 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
     #section-cards .cs-designs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     #section-cards .cs-design { min-height: 44px; }
 }
-@media (max-width: 600px) { #section-cards .cs-designs { grid-template-columns: repeat(2, minmax(0, 1fr)); } #section-cards .cs-btn { flex: 1 1 0; } }
+@media (max-width: 600px) { #section-cards .cs-designs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } #section-cards .cs-design-name { font-size: 10px; } #section-cards .cs-btn { flex: 1 1 0; white-space: nowrap; padding-inline: 12px; } }
+@media (max-width: 359px) { #section-cards .cs-designs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) {
     #section-cards .cs-type span, #section-cards .cs-design, #section-cards .cs-btn { transition: none; }
 }

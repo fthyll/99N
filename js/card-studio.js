@@ -75,6 +75,8 @@ function fitPreview() {
 function update(patch) {
     state = { ...state, ...validateState(patch, known()) };
     save();
+    // A stale deep link in the address bar would override the new choice on reload.
+    if (location.hash.startsWith('#cards')) history.replaceState(null, '', `#cards?${cardQuery(state)}`);
     render();
 }
 
