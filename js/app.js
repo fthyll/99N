@@ -171,8 +171,9 @@ function switchRaidSubView(subviewId, updateHash = true) {
     document.getElementById('raidSummaryView')?.classList.toggle('hidden', subviewId !== 'summary');
     document.getElementById('raidAttacksView')?.classList.toggle('hidden', subviewId !== 'attacks');
     document.getElementById('raidDefensesView')?.classList.toggle('hidden', subviewId !== 'defenses');
-    document.querySelectorAll('#section-raids .sub-tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(`raid-subtab-${subviewId}`)?.classList.add('active');
+    document.querySelectorAll('#section-raids .raid-subtabs .sub-tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+    const activeTab = document.getElementById(`raid-subtab-${subviewId}`);
+    activeTab?.classList.add('active'); activeTab?.setAttribute('aria-pressed', 'true');
     // null tells each host the raid archive failed; undefined = none archived.
     const raid = raidsFailed ? null : fullRaidHistory[currentRaidIndex];
     renderRaidDashboard(raid, fullRaidHistory);

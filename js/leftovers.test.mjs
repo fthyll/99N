@@ -140,3 +140,18 @@ test('Wars result filter = same in-game tab buttons as the role filter (green ac
     const app = read('js/app.js');
     assert.match(app, /function setWarResultFilter[\s\S]*?\.wt-results \.sub-tab-btn[\s\S]*?aria-pressed/, 'scoped to the result bar, sets aria-pressed');
 });
+
+test('Raids sub-tabs + mobile sort buttons = the same in-game tab buttons (green active, orange idle)', () => {
+    const rule = css.slice(css.indexOf('/* ===== P19-RAID-BUTTONS ===== */'), css.indexOf('/* ===== P19-RAID-BUTTONS END ===== */'));
+    assert.ok(rule.length > 40, 'P19-RAID-BUTTONS block exists');
+    assert.match(rule, /#section-raids \.raid-subtabs \.sub-tab-btn\s*[,{]/);
+    assert.match(rule, /#section-raids \.raid-subtabs \.sub-tab-btn\.active/);
+    assert.match(rule, /@media \(max-width: 767px\)[\s\S]*\.raid-table thead \.th-sort/, 'mobile sort chips');
+    assert.match(rule, /\[aria-sort\] \.th-sort/, 'active sort = green');
+    for (const t of ['--gb-orange', '--gb-green', '--gb-outline']) assert.match(rule, new RegExp(`var\\(${t}\\)`), t);
+    const html = read('index.html');
+    const bar = html.slice(html.indexOf('class="raid-subtabs"'), html.indexOf('</div>', html.indexOf('class="raid-subtabs"')));
+    assert.match(bar, /id="raid-subtab-summary"[^>]*aria-pressed="true"/);
+    for (const s of ['attacks', 'defenses']) assert.match(bar, new RegExp(`id="raid-subtab-${s}"[^>]*aria-pressed="false"`), s);
+    assert.match(read('js/app.js'), /function switchRaidSubView[\s\S]*?aria-pressed/, 'switchRaidSubView keeps aria-pressed in sync');
+});
