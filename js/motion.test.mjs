@@ -57,7 +57,7 @@ test('page, dialog and progress motion consume the tokens', () => {
     assert.match(block, /\[id\^="section-"\][^{]*\{[^}]*animation\s*:[^;]*var\(--dur-page\)/);
     assert.match(block, /#playerProfileDialog[^{]*\{[^}]*var\(--dur-modal\)/);
     assert.match(block, /::backdrop[^{]*\{[^}]*var\(--dur-modal\)/);
-    for (const sel of ['.wd-bar-fill', '.raid-bar i', '.kpi-bars li i', '.profile-progress > span'])
+    for (const sel of ['.wd-bar-fill', '.raid-bar i', '.kpi-bars li i'])
         assert.ok(block.includes(sel), `progress bar ${sel} has no grow animation`);
     assert.match(block, /var\(--dur-progress\)/);
 });

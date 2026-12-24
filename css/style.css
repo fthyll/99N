@@ -403,8 +403,6 @@ body .text-gold, body .hover\:text-gold:hover { color: rgb(var(--gold-text)); }
     margin: auto 0 0; font-size: 11px; line-height: 1.35; color: rgb(var(--text-secondary));
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
 }
-.kpi-sub .pos { color: rgb(var(--success-text)); font-weight: 700; }
-.kpi-sub .neg { color: rgb(var(--danger-text)); font-weight: 700; }
 .kpi-bars { display: flex; align-items: flex-end; gap: 3px; height: 34px; margin: 4px 0 2px; }
 .kpi-bars i { flex: 1; min-width: 6px; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, rgb(var(--accent-gold-lit)), rgb(var(--accent-gold)) 45%, rgb(var(--gold-deep))); box-shadow: inset 0 0 0 1px rgb(var(--rim) / .5); opacity: .95; }
 .kpi-bars i:hover { opacity: 1; }
@@ -628,16 +626,8 @@ select.control-base option { background: rgb(var(--bg-card)); color: rgb(var(--t
     background: rgb(var(--bg-secondary)); border: 1px solid rgb(var(--border-color)); border-radius: var(--r-md);
 }
 .profile-panel h3 { overflow-wrap: anywhere; }
-.profile-item {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding: 8px; line-height: 1.35; overflow-wrap: anywhere;
-    background: rgb(var(--bg-elevated)); border: 1px solid rgb(var(--border-color)); border-radius: 8px;
-}
-.profile-item > span:first-child { min-width: 0; }
-.profile-progress { height: 5px; grid-column: 1 / -1; overflow: hidden; border-radius: 4px; background: rgb(var(--bg-hover)); }
-.profile-progress > span { display: block; height: 100%; max-width: 100%; background: linear-gradient(90deg, rgb(var(--accent-green-deep)), rgb(var(--accent-gold))); }
 .profile-history-chart { display: block; width: 100%; max-width: 100%; height: 110px; overflow: visible; }
 #playerProfileDialog .profile-history-chart text { font-size: 4px; }
-.profile-achievements { max-height: 300px; overflow-y: auto; }
 @media (min-width: 640px) {
     .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .profile-panel.profile-wide { grid-column: 1 / -1; }
@@ -834,9 +824,6 @@ html[data-theme="day"] #playerProfileDialog {
     background: var(--pp-panel-deep); border: 2px solid var(--pp-border); border-radius: 10px;
     text-shadow: 0 1px 0 rgb(27 29 58 / .6);
 }
-#playerProfileDialog .profile-item { background: var(--pp-navy); border-color: rgb(var(--border-color) / .55); }
-#playerProfileDialog .profile-progress { background: var(--pp-pill); }
-#playerProfileDialog .profile-progress > span { background: linear-gradient(90deg, #6fc33a, var(--pp-gold)); }
 #playerProfileDialog .profile-table th { background: var(--pp-navy); }
 #playerProfileDialog .profile-table tbody tr:hover { background: rgb(var(--bg-hover)); }
 #playerProfileDialog .pp-warn { color: rgb(var(--warning-text)); }
@@ -904,14 +891,9 @@ table th, table td { white-space: nowrap; }
 /* Status colours arrive from JS as raw Tailwind palette utilities
    (text-green-500, text-red-400, text-yellow-500 …). Re-map them to the
    semantic tokens so they follow the theme — no JS change. */
-.text-green-500, .text-emerald-500 { color: rgb(var(--success-text)) !important; }
+.text-green-500 { color: rgb(var(--success-text)) !important; }
 .text-red-400, .text-red-500 { color: rgb(var(--danger-text)) !important; }
-.text-yellow-500, .text-yellow-500\/90, .text-yellow-600 { color: rgb(var(--warning-text)) !important; }
-.text-pink-400, .text-pink-500 { color: rgb(var(--accent-text)) !important; }
-.text-purple-400, .text-purple-500 { color: rgb(var(--gold-text)) !important; }
-.bg-green-500\/10 { background-color: rgb(var(--success) / .12) !important; }
-.bg-yellow-500\/10 { background-color: rgb(var(--warning) / .14) !important; }
-.bg-red-500\/10 { background-color: rgb(var(--danger) / .12) !important; }
+.text-yellow-500, .text-yellow-500\/90 { color: rgb(var(--warning-text)) !important; }
 .panel .bg-inset .text-\[10px\] { color: rgb(var(--text-secondary)); }
 
 /* ============ Empty / error state ============ */
@@ -1691,7 +1673,7 @@ span.flatpickr-weekday { color: rgb(var(--text-secondary)) !important; }
 /* Progress bars grow on first render (and on re-render / re-show). Widths stay inline. */
 @keyframes p7-grow-x { from { transform: scaleX(0); } to { transform: none; } }
 @keyframes p7-grow-y { from { transform: scaleY(0); } to { transform: none; } }
-#section-war .wd-bar-fill, #section-raids .raid-bar i, .profile-progress > span {
+#section-war .wd-bar-fill, #section-raids .raid-bar i {
     transform-origin: left center; animation: p7-grow-x var(--dur-progress) var(--ease-out);
 }
 .kpi-bars li i { transform-origin: center bottom; animation: p7-grow-y var(--dur-progress) var(--ease-out); }
@@ -1718,7 +1700,7 @@ span.flatpickr-weekday { color: rgb(var(--text-secondary)) !important; }
     [id^="section-"]:not(.hidden-section),
     #warListView:not(.hidden), #warDetailView:not(.hidden),
     #raidSummaryView:not(.hidden), #raidAttacksView:not(.hidden), #raidDefensesView:not(.hidden),
-    #section-war .wd-bar-fill, #section-raids .raid-bar i, .profile-progress > span, .kpi-bars li i,
+    #section-war .wd-bar-fill, #section-raids .raid-bar i, .kpi-bars li i,
     .info-tooltip.active, .flatpickr-calendar.animate.open { animation: none; }
     #playerProfileDialog, #playerProfileDialog[open] { transform: none; }
     .kpi:hover { transform: none; }
