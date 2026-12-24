@@ -66,6 +66,15 @@ test('house renders layers ground -> walls -> roof -> decoration with local path
     assert.doesNotMatch(html, />[^<]*(Wwe|Foot|Deco\b)[^<]*</, 'visible text uses display names');
 });
 
+test('house layers centre on the opaque body (cx), so the roof sits on off-centre walls', () => {
+    for (const p of Object.values(HOUSE_PARTS)) assert.ok(Number.isInteger(p.cx) && p.cx > 0 && p.cx < p.w, `cx of ${p.path}`);
+    const html = houseMarkup(vey.playerHouse);
+    const left = type => Number(html.match(new RegExp(`pp-house-${type}"[^>]*style="left:(-?\\d+)px`))[1]);
+    const ids = Object.fromEntries(vey.playerHouse.elements.map(e => [e.type, housePart(e.id)]));
+    // Body centres of walls and roof line up on the stage (within rounding).
+    assert.ok(Math.abs((left('walls') + ids.walls.cx) - (left('roof') + ids.roof.cx)) <= 1);
+});
+
 test('missing house part -> remaining layers plus name text, no broken img', () => {
     const html = houseMarkup({ elements: [{ type: 'ground', id: 82000164 }, { type: 'roof', id: 99999999 }] });
     const layers = [...html.matchAll(/pp-house-layer pp-house-(\w+)/g)].map(m => m[1]);

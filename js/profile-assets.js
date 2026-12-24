@@ -13,6 +13,7 @@ export const PLAYER_LABELS = {
 };
 export const HOUSE_PARTS = {
     "82000000": {
+        "cx": 64,
         "h": 96,
         "name": "Fence Ground 1",
         "path": "assets/house/82000000.webp",
@@ -20,6 +21,7 @@ export const HOUSE_PARTS = {
         "w": 128
     },
     "82000001": {
+        "cx": 67,
         "h": 67,
         "name": "Terrace Ground 1",
         "path": "assets/house/82000001.webp",
@@ -27,6 +29,7 @@ export const HOUSE_PARTS = {
         "w": 134
     },
     "82000002": {
+        "cx": 54,
         "h": 62,
         "name": "Stones Ground 1",
         "path": "assets/house/82000002.webp",
@@ -34,6 +37,7 @@ export const HOUSE_PARTS = {
         "w": 106
     },
     "82000007": {
+        "cx": 72,
         "h": 75,
         "name": "Grass Ground 1",
         "path": "assets/house/82000007.webp",
@@ -41,6 +45,7 @@ export const HOUSE_PARTS = {
         "w": 145
     },
     "82000008": {
+        "cx": 44,
         "h": 111,
         "name": "Classic Roof 1",
         "path": "assets/house/82000008.webp",
@@ -48,6 +53,7 @@ export const HOUSE_PARTS = {
         "w": 88
     },
     "82000009": {
+        "cx": 44,
         "h": 111,
         "name": "Classic Roof 2",
         "path": "assets/house/82000009.webp",
@@ -55,6 +61,7 @@ export const HOUSE_PARTS = {
         "w": 88
     },
     "82000010": {
+        "cx": 44,
         "h": 111,
         "name": "Classic Roof 3",
         "path": "assets/house/82000010.webp",
@@ -62,6 +69,7 @@ export const HOUSE_PARTS = {
         "w": 88
     },
     "82000031": {
+        "cx": 47,
         "h": 122,
         "name": "Gold Roof 1",
         "path": "assets/house/82000031.webp",
@@ -69,6 +77,7 @@ export const HOUSE_PARTS = {
         "w": 94
     },
     "82000032": {
+        "cx": 46,
         "h": 119,
         "name": "Gold Roof 2",
         "path": "assets/house/82000032.webp",
@@ -76,6 +85,7 @@ export const HOUSE_PARTS = {
         "w": 92
     },
     "82000033": {
+        "cx": 47,
         "h": 77,
         "name": "Gold Roof 3",
         "path": "assets/house/82000033.webp",
@@ -83,6 +93,7 @@ export const HOUSE_PARTS = {
         "w": 93
     },
     "82000044": {
+        "cx": 50,
         "h": 96,
         "name": "Windmill Roof 4",
         "path": "assets/house/82000044.webp",
@@ -90,6 +101,7 @@ export const HOUSE_PARTS = {
         "w": 99
     },
     "82000048": {
+        "cx": 40,
         "h": 87,
         "name": "Classic Foot 1",
         "path": "assets/house/82000048.webp",
@@ -97,6 +109,7 @@ export const HOUSE_PARTS = {
         "w": 80
     },
     "82000049": {
+        "cx": 38,
         "h": 87,
         "name": "Stone Foot 1",
         "path": "assets/house/82000049.webp",
@@ -104,6 +117,7 @@ export const HOUSE_PARTS = {
         "w": 78
     },
     "82000052": {
+        "cx": 42,
         "h": 90,
         "name": "Hole Foot 1",
         "path": "assets/house/82000052.webp",
@@ -111,6 +125,7 @@ export const HOUSE_PARTS = {
         "w": 82
     },
     "82000058": {
+        "cx": 18,
         "h": 35,
         "name": "Mundane Deco 1",
         "path": "assets/house/82000058.webp",
@@ -118,6 +133,7 @@ export const HOUSE_PARTS = {
         "w": 36
     },
     "82000060": {
+        "cx": 14,
         "h": 38,
         "name": "Mundane Deco 3",
         "path": "assets/house/82000060.webp",
@@ -125,6 +141,7 @@ export const HOUSE_PARTS = {
         "w": 31
     },
     "82000062": {
+        "cx": 16,
         "h": 36,
         "name": "Weapon Deco 1",
         "path": "assets/house/82000062.webp",
@@ -132,6 +149,7 @@ export const HOUSE_PARTS = {
         "w": 32
     },
     "82000063": {
+        "cx": 18,
         "h": 47,
         "name": "Weapon Deco 2",
         "path": "assets/house/82000063.webp",
@@ -139,6 +157,7 @@ export const HOUSE_PARTS = {
         "w": 37
     },
     "82000064": {
+        "cx": 20,
         "h": 35,
         "name": "Food Deco 1",
         "path": "assets/house/82000064.webp",
@@ -146,6 +165,7 @@ export const HOUSE_PARTS = {
         "w": 40
     },
     "82000066": {
+        "cx": 14,
         "h": 37,
         "name": "Gold Deco 2",
         "path": "assets/house/82000066.webp",
@@ -153,6 +173,7 @@ export const HOUSE_PARTS = {
         "w": 29
     },
     "82000127": {
+        "cx": 18,
         "h": 39,
         "name": "Anime Deco",
         "path": "assets/house/82000127.webp",
@@ -160,6 +181,7 @@ export const HOUSE_PARTS = {
         "w": 32
     },
     "82000162": {
+        "cx": 16,
         "h": 48,
         "name": "Cosmic2 Deco",
         "path": "assets/house/82000162.webp",
@@ -167,6 +189,7 @@ export const HOUSE_PARTS = {
         "w": 32
     },
     "82000163": {
+        "cx": 56,
         "h": 95,
         "name": "Wwe 2026 Foot",
         "path": "assets/house/82000163.webp",
@@ -174,6 +197,7 @@ export const HOUSE_PARTS = {
         "w": 98
     },
     "82000164": {
+        "cx": 82,
         "h": 141,
         "name": "Wwe 2026 Ground",
         "path": "assets/house/82000164.webp",
@@ -181,6 +205,7 @@ export const HOUSE_PARTS = {
         "w": 164
     },
     "82000165": {
+        "cx": 42,
         "h": 89,
         "name": "Cosmic2 Roof",
         "path": "assets/house/82000165.webp",

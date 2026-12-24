@@ -79,15 +79,17 @@ export function displayPartName(name, type) {
 }
 const HOUSE_TYPE = { ground: 'Ground', walls: 'Walls', roof: 'Roof', decoration: 'Decoration' };
 // Anchor chain on a fixed 180px stage: walls stand on the ground centre, the
-// roof eave sits on the walls' top face, decoration stands front-right.
+// roof eave sits on the walls' top face (+10 tuned by eye on the 11 wall/roof
+// combos in the snapshot), decoration stands front-right.
 // ponytail: per-type anchors tuned on the 25 parts in use; odd shapes may need per-id nudges.
 function houseLayers(parts) {
     const g = parts.ground || { w: 140, h: 80 }, w = parts.walls || { w: 84, h: 88 };
     const gc = -g.h / 2, wb = gc + w.w / 4, wt = wb - w.h;
-    const anchors = { ground: [0, 0], walls: [0, wb], roof: [0, wt + w.w / 2 + 4], decoration: [g.w * 0.26, -g.h * 0.16] };
+    const anchors = { ground: [0, 0], walls: [0, wb], roof: [0, wt + w.w / 2 + 10], decoration: [g.w * 0.26, -g.h * 0.16] };
     const placed = HOUSE_ORDER.filter(type => parts[type]).map(type => {
         const p = parts[type], [x, bottom] = anchors[type];
-        return { type, p, left: x - p.w / 2, top: bottom - p.h };
+        // cx = opaque body centre (shadows skew the trimmed canvas); old manifests lack it.
+        return { type, p, left: x - (p.cx ?? p.w / 2), top: bottom - p.h };
     });
     const minTop = Math.min(...placed.map(l => l.top)), height = Math.ceil(-minTop);
     return { height, layers: placed.map(l => ({ ...l, left: Math.round(90 + l.left), top: Math.round(l.top - minTop) })) };
