@@ -10,7 +10,7 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
 const app = readFileSync(new URL('./app.js', import.meta.url), 'utf8');
 
-const TABS = ['about', 'members', 'war', 'raids', 'stats', 'rankings'];
+const TABS = ['about', 'members', 'war', 'raids', 'stats', 'rankings', 'cards'];
 const header = html.slice(html.indexOf('<header class="topbar"'), html.indexOf('</header>'));
 const live = css.replace(/\/\*[\s\S]*?\*\//g, '');
 
@@ -24,7 +24,7 @@ test('P12 shell: no sidebar, drawer or hamburger left anywhere', () => {
         assert.ok(app.includes(`'${id}'`), `app.js no longer reads #${id}`);
 });
 
-test('P12 shell: header holds brand, actions and the 6-tab nav in order', () => {
+test('P12 shell: header holds brand, actions and the 7-tab nav in order', () => {
     assert.match(header, /id="clanBadge"/);
     assert.match(header, /<h1 id="pageTitle"/);
     assert.match(header, /id="themeToggle"/);

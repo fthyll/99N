@@ -51,6 +51,7 @@ import { renderWarOverview } from './render-war.js';
 import { raidWeekendState } from './render-raid.js';
 import { matchesWarQuery, warResult } from './war-history.js';
 import { parseRoute } from './route.js';
+import { openCardStudio } from './card-studio.js';
 
 // Data-freshness indicator (spec §10): the chip tracks whichever pipeline
 // synced last — the daily clan job (meta.fetchedAt) or the 15m war/raid
@@ -330,11 +331,12 @@ function emptyState(label) {
 
 function preRoute() {
     const hash = window.location.hash.replace('#', '');
-    const names = ['about', 'members', 'war', 'stats', 'raids', 'rankings'];
+    const names = ['about', 'members', 'war', 'stats', 'raids', 'rankings', 'cards'];
     if (!document.getElementById('tab-about')) return;
     let target = 'about';
     if (hash.startsWith('war')) target = 'war';
     else if (hash.startsWith('raids')) target = 'raids';
+    else if (hash.startsWith('cards')) target = 'cards';
     else if (names.includes(hash)) target = hash;
     markActiveTab(document.getElementById(`tab-${target}`));
 }
@@ -524,6 +526,7 @@ function handleInitialRoute() {
         renderCharts(warsFailed ? null : fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
         renderRaidAttendance(raidsFailed ? null : fullRaidHistory, allMembers);
     } else if (route.view === 'raids') switchRaidSubView(route.sub, false);
+    else if (route.view === 'cards') openCardStudio(playerProfiles, route.query, toast);
     else if (route.view === 'war') {
         if (route.detail) loadWarDetail(route.detail, false);
         else showWarList(false);
@@ -731,6 +734,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderCharts(warsFailed ? null : fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
         renderRaidAttendance(raidsFailed ? null : fullRaidHistory, allMembers);
     });
+    document.getElementById('tab-cards')?.addEventListener('click', () => { switchView('cards'); openCardStudio(playerProfiles, '', toast); });
     document.getElementById('tab-raids')?.addEventListener('click', () => { switchView('raids'); switchRaidSubView('summary'); });
     document.getElementById('tab-rankings')?.addEventListener('click', () => {
         switchView('rankings');
