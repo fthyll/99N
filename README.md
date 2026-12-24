@@ -66,6 +66,7 @@ below). Every remote image the API hands out is downloaded once into
 | Folder | What | Source | Regenerate |
 |---|---|---|---|
 | `assets/coc/` | troop, spell, hero, pet, equipment icons | coc.guide, Fandom fallback | `python3 scripts/fetch_coc_assets.py` |
+| `assets/clan-badges/` | war and raid opponent clan badges (72 px) | `api-assets.clashofclans.com` URLs in `data/war_stats`, `warlog_stats`, `raid_stats` | `python3 scripts/fetch_clan_badges.py` |
 | `assets/clan/` | clan badge, clan label icons | `api-assets.clashofclans.com` | `python3 scripts/fetch_clan_assets.py` |
 | `assets/labels/`, `assets/house/` | player label icons, Player House parts | API label URLs; house parts from ClashPerk's public asset host (frame 0 of animated WebPs) | `python3 scripts/fetch_profile_assets.py` |
 | `assets/fankit/` | league emblems, resources, raid medals, HUD buttons, wood texture | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each file's source |

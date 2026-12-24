@@ -1,4 +1,5 @@
 import { getTHImage, getCapitalHallImage, getDistrictHallImage, esc, parseCoCDate, errorState } from './constants.js';
+import { clanBadge } from './clan-badges.js';
 import { raidParticipation, raidAbsentees, raidAttendanceSummary, splitAbsentees } from './raidstats.js';
 // Raid sorting state
 let raidSort = { 
@@ -192,11 +193,18 @@ function districtList(districts = []) {
 <li>${(src => src ? `<img class="rd-hall" src="${esc(src)}" alt="" width="32" height="32" loading="lazy" decoding="async">` : '')(districtHallArt(d))}<span class="rd-name" dir="auto">${esc(d.name)}</span><span class="rd-meta">Hall ${esc(d.districtHallLevel)} · ${esc(d.attackCount)} atk · ${esc(num(d.totalLooted))} gold</span><span class="rd-pct${d.destructionPercent >= 100 ? ' is-done' : ''}">${esc(d.destructionPercent)}%</span></li>`).join('')}</ul></details>`;
 }
 
+/** Clan name + capital level, with the local badge when one is mirrored. */
+export function raidClanCell(clan = {}) {
+    const src = clanBadge(clan.tag);
+    const badge = src ? `<img class="raid-clan-badge" src="${esc(src)}" alt="" width="36" height="36" loading="lazy" decoding="async">` : '';
+    return `<div class="raid-clan${badge ? ' has-badge' : ''}">${badge}<span class="raid-clan-name" dir="auto">${esc(clan.name)}</span><span class="mt-tag">Capital level ${esc(clan.level ?? '—')}</span></div>`;
+}
+
 function logRows(log, who, tone, emptyText) {
     if (!log.length) return emptyRow(5, emptyText);
     return log.map(r => `<tr>
 ${td('Raid #', `#${esc(r.index)}`, 'num raid-cell-index')}
-${td(who === 'defender' ? 'Target clan' : 'Attacker clan', `<div class="raid-clan"><span class="raid-clan-name" dir="auto">${esc(r[who]?.name)}</span><span class="mt-tag">Capital level ${esc(r[who]?.level ?? '—')}</span></div>${districtList(r.districts)}`, 'raid-cell-clan')}
+${td(who === 'defender' ? 'Target clan' : 'Attacker clan', `${raidClanCell(r[who])}${districtList(r.districts)}`, 'raid-cell-clan')}
 ${td('Status', `<span class="raid-chip ${r.status === 'Defeated' ? tone : 'is-partial'}">${esc(r.status)}</span>`, 'raid-cell-status')}
 ${td(who === 'defender' ? 'Attacks used' : 'Attacks received', esc(r.attackCount), 'num')}
 ${td(who === 'defender' ? 'Destroyed' : 'Lost', `${esc(r.districtsDestroyed)} / ${esc(r.districtCount)}`, 'num raid-cell-districts')}

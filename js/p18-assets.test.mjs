@@ -119,3 +119,26 @@ test('Raids district breakdown: Capital Peak -> Capital Hall art, other district
     }
     assert.ok(n > 100, `checked ${n}`);
 });
+
+test('every raid opponent clan has a local badge (generated from data/raid_stats)', async () => {
+    const { clanBadge } = await import('./clan-badges.js');
+    const { readdirSync } = await import('node:fs');
+    const dir = join(ROOT, 'data/raid_stats');
+    const tags = new Set();
+    for (const f of readdirSync(dir).filter(f => f.endsWith('.json'))) {
+        const raid = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+        (raid.attackLog || []).forEach(e => e.defender?.tag && tags.add(e.defender.tag));
+        (raid.defenseLog || []).forEach(e => e.attacker?.tag && tags.add(e.attacker.tag));
+    }
+    assert.ok(tags.size >= 190, `${tags.size} raid clans`);
+    for (const t of tags) { const p = clanBadge(t); assert.ok(p, t); assert.ok(isWebp(p), p); }
+    assert.match(read('scripts/fetch_clan_badges.py'), /raid_stats/);
+});
+
+test('Raids attack/defense rows render the clan badge beside the name; unknown clan -> no img', async () => {
+    const { raidClanCell } = await import('./render-raid.js');
+    const known = raidClanCell({ tag: '#2C2LCJJVQ', name: 'X<b>', level: 7 });
+    assert.match(known, /<img class="raid-clan-badge" src="assets\/clan-badges\/2C2LCJJVQ\.webp" alt="" width="36" height="36"/);
+    assert.ok(known.includes('X&lt;b&gt;') && !known.includes('X<b>'));
+    assert.doesNotMatch(raidClanCell({ tag: '#NOPE', name: 'Y' }), /<img/);
+});
