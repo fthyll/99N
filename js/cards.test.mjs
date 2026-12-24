@@ -24,13 +24,14 @@ test('profile card from real #9090VYJLJ data', () => {
     assert.equal(c.role, 'Leader');
     assert.equal(c.clan.name, '99N');
     assert.equal(c.clan.badge, 'assets/clan/badge.webp');
-    assert.equal(c.th.level, 17);
-    assert.equal(c.th.img, 'assets/Town_Hall17.webp');
-    assert.equal(c.trophies, 467);
-    assert.equal(c.league.name, 'Dragon League 30');
-    assert.equal(c.league.icon, 'assets/fankit/league/league-badge-dragon.webp');
+    // Values move with every CI data commit: derive expectations from the snapshot.
+    assert.equal(c.th.level, vey.townHallLevel);
+    assert.equal(c.th.img, `assets/Town_Hall${vey.townHallLevel}.webp`);
+    assert.equal(c.trophies, vey.trophies);
+    assert.equal(c.league.name, vey.leagueTier?.name || vey.league?.name);
+    assert.match(c.league.icon || '', /^assets\/fankit\/league\/[\w-]+\.webp$/);
     assert.deepEqual(c.stats.map(s => [s.key, s.value]),
-        [['bestTrophies', 4810], ['warStars', 737], ['donations', 1945], ['expLevel', 303]]);
+        [['bestTrophies', vey.bestTrophies], ['warStars', vey.warStars], ['donations', vey.donations], ['expLevel', vey.expLevel]]);
 });
 
 test('progress card: % of max per group from level/maxLevel, home village only', () => {
@@ -82,7 +83,7 @@ for (const type of ['profile', 'progress']) {
             const ops = layout(data, design, { hero: 'barbarian-king', bg: 'town-hall-19' });
             const texts = ops.filter(o => o.op === 'text').map(o => o.text);
             assert.ok(texts.includes('VEYx99N'), design.id);
-            if (type === 'profile') assert.ok(texts.includes('467'), design.id);
+            if (type === 'profile') assert.ok(texts.some(t => t.replace(/[,.\s]/g, '') === String(vey.trophies)), design.id);
             else assert.ok(texts.some(t => /%$/.test(t)), design.id);
             const imgs = ops.filter(o => o.op === 'image').map(o => o.src);
             assert.ok(imgs.includes('assets/card-heroes/barbarian-king.webp'));
