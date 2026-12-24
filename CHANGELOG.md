@@ -33,11 +33,31 @@
 - The Raid weekends and Attacks metrics have icons (clock, sword). The raid
   Defenses sub-tab is text-only.
 - KPI label "Goldpass Ends" is now "Gold Pass Ends".
+- Raids Summary / Attacks / Defenses sub-tabs and the mobile sort chips are
+  in-game tab buttons (green active, orange idle) with `aria-pressed`.
+- Builder Base league names show their Fan Kit emblem in Rankings and the
+  profile. The profile shows the Builder Hall image instead of "BH9". Raid
+  attack and defense rows show the opponent clan badge; Capital Peak and
+  districts show their hall art.
+- Official icons replace the ★/☆ glyphs in war attacks, the 🎉 in the raid
+  roster note, and generic SVGs on several headings and columns.
+- CI runs `npm test` and `npm run check` on Node 24 (`actions/setup-node@v4`)
+  with `contents: read`.
+- Tests no longer pin live snapshot values (trophies, war records, clan level,
+  file names); they derive expectations from the data or use `js/fixtures/`,
+  so CI data commits don't break them.
+- Generated screenshots in `.hermes/plans/` are untracked and ignored. The
+  repo's tracked `.hermes` content went from 30 MB to 48 KB; the files stay on
+  disk and in history.
 - README screenshots were refreshed at 1440×1000 (night), and a Cards
   screenshot was added.
 
 ### Removed
 
+- Dead JS (`refreshMessage`, `js/player-trends.mjs`) and dead CSS (unused
+  `.profile-*` rules, unused colour remaps, 64 declarations a later block
+  overrode). Computed styles on every tab were compared before and after:
+  0 differences.
 - The Card Studio player cards (Profile/Progress), the Player and Card type
   controls, the Hero picker with its 7 Fan Kit renders (`assets/card-heroes/`),
   and the small header badge on the card. Old `#cards?player=…&type=…&hero=…`
@@ -47,6 +67,23 @@
 
 ### Fixed
 
+- Reload no longer stacks freshness timers. Every Reload used to start another
+  60-second `paintFreshness` interval; there is now one per tab
+  (`freshTimer` in `js/app.js`).
+- Wars "Most stars" and "Biggest margin" sort CWL season totals after single
+  wars instead of ranking them first.
+- An unknown `#war/details/<id>` falls back to `#war` (history replaced) with a
+  "War not found" toast, instead of keeping the bad hash.
+- Rankings: the player "Clan location" option explains that player rankings
+  exist only for countries (the clan is International) and is disabled.
+- Clipped names in war detail and Rankings carry a `title` with the full name.
+  The Stats reload button has an `aria-label` like the other tabs.
+- `getTHImage()` falls back to the Fan Kit crest for levels outside 1–19 or
+  junk input (`TH_MAX = 19`), instead of a broken image.
+- Junk in `coc-theme` storage is treated as "not chosen", and theme storage
+  errors are caught.
+- CI installs `brotli`, so `fonts.test.mjs` can read the WOFF2 font and its
+  glyph check actually runs on GitHub Actions.
 - The Player House roof now sits on the walls. Layers were centred on the
   trimmed canvas, so the semi-transparent shadows on parts such as WWE 2026
   Walls shifted them about 7px. `scripts/fetch_profile_assets.py` now records
