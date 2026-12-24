@@ -22,10 +22,10 @@ test('members toolbar and list hooks exist once each', () => {
 });
 
 test('Card Studio controls and preview exist once each, labelled', () => {
-    for (const id of ['tab-cards', 'section-cards', 'cardPlayer', 'cardTypeGroup', 'cardDesigns', 'cardHero', 'cardBg',
+    for (const id of ['tab-cards', 'section-cards', 'cardDesigns', 'cardBg',
         'cardPreview', 'cardDownload', 'cardShare'])
         assert.equal(ids.filter(x => x === id).length, 1, id);
-    for (const id of ['cardPlayer', 'cardHero', 'cardBg'])
+    for (const id of ['cardBg'])
         assert.match(html, new RegExp(`<label[^>]*for="${id}"`), `label for #${id}`);
     assert.match(html, /id="cardPreview"[^>]*role="img"[^>]*aria-label=/);
 });

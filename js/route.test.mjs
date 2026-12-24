@@ -17,7 +17,7 @@ const cases = [
     ['#stats', { view: 'stats', fallback: false }],
     ['#rankings', { view: 'rankings', fallback: false }],
     ['#cards', { view: 'cards', query: '', fallback: false }],
-    ['#cards?player=%239090VYJLJ&type=progress', { view: 'cards', query: 'player=%239090VYJLJ&type=progress', fallback: false }],
+    ['#cards?design=royal-gold&bg=grad-dusk', { view: 'cards', query: 'design=royal-gold&bg=grad-dusk', fallback: false }],
     ['#cardsx', { view: 'about', fallback: true }],
     ['#bogus', { view: 'about', fallback: true }],
     ['#warzone', { view: 'about', fallback: true }],

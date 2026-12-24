@@ -60,6 +60,8 @@ def main():
     if badge_url:
         fetch_webp(badge_url, OUT_DIR / "badge.webp", 160)
         badge = "assets/clan/badge.webp"
+        # Card Studio draws the badge ~420px tall; 160px would blur.
+        fetch_webp(badge_url, OUT_DIR / "badge-large.webp", 512)
     labels = {}
     for label in clan.get("labels") or []:
         url = (label.get("iconUrls") or {}).get("medium") or (label.get("iconUrls") or {}).get("small")
@@ -74,6 +76,7 @@ def main():
         "// Re-run the script when the clan badge or labels change.\n"
         f"export const CLAN_TAG = {json.dumps(clan.get('tag'))};\n"
         f"export const CLAN_BADGE = {json.dumps(badge)};\n"
+        f"export const CLAN_BADGE_LARGE = {json.dumps(badge and 'assets/clan/badge-large.webp')};\n"
         f"export const CLAN_LABELS = {json.dumps(labels, indent=4, sort_keys=True)};\n"
         "export const clanLabelIcon = name => Object.hasOwn(CLAN_LABELS, name) ? CLAN_LABELS[name] : null;\n"
     )

@@ -14,7 +14,7 @@ Live: https://fthyll.github.io/99N/
 | Raids | Weekend metrics, sortable summary/attacks/defenses tables, per-district breakdown | raid logs |
 | Stats | Stars trend, stars breakdown, conversion rates, war/raid analytics, **raid attendance** | war + raid snapshots |
 | Rankings | Leaderboards with gold/silver/bronze for 1–3, rank deltas, our clan highlighted | daily API sync |
-| Cards | **Card Studio**: 1200×630 Profile or Progress card for any member, 8 designs, hero art, loading-screen or gradient background; Download PNG (Canvas 2D) and Share (Web Share, else a `#cards?player=…` deep link); last choices kept in localStorage `coc-card-studio` | player profiles snapshot |
+| Cards | **Card Studio**: 1200×630 clan card (badge, name, tag, level, members, clan points, war W-L-D, war league, capital league, Capital Hall) with a big clan badge on the art side, 20 designs + **Match Background** (colours from the chosen background, `js/card-palettes.js` via `python3 scripts/card_palettes.py`), loading-screen or gradient background; Download PNG (Canvas 2D) and Share (Web Share, else a `#cards?design=…` deep link); last choices kept in localStorage `coc-card-studio` | latest clan snapshot |
 
 Clicking **Profile** on any member opens the player profile: XP, clan, league, donations, army tiles with level badges (gold at max), labels, **Player House**, an in-game style **Achievements** list, trends, battle log and league history.
 
@@ -27,10 +27,10 @@ Clicking **Profile** on any member opens the player profile: XP, clan, league, d
 | ![Wars](demo-images/warroom_wars.png) | ![Stats](demo-images/warroom_stats.png) |
 | **Raids** | **Rankings** |
 | ![Raids](demo-images/warroom_raids.png) | ![Rankings](demo-images/warroom_rankings.png) |
-| **Player profile** | |
-| ![Profile](demo-images/warroom_profile.png) | |
+| **Cards** | **Player profile** |
+| ![Cards](demo-images/warroom_cards.png) | ![Profile](demo-images/warroom_profile.png) |
 
-Captured on 2026-12-23 from the local dashboard at 1440×1000 using the
+Captured on 2026-12-24 from the local dashboard at 1440×1000 using the
 repository's archived JSON snapshots. Nothing synthetic was added for the
 screenshots.
 
@@ -68,15 +68,14 @@ below). Every remote image the API hands out is downloaded once into
 |---|---|---|---|
 | `assets/coc/` | troop, spell, hero, pet, equipment icons | coc.guide, Fandom fallback | `python3 scripts/fetch_coc_assets.py` |
 | `assets/clan-badges/` | war and raid opponent clan badges (72 px) | `api-assets.clashofclans.com` URLs in `data/war_stats`, `warlog_stats`, `raid_stats` | `python3 scripts/fetch_clan_badges.py` |
-| `assets/clan/` | clan badge, clan label icons | `api-assets.clashofclans.com` | `python3 scripts/fetch_clan_assets.py` |
+| `assets/clan/` | clan badge (160px + 512px `badge-large.webp` for Card Studio), clan label icons | `api-assets.clashofclans.com` | `python3 scripts/fetch_clan_assets.py` |
 | `assets/labels/`, `assets/house/` | player label icons, Player House parts | API label URLs; house parts from ClashPerk's public asset host (frame 0 of animated WebPs) | `python3 scripts/fetch_profile_assets.py` |
 | `assets/fankit/` | league emblems, resources, raid medals, HUD buttons, wood texture | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each file's source |
-| `assets/loading/` | 97 loading screens for the Overview clan card banner (user-picked, kept in localStorage `coc-loading-bg`, default Town Hall 19), 960px WebP | [Clash of Clans Wiki: Loading Screens](https://clashofclans.fandom.com/wiki/Loading_Screens) (Supercell game art) | `manifest.json` lists each wiki file + source URL; `python3 scripts/sync_loading_manifest.py` regenerates `js/loading-screens.js` |
+| `assets/loading/` | 97 loading screens for the Overview clan card banner (user-picked, kept in localStorage `coc-loading-bg`, default Town Hall 19), 960px WebP | [Clash of Clans Wiki: Loading Screens](https://clashofclans.fandom.com/wiki/Loading_Screens) (Supercell game art) | `manifest.json` lists each wiki file + source URL; `python3 scripts/sync_loading_manifest.py` regenerates `js/loading-screens.js`; then `python3 scripts/card_palettes.py` for Card Studio's Match Background |
 | `assets/builder-hall/` | Builder Hall 1-10 (`getBHImage`) | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each Fan Kit id + URL; replace by hand |
 | `assets/capital-hall/` | Capital Hall 1-10, District Hall 1-5 (Overview capital card, raid districts) | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each Fan Kit id + URL; replace by hand |
 | `assets/league-tier/` | per-tier league emblems (I/II/III, Legend, Unranked) for the Capital League | [Clash of Clans Wiki](https://clashofclans.fandom.com/wiki/Raid_Weekends) (Supercell game art) | `manifest.json` lists each wiki file + URL; replace by hand |
 | `assets/ui/` | UI icons: war stars, trophy, donated, clan castle, defense, clock, search; P18: star/empty star, builder trophy, clan war, sword, district | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets), supplied by the owner | `README.md` there; replace by hand |
-| `assets/card-heroes/` | 7 transparent hero renders (skins) for the Cards tab, 520px WebP | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each Fan Kit asset id + source; `README.md` there carries the Fan Content notice |
 | `assets/vendor/` | Chart.js 4.4.7, flatpickr 4.6.13 | jsDelivr (pinned versions) | replace by hand |
 | `assets/fonts/` | Clash WOFF2 | self-hosted | — |
 | `assets/clan-badges/` | 72px badges for every clan in an archived war (ours and opponents) | badge URLs from the API | `python3 scripts/fetch_clan_badges.py` (also writes `js/clan-badges.js`) |
@@ -316,7 +315,7 @@ node js/statsrange.test.mjs     # empty-range fallback (clock is pinned)
 node js/warstate.test.mjs       # only warEnded wars get a Victory/Loss/Draw label
 node --test js/p8-data.test.mjs # P8 data fixes vs real snapshots: API war result, stars double count, avg %, picker dates, raid state, WIB stamps, labels
 node --test js/route.test.mjs   # hash -> view table: tabs, war detail, raid sub-views, cards deep-link query, unknown hash falls back to Overview
-node --test js/cards.test.mjs   # Card Studio: profile data from real #9090VYJLJ, progress %, deep-link round-trip + rejects unknowns, draw ops (text, local images only, in bounds), PNG filename, escaped HTML card
+node --test js/cards.test.mjs   # Card Studio: clan card data from the newest clan snapshot, missing-field fallbacks, deep-link round-trip + rejects unknowns, draw ops (text, local images only, in bounds), PNG filename, escaped HTML card
 node js/cwl.test.mjs            # league table, out-of-season vs failed-lookup wording
 node js/chartdata.test.mjs      # chart text twins are labelled, sr-only, and actually filled
 node js/refresh.test.mjs        # refresh outcome: changed, unchanged, no stamp, newest source wins

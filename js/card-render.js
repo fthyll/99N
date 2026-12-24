@@ -3,7 +3,7 @@
 // HTML preview, paintCard() into a Canvas 2D bitmap, so preview and PNG can
 // only differ by font rasterisation, never by layout.
 import { esc } from './constants.js';
-import { CARD_HEROES, cardBackgrounds } from './cards.js';
+import { cardBackgrounds } from './cards.js';
 
 export const CARD_W = 1200;
 export const CARD_H = 630;
@@ -14,7 +14,7 @@ const fmt = n => Math.trunc(Number(n) || 0).toLocaleString('en-US');
 const fitSize = (text, size, max, min = Math.round(size * 0.6)) =>
     Math.max(min, Math.min(size, Math.floor(max / (String(text).length * 0.66 || 1))));
 
-export function layout(data, design, { hero = 'none', bg = '' } = {}) {
+export function layout(data, design, { bg = '' } = {}) {
     const ops = [];
     const right = design.heroSide !== 'left';
     const cx = right ? PAD : CARD_W - PAD - COL_W;
@@ -30,57 +30,28 @@ export function layout(data, design, { hero = 'none', bg = '' } = {}) {
     // Scrim behind the text column so white text stays legible on bright art.
     ops.push({ op: 'gradient', x: 0, y: 0, w: CARD_W, h: CARD_H, dir: right ? 'h' : 'h-rev',
         stops: [[0, design.scrim], [0.5, design.scrim], [0.78, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0)']] });
-    const h = CARD_HEROES.find(x => x.id === hero);
-    if (h?.file) img(h.file, right ? 640 : 20, 30, 540, CARD_H - 30, 'contain', 'bottom');
+    // Art side: big clan badge (only for our clan; others have no local badge).
+    img(data.badgeLarge, right ? 680 : 60, 105, 420, 420);
 
-    // Header: TH, name, subline with the clan badge.
+    // Header: name, tag + level + members, clan description (big badge is on the art side).
     plate(cx, 40, COL_W, 140, 18);
-    img(data.th?.img, cx + 14, 50, 120, 120);
-    t(data.name, cx + 148, 80, fitSize(data.name, 52, COL_W - 168, 32), { max: COL_W - 168 });
-    const sub = [data.tag, data.role].filter(Boolean).join('  ·  ');
-    t(sub, cx + 148, 122, 22, { weight: 500, max: COL_W - 168 });
-    if (data.clan) {
-        const bx = data.clan.badge ? cx + 186 : cx + 148;
-        img(data.clan.badge, cx + 148, 140, 32, 32);
-        t(data.clan.name, bx, 157, 22, { weight: 500, max: COL_W - (bx - cx) - 20 });
-    }
+    const hx = cx + 24, hw = COL_W - 44;
+    t(data.name, hx, 78, fitSize(data.name, 48, hw, 30), { max: hw });
+    t(`${data.tag}  ·  Level ${data.level}  ·  ${data.members}/50`, hx, 118, 22, { weight: 500, max: hw });
+    if (data.description) t(data.description, hx, 154, 20, { weight: 500, max: hw, color: design.accent });
 
-    if (data.type === 'profile') {
-        plate(cx, 200, COL_W, 180);
-        img(data.league?.icon, cx + 16, 210, 160, 160);
-        const tx = data.league?.icon ? cx + 196 : cx + 24;
-        t(fmt(data.trophies), tx, 270, fitSize(fmt(data.trophies), 96, COL_W - (tx - cx) - 20), { color: design.accent });
-        t(data.league?.name || '', tx, 346, 26, { weight: 500, max: COL_W - (tx - cx) - 20 });
-        const gap = 16, w = (COL_W - gap * 3) / 4;
-        data.stats.forEach((s, i) => {
-            const x = cx + i * (w + gap);
-            plate(x, 400, w, 170, 14);
-            img(s.icon, x + w / 2 - 28, 412, 56, 56);
-            t(fmt(s.value), x + w / 2, 500, fitSize(fmt(s.value), 36, w - 16), { align: 'center', max: w - 12 });
-            t(s.label, x + w / 2, 546, fitSize(s.label, 18, w - 16), { align: 'center', weight: 500, max: w - 12 });
-        });
-    } else {
-        const heroes = data.heroes.slice(0, 7);
-        // Columns spread over the real hero count so 3-digit levels fit.
-        const n = Math.max(heroes.length, 5), gap = 8, w = (COL_W - 24 - gap * (n - 1)) / n;
-        const icon = Math.min(w - 8, 80), x0 = cx + 12 + (COL_W - 24 - (n * w + gap * (n - 1))) / 2;
-        plate(cx, 200, COL_W, 150);
-        heroes.forEach((hr, i) => {
-            const x = x0 + i * (w + gap), label = hr.level >= hr.max && hr.max ? `${hr.level} MAX` : `${hr.level}/${hr.max}`;
-            img(hr.icon, x + (w - icon) / 2, 214, icon, icon);
-            t(label, x + w / 2, 214 + icon + 24, fitSize(label, 22, w - 4, 12), { align: 'center', max: w - 2,
-                color: label.endsWith('MAX') ? design.accent : '#ffffff' });
-        });
-        if (!heroes.length) t('No heroes yet', cx + COL_W / 2, 275, 28, { align: 'center' });
-        plate(cx, 370, COL_W, 210);
-        data.groups.forEach((g, i) => {
-            const y = 386 + i * 64;
-            t(g.label, cx + 20, y + 14, 24, { weight: 600 });
-            t(`${g.pct}%`, cx + COL_W - 20, y + 14, 26, { align: 'right', color: design.accent });
-            ops.push({ op: 'rect', x: cx + 20, y: y + 32, w: COL_W - 40, h: 18, radius: 9, fill: design.barBg });
-            if (g.pct > 0) ops.push({ op: 'rect', x: cx + 20, y: y + 32, w: (COL_W - 40) * g.pct / 100, h: 18, radius: 9, fill: design.bar });
-        });
-    }
+    // Clan points, then four tiles: war record, war league, capital league, capital hall.
+    plate(cx, 200, COL_W, 180);
+    t(fmt(data.points), cx + COL_W / 2, 270, fitSize(fmt(data.points), 96, COL_W - 40), { align: 'center', color: design.accent });
+    t('Clan Points', cx + COL_W / 2, 346, 26, { align: 'center', weight: 500 });
+    const gap = 16, w = (COL_W - gap * 3) / 4;
+    data.tiles.forEach((s, i) => {
+        const x = cx + i * (w + gap);
+        plate(x, 400, w, 170, 14);
+        img(s.icon, x + w / 2 - 28, 412, 56, 56);
+        t(s.value, x + w / 2, 500, fitSize(s.value, 32, w - 16, 14), { align: 'center', max: w - 12 });
+        t(s.label, x + w / 2, 546, fitSize(s.label, 18, w - 16, 12), { align: 'center', weight: 500, max: w - 12 });
+    });
     t('99N  ·  fthyll.github.io/99N', cx + 6, 598, 18, { weight: 500 });
     if (design.frame) ops.push({ op: 'rect', x: design.frameW / 2, y: design.frameW / 2, w: CARD_W - design.frameW, h: CARD_H - design.frameW,
         radius: design.radius, fill: null, stroke: design.frame, lineWidth: design.frameW });

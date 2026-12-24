@@ -2074,17 +2074,17 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 /* ===== P11-RESET-RED ===== */
 /* Members Reset = the game's red button (sampled from the user's close-X
    reference): face #EE908C / #E45956 -> #D14644, lip #912628, outline #27251D,
-   white label with a dark stroke. Scoped to this one button; the shared
+   white label with a dark stroke. Scoped to the Members, Wars and Raids reset buttons; the shared
    .btn-reset (Retry, other tabs) is unchanged. */
-#resetMembersFilters {
+#resetMembersFilters, #resetWarFilters, #resetRaidSort {
     border: 2px solid #27251D; border-radius: 10px;
     background: linear-gradient(180deg, #EE908C 0%, #F0A29A 12%, #EA8276 32%, #E45956 52%, #DE534F 80%, #D14644 100%);
     box-shadow: inset 0 2px 0 rgb(255 255 255 / .4), inset 0 -4px 0 #912628, 0 2px 0 #27251D;
     color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .04em;
     -webkit-text-stroke: 3px #27251D; paint-order: stroke fill; text-shadow: 0 2px 0 #27251D;
 }
-#resetMembersFilters:hover { border-color: #27251D; color: #fff; background: linear-gradient(180deg, #F3A6A2 0%, #F4B3AC 12%, #EE948A 32%, #E96B68 52%, #E36460 80%, #D85654 100%); }
-#resetMembersFilters:active { transform: translateY(1px); box-shadow: inset 0 2px 0 rgb(255 255 255 / .3), inset 0 -2px 0 #912628, 0 1px 0 #27251D; }
+#resetMembersFilters:hover, #resetWarFilters:hover, #resetRaidSort:hover { border-color: #27251D; color: #fff; background: linear-gradient(180deg, #F3A6A2 0%, #F4B3AC 12%, #EE948A 32%, #E96B68 52%, #E36460 80%, #D85654 100%); }
+#resetMembersFilters:active, #resetWarFilters:active, #resetRaidSort:active { transform: translateY(1px); box-shadow: inset 0 2px 0 rgb(255 255 255 / .3), inset 0 -2px 0 #912628, 0 1px 0 #27251D; }
 /* ===== P11-RESET-RED END ===== */
 
 /* ===== P12-TOPNAV ===== */
@@ -2290,12 +2290,6 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 #aboutContent .ci-id { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: start; }
 #aboutContent .ci-badge { position: relative; width: 88px; height: 88px; }
 #aboutContent .ci-badge img { width: 100%; height: 100%; object-fit: contain; }
-#aboutContent .ci-level {
-    position: absolute; left: 50%; top: -6px; transform: translateX(-50%);
-    min-width: 34px; height: 30px; padding: 0 6px; display: grid; place-items: center;
-    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
-    background: var(--gb-outline); color: #fff; font-weight: 700; font-size: 15px;
-}
 #aboutContent .ci-name { font-size: clamp(24px, 3.2vw, 34px); line-height: 1.1; font-weight: 700; -webkit-text-stroke-width: 4px; overflow-wrap: anywhere; }
 #aboutContent .ci-type { margin-top: 6px; font-size: clamp(15px, 1.8vw, 20px); font-weight: 700; }
 #aboutContent .ci-tag { margin-top: 2px; font-size: 13px; letter-spacing: .04em; -webkit-text-stroke-width: 2.5px; }
@@ -2487,20 +2481,8 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 @media (min-width: 1024px) { #section-cards .cs-layout { grid-template-columns: minmax(0, 1fr) 340px; } #section-cards .cs-controls { order: 2; } }
 #section-cards .cs-controls { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 #section-cards .cs-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-#section-cards .cs-field > label, #section-cards .cs-label, #section-cards .cs-type legend { font-size: 13px; font-weight: 700; color: rgb(var(--text-primary)); }
+#section-cards .cs-field > label, #section-cards .cs-label { font-size: 13px; font-weight: 700; color: rgb(var(--text-primary)); }
 #section-cards .cs-field select { width: 100%; min-width: 0; height: 40px; font-size: 14px; }
-#section-cards .cs-type { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-#section-cards .cs-type legend { margin-bottom: 6px; }
-#section-cards .cs-type label { position: relative; flex: 1 1 0; }
-#section-cards .cs-type input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-#section-cards .cs-type span {
-    display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 6px 12px;
-    border: 2px solid rgb(var(--border-color)); border-radius: var(--r-sm); background: rgb(var(--bg-secondary));
-    font-weight: 700; font-size: 14px; color: rgb(var(--text-primary));
-    transition: background-color var(--dur-btn) var(--ease), border-color var(--dur-btn) var(--ease);
-}
-#section-cards .cs-type input:checked + span { background: rgb(var(--accent-gold)); border-color: rgb(var(--gold-deep)); color: #2a1f12; }
-#section-cards .cs-type input:focus-visible + span { outline: 3px solid rgb(var(--focus)); outline-offset: 2px; }
 #section-cards .cs-designs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 #section-cards .cs-design {
     display: flex; flex-direction: column; gap: 4px; padding: 4px; min-width: 0; cursor: pointer;
@@ -2534,14 +2516,14 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 #section-cards .cs-btn:focus-visible { outline: 3px solid rgb(var(--focus)); outline-offset: 2px; }
 #section-cards .cs-note { margin-top: 8px; font-size: 12px; }
 @media (max-width: 1023px) {
-    #section-cards .cs-field select, #section-cards .cs-type span { min-height: 44px; height: auto; }
+    #section-cards .cs-field select { min-height: 44px; height: auto; }
     #section-cards .cs-designs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     #section-cards .cs-design { min-height: 44px; }
 }
 @media (max-width: 600px) { #section-cards .cs-designs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } #section-cards .cs-design-name { font-size: 10px; } #section-cards .cs-btn { flex: 1 1 0; white-space: nowrap; padding-inline: 12px; } }
 @media (max-width: 359px) { #section-cards .cs-designs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) {
-    #section-cards .cs-type span, #section-cards .cs-design, #section-cards .cs-btn { transition: none; }
+    #section-cards .cs-design, #section-cards .cs-btn { transition: none; }
 }
 /* ===== P16-CARDS END ===== */
 
@@ -2592,3 +2574,150 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
     #section-raids .raid-subtabs .sub-tab-icon { width: 14px; height: 14px; }
 }
 /* ===== P19-RAID-BUTTONS END ===== */
+
+/* ===== P20-KPI BEGIN ===== */
+/* Overview KPI = in-game event banner (user reference: Raid Weekend / Treasure Hunt):
+   dark purple title band #4A1766 with a gloss pill, magenta body #9A2F94 -> #A8388A
+   with a darker lip #7A2477, gold chevron art panel (#F2B84A / #B8741E) on the left,
+   value on the right. White text with a #1C0B24 stroke = contrast holds on every fill. */
+.kpi-grid > .kpi-banner, .raid-metrics > .kpi-banner {
+    display: grid; grid-template-columns: 38% minmax(0, 1fr); grid-template-rows: auto 1fr auto;
+    gap: 0; padding: 0; min-height: 112px;
+    border: 2px solid #1C0B24; border-radius: 14px 14px 10px 10px;
+    background: linear-gradient(90deg, #9A2F94, #A8388A);
+    box-shadow: inset 0 -6px 0 #7A2477, 0 4px 0 rgb(0 0 0 / .18);
+    color: #fff;
+}
+.kpi-banner::after { content: none; }
+.kpi-banner:hover { border-color: #1C0B24; }
+.kpi-banner .kpi-label, #section-raids .raid-metric.kpi-banner .kpi-label {
+    grid-column: 1 / -1; position: relative; display: flex; align-items: center; min-height: 30px; margin: 0;
+    padding: 4px 12px; background: #4A1766; isolation: isolate;
+    color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .03em; text-transform: none;
+    -webkit-text-stroke: 3px #1C0B24; paint-order: stroke fill; text-shadow: 0 2px 0 #1C0B24;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.kpi-banner .kpi-label::before {
+    content: ''; position: absolute; z-index: -1; inset: 3px 4px 50% 4px; border-radius: 99px;
+    background: linear-gradient(#7B5BA6, #5E3488);
+}
+.kpi-banner .kpi-art {
+    grid-column: 1; grid-row: 2 / 4; position: relative; display: grid; place-items: center;
+    margin: 6px 0 8px; padding: 4px 18px 4px 8px;
+    background: linear-gradient(180deg, #FFD97A, #F2B84A 40%, #B8741E);
+    clip-path: polygon(0 0, 82% 0, 100% 50%, 82% 100%, 0 100%);
+}
+.kpi-banner .kpi-art::before {
+    content: ''; position: absolute; inset: 4px 4px 4px 0;
+    background: radial-gradient(circle at 40% 45%, #6A2A88, #3A1250);
+    clip-path: polygon(0 0, 80% 0, 100% 50%, 80% 100%, 0 100%);
+}
+.kpi-banner .kpi-icon, #section-raids .kpi-banner .raid-metric-icon { position: relative; width: 52px; height: 52px; margin: 0; padding: 0; background: none; box-shadow: none; filter: drop-shadow(0 2px 0 rgb(0 0 0 / .35)); }
+.kpi-banner .kpi-value, #section-raids .raid-metric.kpi-banner .kpi-value {
+    grid-column: 2; grid-row: 2; align-self: end; margin: 0; padding: 6px 12px 0 10px;
+    color: #fff; font-size: clamp(20px, 6vw, 26px); line-height: 1.1;
+    -webkit-text-stroke: 4px #1C0B24; paint-order: stroke fill; text-shadow: 0 3px 0 #1C0B24;
+    overflow: hidden; text-overflow: ellipsis;
+}
+.kpi-banner .kpi-sub {
+    grid-column: 2; grid-row: 3; margin: 2px 0 0; padding: 0 12px 12px 10px;
+    color: #FBE7F6; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11px; font-weight: 600; opacity: 1;
+}
+.kpi-banner .kpi-sub { text-shadow: 0 1px 0 rgb(28 11 36 / .6); }
+/* TH spread: same banner frame, chart spans the body. */
+.kpi-grid > .kpi-banner-chart { grid-template-columns: minmax(0, 1fr); }
+.kpi-banner-chart .kpi-label { flex-wrap: wrap; gap: 0 6px; }
+.kpi-banner-chart .kpi-axis { color: #F3D9EE; -webkit-text-stroke: 0; text-shadow: none; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11px; }
+.kpi-banner-chart .kpi-bars { grid-column: 1; grid-row: 2; margin: 10px 12px 2px; }
+.kpi-banner-chart .kpi-sub { grid-column: 1; padding-left: 12px; }
+.kpi-banner-chart .kpi-bar-n, .kpi-banner-chart .kpi-bar-th { color: #fff; text-shadow: 0 1px 0 #1C0B24; }
+/* Banners: 1 per row on mobile, 2 from 640px, 1 again in the narrow Overview side column. */
+.kpi-grid { grid-auto-rows: auto; }
+@media (max-width: 639px) { .kpi-grid, .about-with-kpis > .kpi-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 640px) and (max-width: 1099px) { .about-with-kpis > .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+    .about-with-kpis > .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+    .about-with-kpis > .kpi-grid .kpi-banner { padding: 0; }
+    .about-with-kpis > .kpi-grid .kpi-banner .kpi-value { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .kpi-banner:hover { transform: none; } }
+/* Raids summary: same banners as Overview, 1 per row on mobile. */
+#section-raids .raid-metric.kpi-banner { padding: 0; }
+#section-raids .raid-metric-loot.kpi-banner .kpi-value { color: #FFE27A; }
+@media (max-width: 639px) { #section-raids .raid-metrics { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1280px) { #section-raids .raid-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* ===== P20-KPI END ===== */
+
+/* ===== P20-LEAGUE-ICON ===== */
+/* Overview league emblems read too big next to 14px text: shrink, keep row height. */
+#aboutContent .league-icon:not(.hall-icon) { width: 28px; height: 28px; flex-basis: 28px; margin: -6px -4px -6px -6px; }
+#aboutContent .ci-row .league-icon:not(.hall-icon) { width: 28px; height: 28px; flex-basis: 28px; margin: -6px -2px -6px 0; }
+/* ===== P20-LEAGUE-ICON END ===== */
+
+/* ===== P20-CS-BUTTONS ===== */
+/* Card Studio Download/Share = the game's green button (user reference "All"):
+   --gb-green face, --gb-green-lip, --gb-outline, white label with a dark stroke. */
+#section-cards .cs-actions .cs-btn {
+    border: 2px solid var(--gb-outline); border-radius: 10px; background: var(--gb-green);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / .5), inset 0 -4px 0 var(--gb-green-lip), 0 2px 0 var(--gb-outline);
+    color: #fff; font-weight: 700; letter-spacing: .02em;
+    -webkit-text-stroke: 3px var(--gb-outline); paint-order: stroke fill; text-shadow: 0 2px 0 var(--gb-outline);
+}
+#section-cards .cs-actions .cs-btn:hover:not(:disabled) { filter: brightness(1.06); }
+#section-cards .cs-actions .cs-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 2px 0 rgb(255 255 255 / .4), inset 0 -2px 0 var(--gb-green-lip), 0 1px 0 var(--gb-outline); }
+/* ===== P20-CS-BUTTONS END ===== */
+
+/* ===== P20-OVERVIEW ===== */
+/* Overview audit: no text under 11px, league/hall icons never overlap their label,
+   W/L/D values read as values (same size as the other stat values). */
+#aboutContent .stat-label, #aboutContent .wdl-tile .stat-label { font-size: 11px; letter-spacing: .04em; }
+#aboutContent .stat-value, #aboutContent .wdl-tile p:not(.stat-label) { font-size: 14px; }
+#aboutContent .text-\[10px\] { font-size: 11px; }
+#aboutContent .kpi-bar-n, #aboutContent .kpi-bar-th { font-size: 11px; }
+#aboutContent .bg-card.h-\[58px\] { height: auto; min-height: 58px; gap: 2px; }
+#aboutContent .bg-card .league-icon { margin: -2px 2px -2px 0; }
+/* ===== P20-OVERVIEW END ===== */
+
+/* ===== P20-OV-BANNER ===== */
+/* Overview War Performance / Clan Capital / CWL = the purple event banner skin of the
+   KPI strip (P20-KPI). Ink tokens are re-scoped so Tailwind utilities inside
+   (text-white, t-mute, text-green-500 ...) read light-on-purple without JS changes. */
+#aboutContent .ov-banner {
+    --text-primary: 255 255 255; --text-body: 251 231 246; --text-secondary: 243 217 238;
+    --t-white: 255 255 255; --gold-text: 255 226 122; --success-text: 168 240 110; --danger-text: 255 160 150;
+    --bg-elevated: 74 23 102; --border-color: 28 11 36;
+    position: relative; overflow: hidden; padding: 0 0 14px;
+    border: 2px solid #1C0B24; border-radius: 14px 14px 10px 10px;
+    background: linear-gradient(90deg, #9A2F94, #A8388A);
+    box-shadow: inset 0 -6px 0 #7A2477, 0 4px 0 rgb(0 0 0 / .18);
+    color: #fff;
+}
+#aboutContent .ov-banner h3 {
+    position: relative; isolation: isolate; margin: 0 0 12px; padding: 6px 14px; min-height: 34px;
+    background: #4A1766; color: #fff; font-size: 15px; text-transform: none; letter-spacing: .03em;
+    -webkit-text-stroke: 3px #1C0B24; paint-order: stroke fill; text-shadow: 0 2px 0 #1C0B24;
+}
+#aboutContent .ov-banner h3::before {
+    content: ''; position: absolute; z-index: -1; inset: 3px 4px 50% 4px; border-radius: 99px;
+    background: linear-gradient(#7B5BA6, #5E3488);
+}
+#aboutContent .ov-banner h3 .head-icon { width: 24px; height: 24px; flex-basis: 24px; filter: drop-shadow(0 2px 0 rgb(0 0 0 / .4)); }
+/* Title band spans the banner; everything else is inset 14px. */
+#aboutContent .ov-banner > :not(h3), #aboutContent .ov-banner > div:has(> h3) > :not(h3) { margin-inline: 14px; }
+#aboutContent .ov-banner > div:has(> h3) { margin-inline: 0; }
+/* Side-by-side banners hold 3 tile rows each (War Performance gains Win Streak). */
+#aboutContent .ov-banner .bg-card { min-height: 64px; }
+#aboutContent .ov-banner .bg-card .league-icon { width: 28px; height: 28px; flex-basis: 28px; }
+#aboutContent .ov-banner .-mt-3 { margin-top: 0; }
+/* Inner tiles = dark purple plates with a gold rim, like the KPI art panel. */
+#aboutContent .ov-banner .bg-card {
+    background: rgb(58 18 80 / .85); border: 1px solid #F2B84A; box-shadow: inset 0 1px 0 rgb(255 255 255 / .12);
+}
+#aboutContent .ov-banner .stat-value, #aboutContent .ov-banner .wdl-tile p:not(.stat-label) {
+    color: #fff; -webkit-text-stroke: 3px #1C0B24; paint-order: stroke fill; text-shadow: 0 2px 0 #1C0B24;
+}
+#aboutContent .ov-banner .stat-label { color: #F3D9EE; }
+#aboutContent .ov-banner .bg-raise { background: rgb(255 255 255 / .12); }
+#aboutContent .ov-banner .border-gold\/40 { border-color: #F2B84A !important; }
+@media (min-width: 768px) { #aboutContent .ov-banner { min-height: 0 !important; } }
+/* ===== P20-OV-BANNER END ===== */

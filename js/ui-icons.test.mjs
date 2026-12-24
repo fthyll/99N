@@ -48,7 +48,7 @@ test('player profile header uses war stars, trophy, donated, received icons', ()
 
 test('overview KPIs pass war stars, trophy, donated, clock icons like Capital Gold', () => {
     const app = read('js/app.js');
-    for (const [label, key] of [['Total Trophies', 'trophy'], ['Donations', 'donated'], ['War Stars \\(career\\)', 'warStars'], ['Goldpass Ends', 'clock']]) {
+    for (const [label, key] of [['Total Trophies', 'trophy'], ['Donations', 'donated'], ['War Stars \\(career\\)', 'warStars'], ['Gold Pass Ends', 'clock']]) {
         assert.match(app, new RegExp(`\\['${label}',[^\\n]*UI_ICONS\\.${key}\\]`), label);
     }
     assert.match(app, /\['Capital Gold',[^\n]*CAPITAL_GOLD\]/);
@@ -79,14 +79,14 @@ test('war card score uses the war stars icon and keeps the aria-label', () => {
     assert.doesNotMatch(html, /src="https?:/);
 });
 
-test('search inputs use the local magnifier; raid defenses tab has the shield', () => {
+test('search inputs use the local magnifier; war defenses tab has the shield, raid defenses tab is text-only', () => {
     const css = read('css/style.css');
     const block = css.slice(css.indexOf('/* ===== P12-ICONS ===== */'), css.indexOf('/* ===== P12-ICONS END ===== */'));
     assert.ok(block.length > 30, 'P12-ICONS block');
     assert.match(block, /#memberSearch[^{]*\{[^}]*url\(['"]?\.\.\/assets\/ui\/search\.webp/);
     assert.match(block, /#warSearch[^{]*\{[^}]*url\(['"]?\.\.\/assets\/ui\/search\.webp/);
     const html = read('index.html');
-    assert.match(html, /id="raid-subtab-defenses"[^>]*><img class="ui-icon[^"]*" src="assets\/ui\/defense\.webp" alt=""/);
+    assert.match(html, /id="raid-subtab-defenses"[^>]*>Defenses<\/button>/);
     assert.match(read('js/render-war.js'), /id="showDefenses"[^`]*\$\{uiIcon\('defense'/);
 });
 

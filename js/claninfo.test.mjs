@@ -32,7 +32,7 @@ test('clan card shows identity, members, type and description from the snapshot'
     assert.match(c, new RegExp(`>${count}/50<`));
     assert.match(c, new RegExp(`aria-label="${count} of 50 members"`));
     if (clan.type === 'open') assert.match(c, />Anyone can join</);
-    assert.match(c, new RegExp(`class="ci-level"[^>]*>${reEsc(esc(clan.clanLevel))}<`));
+    assert.ok(!c.includes('ci-level'), 'no level number over the badge');
 });
 
 test('details box: label tiles with local icons + key/value rows', () => {

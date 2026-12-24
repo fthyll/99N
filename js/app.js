@@ -44,7 +44,7 @@ import { filterMembers, memberProfileFallback, renderPlayerProfile, renderPlayer
 import { renderRankings, setRankingOwners } from './render-rankings.js';
 import { renderWarRaidAnalytics } from './warraid-analytics.js';
 import { CLAN_BADGE } from './clan-assets.js';
-import { UI_ICONS } from './ui-icons.js';
+import { UI_ICONS, GAME_ICONS } from './ui-icons.js';
 import { thSpread } from './th-spread.js';
 import { osTheme, readTheme, saveTheme } from './theme.js';
 import { renderWarOverview } from './render-war.js';
@@ -247,15 +247,15 @@ function renderKpis(clan) {
         `<li title="TH${th}: ${count} member${count === 1 ? '' : 's'}"><span class="kpi-bar-track" aria-hidden="true"><span class="kpi-bar-n">${count}</span><i style="--h:${pct}"></i></span><span class="kpi-bar-th" aria-hidden="true">${th}</span><span class="sr-only">Town Hall ${th}: ${count}</span></li>`).join('');
 
     const kpis = [
-        ['Members', `${members.length} / 50`, clan.clanLevel ? `Clan level ${clan.clanLevel}` : ''],
-        warsFailed ? ['War Win Rate', '—', 'Data unavailable: war history failed to load']
-            : ['War Win Rate', winRate === null ? '—' : `${winRate}%`, decided.length ? `${wins}W of ${decided.length} wars${cwl ? `, incl. ${cwl} CWL` : ''}` : 'no decided wars yet'],
+        ['Members', `${members.length}/50`, clan.clanLevel ? `Clan level ${clan.clanLevel}` : '', UI_ICONS.received],
+        warsFailed ? ['War Win Rate', '—', 'Data unavailable: war history failed to load', GAME_ICONS.clanWar]
+            : ['War Win Rate', winRate === null ? '—' : `${winRate}%`, decided.length ? `${wins}W of ${decided.length} wars${cwl ? `, incl. ${cwl} CWL` : ''}` : 'no decided wars yet', GAME_ICONS.clanWar],
         ['Total Trophies', totalTrophies.toLocaleString(), `avg ${avgTrophy.toLocaleString()}`, UI_ICONS.trophy],
         ['Donations', donations.toLocaleString(), 'this season', UI_ICONS.donated],
         // Enemy districts destroyed across every capital raided that weekend
         // (sum of attackLog[].districtsDestroyed), not this clan's districts.
-        ['Raid Districts', raid ? String(raid.enemyDistrictsDestroyed ?? destroyed) : '—', raidNote || (raid ? `enemy, ${raidWeekendState(raid)?.key === 'ongoing' ? 'this' : 'last'} weekend` : 'no raids logged')],
-        ['Raid Efficiency', dpa === null ? '—' : `${dpa} d/a`, raidNote || (best ? `top: ${best.name} (${best.stars}★)` : 'attack log empty')],
+        ['Raid Districts', raid ? String(raid.enemyDistrictsDestroyed ?? destroyed) : '—', raidNote || (raid ? `enemy, ${raidWeekendState(raid)?.key === 'ongoing' ? 'this' : 'last'} weekend` : 'no raids logged'), GAME_ICONS.district],
+        ['Raid Efficiency', dpa === null ? '—' : `${dpa} d/a`, raidNote || (best ? `top: ${best.name} (${best.stars}★)` : 'attack log empty'), GAME_ICONS.sword],
     ];
     // Career totals from /players — lifetime, unlike the season donations total.
     const careers = Object.values(playerCareers);
@@ -271,17 +271,18 @@ function renderKpis(clan) {
     if (clanMeta?.goldpass?.endTime) {
         const end = parseCoCDate(clanMeta.goldpass.endTime);
         const days = end ? Math.max(0, Math.ceil((end - new Date()) / 86400000)) : null;
-        if (end) kpis.push(['Goldpass Ends', `${days}d`, end.toISOString().slice(0,10), UI_ICONS.clock]);
+        if (end) kpis.push(['Gold Pass Ends', `${days}d`, end.toISOString().slice(0,10), UI_ICONS.clock]);
     }
     const grid = document.createElement('div');
     grid.className = 'kpi-grid';
     grid.innerHTML = kpis.map(([label, value, sub, icon]) => `
-        <div class="kpi">
-            <p class="kpi-label">${icon ? `<img class="kpi-icon" src="${esc(icon)}" alt="" aria-hidden="true" width="14" height="14" loading="lazy">` : '<span class="kpi-icon kpi-icon-gap" aria-hidden="true"></span>'}${esc(label)}</p>
+        <div class="kpi kpi-banner">
+            <p class="kpi-label">${esc(label)}</p>
+            <span class="kpi-art" aria-hidden="true">${icon ? `<img class="kpi-icon" src="${esc(icon)}" alt="" width="56" height="56" loading="lazy">` : ''}</span>
             <p class="kpi-value">${esc(String(value))}</p>
             <p class="kpi-sub" title="${esc(sub)}">${esc(sub)}</p>
         </div>`).join('') + `
-        <div class="kpi">
+        <div class="kpi kpi-banner kpi-banner-chart">
             <p class="kpi-label">TH Spread <span class="kpi-axis">members / TH level</span></p>
             <ul class="kpi-bars" role="list" aria-label="Members per Town Hall level">${spread}</ul>
             <p class="kpi-sub">avg ${(members.length ? members.reduce((s, m) => s + (m.townHallLevel || 0), 0) / members.length : 0).toFixed(1)} · max TH${Math.max(0, ...members.map(m => m.townHallLevel || 0))}</p>
@@ -523,7 +524,7 @@ function handleInitialRoute() {
         renderCharts(warsFailed ? null : fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
         renderRaidAttendance(raidsFailed ? null : fullRaidHistory, allMembers);
     } else if (route.view === 'raids') switchRaidSubView(route.sub, false);
-    else if (route.view === 'cards') openCardStudio(playerProfiles, route.query, toast);
+    else if (route.view === 'cards') openCardStudio(latestClanData, route.query, toast);
     else if (route.view === 'war') {
         if (route.detail) loadWarDetail(route.detail, false);
         else showWarList(false);
@@ -731,7 +732,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderCharts(warsFailed ? null : fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
         renderRaidAttendance(raidsFailed ? null : fullRaidHistory, allMembers);
     });
-    document.getElementById('tab-cards')?.addEventListener('click', () => { switchView('cards'); openCardStudio(playerProfiles, '', toast); });
+    document.getElementById('tab-cards')?.addEventListener('click', () => { switchView('cards'); openCardStudio(latestClanData, '', toast); });
     document.getElementById('tab-raids')?.addEventListener('click', () => { switchView('raids'); switchRaidSubView('summary'); });
     document.getElementById('tab-rankings')?.addEventListener('click', () => {
         switchView('rankings');

@@ -39,6 +39,8 @@ const ICON = {
     gold: 'assets/fankit/resource/icon-cc-resource-capital-gold-big.webp',
     medal: 'assets/fankit/raid/icon-hv-raid-medal.webp',
     district: 'assets/ui/district.webp',
+    calendar: 'assets/ui/clock.webp',
+    sword: 'assets/ui/sword.webp',
 };
 const fmtDay = d => d ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '—';
 
@@ -70,9 +72,9 @@ export function raidMetrics(raid, weekends = 0) {
     const medal = v => final && Number.isFinite(Number(v)) ? Number(v) : null;
     const pending = raidWeekendState(r)?.key === 'snapshot' ? 'not in the last snapshot' : 'set when the weekend ends';
     return [
-        { key: 'weekends', label: 'Raid weekends', value: weekends, sub: 'archived', icon: null },
+        { key: 'weekends', label: 'Raid weekends', value: weekends, sub: 'archived', icon: ICON.calendar },
         { key: 'loot', label: 'Capital gold looted', value: loot, sub: attacks ? `${num(Math.round(loot / attacks))} per attack` : 'no attacks yet', icon: ICON.gold },
-        { key: 'attacks', label: 'Attacks', value: attacks, sub: `${members.length} raiders`, icon: null },
+        { key: 'attacks', label: 'Attacks', value: attacks, sub: `${members.length} raiders`, icon: ICON.sword },
         { key: 'districts', label: 'Enemy districts destroyed', value: districts, sub: `${log.length} capitals, ${num(r.raidsCompleted ?? 0)} raids done`, icon: ICON.district },
         { key: 'offense', label: 'Offensive reward', value: medal(r.offensiveReward), sub: final ? 'raid medals earned' : pending, icon: ICON.medal },
         { key: 'defense', label: 'Defensive reward', value: medal(r.defensiveReward), sub: final ? 'raid medals earned' : pending, icon: ICON.medal },
@@ -101,8 +103,9 @@ export function renderRaidDashboard(raid, history = []) {
     if (chip) chip.innerHTML = `<span class="raid-state raid-state-${st.key}" title="${esc(st.note)}">${esc(st.label)}</span><span class="raid-range">${esc(fmtDay(parseCoCDate(raid.startTime)))} – ${esc(fmtDay(parseCoCDate(raid.endTime)))}</span>${st.key === 'snapshot' ? `<span class="raid-state-note">${esc(st.note)}</span>` : ''}`;
     if (!host) return;
     host.innerHTML = raidMetrics(raid, history.length).map(m => `
-        <div class="raid-metric kpi raid-metric-${m.key}">
-            <p class="kpi-label">${m.icon ? `<img class="raid-metric-icon" src="${esc(m.icon)}" alt="" width="20" height="20">` : ''}${esc(m.label)}</p>
+        <div class="raid-metric kpi kpi-banner raid-metric-${m.key}">
+            <p class="kpi-label">${esc(m.label)}</p>
+            <span class="kpi-art" aria-hidden="true">${m.icon ? `<img class="kpi-icon raid-metric-icon" src="${esc(m.icon)}" alt="" width="52" height="52">` : ''}</span>
             <p class="kpi-value">${esc(num(m.value))}</p>
             <p class="kpi-sub">${esc(m.sub)}</p>
         </div>`).join('');

@@ -304,20 +304,14 @@
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                         </button>
                     </div>
-                    <p class="cs-intro t-soft">Build a shareable player card from the latest profile snapshot.</p>
+                    <p class="cs-intro t-soft">Build a shareable clan card from the latest clan snapshot.</p>
                     <div class="cs-layout">
                         <div class="cs-controls">
-                            <div class="cs-field"><label for="cardPlayer">Player</label><select id="cardPlayer" class="control-base"></select></div>
-                            <fieldset id="cardTypeGroup" class="cs-type"><legend>Card type</legend>
-                                <label><input type="radio" name="cardType" value="profile" checked><span>Profile</span></label>
-                                <label><input type="radio" name="cardType" value="progress"><span>Progress</span></label>
-                            </fieldset>
-                            <div class="cs-field"><label for="cardHero">Hero</label><select id="cardHero" class="control-base"></select></div>
                             <div class="cs-field"><label for="cardBg">Background</label><select id="cardBg" class="control-base"></select></div>
                             <div class="cs-field"><span id="cardDesignsLabel" class="cs-label">Design</span><div id="cardDesigns" class="cs-designs" role="group" aria-labelledby="cardDesignsLabel"></div></div>
                         </div>
                         <div class="cs-stage">
-                            <div id="cardPreview" class="cs-preview" role="img" aria-label="Player card preview"></div>
+                            <div id="cardPreview" class="cs-preview" role="img" aria-label="Clan card preview"></div>
                             <div class="cs-actions">
                                 <button type="button" id="cardDownload" class="cs-btn cs-btn-primary">Download PNG</button>
                                 <button type="button" id="cardShare" class="cs-btn">Share</button>
@@ -501,7 +495,7 @@
                         <div class="raid-subtabs" role="group" aria-label="Raid view">
                             <button id="raid-subtab-summary" type="button" class="sub-tab-btn active" aria-pressed="true">Summary</button>
                             <button id="raid-subtab-attacks" type="button" class="sub-tab-btn" aria-pressed="false">Attacks</button>
-                            <button id="raid-subtab-defenses" type="button" class="sub-tab-btn" aria-pressed="false"><img class="ui-icon sub-tab-icon" src="assets/ui/defense.webp" alt="" width="18" height="18" decoding="async">Defenses</button>
+                            <button id="raid-subtab-defenses" type="button" class="sub-tab-btn" aria-pressed="false">Defenses</button>
                         </div>
                         <button id="resetRaidSort" type="button" class="btn-reset">Reset sort</button>
                     </div>

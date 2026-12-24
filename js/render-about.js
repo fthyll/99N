@@ -63,7 +63,7 @@ function clanCard(c) {
     return `<div class="ci-card">
             <div class="ci-banner"${loadingStyle(getLoadingScreen(loadingId))}>
                 <div class="ci-id">
-                    <div class="ci-badge">${CLAN_BADGE ? `<img src="${esc(CLAN_BADGE)}" alt="" width="88" height="88">` : ''}<span class="ci-level" aria-label="Clan level ${esc(c.clanLevel)}">${esc(c.clanLevel)}</span></div>
+                    <div class="ci-badge">${CLAN_BADGE ? `<img src="${esc(CLAN_BADGE)}" alt="" width="88" height="88">` : ''}</div>
                     <div class="ci-title">
                         <h2 class="ci-name">${esc(c.name)}</h2>
                         <p class="ci-type">${CARD_TYPES[c.type] || esc(c.type || 'Unknown')}</p>
@@ -105,15 +105,16 @@ export function renderAbout(clanData, meta) {
         <div class="sr-only"><div class="panel-head"><h2>Overview</h2></div></div>
         ${clanCard(clanData)}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="bg-inset p-4 md:p-5 rounded-xl border b-edge flex flex-col justify-between min-h-[250px] md:min-h-[300px]">
+            <div class="ov-banner bg-inset p-4 md:p-5 rounded-xl border b-edge flex flex-col justify-between min-h-[250px] md:min-h-[300px]">
                 <div class="flex-1 flex flex-col">
                     <h3 class="medieval text-xs md:text-sm font-bold gold mb-4 flex items-center gap-2">
                         ${uiIcon('clanWar', 18, 'ui-icon head-icon')}
                         War Performance
                     </h3>
-                    <p class="text-[10px] t-mute -mt-3 mb-3">Clan profile counters · regular wars, CWL excluded</p>
+                    <p class="text-[10px] t-mute -mt-3 mb-3">Wins / Losses / Draws: clan profile counters, regular wars only (CWL excluded)</p>
                     <div class="space-y-3 md:space-y-4 flex-1">
                         <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">War League</p><p class="stat-value text-white text-[11px] md:text-xs">${warLeague(clanData.warLeague?.name)}</p></div>
+                        <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Win Streak</p><p class="stat-value text-white text-[11px] md:text-xs">${esc(clanData.warWinStreak ?? 0)}</p></div>
                         <div class="grid grid-cols-3 gap-2">
                             <div class="wdl-tile text-center bg-card rounded-lg flex flex-col justify-center"><p class="stat-label">Wins</p><p class="text-green-500 font-bold text-[11px] md:text-xs">${clanData.warWins}</p></div>
                             <div class="wdl-tile text-center bg-card rounded-lg flex flex-col justify-center"><p class="stat-label">Losses</p><p class="text-red-500 font-bold text-[11px] md:text-xs">${clanData.warLosses}</p></div>
@@ -122,7 +123,7 @@ export function renderAbout(clanData, meta) {
                     </div>
                 </div>
             </div>
-            <div class="bg-inset p-4 md:p-5 rounded-xl border b-edge flex flex-col justify-between min-h-[250px] md:min-h-[300px]">
+            <div class="ov-banner bg-inset p-4 md:p-5 rounded-xl border b-edge flex flex-col justify-between min-h-[250px] md:min-h-[300px]">
                 <div>
                     <h3 class="medieval text-xs md:text-sm font-bold gold mb-4 flex items-center gap-2">
                         ${uiIcon('district', 18, 'ui-icon head-icon')}
@@ -136,7 +137,7 @@ export function renderAbout(clanData, meta) {
                 </div>
             </div>
         </div>
-        <div class="bg-inset p-4 md:p-5 rounded-xl border b-edge flex flex-col">
+        <div class="ov-banner bg-inset p-4 md:p-5 rounded-xl border b-edge flex flex-col">
             ${cwlBlock(meta, clanData.tag)}
         </div>
     </div>`;

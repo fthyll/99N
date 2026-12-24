@@ -3,6 +3,7 @@
 // Re-run the script when the clan badge or labels change.
 export const CLAN_TAG = "#2J0YP2LQL";
 export const CLAN_BADGE = "assets/clan/badge.webp";
+export const CLAN_BADGE_LARGE = "assets/clan/badge-large.webp";
 export const CLAN_LABELS = {
     "Donations": "assets/clan/label-56000009.webp",
     "Friendly": "assets/clan/label-56000010.webp",

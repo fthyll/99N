@@ -115,11 +115,11 @@ test('Members role filter = in-game tab buttons: green active, orange idle (samp
     assert.match(rule, /color: #fff/i);
 });
 
-test('Members Reset = in-game red button (sampled), scoped to #resetMembersFilters only', () => {
+test('Members/Wars/Raids Reset = in-game red button (sampled), scoped by id', () => {
     const rule = css.slice(css.indexOf('/* ===== P11-RESET-RED ===== */'), css.indexOf('/* ===== P11-RESET-RED END ===== */'));
     assert.ok(rule.length > 40, 'P11-RESET-RED block exists');
     for (const hex of ['#EE908C', '#E45956', '#D14644', '#912628', '#27251D']) assert.match(rule, new RegExp(hex, 'i'), hex);
-    assert.match(rule, /#resetMembersFilters\s*\{/);
+    assert.match(rule, /#resetMembersFilters, #resetWarFilters, #resetRaidSort\s*\{/);
     assert.doesNotMatch(rule, /(^|[\s,}])\.btn-reset\s*\{/, 'shared .btn-reset (Retry etc.) untouched');
     assert.match(rule, /color: #fff/i);
 });
