@@ -10,6 +10,12 @@ global.document = { getElementById: id => (els[id] ??= { innerHTML: '' }), query
 const { renderAbout } = await import('./render-about.js');
 const { warLeagueIcon } = await import('./league-icons.js');
 const { clanLabelIcon } = await import('./clan-assets.js');
+const { esc } = await import('./constants.js');
+const reEsc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Expected copy is derived from the snapshot so CI data commits (level up,
+// new location) do not break the test; the enum map mirrors render-about.js.
+const WAR_FREQ = { always: 'Always', moreThanOncePerWeek: 'More than once per week', oncePerWeek: 'Once per week',
+    lessThanOncePerWeek: 'Rarely', never: 'Never', unknown: 'Not set' };
 const idx = JSON.parse(read('data/clan_stats_index.json'));
 const snap = () => JSON.parse(read(`data/clan_stats/${idx[0]}`));
 const render = clan => { renderAbout(clan, { cwl: { state: 'notInSeason' } }); return els.aboutContent.innerHTML; };
@@ -20,13 +26,13 @@ test('clan card shows identity, members, type and description from the snapshot'
     const c = card(render(clan));
     assert.ok(c.length > 200, 'ci-card missing');
     const count = Array.isArray(clan.memberList) ? clan.memberList.length : clan.members;
-    assert.match(c, /<h2[^>]*class="ci-name"[^>]*>99N<\/h2>/);
+    assert.match(c, new RegExp(`<h2[^>]*class="ci-name"[^>]*>${reEsc(esc(clan.name))}</h2>`));
     assert.equal((c.match(/<h2/g) || []).length, 1, 'one h2 in the card');
     assert.ok(c.includes(clan.tag));
     assert.match(c, new RegExp(`>${count}/50<`));
     assert.match(c, new RegExp(`aria-label="${count} of 50 members"`));
     if (clan.type === 'open') assert.match(c, />Anyone can join</);
-    assert.match(c, /class="ci-level"[^>]*>[\s\S]*?\b5\b/);
+    assert.match(c, new RegExp(`class="ci-level"[^>]*>${reEsc(esc(clan.clanLevel))}<`));
 });
 
 test('details box: label tiles with local icons + key/value rows', () => {
@@ -37,9 +43,10 @@ test('details box: label tiles with local icons + key/value rows', () => {
         assert.ok(src, l.name);
         assert.match(c, new RegExp(`<li class="ci-tile"[^>]*><img src="${src}" alt=""[^>]*><span class="sr-only">${l.name}</span>`));
     }
-    assert.match(c, /Location:<\/dt><dd>International<\/dd>/);
-    assert.match(c, /Language:<\/dt><dd>English<\/dd>/);
-    assert.match(c, /War Frequency:<\/dt><dd>Always<\/dd>/);
+    const dd = (k, v) => assert.ok(c.includes(`${k}:</dt><dd>${esc(v)}</dd>`), `${k}: ${v}`);
+    dd('Location', clan.location?.name || 'Unknown');
+    dd('Language', clan.chatLanguage?.name || 'Not set');
+    dd('War Frequency', WAR_FREQ[clan.warFrequency] || clan.warFrequency || 'Not set');
     assert.ok(c.includes(`src="${warLeagueIcon(clan.warLeague.name)}"`), 'war league = per-tier CWL trophy');
     assert.ok(c.includes(clan.warLeague.name));
 });

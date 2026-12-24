@@ -18,17 +18,25 @@ import { renderCharts } from './charts.js';
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const json = (p) => JSON.parse(read(p));
 const app = read('js/app.js');
+// Pinned copies of rows the scrapers prune: warlog.json keeps the last 50
+// wars, raid retention drops old weekends. Live data still feeds the sweeps.
+const CWL_ITEM = json('js/fixtures/warlog-cwl-20261209.json');
+// One raid member + their attacks from raid_20261211.
+const RAID = json('js/fixtures/raid-20261211-snapshot.json');
 
 function loadWars() {
     const wars = json('data/war_stats_index.json').slice().reverse()
         .map(f => ({ ...json(`data/war_stats/${f}`), filename: f }));
-    const leftovers = mergeWarLog(wars, json('data/warlog_stats/warlog.json').items);
+    const items = json('data/warlog_stats/warlog.json').items;
+    if (!items.some(i => i.endTime === CWL_ITEM.endTime)) items.push(CWL_ITEM);
+    const leftovers = mergeWarLog(wars, items);
     return [...wars, ...leftovers];
 }
+const cwlRow = () => loadWars().find(w => w.filename === 'warlog_20261209T093640.000Z');
 
 test('B2: warlog API result wins over the star rule (CWL season tie)', () => {
     const wars = loadWars();
-    const cwl = wars.find(w => w.filename === 'warlog_20261209T093640.000Z');
+    const cwl = cwlRow();
     assert.equal(cwl.result, 'tie');
     assert.equal(warResult(cwl), 'draw');
     const o = warOverview(wars);
@@ -63,9 +71,11 @@ test('B3: top war stars does not double count the first war', () => {
 });
 
 test('B4: war detail Avg % = roster destruction / roster attacks', () => {
-    const byFile = Object.fromEntries(loadWars().map(w => [w.filename, w]));
-    assert.equal(RW.warAvgDestruction?.(byFile['war_20261211T001436.000Z.json']), '92.9');
-    assert.equal(RW.warAvgDestruction?.(byFile['war_20260925T090400.000Z.json']), '92.8');
+    // clan.attacks (final count) is deliberately larger than the frozen roster.
+    const war = { clan: { attacks: 10, members: [
+        { attacks: [{ destructionPercentage: 100 }, { destructionPercentage: 85.8 }] },
+        { attacks: [{ destructionPercentage: 92.9 }] }, { attacks: [] }] } };
+    assert.equal(RW.warAvgDestruction?.(war), '92.9');
     assert.equal(RW.warAvgDestruction?.({ clan: { attacks: 5, members: [] } }), '0.0');
 });
 
@@ -80,8 +90,7 @@ test('B5: member picker offers only snapshot dates, newest first', () => {
 });
 
 test('B6: an ended weekend never reads "in progress" / "this weekend"', () => {
-    const raid = json('data/raid_stats/raid_20261211T070000.000Z.json');
-    const latest = (raid.items || [raid])[0];
+    const latest = RAID;
     assert.equal(latest.state, 'ongoing');
     assert.equal(raidWeekendState(latest, Date.parse('2026-12-22T12:00:00Z')).key, 'snapshot');
     const els = {};
@@ -110,7 +119,7 @@ test('B9: missing war fields render "—", never NaN / undefined', () => {
     const w = { state: 'warEnded', startTime: '20260101T000000.000Z', endTime: '20260102T000000.000Z', clan: { name: '99N' }, opponent: {}, summaryOnly: true };
     const out = getWarSummaryHtml(w, new Date());
     assert.doesNotMatch(out, /NaN|undefined/);
-    const cwl = loadWars().find(x => x.filename === 'warlog_20261209T093640.000Z');
+    const cwl = cwlRow();
     const card = getWarSummaryHtml(cwl, new Date()).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     assert.match(card, /— attacks/);
     assert.doesNotMatch(card, / 0 attacks/);
@@ -155,10 +164,9 @@ test('L3: profile panel shows readable role, preference and season', () => {
 });
 
 test('L4: raid damage is labelled as a summed percentage', () => {
-    const raid = json('data/raid_stats/raid_20261211T070000.000Z.json');
     const els = {};
     globalThis.document = { getElementById: id => els[id] ??= { innerHTML: '' }, querySelectorAll: () => [] };
-    try { renderRaidSummary((raid.items || [raid])[0], []); } finally { delete globalThis.document; }
+    try { renderRaidSummary(RAID, []); } finally { delete globalThis.document; }
     assert.match(els.raidSummaryTableBody.innerHTML, /data-label="Damage"[^>]*>501%/);
     assert.match(read('index.html'), /data-sort="damage"[\s\S]{0,200}?aria-label="Total damage, sum of district destruction percent per attack"/);
 });
@@ -182,7 +190,12 @@ test('Stars trend excludes CWL season-summary rows and says so', () => {
         static now() { return new Real('2026-12-22T12:00:00Z').getTime(); }
     };
     try { renderCharts(loadWars(), 'month'); } finally { globalThis.Date = Real; delete globalThis.document; }
-    assert.doesNotMatch(hosts.starsTrendData.innerHTML, /145\.6/);
-    assert.match(hosts.starsTrendData.innerHTML, /98\.3/);
-    assert.match(hosts.starsTrendScope.textContent, /\d+ finished wars? · CWL season totals excluded/);
+    // The season row would plot stars summed over 7 rounds (>100%).
+    const cwl = cwlRow();
+    const seasonPct = (cwl.clan.stars / (cwl.teamSize * 3) * 100).toFixed(1);
+    assert.ok(Number(seasonPct) > 100);
+    assert.ok(!hosts.starsTrendData.innerHTML.includes(`>${seasonPct}<`), 'CWL season row plotted');
+    const m = hosts.starsTrendScope.textContent.match(/(\d+) finished wars? · CWL season totals excluded/);
+    assert.ok(m, hosts.starsTrendScope.textContent);
+    assert.equal((hosts.starsTrendData.innerHTML.match(/<tr><th scope="row"/g) || []).length, Number(m[1]), 'one row per counted war');
 });

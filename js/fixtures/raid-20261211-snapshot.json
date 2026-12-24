@@ -1,0 +1,139 @@
+{
+ "state": "ongoing",
+ "startTime": "20261211T070000.000Z",
+ "endTime": "20261214T070000.000Z",
+ "capitalTotalLoot": 334568,
+ "raidsCompleted": 9,
+ "totalAttacks": 186,
+ "enemyDistrictsDestroyed": 55,
+ "offensiveReward": 0,
+ "defensiveReward": 0,
+ "members": [
+  {
+   "tag": "#GQ2CV2JRP",
+   "name": "HYATx99N",
+   "attacks": 6,
+   "attackLimit": 5,
+   "bonusAttackLimit": 1,
+   "capitalResourcesLooted": 14556
+  }
+ ],
+ "attackLog": [
+  {
+   "defender": {
+    "tag": "#2P2U9LLLL",
+    "name": "PALU517",
+    "level": 11,
+    "badgeUrls": {
+     "small": "https://api-assets.clashofclans.com/badges/70/Mknqr2wlg28pVXfRMy_fAMkgkDBV6su5OhQz9oz-z0s.png",
+     "large": "https://api-assets.clashofclans.com/badges/512/Mknqr2wlg28pVXfRMy_fAMkgkDBV6su5OhQz9oz-z0s.png",
+     "medium": "https://api-assets.clashofclans.com/badges/200/Mknqr2wlg28pVXfRMy_fAMkgkDBV6su5OhQz9oz-z0s.png"
+    }
+   },
+   "attackCount": 18,
+   "districtCount": 6,
+   "districtsDestroyed": 6,
+   "districts": [
+    {
+     "id": 70000000,
+     "name": "Capital Peak",
+     "districtHallLevel": 6,
+     "destructionPercent": 100,
+     "stars": 3,
+     "attackCount": 4,
+     "totalLooted": 8470,
+     "attacks": [
+      {
+       "attacker": {
+        "tag": "#GQ2CV2JRP",
+        "name": "HYATx99N"
+       },
+       "destructionPercent": 100,
+       "stars": 3
+      },
+      {
+       "attacker": {
+        "tag": "#GQ2CV2JRP",
+        "name": "HYATx99N"
+       },
+       "destructionPercent": 67,
+       "stars": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "defender": {
+    "tag": "#2PQRJYGYG",
+    "name": "Y.T.T.M",
+    "level": 12,
+    "badgeUrls": {
+     "small": "https://api-assets.clashofclans.com/badges/70/CivzH42NVrBQ2WF1jg3oAJ8uCdHIS5fBV3NxKIWSmFg.png",
+     "large": "https://api-assets.clashofclans.com/badges/512/CivzH42NVrBQ2WF1jg3oAJ8uCdHIS5fBV3NxKIWSmFg.png",
+     "medium": "https://api-assets.clashofclans.com/badges/200/CivzH42NVrBQ2WF1jg3oAJ8uCdHIS5fBV3NxKIWSmFg.png"
+    }
+   },
+   "attackCount": 17,
+   "districtCount": 6,
+   "districtsDestroyed": 6,
+   "districts": [
+    {
+     "id": 70000004,
+     "name": "Builder's Workshop",
+     "districtHallLevel": 2,
+     "destructionPercent": 100,
+     "stars": 3,
+     "attackCount": 3,
+     "totalLooted": 6793,
+     "attacks": [
+      {
+       "attacker": {
+        "tag": "#GQ2CV2JRP",
+        "name": "HYATx99N"
+       },
+       "destructionPercent": 100,
+       "stars": 3
+      },
+      {
+       "attacker": {
+        "tag": "#GQ2CV2JRP",
+        "name": "HYATx99N"
+       },
+       "destructionPercent": 84,
+       "stars": 2
+      },
+      {
+       "attacker": {
+        "tag": "#GQ2CV2JRP",
+        "name": "HYATx99N"
+       },
+       "destructionPercent": 50,
+       "stars": 2
+      }
+     ]
+    },
+    {
+     "id": 70000005,
+     "name": "Dragon Cliffs",
+     "districtHallLevel": 1,
+     "destructionPercent": 100,
+     "stars": 3,
+     "attackCount": 1,
+     "totalLooted": 2853,
+     "attacks": [
+      {
+       "attacker": {
+        "tag": "#GQ2CV2JRP",
+        "name": "HYATx99N"
+       },
+       "destructionPercent": 100,
+       "stars": 3
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "defenseLog": []
+}

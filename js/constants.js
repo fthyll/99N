@@ -25,18 +25,22 @@ export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
 ));
 
-// Failed-load state shared by every data host: same markup as app.js
-// emptyState(). Renderers take null to mean "the fetch failed".
+// Failed-load state shared by every data host. Renderers take null to mean "the fetch failed".
 export const errorBody = (label) =>
     `<strong>Data unavailable</strong>Could not load ${esc(label)}. <button type="button" class="btn-reset" onclick="window.syncData()">Retry</button>`;
 export const errorState = (label) => `<div class="empty-state" role="status">${errorBody(label)}</div>`;
 
-// Generates the local path for Town Hall images
-export const getTHImage = (lv) => `assets/Town_Hall${lv}.webp`;
-
-// Fan Kit crest plate: the fallback behind a Town Hall icon. A missing TH level
-// then degrades to the generic crest instead of a broken <img>.
+// Fan Kit crest plate: a TH level with no shipped art (unknown, or a new TH
+// newer than TH_MAX) degrades to this generic crest instead of a broken <img>.
 export const TH_FALLBACK = 'assets/village/army-crest.webp';
+// ponytail: highest assets/Town_Hall<N>.webp shipped; bump with the new art.
+export const TH_MAX = 19;
+
+// Local path for a Town Hall image.
+export const getTHImage = (lv) => {
+    const n = Number(lv);
+    return Number.isInteger(n) && n >= 1 && n <= TH_MAX ? `assets/Town_Hall${n}.webp` : TH_FALLBACK;
+};
 
 /**
  * Parses Clash of Clans ISO-style UTC date strings.

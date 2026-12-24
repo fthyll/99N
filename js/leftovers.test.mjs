@@ -28,12 +28,21 @@ test('osTheme: follows the OS only when no theme is stored', () => {
     assert.equal(osTheme(null, false), 'night');
     assert.equal(osTheme('night', true), null);
     assert.equal(osTheme('day', false), null);
+    assert.equal(osTheme('junk', true), 'day', 'junk is not a user choice');
+});
+
+test('theme storage never throws', async () => {
+    const { readTheme, saveTheme } = await import('./theme.js');
+    const real = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+    Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new Error('SecurityError'); } });
+    try { assert.equal(readTheme(), null); assert.doesNotThrow(() => saveTheme('day')); }
+    finally { if (real) Object.defineProperty(globalThis, 'localStorage', real); else delete globalThis.localStorage; }
 });
 
 test('app.js wires the OS listener and re-renders charts on it', () => {
     const app = read('js/app.js');
     assert.match(app, /matchMedia\('\(prefers-color-scheme: light\)'\)[\s\S]*?addEventListener\('change'/);
-    assert.match(app, /osTheme\(localStorage\.getItem\('coc-theme'\)/);
+    assert.match(app, /osTheme\(readTheme\(\)/);
 });
 
 test('clan art is local: generated map points at existing WebP files', () => {

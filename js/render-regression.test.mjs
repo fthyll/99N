@@ -25,7 +25,9 @@ assert.match(R.renderAtkSmall({ defenderTag: '#A', stars: 3, destructionPercenta
     '#A': { name: 'TH19', th: 19, pos: 1 },
 }), /assets\/Town_Hall19.webp/);
 
-const war = JSON.parse(readFileSync(new URL('../data/war_stats/war_20260916T041524.000Z.json', import.meta.url)));
+// Oldest archived war: retention prunes files, so read the name from the index.
+const [oldestWar] = JSON.parse(readFileSync(new URL('../data/war_stats_index.json', import.meta.url))).slice().sort();
+const war = JSON.parse(readFileSync(new URL(`../data/war_stats/${oldestWar}`, import.meta.url)));
 war.filename = 'war_test.json';
 const interval = global.setInterval;
 global.setInterval = () => 0;

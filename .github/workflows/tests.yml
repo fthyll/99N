@@ -31,15 +31,22 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Python dependencies
-        run: pip install requests python-dotenv
+      # Pinned major: node:test behaviour changes between majors. 24 is the
+      # oldest major the suite has been run on locally.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
 
+      # fonttools: fonts.test.mjs skips its glyph-coverage check without it.
+      - name: Install Python dependencies
+        run: pip install requests python-dotenv fonttools
+
+      # Same commands a developer runs locally (package.json).
       - name: Node test suites
-        run: |
-          for t in js/*.test.mjs; do
-            echo "=== $t"
-            node "$t"
-          done
+        run: npm test
+
+      - name: Syntax check every js/*.js module
+        run: npm run check
 
       - name: Python test suites
         env:

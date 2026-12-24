@@ -238,7 +238,7 @@ if (existsSync(dir)) {
             assert.strictEqual(r.participants, raid.members.length);
         });
         check('real data: absentees are never silently dropped by the split', () => {
-            const clanFile = 'data/clan_stats/members_20260917.json';
+            const clanFile = `data/clan_stats/${JSON.parse(readFileSync('data/clan_stats_index.json', 'utf8')).at(-1)}`;
             if (existsSync(clanFile)) {
                 const roster = JSON.parse(readFileSync(clanFile, 'utf8')).memberList || [];
                 const s = splitAbsentees(raid, roster);

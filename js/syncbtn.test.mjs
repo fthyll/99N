@@ -49,7 +49,7 @@ console.log('the buttons are actually the refresh action');
     // Every one must call the same handler, so one implementation stays.
     const calls = html.match(/onclick="window\.syncData\(\)"/g) || [];
     check('they all call window.syncData()', calls.length >= 4, String(calls.length));
-    check('app.js empty-state Retry uses the same handler', /onclick=\\?"window\.syncData\(\)\\?"/.test(app));
+    check('shared error-state Retry uses the same handler', /onclick=\\?"window\.syncData\(\)\\?"/.test(read('js/constants.js')));
     check('Overview panel has no second refresh button', !/renderAbout[\s\S]*?sync-btn/.test(render));
 }
 

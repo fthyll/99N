@@ -2,7 +2,7 @@
  * Main Application Module
  * Orchestrates the data loading flow, global event listeners, and view switching.
  */
-import { roleWeight, parseCoCDate, esc, memberSnapshotDates } from './constants.js';
+import { roleWeight, parseCoCDate, esc, memberSnapshotDates, errorState } from './constants.js';
 import { mergeWarLog } from './warmerge.js';
 import {
     fetchClanData,
@@ -46,7 +46,7 @@ import { renderWarRaidAnalytics } from './warraid-analytics.js';
 import { CLAN_BADGE } from './clan-assets.js';
 import { UI_ICONS } from './ui-icons.js';
 import { thSpread } from './th-spread.js';
-import { osTheme } from './theme.js';
+import { osTheme, readTheme, saveTheme } from './theme.js';
 import { renderWarOverview } from './render-war.js';
 import { raidWeekendState } from './render-raid.js';
 import { matchesWarQuery, warResult } from './war-history.js';
@@ -324,10 +324,6 @@ function showRefreshToast(msg) {
     toast(msg.retry ? { ...msg, action: { label: 'Retry', onClick: () => window.syncData() } } : msg);
 }
 
-function emptyState(label) {
-    return `<div class="empty-state"><strong>Data unavailable</strong>Could not load ${label}. <button class="btn-reset" onclick="window.syncData()">Retry</button></div>`;
-}
-
 function preRoute() {
     const hash = window.location.hash.replace('#', '');
     const names = ['about', 'members', 'war', 'stats', 'raids', 'rankings'];
@@ -352,7 +348,7 @@ async function init() {
         renderAbout(latestClanData, clanMeta);
         bindAboutPageEvents();
         updateHeader(clanData.name, CLAN_BADGE);
-    } catch (e) { loadFailures.push("clan data"); console.error("Could not load latest clan data.", e); clanFailed = true; latestClanData = null; updateDisplay(); const h = document.getElementById("aboutContent"); if (h) h.innerHTML = emptyState("overview"); }
+    } catch (e) { loadFailures.push("clan data"); console.error("Could not load latest clan data.", e); clanFailed = true; latestClanData = null; updateDisplay(); const h = document.getElementById("aboutContent"); if (h) h.innerHTML = errorState("overview"); }
 
     try {
         const memberIndex = await fetchMembersIndex();
@@ -872,13 +868,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const html = document.documentElement;
         const next = html.dataset.theme === 'day' ? 'night' : 'day';
         html.dataset.theme = next;
-        localStorage.setItem('coc-theme', next);
+        saveTheme(next);
         // Chart.js colors are computed once at build time — re-render them.
         renderCharts(warsFailed ? null : fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
     });
     // Follow live OS scheme changes until the user picks a theme with the toggle.
     window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
-        const next = osTheme(localStorage.getItem('coc-theme'), e.matches);
+        const next = osTheme(readTheme(), e.matches);
         if (!next || document.documentElement.dataset.theme === next) return;
         document.documentElement.dataset.theme = next;
         renderCharts(warsFailed ? null : fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');

@@ -56,3 +56,9 @@ yarn-error.log
 # Misc
 .cache/
 *.log
+
+# Agent scratch screenshots (plans .md stay tracked)
+.hermes/plans/*.png
+.hermes/plans/*.jpg
+.hermes/plans/*.jpeg
+.hermes/plans/*.webp
