@@ -22,11 +22,11 @@ function thIcon(th, cls = 'wd-th') {
         : `<span class="${cls} wd-th-none" aria-hidden="true">?</span>`;
 }
 
-// Three star glyphs, the earned ones filled; the label carries the number.
+// Three Fan Kit stars, the earned ones gold; the label carries the number.
 export function starGlyphs(n) {
     const k = Math.max(0, Math.min(3, Number(n) || 0));
     return `<span class="stars" role="img" aria-label="${k} of 3 stars">${[0, 1, 2].map(i =>
-        `<span class="star${i < k ? ' on' : ''}" aria-hidden="true">${i < k ? '★' : '☆'}</span>`).join('')}</span>`;
+        `<span class="star${i < k ? ' on' : ''}" aria-hidden="true">${uiIcon(i < k ? 'star' : 'starEmpty', 15, 'star-art')}</span>`).join('')}</span>`;
 }
 
 /**

@@ -1,10 +1,10 @@
-import { esc, getTHImage } from './constants.js';
+import { esc, getTHImage, getBHImage } from './constants.js';
 import { COC_ITEM_IMAGES } from './coc-assets.js';
 import { leagueIcon } from './league-icons.js';
 import { CLAN_TAG, CLAN_BADGE } from './clan-assets.js';
 import { playerLabelIcon, housePart } from './profile-assets.js';
 import { formatWIB } from './freshness.js';
-import { uiIcon } from './ui-icons.js';
+import { uiIcon, GAME_ICONS } from './ui-icons.js';
 
 const number = value => value == null || value === '' || !Number.isFinite(Number(value))
     ? '—' : Number(value).toLocaleString();
@@ -126,15 +126,17 @@ const seasonDate = id => {
 
 function metrics(profile) {
     const pref = String(profile.warPreference || '').toLowerCase();
+    const bbLeague = nameOf(profile.builderBaseLeague?.name) || null;
     const rows = [
         ['Role', ROLES[profile.role] || profile.role], ['War preference', PREFERENCE[pref] || profile.warPreference || 'Not reported'],
         ['Trophies', profile.trophies], ['Best trophies', profile.bestTrophies],
         ['War stars', profile.warStars], ['Attack wins', profile.attackWins],
-        ['Defense wins', profile.defenseWins], ['Builder Hall', profile.builderHallLevel ? `BH${profile.builderHallLevel}` : null],
-        ['Builder trophies', profile.builderBaseTrophies], ['Capital contributed', profile.clanCapitalContributions],
+        ['Defense wins', profile.defenseWins], ['Builder Hall', profile.builderHallLevel ? `Level ${profile.builderHallLevel}` : null, getBHImage(profile.builderHallLevel)],
+        ['Builder trophies', profile.builderBaseTrophies, GAME_ICONS.builderTrophy], ['Builder league', bbLeague, leagueIcon(bbLeague)],
+        ['Capital contributed', profile.clanCapitalContributions, 'assets/fankit/resource/icon-cc-resource-capital-gold-big.webp'],
         ['Donated this season', profile.donations], ['Received this season', profile.donationsReceived],
     ];
-    return `<dl class="grid grid-cols-2 gap-3">${rows.map(([label, value]) => `<div><dt class="stat-label">${esc(label)}</dt><dd class="stat-value text-xs">${esc(typeof value === 'number' ? number(value) : value ?? '—')}</dd></div>`).join('')}</dl><p class="text-[10px] t-mute mt-3">Donation totals reset each League season.</p>`;
+    return `<dl class="grid grid-cols-2 gap-3">${rows.map(([label, value, icon]) => `<div><dt class="stat-label">${esc(label)}</dt><dd class="stat-value text-xs${icon ? ' pp-metric-art' : ''}">${icon ? `<img src="${esc(icon)}" alt="" width="28" height="28" loading="lazy" decoding="async">` : ''}${esc(typeof value === 'number' ? number(value) : value ?? '—')}</dd></div>`).join('')}</dl><p class="text-[10px] t-mute mt-3">Donation totals reset each League season.</p>`;
 }
 
 // In-game grouping. The API returns pets and siege machines inside `troops`,
@@ -270,7 +272,7 @@ function battleLog(entries, available, stale = false) {
         return `<p class="text-xs t-mute">${reason}</p>`;
     }
     const staleNote = stale ? '<p class="text-xs pp-warn mb-2">Showing the last successful battle-log snapshot.</p>' : '';
-    return `${staleNote}<div class="profile-table-wrap"><table class="profile-table"><thead><tr><th>Mode</th><th>Side</th><th>Stars</th><th>Destruction</th><th>Opponent</th></tr></thead><tbody>${entries.slice(0, 20).map(b => `<tr><td>${esc(b.battleType || '—')}</td><td>${b.attack ? 'Attack' : 'Defense'}</td><td>${number(b.stars)}</td><td>${b.destructionPercentage == null ? '—' : `${number(b.destructionPercentage)}%`}</td><td>${esc(b.opponentName || b.opponentPlayerTag || '—')}</td></tr>`).join('')}</tbody></table></div>`;
+    return `${staleNote}<div class="profile-table-wrap"><table class="profile-table"><thead><tr><th>Mode</th><th>Side</th><th>Stars</th><th>Destruction</th><th>Opponent</th></tr></thead><tbody>${entries.slice(0, 20).map(b => `<tr><td>${esc(b.battleType || '—')}</td><td><span class="pp-side">${uiIcon(b.attack ? 'sword' : 'defense', 18)}${b.attack ? 'Attack' : 'Defense'}</span></td><td>${number(b.stars)}</td><td>${b.destructionPercentage == null ? '—' : `${number(b.destructionPercentage)}%`}</td><td>${esc(b.opponentName || b.opponentPlayerTag || '—')}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 function leagueHistory(entries, available, stale = false) {

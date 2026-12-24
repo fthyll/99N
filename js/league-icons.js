@@ -25,13 +25,30 @@ const BADGE = {
     skeleton: 'league-badge-skeleton.webp', legend: 'league-badge-legend.webp',
 };
 
+// Builder Base leagues: the Fan Kit ships one emblem per family (no per-tier
+// art exists, P17 audit), so "Brass League II" shows the brass emblem.
+const BB_FAMILY = new Set(['wood', 'clay', 'stone', 'copper', 'brass', 'iron', 'steel',
+    'titanium', 'platinum', 'emerald', 'ruby', 'diamond']);
+
 export function leagueIcon(name) {
     if (typeof name !== 'string') return null;
     const n = name.trim().toLowerCase();
     const tier = n.match(/^([\w.]+) league \d+$/);
     if (tier) return BADGE[tier[1]] ? DIR + BADGE[tier[1]] : null;
     const m = n.match(/^(\w+) league\b/);
+    if (m && BB_FAMILY.has(m[1])) return `${DIR}icon-bb-league-${m[1]}.webp`;
     return m && FAMILY[m[1]] ? DIR + FAMILY[m[1]] : null;
+}
+
+// Capital League name -> per-tier wiki art (assets/league-tier/, see README).
+// The game reuses trophy-league tier art for capital leagues; numeral is used.
+export function capitalLeagueIcon(name) {
+    if (typeof name !== 'string') return null;
+    const n = name.trim().toLowerCase();
+    if (n === 'legend league') return 'assets/league-tier/legend.webp';
+    if (n === 'unranked') return 'assets/league-tier/unranked.webp';
+    const m = n.match(/^(bronze|silver|gold|crystal|master|champion|titan) league (i{1,3})$/);
+    return m ? `assets/league-tier/${m[1]}-${m[2]}.webp` : null;
 }
 
 // Clan War League name -> the per-tier war trophy from the Clash of Clans Wiki

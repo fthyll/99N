@@ -30,6 +30,16 @@ export const errorBody = (label) =>
     `<strong>Data unavailable</strong>Could not load ${esc(label)}. <button type="button" class="btn-reset" onclick="window.syncData()">Retry</button>`;
 export const errorState = (label) => `<div class="empty-state" role="status">${errorBody(label)}</div>`;
 
+// Hall art by level; out-of-range -> null so the caller keeps text only.
+const hallImage = (dir, max) => lv => {
+    const n = Number(lv);
+    return Number.isInteger(n) && n >= 1 && n <= max ? `assets/${dir}${n}.webp` : null;
+};
+export const getCapitalHallImage = hallImage('capital-hall/capital-hall-', 10);
+export const getDistrictHallImage = hallImage('capital-hall/district-hall-', 5);
+// Builder Hall art exists for levels 1-10 only; anything else -> null (text).
+export const getBHImage = hallImage('builder-hall/BH', 10);
+
 // Fan Kit crest plate: a TH level with no shipped art (unknown, or a new TH
 // newer than TH_MAX) degrades to this generic crest instead of a broken <img>.
 export const TH_FALLBACK = 'assets/village/army-crest.webp';

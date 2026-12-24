@@ -1,4 +1,5 @@
-import { getTHImage, esc, parseCoCDate, errorState } from './constants.js';
+import { getTHImage, getCapitalHallImage, getDistrictHallImage, esc, parseCoCDate, errorState } from './constants.js';
+import { clanBadge } from './clan-badges.js';
 import { raidParticipation, raidAbsentees, raidAttendanceSummary, splitAbsentees } from './raidstats.js';
 // Raid sorting state
 let raidSort = { 
@@ -37,6 +38,7 @@ const sum = (list, f) => (list || []).reduce((t, x) => t + (Number(f(x)) || 0), 
 const ICON = {
     gold: 'assets/fankit/resource/icon-cc-resource-capital-gold-big.webp',
     medal: 'assets/fankit/raid/icon-hv-raid-medal.webp',
+    district: 'assets/ui/district.webp',
 };
 const fmtDay = d => d ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '—';
 
@@ -71,7 +73,7 @@ export function raidMetrics(raid, weekends = 0) {
         { key: 'weekends', label: 'Raid weekends', value: weekends, sub: 'archived', icon: null },
         { key: 'loot', label: 'Capital gold looted', value: loot, sub: attacks ? `${num(Math.round(loot / attacks))} per attack` : 'no attacks yet', icon: ICON.gold },
         { key: 'attacks', label: 'Attacks', value: attacks, sub: `${members.length} raiders`, icon: null },
-        { key: 'districts', label: 'Enemy districts destroyed', value: districts, sub: `${log.length} capitals, ${num(r.raidsCompleted ?? 0)} raids done`, icon: null },
+        { key: 'districts', label: 'Enemy districts destroyed', value: districts, sub: `${log.length} capitals, ${num(r.raidsCompleted ?? 0)} raids done`, icon: ICON.district },
         { key: 'offense', label: 'Offensive reward', value: medal(r.offensiveReward), sub: final ? 'raid medals earned' : pending, icon: ICON.medal },
         { key: 'defense', label: 'Defensive reward', value: medal(r.defensiveReward), sub: final ? 'raid medals earned' : pending, icon: ICON.medal },
     ];
@@ -180,18 +182,30 @@ ${td('Avg stars', esc(member.avgStars.toFixed(2)), 'num')}
     }).join('');
 }
 
+// Capital Peak (district id 70000000) is the Capital Hall; its districtHallLevel
+// is the Capital Hall level. Every other district has a District Hall.
+const CAPITAL_PEAK = 70000000;
+export const districtHallArt = d => (d?.id === CAPITAL_PEAK ? getCapitalHallImage : getDistrictHallImage)(d?.districtHallLevel);
+
 /** Collapsible per-district breakdown for one attacked/defended capital. */
 function districtList(districts = []) {
     if (!districts.length) return '';
     return `<details class="raid-districts"><summary>${districts.length} districts <span class="sr-only">(show details)</span></summary><ul>${districts.map(d => `
-<li><span class="rd-name" dir="auto">${esc(d.name)}</span><span class="rd-meta">Hall ${esc(d.districtHallLevel)} · ${esc(d.attackCount)} atk · ${esc(num(d.totalLooted))} gold</span><span class="rd-pct${d.destructionPercent >= 100 ? ' is-done' : ''}">${esc(d.destructionPercent)}%</span></li>`).join('')}</ul></details>`;
+<li>${(src => src ? `<img class="rd-hall" src="${esc(src)}" alt="" width="32" height="32" loading="lazy" decoding="async">` : '')(districtHallArt(d))}<span class="rd-name" dir="auto">${esc(d.name)}</span><span class="rd-meta">Hall ${esc(d.districtHallLevel)} · ${esc(d.attackCount)} atk · ${esc(num(d.totalLooted))} gold</span><span class="rd-pct${d.destructionPercent >= 100 ? ' is-done' : ''}">${esc(d.destructionPercent)}%</span></li>`).join('')}</ul></details>`;
+}
+
+/** Clan name + capital level, with the local badge when one is mirrored. */
+export function raidClanCell(clan = {}) {
+    const src = clanBadge(clan.tag);
+    const badge = src ? `<img class="raid-clan-badge" src="${esc(src)}" alt="" width="36" height="36" loading="lazy" decoding="async">` : '';
+    return `<div class="raid-clan${badge ? ' has-badge' : ''}">${badge}<span class="raid-clan-name" dir="auto">${esc(clan.name)}</span><span class="mt-tag">Capital level ${esc(clan.level ?? '—')}</span></div>`;
 }
 
 function logRows(log, who, tone, emptyText) {
     if (!log.length) return emptyRow(5, emptyText);
     return log.map(r => `<tr>
 ${td('Raid #', `#${esc(r.index)}`, 'num raid-cell-index')}
-${td(who === 'defender' ? 'Target clan' : 'Attacker clan', `<div class="raid-clan"><span class="raid-clan-name" dir="auto">${esc(r[who]?.name)}</span><span class="mt-tag">Capital level ${esc(r[who]?.level ?? '—')}</span></div>${districtList(r.districts)}`, 'raid-cell-clan')}
+${td(who === 'defender' ? 'Target clan' : 'Attacker clan', `${raidClanCell(r[who])}${districtList(r.districts)}`, 'raid-cell-clan')}
 ${td('Status', `<span class="raid-chip ${r.status === 'Defeated' ? tone : 'is-partial'}">${esc(r.status)}</span>`, 'raid-cell-status')}
 ${td(who === 'defender' ? 'Attacks used' : 'Attacks received', esc(r.attackCount), 'num')}
 ${td(who === 'defender' ? 'Destroyed' : 'Lost', `${esc(r.districtsDestroyed)} / ${esc(r.districtCount)}`, 'num raid-cell-districts')}
@@ -357,7 +371,7 @@ export function renderRaidAttendance(raids, roster = []) {
         }
         absentList.innerHTML = blocks.length
             ? blocks.join('')
-            : `<p class="text-[11px] text-green-500 italic">Everyone on the roster raided. 🎉</p>`;
+            : `<p class="text-[11px] text-green-500 italic">Everyone on the roster raided.</p>`;
     }
 
     const incompleteCount = document.getElementById('raidIncompleteCount');

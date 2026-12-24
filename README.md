@@ -66,11 +66,15 @@ below). Every remote image the API hands out is downloaded once into
 | Folder | What | Source | Regenerate |
 |---|---|---|---|
 | `assets/coc/` | troop, spell, hero, pet, equipment icons | coc.guide, Fandom fallback | `python3 scripts/fetch_coc_assets.py` |
+| `assets/clan-badges/` | war and raid opponent clan badges (72 px) | `api-assets.clashofclans.com` URLs in `data/war_stats`, `warlog_stats`, `raid_stats` | `python3 scripts/fetch_clan_badges.py` |
 | `assets/clan/` | clan badge, clan label icons | `api-assets.clashofclans.com` | `python3 scripts/fetch_clan_assets.py` |
 | `assets/labels/`, `assets/house/` | player label icons, Player House parts | API label URLs; house parts from ClashPerk's public asset host (frame 0 of animated WebPs) | `python3 scripts/fetch_profile_assets.py` |
 | `assets/fankit/` | league emblems, resources, raid medals, HUD buttons, wood texture | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each file's source |
 | `assets/loading/` | 97 loading screens for the Overview clan card banner (user-picked, kept in localStorage `coc-loading-bg`, default Town Hall 19), 960px WebP | [Clash of Clans Wiki: Loading Screens](https://clashofclans.fandom.com/wiki/Loading_Screens) (Supercell game art) | `manifest.json` lists each wiki file + source URL; `python3 scripts/sync_loading_manifest.py` regenerates `js/loading-screens.js` |
-| `assets/ui/` | UI icons: war stars, trophy, donated, clan castle, defense, clock, search | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets), supplied by the owner | `README.md` there; replace by hand |
+| `assets/builder-hall/` | Builder Hall 1-10 (`getBHImage`) | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each Fan Kit id + URL; replace by hand |
+| `assets/capital-hall/` | Capital Hall 1-10, District Hall 1-5 (Overview capital card, raid districts) | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each Fan Kit id + URL; replace by hand |
+| `assets/league-tier/` | per-tier league emblems (I/II/III, Legend, Unranked) for the Capital League | [Clash of Clans Wiki](https://clashofclans.fandom.com/wiki/Raid_Weekends) (Supercell game art) | `manifest.json` lists each wiki file + URL; replace by hand |
+| `assets/ui/` | UI icons: war stars, trophy, donated, clan castle, defense, clock, search; P18: star/empty star, builder trophy, clan war, sword, district | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets), supplied by the owner | `README.md` there; replace by hand |
 | `assets/vendor/` | Chart.js 4.4.7, flatpickr 4.6.13 | jsDelivr (pinned versions) | replace by hand |
 | `assets/fonts/` | Clash WOFF2 | self-hosted | — |
 | `assets/clan-badges/` | 72px badges for every clan in an archived war (ours and opponents) | badge URLs from the API | `python3 scripts/fetch_clan_badges.py` (also writes `js/clan-badges.js`) |
@@ -326,6 +330,7 @@ node js/warraid-analytics.test.mjs # war/raid aggregates exclude partial wars
 node js/raidstats.test.mjs      # raid participation, absentees, attendance, dormancy; empty states
 node --test js/ui-icons.test.mjs # Fan Kit UI icons: WebP files, decorative alt="", profile/members/war markup, local magnifier
 node --test js/league-icons.test.mjs # league name -> Fan Kit emblem; unknown -> text only
+node --test js/p18-assets.test.mjs # P18 art from the P17 audit: BB league emblems, capital tier art, Builder/Capital/District Hall, raid clan badges, official UI icons; unknown -> text
 node --test js/html-ids.test.mjs # no duplicate ids; JS error/freshness hosts exist
 node --test js/members-ui.test.mjs # members table/cards: header sort keys = #sortBy values, escaping, local images, empty state, clan type label
 node --test js/motion.test.mjs # spec §6 motion tokens, no transition: all, reduced-motion zeroes them
