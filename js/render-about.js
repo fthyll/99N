@@ -1,7 +1,7 @@
 import { esc, errorState, getTHImage } from './constants.js';
 import { uiIcon } from './ui-icons.js';
 import { renderCwlPanel } from './cwl.js';
-import { leagueIcon, warLeagueIcon } from './league-icons.js';
+import { leagueIcon, warLeagueIcon, capitalLeagueIcon } from './league-icons.js';
 import { CLAN_BADGE, clanLabelIcon } from './clan-assets.js';
 import { LOADING_SCREENS, getLoadingScreen, loadLoadingId } from './loading-screens.js';
 
@@ -11,7 +11,7 @@ const league = (name, icon = leagueIcon) => {
     const img = src ? `<img src="${esc(src)}" alt="" width="36" height="36" loading="lazy" class="league-icon">` : '';
     return `<span class="league-name">${img}<span>${esc(name || 'Unranked')}</span></span>`;
 };
-// War League uses the per-tier CWL trophy; Capital League keeps the family emblem.
+// War League uses the per-tier CWL trophy; Capital League the per-tier wiki art.
 const warLeague = name => league(name, warLeagueIcon);
 // clan.type is an API enum; the description is free text and stays as written.
 const CLAN_TYPES = { open: 'Open', inviteOnly: 'Invite only', closed: 'Closed' };
@@ -127,7 +127,7 @@ export function renderAbout(clanData, meta) {
                         Clan Capital
                     </h3>
                     <div class="space-y-3 md:space-y-4">
-                        <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Capital League</p><p class="stat-value text-white text-[11px] md:text-xs">${league(clanData.capitalLeague?.name)}</p></div>
+                        <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Capital League</p><p class="stat-value text-white text-[11px] md:text-xs">${league(clanData.capitalLeague?.name, capitalLeagueIcon)}</p></div>
                         <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Capital Hall Level</p><p class="stat-value text-white text-[11px] md:text-xs">Level ${clanData.clanCapital?.capitalHallLevel || 'Unknown'}</p></div>
                         <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center"><p class="stat-label">Districts Unlocked</p><p class="stat-value text-white text-[11px] md:text-xs">${(clanData.clanCapital?.districts || []).length} Districts</p></div>
                     </div>

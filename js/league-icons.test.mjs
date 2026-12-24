@@ -63,10 +63,10 @@ test('war league names map to the per-tier CWL trophy (Fandom WarSilverII etc.)'
         for (const r of ['I', 'II', 'III']) assert.ok(existsSync(join(ROOT, warLeagueIcon(`${t[0].toUpperCase()}${t.slice(1)} League ${r}`))), `${t} ${r}`);
 });
 
-test('the Overview shows the war-league trophy for War League, the capital emblem stays', async () => {
+test('the Overview shows the war-league trophy for War League, capital tier art for Capital League', async () => {
     const { readFileSync } = await import('node:fs');
     const src = readFileSync(join(ROOT, 'js/render-about.js'), 'utf8');
     assert.match(src, /warLeague\(c\.warLeague\?\.name\)/, 'clan card row');
     assert.match(src, /warLeague\(clanData\.warLeague\?\.name\)/, 'War Performance card');
-    assert.match(src, /league\(clanData\.capitalLeague\?\.name\)/, 'capital keeps the family emblem');
+    assert.match(src, /league\(clanData\.capitalLeague\?\.name, capitalLeagueIcon\)/, 'capital uses the per-tier art');
 });

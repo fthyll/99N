@@ -40,6 +40,17 @@ export function leagueIcon(name) {
     return m && FAMILY[m[1]] ? DIR + FAMILY[m[1]] : null;
 }
 
+// Capital League name -> per-tier wiki art (assets/league-tier/, see README).
+// The game reuses trophy-league tier art for capital leagues; numeral is used.
+export function capitalLeagueIcon(name) {
+    if (typeof name !== 'string') return null;
+    const n = name.trim().toLowerCase();
+    if (n === 'legend league') return 'assets/league-tier/legend.webp';
+    if (n === 'unranked') return 'assets/league-tier/unranked.webp';
+    const m = n.match(/^(bronze|silver|gold|crystal|master|champion|titan) league (i{1,3})$/);
+    return m ? `assets/league-tier/${m[1]}-${m[2]}.webp` : null;
+}
+
 // Clan War League name -> the per-tier war trophy from the Clash of Clans Wiki
 // (File:WarSilverII.png etc., mirrored to assets/war-league/). Unlike the Fan
 // Kit home-league emblems, these DO differ per tier, so the numeral is used.

@@ -48,3 +48,22 @@ test('profile shows the Builder Base league with its emblem, text kept', () => {
     const bare = renderPlayerProfile({ ...p, builderBaseLeague: { name: '<img src=x onerror=alert(1)> League' } });
     assert.ok(!bare.includes('<img src=x'));
 });
+
+test('capital league names map to the per-tier wiki art; unknown -> null', async () => {
+    const { capitalLeagueIcon } = await import('./league-icons.js');
+    assert.equal(capitalLeagueIcon('Silver League II'), 'assets/league-tier/silver-ii.webp');
+    assert.equal(capitalLeagueIcon('Crystal League III'), 'assets/league-tier/crystal-iii.webp');
+    assert.equal(capitalLeagueIcon('Legend League'), 'assets/league-tier/legend.webp');
+    assert.equal(capitalLeagueIcon('Unranked'), 'assets/league-tier/unranked.webp');
+    for (const n of ['Wood League', 'Silver League IV', 'Dragon League 3', '', null]) assert.equal(capitalLeagueIcon(n), null, String(n));
+    for (const f of ['bronze', 'silver', 'gold', 'crystal', 'master', 'champion', 'titan'])
+        for (const r of ['I', 'II', 'III']) assert.ok(isWebp(capitalLeagueIcon(`${f} League ${r}`)), `${f} ${r}`);
+});
+
+test('Overview Clan Capital card renders the capital tier art', async () => {
+    const src = read('js/render-about.js');
+    assert.match(src, /league\(clanData\.capitalLeague\?\.name, capitalLeagueIcon\)/);
+    const doc = read('assets/league-tier/README.md');
+    assert.match(doc, /This material is unofficial and is not endorsed by Supercell\./);
+    assert.match(doc, /clashofclans\.fandom\.com/);
+});
