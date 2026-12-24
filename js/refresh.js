@@ -50,27 +50,3 @@ export function refreshOutcome(meta, war, raid, previous) {
         ageHours: (Date.now() - latest.getTime()) / 3.6e6,
     };
 }
-
-/**
- * One line of feedback, phrased for what the reader can act on. A refresh that
- * found nothing has to say so: silence is what made this worth adding.
- * @param {{changed:boolean, latest:Date|null, ageHours:number|null}} outcome
- * @param {boolean} failed  the load threw, so nothing could be compared
- */
-export function refreshMessage(outcome, failed = false) {
-    if (failed) {
-        return { tone: 'error', text: 'Refresh failed to load — the committed data could not be read.' };
-    }
-    if (!outcome.latest) {
-        return { tone: 'warn', text: 'No sync heartbeat found, so there is nothing to compare against.' };
-    }
-    if (outcome.changed) {
-        return { tone: 'good', text: 'Updated — the scrapers committed new data since the last check.' };
-    }
-    const h = Math.floor(outcome.ageHours);
-    const waited = h >= 1 ? `${h}h` : `${Math.max(1, Math.round(outcome.ageHours * 60))}m`;
-    return {
-        tone: 'warn',
-        text: `No change — the last scraper commit was ${waited} ago. Nothing on this page can update until one lands.`,
-    };
-}
