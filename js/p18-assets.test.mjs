@@ -67,3 +67,21 @@ test('Overview Clan Capital card renders the capital tier art', async () => {
     assert.match(doc, /This material is unofficial and is not endorsed by Supercell\./);
     assert.match(doc, /clashofclans\.fandom\.com/);
 });
+
+test('getBHImage mirrors getTHImage for BH1-10; anything else -> null', async () => {
+    const { getBHImage } = await import('./constants.js');
+    for (let n = 1; n <= 10; n++) assert.ok(isWebp(getBHImage(n)), `BH${n}`), assert.equal(getBHImage(n), `assets/builder-hall/BH${n}.webp`);
+    for (const n of [0, 11, -1, 2.5, '9; x', null, undefined]) assert.equal(getBHImage(n), null, String(n));
+    assert.equal(getBHImage('9'), 'assets/builder-hall/BH9.webp');
+});
+
+test('profile Builder Hall row shows the BH image, not the "BH9" text', () => {
+    const p = profiles.find(x => x.builderHallLevel);
+    const html = renderPlayerProfile(p);
+    assert.ok(html.includes(`src="assets/builder-hall/BH${p.builderHallLevel}.webp"`));
+    assert.doesNotMatch(html, new RegExp(`>BH${p.builderHallLevel}<`));
+    assert.match(html, new RegExp(`>Level ${p.builderHallLevel}<`));
+    const doc = read('assets/builder-hall/README.md');
+    assert.match(doc, /This material is unofficial and is not endorsed by Supercell\./);
+    assert.match(doc, /fankit\.supercell\.com/);
+});

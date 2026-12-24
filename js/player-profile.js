@@ -1,4 +1,4 @@
-import { esc, getTHImage } from './constants.js';
+import { esc, getTHImage, getBHImage } from './constants.js';
 import { COC_ITEM_IMAGES } from './coc-assets.js';
 import { leagueIcon } from './league-icons.js';
 import { CLAN_TAG, CLAN_BADGE } from './clan-assets.js';
@@ -131,7 +131,7 @@ function metrics(profile) {
         ['Role', ROLES[profile.role] || profile.role], ['War preference', PREFERENCE[pref] || profile.warPreference || 'Not reported'],
         ['Trophies', profile.trophies], ['Best trophies', profile.bestTrophies],
         ['War stars', profile.warStars], ['Attack wins', profile.attackWins],
-        ['Defense wins', profile.defenseWins], ['Builder Hall', profile.builderHallLevel ? `BH${profile.builderHallLevel}` : null],
+        ['Defense wins', profile.defenseWins], ['Builder Hall', profile.builderHallLevel ? `Level ${profile.builderHallLevel}` : null, getBHImage(profile.builderHallLevel)],
         ['Builder trophies', profile.builderBaseTrophies], ['Builder league', bbLeague, leagueIcon(bbLeague)],
         ['Capital contributed', profile.clanCapitalContributions],
         ['Donated this season', profile.donations], ['Received this season', profile.donationsReceived],
