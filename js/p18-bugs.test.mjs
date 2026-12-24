@@ -74,6 +74,6 @@ test('bugs 5+6: clipped names carry a title with the full escaped name', () => {
 
 test('Stats reload button has an aria-label like the others', () => {
     const btns = src('../index.html').match(/<button[^>]*window\.syncData\(\)[^>]*>/g);
-    assert.equal(btns.length, 7);
+    assert.equal(btns.length, 8); // 7 + Cards tab (P16)
     for (const b of btns) assert.match(b, /aria-label="/, b);
 });

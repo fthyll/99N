@@ -1,0 +1,58 @@
+[
+ {
+  "id": "barbarian-king",
+  "name": "Barbarian King",
+  "file": "assets/card-heroes/barbarian-king.webp",
+  "fankitId": 160051,
+  "fankitTitle": "King_Barbarian_pose01_noshadows",
+  "source": "https://media.ffycdn.net/eu/supercell/oADip7UxTmH5HcBSxAuH.png?width=900"
+ },
+ {
+  "id": "royal-champion",
+  "name": "Tempest Champion",
+  "file": "assets/card-heroes/royal-champion.webp",
+  "fankitId": 160061,
+  "fankitTitle": "Tempest_Champion_pose01_no_shadows",
+  "source": "https://media.ffycdn.net/eu/supercell/5mQeZjgfCjiooZEwWBAX.png?width=900"
+ },
+ {
+  "id": "minion-prince",
+  "name": "Lich Prince",
+  "file": "assets/card-heroes/minion-prince.webp",
+  "fankitId": 160041,
+  "fankitTitle": "Lich_Prince_pose01_no_shadows",
+  "source": "https://media.ffycdn.net/eu/supercell/fygfmSj3BCv8Y1LAjq8N.png?width=900"
+ },
+ {
+  "id": "dragon-duke",
+  "name": "Drakan Duke",
+  "file": "assets/card-heroes/dragon-duke.webp",
+  "fankitId": 160039,
+  "fankitTitle": "Drakan_Duke_pose02_no_shadows",
+  "source": "https://media.ffycdn.net/eu/supercell/M7F8Qs9G2Bp3BxjgWKti.png?width=900"
+ },
+ {
+  "id": "grand-warden",
+  "name": "Grand Warden (Lunar New Year)",
+  "file": "assets/card-heroes/grand-warden.webp",
+  "fankitId": 131927,
+  "fankitTitle": "GrandWarden_LNY_f11_4k",
+  "source": "https://media.ffycdn.net/eu/supercell/6c13JnjY7kdWnSsUCHCn.png?width=900"
+ },
+ {
+  "id": "archer-queen",
+  "name": "Royal Enchantress",
+  "file": "assets/card-heroes/archer-queen.webp",
+  "fankitId": 160068,
+  "fankitTitle": "Royal_Enchantress _Pose_01_NS",
+  "source": "https://media.ffycdn.net/eu/supercell/1pSaMzx5joVRwAJpxmei.png?width=900"
+ },
+ {
+  "id": "league-prince",
+  "name": "League Prince",
+  "file": "assets/card-heroes/league-prince.webp",
+  "fankitId": 164941,
+  "fankitTitle": "league_prince_pose01",
+  "source": "https://media.ffycdn.net/eu/supercell/vY5zuTd7jkPLXj1KABZ7.png?width=900"
+ }
+]

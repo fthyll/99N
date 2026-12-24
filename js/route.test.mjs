@@ -16,6 +16,9 @@ const cases = [
     ['#raids/nope', { view: 'raids', sub: 'summary', fallback: false }],
     ['#stats', { view: 'stats', fallback: false }],
     ['#rankings', { view: 'rankings', fallback: false }],
+    ['#cards', { view: 'cards', query: '', fallback: false }],
+    ['#cards?player=%239090VYJLJ&type=progress', { view: 'cards', query: 'player=%239090VYJLJ&type=progress', fallback: false }],
+    ['#cardsx', { view: 'about', fallback: true }],
     ['#bogus', { view: 'about', fallback: true }],
     ['#warzone', { view: 'about', fallback: true }],
 ];

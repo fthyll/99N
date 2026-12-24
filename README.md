@@ -14,6 +14,7 @@ Live: https://fthyll.github.io/99N/
 | Raids | Weekend metrics, sortable summary/attacks/defenses tables, per-district breakdown | raid logs |
 | Stats | Stars trend, stars breakdown, conversion rates, war/raid analytics, **raid attendance** | war + raid snapshots |
 | Rankings | Leaderboards with gold/silver/bronze for 1–3, rank deltas, our clan highlighted | daily API sync |
+| Cards | **Card Studio**: 1200×630 Profile or Progress card for any member, 8 designs, hero art, loading-screen or gradient background; Download PNG (Canvas 2D) and Share (Web Share, else a `#cards?player=…` deep link); last choices kept in localStorage `coc-card-studio` | player profiles snapshot |
 
 Clicking **Profile** on any member opens the player profile: XP, clan, league, donations, army tiles with level badges (gold at max), labels, **Player House**, an in-game style **Achievements** list, trends, battle log and league history.
 
@@ -75,6 +76,7 @@ below). Every remote image the API hands out is downloaded once into
 | `assets/capital-hall/` | Capital Hall 1-10, District Hall 1-5 (Overview capital card, raid districts) | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each Fan Kit id + URL; replace by hand |
 | `assets/league-tier/` | per-tier league emblems (I/II/III, Legend, Unranked) for the Capital League | [Clash of Clans Wiki](https://clashofclans.fandom.com/wiki/Raid_Weekends) (Supercell game art) | `manifest.json` lists each wiki file + URL; replace by hand |
 | `assets/ui/` | UI icons: war stars, trophy, donated, clan castle, defense, clock, search; P18: star/empty star, builder trophy, clan war, sword, district | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets), supplied by the owner | `README.md` there; replace by hand |
+| `assets/card-heroes/` | 7 transparent hero renders (skins) for the Cards tab, 520px WebP | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each Fan Kit asset id + source; `README.md` there carries the Fan Content notice |
 | `assets/vendor/` | Chart.js 4.4.7, flatpickr 4.6.13 | jsDelivr (pinned versions) | replace by hand |
 | `assets/fonts/` | Clash WOFF2 | self-hosted | — |
 | `assets/clan-badges/` | 72px badges for every clan in an archived war (ours and opponents) | badge URLs from the API | `python3 scripts/fetch_clan_badges.py` (also writes `js/clan-badges.js`) |
@@ -313,12 +315,13 @@ node js/warmerge.test.mjs       # warlog pairing, in-place promotion, no duplica
 node js/statsrange.test.mjs     # empty-range fallback (clock is pinned)
 node js/warstate.test.mjs       # only warEnded wars get a Victory/Loss/Draw label
 node --test js/p8-data.test.mjs # P8 data fixes vs real snapshots: API war result, stars double count, avg %, picker dates, raid state, WIB stamps, labels
-node --test js/route.test.mjs   # hash -> view table: tabs, war detail, raid sub-views, unknown hash falls back to Overview
+node --test js/route.test.mjs   # hash -> view table: tabs, war detail, raid sub-views, cards deep-link query, unknown hash falls back to Overview
+node --test js/cards.test.mjs   # Card Studio: profile data from real #9090VYJLJ, progress %, deep-link round-trip + rejects unknowns, draw ops (text, local images only, in bounds), PNG filename, escaped HTML card
 node js/cwl.test.mjs            # league table, out-of-season vs failed-lookup wording
 node js/chartdata.test.mjs      # chart text twins are labelled, sr-only, and actually filled
 node js/refresh.test.mjs        # refresh outcome: changed, unchanged, no stamp, newest source wins
 node js/syncbtn.test.mjs        # every tab in the nav has a working refresh button
-node js/shell.test.mjs          # top tab bar shell (no sidebar/drawer, 6 tabs in order, P12-TOPNAV colours), wood/parchment/gold tokens in both themes, no purple
+node js/shell.test.mjs          # top tab bar shell (no sidebar/drawer, 7 tabs in order, P12-TOPNAV colours), wood/parchment/gold tokens in both themes, no purple
 node js/freshness.test.mjs      # live/stale thresholds and the "3h ago" sub-label
 node js/player-trends.test.mjs  # trend series order; zero and missing values stay distinct
 node js/player-snapshots.test.mjs # archived snapshot dirs parse into dated trends

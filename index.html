@@ -108,6 +108,7 @@
             <button id="tab-raids" class="tab-btn" aria-controls="section-raids"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>Raids</button>
             <button id="tab-stats" class="tab-btn" aria-controls="section-stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 20V10m5.5 10V4m5.5 16v-8m5 8l.01-12"/></svg>Stats</button>
             <button id="tab-rankings" class="tab-btn" aria-controls="section-rankings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-7-7h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v7a2 2 0 002 2zm2-6l3 3 3-4 3 2"/></svg>Rankings</button>
+            <button id="tab-cards" class="tab-btn" aria-controls="section-cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8" cy="11" r="2.5"/><path stroke-linecap="round" d="M5 16.5c.8-1.6 1.8-2.3 3-2.3s2.2.7 3 2.3M14 10h4.5M14 13.5h3"/></svg>Cards</button>
         </nav>
     </header>
 
@@ -291,6 +292,39 @@
                     <div id="rankingsTable" class="rk-host" aria-live="polite"><div data-skeleton aria-busy="true" aria-label="Loading leaderboards">
                         <div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-line sk-short"></div>
                     </div></div>
+                </div>
+            </div>
+
+            <!-- Section: Cards (Card Studio, P16) -->
+            <div id="section-cards" class="hidden-section">
+                <div class="panel p-3 md:p-6">
+                    <div class="panel-head">
+                        <h2>Card Studio</h2>
+                        <button onclick="window.syncData()" class="sync-btn t-dim hover:text-gold transition-colors" title="Reload data (refreshed every 15 min by GitHub Actions)" aria-label="Reload dashboard data">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                        </button>
+                    </div>
+                    <p class="cs-intro t-soft">Build a shareable player card from the latest profile snapshot.</p>
+                    <div class="cs-layout">
+                        <div class="cs-controls">
+                            <div class="cs-field"><label for="cardPlayer">Player</label><select id="cardPlayer" class="control-base"></select></div>
+                            <fieldset id="cardTypeGroup" class="cs-type"><legend>Card type</legend>
+                                <label><input type="radio" name="cardType" value="profile" checked><span>Profile</span></label>
+                                <label><input type="radio" name="cardType" value="progress"><span>Progress</span></label>
+                            </fieldset>
+                            <div class="cs-field"><label for="cardHero">Hero</label><select id="cardHero" class="control-base"></select></div>
+                            <div class="cs-field"><label for="cardBg">Background</label><select id="cardBg" class="control-base"></select></div>
+                            <div class="cs-field"><span id="cardDesignsLabel" class="cs-label">Design</span><div id="cardDesigns" class="cs-designs" role="group" aria-labelledby="cardDesignsLabel"></div></div>
+                        </div>
+                        <div class="cs-stage">
+                            <div id="cardPreview" class="cs-preview" role="img" aria-label="Player card preview"></div>
+                            <div class="cs-actions">
+                                <button type="button" id="cardDownload" class="cs-btn cs-btn-primary">Download PNG</button>
+                                <button type="button" id="cardShare" class="cs-btn">Share</button>
+                            </div>
+                            <p class="cs-note t-mute">Share sends the image where the device supports it; otherwise it copies a link that reopens this card.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
