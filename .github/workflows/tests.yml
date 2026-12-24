@@ -37,9 +37,10 @@ jobs:
         with:
           node-version: '24'
 
-      # fonttools: fonts.test.mjs skips its glyph-coverage check without it.
+      # fonttools + brotli: fonts.test.mjs reads the WOFF2 font (brotli is its
+      # decoder); without fonttools it skips the glyph-coverage check.
       - name: Install Python dependencies
-        run: pip install requests python-dotenv fonttools
+        run: pip install requests python-dotenv fonttools brotli
 
       # Same commands a developer runs locally (package.json).
       - name: Node test suites
