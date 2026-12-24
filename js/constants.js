@@ -33,11 +33,15 @@ export const errorState = (label) => `<div class="empty-state" role="status">${e
 
 // Generates the local path for Town Hall images
 export const getTHImage = (lv) => `assets/Town_Hall${lv}.webp`;
-// Builder Hall art exists for levels 1-10 only; anything else -> null (text).
-export const getBHImage = (lv) => {
+// Hall art by level; out-of-range -> null so the caller keeps text only.
+const hallImage = (dir, max) => lv => {
     const n = Number(lv);
-    return Number.isInteger(n) && n >= 1 && n <= 10 ? `assets/builder-hall/BH${n}.webp` : null;
+    return Number.isInteger(n) && n >= 1 && n <= max ? `assets/${dir}${n}.webp` : null;
 };
+export const getCapitalHallImage = hallImage('capital-hall/capital-hall-', 10);
+export const getDistrictHallImage = hallImage('capital-hall/district-hall-', 5);
+// Builder Hall art exists for levels 1-10 only; anything else -> null (text).
+export const getBHImage = hallImage('builder-hall/BH', 10);
 
 // Fan Kit crest plate: the fallback behind a Town Hall icon. A missing TH level
 // then degrades to the generic crest instead of a broken <img>.

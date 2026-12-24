@@ -1,4 +1,4 @@
-import { getTHImage, esc, parseCoCDate, errorState } from './constants.js';
+import { getTHImage, getCapitalHallImage, getDistrictHallImage, esc, parseCoCDate, errorState } from './constants.js';
 import { raidParticipation, raidAbsentees, raidAttendanceSummary, splitAbsentees } from './raidstats.js';
 // Raid sorting state
 let raidSort = { 
@@ -180,11 +180,16 @@ ${td('Avg stars', esc(member.avgStars.toFixed(2)), 'num')}
     }).join('');
 }
 
+// Capital Peak (district id 70000000) is the Capital Hall; its districtHallLevel
+// is the Capital Hall level. Every other district has a District Hall.
+const CAPITAL_PEAK = 70000000;
+export const districtHallArt = d => (d?.id === CAPITAL_PEAK ? getCapitalHallImage : getDistrictHallImage)(d?.districtHallLevel);
+
 /** Collapsible per-district breakdown for one attacked/defended capital. */
 function districtList(districts = []) {
     if (!districts.length) return '';
     return `<details class="raid-districts"><summary>${districts.length} districts <span class="sr-only">(show details)</span></summary><ul>${districts.map(d => `
-<li><span class="rd-name" dir="auto">${esc(d.name)}</span><span class="rd-meta">Hall ${esc(d.districtHallLevel)} · ${esc(d.attackCount)} atk · ${esc(num(d.totalLooted))} gold</span><span class="rd-pct${d.destructionPercent >= 100 ? ' is-done' : ''}">${esc(d.destructionPercent)}%</span></li>`).join('')}</ul></details>`;
+<li>${(src => src ? `<img class="rd-hall" src="${esc(src)}" alt="" width="32" height="32" loading="lazy" decoding="async">` : '')(districtHallArt(d))}<span class="rd-name" dir="auto">${esc(d.name)}</span><span class="rd-meta">Hall ${esc(d.districtHallLevel)} · ${esc(d.attackCount)} atk · ${esc(num(d.totalLooted))} gold</span><span class="rd-pct${d.destructionPercent >= 100 ? ' is-done' : ''}">${esc(d.destructionPercent)}%</span></li>`).join('')}</ul></details>`;
 }
 
 function logRows(log, who, tone, emptyText) {

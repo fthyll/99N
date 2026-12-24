@@ -85,3 +85,37 @@ test('profile Builder Hall row shows the BH image, not the "BH9" text', () => {
     assert.match(doc, /This material is unofficial and is not endorsed by Supercell\./);
     assert.match(doc, /fankit\.supercell\.com/);
 });
+
+test('capital/district hall images: Capital Hall 1-10, District Hall 1-5, else null', async () => {
+    const { getCapitalHallImage, getDistrictHallImage } = await import('./constants.js');
+    for (let n = 1; n <= 10; n++) assert.ok(isWebp(getCapitalHallImage(n)), `CH${n}`);
+    for (let n = 1; n <= 5; n++) assert.ok(isWebp(getDistrictHallImage(n)), `DH${n}`);
+    assert.equal(getCapitalHallImage(5), 'assets/capital-hall/capital-hall-5.webp');
+    assert.equal(getDistrictHallImage(2), 'assets/capital-hall/district-hall-2.webp');
+    for (const n of [0, 11, 'x', null]) assert.equal(getCapitalHallImage(n), null, String(n));
+    for (const n of [0, 6, null]) assert.equal(getDistrictHallImage(n), null, String(n));
+    const doc = read('assets/capital-hall/README.md');
+    assert.match(doc, /This material is unofficial and is not endorsed by Supercell\./);
+});
+
+test('Overview Clan Capital card shows the Capital Hall image beside the level text', async () => {
+    const src = read('js/render-about.js');
+    assert.match(src, /getCapitalHallImage\(clanData\.clanCapital\?\.capitalHallLevel\)/);
+});
+
+test('Raids district breakdown: Capital Peak -> Capital Hall art, other districts -> District Hall art', async () => {
+    const { districtHallArt } = await import('./render-raid.js');
+    assert.equal(districtHallArt({ id: 70000000, name: 'Capital Peak', districtHallLevel: 4 }), 'assets/capital-hall/capital-hall-4.webp');
+    assert.equal(districtHallArt({ id: 70000002, name: 'Wizard Valley', districtHallLevel: 3 }), 'assets/capital-hall/district-hall-3.webp');
+    assert.equal(districtHallArt({ id: 70000002, districtHallLevel: 9 }), null);
+    // every district in the archive resolves
+    const dir = join(ROOT, 'data/raid_stats');
+    const { readdirSync } = await import('node:fs');
+    let n = 0;
+    for (const f of readdirSync(dir).filter(f => f.endsWith('.json'))) {
+        const raid = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+        for (const e of [...(raid.attackLog || []), ...(raid.defenseLog || [])])
+            for (const d of e.districts || []) { n++; assert.ok(districtHallArt(d), `${f} ${d.name} ${d.districtHallLevel}`); }
+    }
+    assert.ok(n > 100, `checked ${n}`);
+});
