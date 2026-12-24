@@ -8,7 +8,7 @@ Live: https://fthyll.github.io/99N/
 
 | Tab | What it shows | Data source |
 |---|---|---|
-| Overview | KPI strip, clan card (type, labels, league emblems), war record, capital, join requirements, **CWL standings**, TH spread | latest member snapshot + indices |
+| Overview | KPI strip, clan card (type, labels, league emblems), war record, capital, minimum-requirement pills, **CWL standings**, TH spread | latest member snapshot + indices |
 | Members | Toolbar (search, TH, war preference, snapshot date, sort, role filter), sortable table on desktop, cards on mobile, **any archived date** | daily snapshots |
 | Wars | Record overview (incl. CWL), history cards with result chip, stars and destruction, war detail with per-attack roster | war snapshots + warlog |
 | Raids | Weekend metrics, sortable summary/attacks/defenses tables, per-district breakdown | raid logs |
@@ -73,11 +73,16 @@ below). Every remote image the API hands out is downloaded once into
 | `assets/ui/` | UI icons: war stars, trophy, donated, clan castle, defense, clock, search | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets), supplied by the owner | `README.md` there; replace by hand |
 | `assets/vendor/` | Chart.js 4.4.7, flatpickr 4.6.13 | jsDelivr (pinned versions) | replace by hand |
 | `assets/fonts/` | Clash WOFF2 | self-hosted | — |
+| `assets/clan-badges/` | 72px badges for every clan in an archived war (ours and opponents) | badge URLs from the API | `python3 scripts/fetch_clan_badges.py` (also writes `js/clan-badges.js`) |
+| `assets/war-league/` | per-tier Clan War League trophies | [Clash of Clans Wiki](https://clashofclans.fandom.com/wiki/Clan_War_Leagues) | `README.md` + `manifest.json` there |
+| `assets/xp/` | Experience level badge | Clash of Clans Wiki (`File:XP.png`) | `README.md` there |
+| `assets/village/` | Fan Kit crest plates, village art (TH fallback crest) | official Supercell Fan Kit | `PROVENANCE.md` there |
 
 Re-run the matching script when the roster brings a new item, label, badge or
 house part; the generated module stops a name from rendering as a broken
-`<img>` (it falls back to text). Each asset folder has a README naming its
-source.
+`<img>` (it falls back to text). Most asset folders carry a README, manifest
+or PROVENANCE file naming the source; for `assets/clan/`, `assets/coc/`,
+`assets/fonts/` and `assets/vendor/` the table above is the record.
 
 Game art is used under the
 [Supercell Fan Content Policy](https://supercell.com/en/fan-content-policy/):
@@ -300,14 +305,14 @@ node js/fonts.test.mjs         # Clash WOFF2 faces, glyph coverage, profile tile
 node js/village-assets.test.mjs # Fan Kit art: files exist, no hotlinks, provenance recorded
 node js/render-regression.test.mjs # real TH19 renders, dates, war-card click handler
 node js/xss.test.mjs            # 27 checks: weaponised names render inert in every view
-node js/warmerge.test.mjs       # 16 checks: warlog pairing, in-place promotion, no duplicates
-node js/statsrange.test.mjs     # 17 checks: empty-range fallback (clock is pinned)
+node js/warmerge.test.mjs       # warlog pairing, in-place promotion, no duplicates
+node js/statsrange.test.mjs     # empty-range fallback (clock is pinned)
 node js/warstate.test.mjs       # only warEnded wars get a Victory/Loss/Draw label
 node --test js/p8-data.test.mjs # P8 data fixes vs real snapshots: API war result, stars double count, avg %, picker dates, raid state, WIB stamps, labels
 node --test js/route.test.mjs   # hash -> view table: tabs, war detail, raid sub-views, unknown hash falls back to Overview
 node js/cwl.test.mjs            # league table, out-of-season vs failed-lookup wording
 node js/chartdata.test.mjs      # chart text twins are labelled, sr-only, and actually filled
-node js/refresh.test.mjs        # what a refresh reports: changed, unchanged, no stamp, failure
+node js/refresh.test.mjs        # refresh outcome: changed, unchanged, no stamp, newest source wins
 node js/syncbtn.test.mjs        # every tab in the nav has a working refresh button
 node js/shell.test.mjs          # top tab bar shell (no sidebar/drawer, 6 tabs in order, P12-TOPNAV colours), wood/parchment/gold tokens in both themes, no purple
 node js/freshness.test.mjs      # live/stale thresholds and the "3h ago" sub-label
@@ -583,17 +588,9 @@ all re-fetch everything with cache-busting. Re-downloading identical files canno
 change anything, so silence would read as a broken button — the page has to say
 what actually happened.
 
-So `js/refresh.js` compares the newest sync heartbeat against what this tab was
-already showing and writes the outcome into the freshness chip:
-
-| Outcome | Message |
-|---|---|
-| newer stamp | *Updated — the scrapers committed new data since the last check.* |
-| same stamp | *No change — the last scraper commit was Nh ago. Nothing on this page can update until one lands.* |
-| no heartbeat | *No sync heartbeat found, so there is nothing to compare against.* |
-| load threw | *Refresh failed to load — the committed data could not be read.* |
-
-`js/toast.js` (`refreshToast`) reports the same reload as a toast:
+So `js/refresh.js` (`refreshOutcome`) compares the newest sync heartbeat against
+what this tab was already showing, and `js/toast.js` (`refreshToast`) reports
+the reload as a toast:
 *Data reloaded · snapshot <WIB time> · new data / no new data since last
 check*, or *Reload failed — could not load <data sets>* with a Retry button. It
 never says "synced": the page only re-reads committed JSON.
