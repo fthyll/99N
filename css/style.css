@@ -2491,7 +2491,7 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
 /* ===== P18-ASSETS BEGIN ===== */
 /* Local game art beside existing text labels (P17 audit gaps). */
 #playerProfileDialog .pp-metric-art { display: flex; align-items: center; gap: 6px; min-width: 0; }
-#playerProfileDialog .pp-metric-art img { flex: 0 0 28px; width: 28px; height: 28px; object-fit: contain; }
+#playerProfileDialog .pp-metric-art img { flex: 0 0 28px; width: 28px; height: 28px; margin: -6px 0; object-fit: contain; }
 /* Raids district breakdown: hall art spans both text rows. */
 #section-raids .raid-districts li:has(.rd-hall) { grid-template-columns: 32px minmax(0, 1fr) auto; }
 #section-raids .raid-districts li:has(.rd-hall) .rd-name, #section-raids .raid-districts li:has(.rd-hall) .rd-meta { grid-column: 2; }
