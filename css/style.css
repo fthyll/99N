@@ -2488,3 +2488,8 @@ html[data-theme="day"] #toggleOpponent .wr-crest { --wood-lit: 96 88 76; }
     #aboutContent .lb-btn:active, #loadingDialog .lb-tile:hover { transform: none; }
 }
 /* ===== P15-LOADING END ===== */
+/* ===== P18-ASSETS BEGIN ===== */
+/* Local game art beside existing text labels (P17 audit gaps). */
+#playerProfileDialog .pp-metric-art { display: flex; align-items: center; gap: 6px; min-width: 0; }
+#playerProfileDialog .pp-metric-art img { flex: 0 0 28px; width: 28px; height: 28px; object-fit: contain; }
+/* ===== P18-ASSETS END ===== */

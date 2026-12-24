@@ -25,12 +25,18 @@ const BADGE = {
     skeleton: 'league-badge-skeleton.webp', legend: 'league-badge-legend.webp',
 };
 
+// Builder Base leagues: the Fan Kit ships one emblem per family (no per-tier
+// art exists, P17 audit), so "Brass League II" shows the brass emblem.
+const BB_FAMILY = new Set(['wood', 'clay', 'stone', 'copper', 'brass', 'iron', 'steel',
+    'titanium', 'platinum', 'emerald', 'ruby', 'diamond']);
+
 export function leagueIcon(name) {
     if (typeof name !== 'string') return null;
     const n = name.trim().toLowerCase();
     const tier = n.match(/^([\w.]+) league \d+$/);
     if (tier) return BADGE[tier[1]] ? DIR + BADGE[tier[1]] : null;
     const m = n.match(/^(\w+) league\b/);
+    if (m && BB_FAMILY.has(m[1])) return `${DIR}icon-bb-league-${m[1]}.webp`;
     return m && FAMILY[m[1]] ? DIR + FAMILY[m[1]] : null;
 }
 

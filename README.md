@@ -321,6 +321,7 @@ node js/warraid-analytics.test.mjs # war/raid aggregates exclude partial wars
 node js/raidstats.test.mjs      # raid participation, absentees, attendance, dormancy; empty states
 node --test js/ui-icons.test.mjs # Fan Kit UI icons: WebP files, decorative alt="", profile/members/war markup, local magnifier
 node --test js/league-icons.test.mjs # league name -> Fan Kit emblem; unknown -> text only
+node --test js/p18-assets.test.mjs # P18 art from the P17 audit: BB league emblems, capital tier art, Builder/Capital/District Hall, raid clan badges, official UI icons; unknown -> text
 node --test js/html-ids.test.mjs # no duplicate ids; JS error/freshness hosts exist
 node --test js/members-ui.test.mjs # members table/cards: header sort keys = #sortBy values, escaping, local images, empty state, clan type label
 node --test js/motion.test.mjs # spec §6 motion tokens, no transition: all, reduced-motion zeroes them

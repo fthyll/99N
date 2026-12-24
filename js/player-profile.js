@@ -126,15 +126,17 @@ const seasonDate = id => {
 
 function metrics(profile) {
     const pref = String(profile.warPreference || '').toLowerCase();
+    const bbLeague = nameOf(profile.builderBaseLeague?.name) || null;
     const rows = [
         ['Role', ROLES[profile.role] || profile.role], ['War preference', PREFERENCE[pref] || profile.warPreference || 'Not reported'],
         ['Trophies', profile.trophies], ['Best trophies', profile.bestTrophies],
         ['War stars', profile.warStars], ['Attack wins', profile.attackWins],
         ['Defense wins', profile.defenseWins], ['Builder Hall', profile.builderHallLevel ? `BH${profile.builderHallLevel}` : null],
-        ['Builder trophies', profile.builderBaseTrophies], ['Capital contributed', profile.clanCapitalContributions],
+        ['Builder trophies', profile.builderBaseTrophies], ['Builder league', bbLeague, leagueIcon(bbLeague)],
+        ['Capital contributed', profile.clanCapitalContributions],
         ['Donated this season', profile.donations], ['Received this season', profile.donationsReceived],
     ];
-    return `<dl class="grid grid-cols-2 gap-3">${rows.map(([label, value]) => `<div><dt class="stat-label">${esc(label)}</dt><dd class="stat-value text-xs">${esc(typeof value === 'number' ? number(value) : value ?? '—')}</dd></div>`).join('')}</dl><p class="text-[10px] t-mute mt-3">Donation totals reset each League season.</p>`;
+    return `<dl class="grid grid-cols-2 gap-3">${rows.map(([label, value, icon]) => `<div><dt class="stat-label">${esc(label)}</dt><dd class="stat-value text-xs${icon ? ' pp-metric-art' : ''}">${icon ? `<img src="${esc(icon)}" alt="" width="28" height="28" loading="lazy" decoding="async">` : ''}${esc(typeof value === 'number' ? number(value) : value ?? '—')}</dd></div>`).join('')}</dl><p class="text-[10px] t-mute mt-3">Donation totals reset each League season.</p>`;
 }
 
 // In-game grouping. The API returns pets and siege machines inside `troops`,

@@ -26,7 +26,7 @@ test('case and spacing do not matter', () => {
 });
 
 test('unranked, unknown and empty give null', () => {
-    for (const n of ['Unranked', 'Wood League', '', null, undefined, 42, 'Silverware'])
+    for (const n of ['Unranked', 'Goblin League', '', null, undefined, 42, 'Silverware'])
         assert.equal(leagueIcon(n), null, String(n));
 });
 
