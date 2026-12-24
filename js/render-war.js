@@ -254,7 +254,7 @@ function renderMemberCard(m, infoMap, totalAttacks, warAttacksMap = {}) {
                 <span class="wd-pos">#${esc(m.mapPosition)}</span>
                 ${thIcon(th, 'wd-th-lg')}
                 <div class="wd-member-text">
-                    <p class="wd-member-name">${esc(m.name)}</p>
+                    <p class="wd-member-name" title="${esc(m.name)}">${esc(m.name)}</p>
                     <p class="wd-member-th">TH${esc(th)}</p>
                 </div>
             </div>

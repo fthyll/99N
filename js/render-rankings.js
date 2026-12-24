@@ -47,8 +47,12 @@ export function oursKind(row, ours) {
 let owners = null;
 export function setRankingOwners(clan) {
     const list = clan?.memberList || clan?.members || [];
-    owners = { clanTag: clan?.tag || '', memberTags: new Set(list.map(m => m.tag).filter(Boolean)) };
+    owners = { clanTag: clan?.tag || '', memberTags: new Set(list.map(m => m.tag).filter(Boolean)), location: clan?.location || null };
 }
+
+// The API ranks players only per country; a non-country clan location
+// (e.g. International) has clan leaderboards but never player ones.
+const noPlayerLocation = type => PLAYER_TYPES.has(type) && owners?.location?.isCountry === false;
 
 const leagueName = row => row.leagueTier?.name || row.league?.name || row.builderBaseLeague?.name || '';
 const emblem = (row, type) => {
@@ -72,7 +76,7 @@ export function rankingsMarkup(rows, type, ours) {
         const cls = ['rk-row', medal && `rk-${medal}`, mine && 'rk-ours'].filter(Boolean).join(' ');
         const chip = mine ? `<span class="rk-ours-chip">${mine === 'clan' ? 'Our clan' : 'Our member'}</span>` : '';
         const change = delta.dir === 'none' ? '—' : `<span class="rk-delta rk-${delta.dir}" title="${delta.label}"><span aria-hidden="true">${delta.text}</span><span class="sr-only">${delta.label}</span></span>`;
-        return `<tr class="${cls}"><td class="rk-rank"><span class="rk-pos">${format(row.rank)}</span></td><td class="rk-who"><div class="rk-id">${emblem(row, type)}<div class="rk-names"><span class="rk-name">${esc(row.name || '—')}</span><span class="rk-tag">${esc(row.tag || '')}</span>${chip}</div></div></td><td class="rk-detail">${detailFor(row, type)}</td><td class="rk-val num">${valueFor(row, type)}<span class="rk-unit">${unit}</span></td><td class="rk-chg num">${change}</td></tr>`;
+        return `<tr class="${cls}"><td class="rk-rank"><span class="rk-pos">${format(row.rank)}</span></td><td class="rk-who"><div class="rk-id">${emblem(row, type)}<div class="rk-names"><span class="rk-name" title="${esc(row.name || '')}">${esc(row.name || '—')}</span><span class="rk-tag">${esc(row.tag || '')}</span>${chip}</div></div></td><td class="rk-detail">${detailFor(row, type)}</td><td class="rk-val num">${valueFor(row, type)}<span class="rk-unit">${unit}</span></td><td class="rk-chg num">${change}</td></tr>`;
     }).join('')}</tbody></table>`;
 }
 
@@ -93,6 +97,17 @@ export function renderRankings(snapshot, type, scope, limit = 50) {
     }
     const group = snapshot?.rankings?.[type]?.[scope];
     const freshness = document.getElementById('rankingFreshness');
+    const locOption = document.querySelector?.('#rankingScope option[value="clanLocation"]');
+    if (locOption) {
+        locOption.disabled = noPlayerLocation(type);
+        locOption.title = locOption.disabled ? 'Player location rankings exist only for countries' : '';
+    }
+    if (!group && scope === 'clanLocation' && noPlayerLocation(type)) {
+        if (toggle) toggle.hidden = true;
+        if (freshness) freshness.textContent = 'Not available for this location.';
+        host.innerHTML = notice('Not available for this location', `Location rankings are only available for countries; this clan's location is ${esc(owners.location.name || 'not a country')}.`);
+        return;
+    }
     if (!group) {
         if (toggle) toggle.hidden = true;
         if (freshness && snapshot) freshness.textContent = 'Not archived for this category and location.';

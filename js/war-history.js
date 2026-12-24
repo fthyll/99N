@@ -55,7 +55,10 @@ export function sortWars(wars, key = 'newest', now = new Date()) {
         margin: (a, b) => ((b.clan?.stars || 0) - (b.opponent?.stars || 0)) - ((a.clan?.stars || 0) - (a.opponent?.stars || 0)),
     }[key];
     const byDate = (a, b) => b.startTime.localeCompare(a.startTime);
+    // CWL season totals (summed over ~7 wars) would outrank every single war.
+    const season = (w) => (w.summaryOnly && w.attacksPerMember === 1 ? 1 : 0);
     return [...wars].sort((a, b) => {
+        if ((key === 'stars' || key === 'margin') && season(a) !== season(b)) return season(a) - season(b);
         if (key !== 'stars' && key !== 'margin' && live(a) !== live(b)) return live(b) - live(a);
         return (cmp ? cmp(a, b) : 0) || byDate(a, b);
     });
