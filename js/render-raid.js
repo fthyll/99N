@@ -38,6 +38,7 @@ const sum = (list, f) => (list || []).reduce((t, x) => t + (Number(f(x)) || 0), 
 const ICON = {
     gold: 'assets/fankit/resource/icon-cc-resource-capital-gold-big.webp',
     medal: 'assets/fankit/raid/icon-hv-raid-medal.webp',
+    district: 'assets/ui/district.webp',
 };
 const fmtDay = d => d ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '—';
 
@@ -72,7 +73,7 @@ export function raidMetrics(raid, weekends = 0) {
         { key: 'weekends', label: 'Raid weekends', value: weekends, sub: 'archived', icon: null },
         { key: 'loot', label: 'Capital gold looted', value: loot, sub: attacks ? `${num(Math.round(loot / attacks))} per attack` : 'no attacks yet', icon: ICON.gold },
         { key: 'attacks', label: 'Attacks', value: attacks, sub: `${members.length} raiders`, icon: null },
-        { key: 'districts', label: 'Enemy districts destroyed', value: districts, sub: `${log.length} capitals, ${num(r.raidsCompleted ?? 0)} raids done`, icon: null },
+        { key: 'districts', label: 'Enemy districts destroyed', value: districts, sub: `${log.length} capitals, ${num(r.raidsCompleted ?? 0)} raids done`, icon: ICON.district },
         { key: 'offense', label: 'Offensive reward', value: medal(r.offensiveReward), sub: final ? 'raid medals earned' : pending, icon: ICON.medal },
         { key: 'defense', label: 'Defensive reward', value: medal(r.defensiveReward), sub: final ? 'raid medals earned' : pending, icon: ICON.medal },
     ];
@@ -370,7 +371,7 @@ export function renderRaidAttendance(raids, roster = []) {
         }
         absentList.innerHTML = blocks.length
             ? blocks.join('')
-            : `<p class="text-[11px] text-green-500 italic">Everyone on the roster raided. 🎉</p>`;
+            : `<p class="text-[11px] text-green-500 italic">Everyone on the roster raided.</p>`;
     }
 
     const incompleteCount = document.getElementById('raidIncompleteCount');

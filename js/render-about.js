@@ -108,7 +108,7 @@ export function renderAbout(clanData, meta) {
             <div class="bg-inset p-4 md:p-5 rounded-xl border b-edge flex flex-col justify-between min-h-[250px] md:min-h-[300px]">
                 <div class="flex-1 flex flex-col">
                     <h3 class="medieval text-xs md:text-sm font-bold gold mb-4 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                        ${uiIcon('clanWar', 18, 'ui-icon head-icon')}
                         War Performance
                     </h3>
                     <p class="text-[10px] t-mute -mt-3 mb-3">Clan profile counters · regular wars, CWL excluded</p>
@@ -125,7 +125,7 @@ export function renderAbout(clanData, meta) {
             <div class="bg-inset p-4 md:p-5 rounded-xl border b-edge flex flex-col justify-between min-h-[250px] md:min-h-[300px]">
                 <div>
                     <h3 class="medieval text-xs md:text-sm font-bold gold mb-4 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H5a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-10V4m0 10V4m-2 4h1m1 4h1m-3 10a1 1 0 011-1h2a1 1 0 011 1v3a1 1 0 01-1 1h-2a1 1 0 01-1-1v-3z" /></svg>
+                        ${uiIcon('district', 18, 'ui-icon head-icon')}
                         Clan Capital
                     </h3>
                     <div class="space-y-3 md:space-y-4">

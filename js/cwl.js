@@ -16,6 +16,7 @@
  */
 
 import { esc } from './constants.js';
+import { uiIcon } from './ui-icons.js';
 import { CLAN_BADGE } from './clan-assets.js';
 
 const STATE_LABEL = {
@@ -60,7 +61,7 @@ export function renderCwlPanel(cwl, clanTag) {
         const failed = cwl && cwl.state === 'unavailable';
         return `
             <h3 class="medieval text-xs md:text-sm font-bold gold mb-4 flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                ${uiIcon('clanWar', 18, 'ui-icon head-icon')}
                 Clan War League
             </h3>
             <div class="p-3 bg-card rounded-lg h-[58px] flex flex-col justify-center">
@@ -88,7 +89,7 @@ export function renderCwlPanel(cwl, clanTag) {
 
     return `
         <h3 class="medieval text-xs md:text-sm font-bold gold mb-4 flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+            ${uiIcon('clanWar', 18, 'ui-icon head-icon')}
             Clan War League
         </h3>
         ${staleNote}

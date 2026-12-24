@@ -142,3 +142,61 @@ test('Raids attack/defense rows render the clan badge beside the name; unknown c
     assert.ok(known.includes('X&lt;b&gt;') && !known.includes('X<b>'));
     assert.doesNotMatch(raidClanCell({ tag: '#NOPE', name: 'Y' }), /<img/);
 });
+
+// ---- Section 6: placeholders swapped for official art (text labels kept) ----
+test('new UI icons are local WebP, documented, and decorative', async () => {
+    const { GAME_ICONS, uiIcon } = await import('./ui-icons.js');
+    assert.deepEqual(Object.keys(GAME_ICONS).sort(), ['builderTrophy', 'clanWar', 'district', 'star', 'starEmpty', 'sword']);
+    const doc = read('assets/ui/README.md');
+    for (const [k, p] of Object.entries(GAME_ICONS)) {
+        assert.ok(isWebp(p), p);
+        assert.ok(doc.includes(p.split('/').pop()), `README lists ${p}`);
+        assert.equal(uiIcon(k, 16), `<img class="ui-icon" src="${p}" alt="" width="16" height="16" decoding="async">`);
+    }
+});
+
+test('war stars render the Fan Kit star art, filled vs empty, aria-label kept', async () => {
+    const { starGlyphs } = await import('./render-war.js');
+    const { GAME_ICONS } = await import('./ui-icons.js');
+    const html = starGlyphs(2);
+    assert.match(html, /role="img" aria-label="2 of 3 stars"/);
+    assert.equal(html.split(`src="${GAME_ICONS.star}"`).length - 1, 2);
+    assert.equal(html.split(`src="${GAME_ICONS.starEmpty}"`).length - 1, 1);
+    assert.doesNotMatch(html, /[★☆]/);
+    assert.equal((html.match(/class="star on"/g) || []).length, 2);
+});
+
+test('members Builder column header and profile Builder trophies / Capital contributed carry icons', async () => {
+    const { GAME_ICONS } = await import('./ui-icons.js');
+    const { membersMarkup } = await import('./render-members.js');
+    const out = membersMarkup([{ tag: '#P1', name: 'A', role: 'member', townHallLevel: 17, trophies: 1, builderBaseTrophies: 2 }], {}, { total: 1 });
+    assert.ok(out.slice(out.indexOf('<thead'), out.indexOf('</thead>')).includes(`src="${GAME_ICONS.builderTrophy}"`));
+    const p = profiles.find(x => x.builderBaseTrophies && x.clanCapitalContributions);
+    const html = renderPlayerProfile(p);
+    assert.ok(html.includes(`src="${GAME_ICONS.builderTrophy}"`), 'builder trophies');
+    assert.ok(html.includes('src="assets/fankit/resource/icon-cc-resource-capital-gold-big.webp"'), 'capital gold');
+});
+
+test('battle log Side column shows sword / shield art beside Attack / Defense', () => {
+    const log = [{ battleType: 'ranked', attack: true, stars: 2, destructionPercentage: 80, opponentName: 'o' },
+        { battleType: 'ranked', attack: false, stars: 1, destructionPercentage: 40, opponentName: 'p' }];
+    const html = renderPlayerProfile({ ...profiles[0], battleLog: log, battleLogAvailable: true });
+    assert.match(html, /src="assets\/ui\/sword\.webp"[^>]*>Attack/);
+    assert.match(html, /src="assets\/ui\/defense\.webp"[^>]*>Defense/);
+});
+
+test('raid KPI "Enemy districts destroyed" gets the district icon; roster note has no emoji', async () => {
+    const src = read('js/render-raid.js');
+    assert.match(src, /label: 'Enemy districts destroyed'[^\n]*icon: ICON\.district/);
+    assert.doesNotMatch(src, /🎉/);
+    assert.match(src, /Everyone on the roster raided\./);
+});
+
+test('section heads use official art instead of generic heroicons (titles kept)', () => {
+    const about = read('js/render-about.js'), cwl = read('js/cwl.js');
+    assert.doesNotMatch(cwl, /<svg[^>]*class="h-4 w-4"/, 'CWL heading svg gone');
+    assert.equal(cwl.split("uiIcon('clanWar'").length - 1, 2);
+    assert.match(about, /uiIcon\('clanWar'[^\n]*\n\s*War Performance/);
+    assert.match(about, /uiIcon\('district'[^\n]*\n\s*Clan Capital/);
+    assert.match(cwl, /Clan War League/);
+});

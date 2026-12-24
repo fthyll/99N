@@ -22,7 +22,7 @@ const thImg = lv => `<img class="th-icon" src="${esc(getTHImage(lv))}" alt="" wi
 const profileBtn = m => `<button type="button" class="member-profile-trigger" data-player-tag="${esc(m.tag)}" aria-haspopup="dialog" aria-label="Open profile for ${esc(m.name)}">Profile</button>`;
 
 // Header/stat icons are decorative (alt=""); the text label stays.
-const COL_ICONS = { trophies: 'trophy', warStars: 'warStars', donations: 'donated', received: 'received' };
+const COL_ICONS = { trophies: 'trophy', builder: 'builderTrophy', warStars: 'warStars', donations: 'donated', received: 'received' };
 const TITLES = { townHall: 'Town Hall', warStars: 'Career war stars', builder: 'Builder Base trophies' };
 function head(label, col, sortKey, cls = '') {
     const key = SORTABLE_COLUMNS[col];

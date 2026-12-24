@@ -74,7 +74,7 @@ below). Every remote image the API hands out is downloaded once into
 | `assets/builder-hall/` | Builder Hall 1-10 (`getBHImage`) | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each Fan Kit id + URL; replace by hand |
 | `assets/capital-hall/` | Capital Hall 1-10, District Hall 1-5 (Overview capital card, raid districts) | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets) | `manifest.json` lists each Fan Kit id + URL; replace by hand |
 | `assets/league-tier/` | per-tier league emblems (I/II/III, Legend, Unranked) for the Capital League | [Clash of Clans Wiki](https://clashofclans.fandom.com/wiki/Raid_Weekends) (Supercell game art) | `manifest.json` lists each wiki file + URL; replace by hand |
-| `assets/ui/` | UI icons: war stars, trophy, donated, clan castle, defense, clock, search | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets), supplied by the owner | `README.md` there; replace by hand |
+| `assets/ui/` | UI icons: war stars, trophy, donated, clan castle, defense, clock, search; P18: star/empty star, builder trophy, clan war, sword, district | official [Supercell Fan Kit](https://fankit.supercell.com/d/vkEdmkUCngKw/game-assets), supplied by the owner | `README.md` there; replace by hand |
 | `assets/vendor/` | Chart.js 4.4.7, flatpickr 4.6.13 | jsDelivr (pinned versions) | replace by hand |
 | `assets/fonts/` | Clash WOFF2 | self-hosted | — |
 
