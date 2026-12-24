@@ -119,7 +119,7 @@ test('wiring: one live container, syncData feeds the toast from the real outcome
     assert.equal(hosts.length, 1);
     assert.match(hosts[0], /role="status"/); assert.match(hosts[0], /aria-live="polite"/);
     const app = readFileSync(new URL('./app.js', import.meta.url), 'utf8');
-    const sync = app.slice(app.indexOf('window.syncData = async'), app.indexOf('function emptyState('));
+    const sync = app.slice(app.indexOf('window.syncData = async'), app.indexOf('function preRoute('));
     assert.match(sync, /refreshToast\(await syncReport\(previous\), loadFailures\)/);
     assert.match(sync, /label: 'Retry', onClick: \(\) => window\.syncData\(\)/);
     const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
