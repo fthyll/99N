@@ -1,5 +1,5 @@
 {
-    "fetchedAt": "2026-12-24T16:14:32.616201Z",
+    "fetchedAt": "2026-12-25T16:22:32.563301Z",
     "goldpass": {
         "startTime": "20261201T080000.000Z",
         "endTime": "20270101T080000.000Z"
@@ -23,7 +23,7 @@
         "state": "notInSeason"
     },
     "rankings": {
-        "fetchedAt": "2026-12-24T16:14:33.362565Z",
+        "fetchedAt": "2026-12-25T16:22:33.262433Z",
         "available": true
     }
 }
