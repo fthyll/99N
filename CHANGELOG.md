@@ -1,5 +1,46 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Live CoC data via a Cloudflare Worker proxy.** New Worker in `worker/`
+  (`worker/src/index.js`, `worker/src/proxy.js`, `worker/wrangler.toml`) that proxies
+  the Clash of Clans API with routes `/api/clan`, `/api/war`, `/api/raid`,
+  `/api/warlog`, `/api/player/<tag>` and `/api/health`. It keeps `COC_API_TOKEN`
+  server-side and caches successful responses with the Workers Cache API for 120
+  seconds (`Cache-Control: public, max-age=120`), so repeated visitors do not
+  consume CoC API quota. `COC_API_BASE_URL` optionally overrides the upstream base
+  (default `https://cocproxy.royaleapi.dev/v1`, same as `scrapers/config.py`).
+  Docs in `worker/README.md`.
+- **`js/api.js` live mode with snapshot fallback.** `fetchLive(route, seg)` /
+  `liveUrl(route, seg)` try the Worker first (`API_BASE`, default `/api`, or
+  `window.API_BASE`); `fetchClanData()` returns the live clan when the Worker answers
+  200 with a clan object and falls back to the newest `data/clan_stats` snapshot on any
+  network error, non-200, or invalid JSON (logging
+  `Live <route> unavailable, using snapshot.`). History-based functions keep reading
+  snapshots because the CoC API returns only the current state. The token never reaches
+  the browser.
+- **CI:** `.github/workflows/tests.yml` runs the Worker tests (`cd worker && npm test`)
+  after the Node test suites, and `.github/workflows/deploy_worker.yml` deploys the
+  Worker with `cloudflare/wrangler-action@v3` (`workingDirectory: worker`) on pushes
+  to `main` touching `worker/**` and on manual dispatch, using the
+  `CLOUDFLARE_API_TOKEN` GitHub secret.
+
+### Validation
+
+Expected outcomes once the Worker, frontend and CI branches are merged (planned
+gates, to be re-run on the merged tree):
+
+- `cd worker && npm test` — Worker proxy suite, expected 4 tests, 0 failed.
+- `npm test` — frontend suites, expected `fail 0`.
+- `npm run check` — syntax check of all `js/*.js`, expected exit 0.
+- `python3 scripts/check_html.py` — expected `OK: div nesting is balanced`.
+- `COC_API_TOKEN=test-token-not-used CLAN_TAG='#2J0YP2LQL' sh -c 'for t in scrapers/*_test.py; do python3 "$t" || exit 1; done'` — unchanged scrapers, expected pass.
+- Live smoke check against a deployed Worker: `/api/clan` returns 200 and no
+  `data/clan_stats` request is made; with the Worker stopped or a wrong token the page
+  still renders snapshot data and logs `Live clan unavailable, using snapshot.`.
+
 ## 2026-12-24
 
 ### Added

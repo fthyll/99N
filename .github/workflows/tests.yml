@@ -46,6 +46,9 @@ jobs:
       - name: Node test suites
         run: npm test
 
+      - name: Worker test suite
+        run: cd worker && npm test
+
       - name: Syntax check every js/*.js module
         run: npm run check
 
