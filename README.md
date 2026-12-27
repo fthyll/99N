@@ -315,6 +315,7 @@ node js/statsrange.test.mjs     # empty-range fallback (clock is pinned)
 node js/warstate.test.mjs       # only warEnded wars get a Victory/Loss/Draw label
 node --test js/p8-data.test.mjs # P8 data fixes vs real snapshots: API war result, stars double count, avg %, picker dates, raid state, WIB stamps, labels
 node --test js/route.test.mjs   # hash -> view table: tabs, war detail, raid sub-views, cards deep-link query, unknown hash falls back to Overview
+node --test js/api-live.test.mjs # live CoC Worker first, snapshot fallback; history stays snapshot-only
 node --test js/cards.test.mjs   # Card Studio: clan card data from the newest clan snapshot, missing-field fallbacks, deep-link round-trip + rejects unknowns, draw ops (text, local images only, in bounds), PNG filename, escaped HTML card
 node js/cwl.test.mjs            # league table, out-of-season vs failed-lookup wording
 node js/chartdata.test.mjs      # chart text twins are labelled, sr-only, and actually filled
