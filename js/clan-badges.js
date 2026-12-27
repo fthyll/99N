@@ -161,6 +161,7 @@ export const CLAN_BADGES = {
     "#2U0Y9RR9U": "assets/clan-badges/2U0Y9RR9U.webp",
     "#2U9JUP8GR": "assets/clan-badges/2U9JUP8GR.webp",
     "#2U9L02YC2": "assets/clan-badges/2U9L02YC2.webp",
+    "#2UJ08ULP": "assets/clan-badges/2UJ08ULP.webp",
     "#2YC20028C": "assets/clan-badges/2YC20028C.webp",
     "#2YG0GJQR8": "assets/clan-badges/2YG0GJQR8.webp",
     "#2YG0PCCPU": "assets/clan-badges/2YG0PCCPU.webp",

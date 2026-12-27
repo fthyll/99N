@@ -31,6 +31,10 @@ test('upstream 404 stays 404, other upstream errors become 502 without leaking t
 test('missing secrets -> 500, unknown route -> 404, non-GET -> 405', async () => {
     assert.equal((await handle(req('/api/clan'), { CLAN_TAG: '#X' }, fake(200, '{}'))).status, 500);
     assert.equal((await handle(req('/api/nope'), env, fake(200, '{}'))).status, 404);
+    // /api/player/<tag> needs no CLAN_TAG: the player tag is the path segment.
+    const p = fake(200, '{"tag":"#9090VYJLJ"}');
+    assert.equal((await handle(req('/api/player/%239090VYJLJ'), { COC_API_TOKEN: 'tok' }, p)).status, 200);
+    assert.equal(p.calls[0].url, 'https://cocproxy.royaleapi.dev/v1/players/%239090VYJLJ');
     assert.equal((await handle(new Request('https://w.example/api/clan', { method: 'POST' }), env, fake(200, '{}'))).status, 405);
 });
 

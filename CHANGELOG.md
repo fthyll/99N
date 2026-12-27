@@ -29,17 +29,15 @@
 
 ### Validation
 
-Expected outcomes once the Worker, frontend and CI branches are merged (planned
-gates, to be re-run on the merged tree):
+- `cd worker && npm test` — Worker proxy suite (pure `handle()` with a fake fetch, no network): 4 tests, 4 pass, 0 fail.
+- `npm test` — 260 tests, 0 fail (adds `js/api-live.test.mjs`, 4 tests).
+- `npm run check` — exit 0.
+- `python3 scripts/check_html.py` — `OK: div nesting is balanced and all sections are siblings.`
+- `COC_API_TOKEN=test-token-not-used CLAN_TAG='#2J0YP2LQL' sh -c 'for t in scrapers/*_test.py; do python3 "$t" || exit 1; done'` — all pass.
 
-- `cd worker && npm test` — Worker proxy suite, expected 4 tests, 0 failed.
-- `npm test` — frontend suites, expected `fail 0`.
-- `npm run check` — syntax check of all `js/*.js`, expected exit 0.
-- `python3 scripts/check_html.py` — expected `OK: div nesting is balanced`.
-- `COC_API_TOKEN=test-token-not-used CLAN_TAG='#2J0YP2LQL' sh -c 'for t in scrapers/*_test.py; do python3 "$t" || exit 1; done'` — unchanged scrapers, expected pass.
-- Live smoke check against a deployed Worker: `/api/clan` returns 200 and no
-  `data/clan_stats` request is made; with the Worker stopped or a wrong token the page
-  still renders snapshot data and logs `Live clan unavailable, using snapshot.`.
+Not run (manual, needs the owner's Cloudflare account): deploying the Worker, setting
+`COC_API_TOKEN` / `CLOUDFLARE_API_TOKEN`, and the live smoke check against
+`<worker>/api/health` and `/api/clan`.
 
 ## 2026-12-24
 

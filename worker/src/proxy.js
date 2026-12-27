@@ -23,7 +23,8 @@ export async function handle(request, env, fetchFn = fetch) {
     const player = url.pathname.match(/^\/api\/player\/(.+)$/);
     if (player) path = `/players/${player[1]}`;          // tag already URL-encoded by the caller
     if (!path) return json({ error: 'not found' }, 404);
-    if (!env.COC_API_TOKEN || !env.CLAN_TAG) return json({ error: 'server not configured' }, 500);
+    const needsClan = !player;
+    if (!env.COC_API_TOKEN || (needsClan && !env.CLAN_TAG)) return json({ error: 'server not configured' }, 500);
     const apiUrl = `${apiBase(env)}${path}`;
     const res = await fetchFn(apiUrl, {
         headers: { Authorization: `Bearer ${env.COC_API_TOKEN}`, Accept: 'application/json' },
