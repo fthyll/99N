@@ -3,6 +3,29 @@
  * Handles all data fetching with cache-busting and index-aware fallback logic.
  */
 
+// Live mode: the Cloudflare Worker in worker/ proxies the CoC API so the token stays
+// server-side (see worker/README.md). Unreachable Worker or non-200 -> snapshot fallback.
+export const API_BASE = (typeof globalThis !== 'undefined' && globalThis.API_BASE) || '/api';
+
+/** URL of a live Worker route. `seg` is URL-encoded (player tags start with #). */
+export function liveUrl(route, seg) {
+    return `${API_BASE}/${route}${seg === undefined ? '' : `/${encodeURIComponent(seg)}`}`;
+}
+
+/** Live JSON or null; any failure (network, non-200, bad JSON) returns null. */
+export async function fetchLive(route, seg) {
+    try {
+        const res = await fetch(liveUrl(route, seg), { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+    } catch (e) {
+        console.warn(`Live ${route} unavailable, using snapshot.`, e);
+        return null;
+    }
+}
+
+export const fetchLivePlayer = tag => fetchLive('player', tag);
+
 /**
  * Generic fetcher with cache-busting
  */
@@ -13,9 +36,11 @@ export async function fetchData(path) {
 }
 
 /**
- * Fetches the latest available clan data by scanning the index.
+ * Fetches the latest clan data: live Worker first, then the newest snapshot in the index.
  */
 export async function fetchClanData() {
+    const live = await fetchLive('clan');
+    if (live && live.name) return live;
     const index = await fetchData('data/clan_stats_index.json');
     if (!index || index.length === 0) throw new Error("Clan index is empty");
     
