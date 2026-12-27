@@ -1,0 +1,8 @@
+name = "ninety9n-live"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+# Secrets (set with `wrangler secret put`, never committed):
+#   COC_API_TOKEN
+# Vars:
+[vars]
+CLAN_TAG = "#2J0YP2LQL"
