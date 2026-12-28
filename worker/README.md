@@ -77,9 +77,10 @@ renders the dashboard, and the scrapers that produce `data/` remain the archive 
 the fallback. History-based functions (members index, war/raid index, player career
 archives) always read snapshots because the CoC API returns only current state.
 
-The default base is `/api` (same origin); `js/api.js` reads `window.API_BASE` if set,
-for example to point at `https://ninety9n-live.<subaccount>.workers.dev/api` when
-the Worker is on a different host.
+The dashboard currently points to `https://ninety9n-live.m-fatihyumna20.workers.dev/api`.
+For another deployment, set `window.API_BASE` before `js/app.js` loads. The Worker
+allows CORS from `https://fthyll.github.io` and the local `http://127.0.0.1:8790`
+/ `http://localhost:8790` preview origins; other origins receive no CORS header.
 
 ## Token safety
 

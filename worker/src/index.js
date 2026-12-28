@@ -1,6 +1,7 @@
 import { handle } from './proxy.js';
 export default {
     async fetch(request, env, ctx) {
+        if (request.method !== 'GET') return handle(request, env, fetch);
         const cache = caches.default;
         const key = new Request(new URL(request.url).toString(), { method: 'GET' });
         const hit = await cache.match(key);

@@ -41,3 +41,13 @@ test('missing secrets -> 500, unknown route -> 404, non-GET -> 405', async () =>
 test('COC_API_BASE_URL overrides the proxy base', () => {
     assert.equal(apiBase({ COC_API_BASE_URL: 'https://api.clashofclans.com/v1/' }), 'https://api.clashofclans.com/v1');
 });
+
+test('allowed browser origins get CORS headers and preflight; unknown origins do not', async () => {
+    const allowed = await handle(new Request('https://w.example/api/health', { headers: { Origin: 'https://fthyll.github.io' } }), env, fake(200, '{}'));
+    assert.equal(allowed.headers.get('Access-Control-Allow-Origin'), 'https://fthyll.github.io');
+    const preflight = await handle(new Request('https://w.example/api/clan', { method: 'OPTIONS', headers: { Origin: 'http://127.0.0.1:8790' } }), env, fake(200, '{}'));
+    assert.equal(preflight.status, 204);
+    assert.equal(preflight.headers.get('Access-Control-Allow-Methods'), 'GET, OPTIONS');
+    const unknown = await handle(new Request('https://w.example/api/health', { headers: { Origin: 'https://evil.example' } }), env, fake(200, '{}'));
+    assert.equal(unknown.headers.get('Access-Control-Allow-Origin'), null);
+});

@@ -13,6 +13,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '24' }
+      - name: Set Clash API secret
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
+        run: printf '%s' "$COC_API_TOKEN" | npx wrangler secret put COC_API_TOKEN --config ./wrangler.toml
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
         with:

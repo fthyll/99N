@@ -5,7 +5,8 @@
 
 // Live mode: the Cloudflare Worker in worker/ proxies the CoC API so the token stays
 // server-side (see worker/README.md). Unreachable Worker or non-200 -> snapshot fallback.
-export const API_BASE = (typeof globalThis !== 'undefined' && globalThis.API_BASE) || '/api';
+export const API_BASE = (typeof globalThis !== 'undefined' && globalThis.API_BASE)
+    || 'https://ninety9n-live.m-fatihyumna20.workers.dev/api';
 
 /** URL of a live Worker route. `seg` is URL-encoded (player tags start with #). */
 export function liveUrl(route, seg) {
