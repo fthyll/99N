@@ -25,6 +25,10 @@
   `history_snapshots`; `scripts/sync_history.py` upserts the committed snapshots and
   verifies each SHA-256. The Worker exposes `/api/history/*` indices and documents
   from D1. GitHub workflows deploy migrations and sync data commits into D1.
+- **Scheduled live D1 capture.** Every 15 minutes the Worker runs `captureLive()`,
+  pulling live clan, war, raid-season and warlog data from the CoC API and upserting
+  the same snapshot shapes into D1 (source revision `worker-cron`). This makes the
+  history archive refresh without waiting for a GitHub Actions data commit.
 - **CI:** `.github/workflows/tests.yml` runs the Worker tests (`cd worker && npm test`)
   after the Node test suites, and `.github/workflows/deploy_worker.yml` deploys the
   Worker with `cloudflare/wrangler-action@v3` (`workingDirectory: worker`) on pushes

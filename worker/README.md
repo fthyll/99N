@@ -29,6 +29,15 @@ The Worker's D1 binding is `DB` (`worker/wrangler.toml`), with the schema in
 row. `.github/workflows/sync_history.yml` runs it after data commits; the deploy
 workflow applies pending migrations before deploying.
 
+## Scheduled live capture
+
+`wrangler.toml` sets a `*/15 * * * *` cron trigger. `worker/src/index.js` handles it
+with `scheduled()`, which calls `captureLive()` in `worker/src/capture.js`: it pulls
+`/clans/{tag}`, `/currentwar`, `/capitalraidseasons?limit=10` and `/warlog` with the
+Worker's `COC_API_TOKEN` and upserts the same snapshot shapes into D1 (`clan`, `war`,
+`raid`, `warlog` datasets, source revision `worker-cron`). Unchanged payloads are
+skipped by SHA-256. Per-dataset failures are logged and the other datasets still save.
+
 Upstream `404` is passed through as `404`. Other upstream errors (including a bad
 token, which the CoC API answers with `403`) become `502` with
 `{"error":"upstream","status":<code>,"detail":"<first 200 chars>"}`. Missing

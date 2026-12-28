@@ -1,5 +1,11 @@
 import { handle } from './proxy.js';
+import { captureLive } from './capture.js';
 export default {
+    async scheduled(event, env, ctx) {
+        const stats = await captureLive(env);
+        console.log('capture', JSON.stringify(stats));
+        if (stats.errors.length) console.warn('capture errors', stats.errors.join('; '));
+    },
     async fetch(request, env, ctx) {
         if (request.method !== 'GET') return handle(request, env, fetch);
         const cache = caches.default;

@@ -12,3 +12,6 @@ binding = "DB"
 database_name = "ninety9n-archive-prod"
 database_id = "2cbfe013-721b-4cec-bdf0-6b21317f612b"
 migrations_dir = "migrations"
+
+[triggers]
+crons = ["*/15 * * * *"]
