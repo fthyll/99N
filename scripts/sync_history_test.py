@@ -53,6 +53,15 @@ class SyncHistoryTest(unittest.TestCase):
         self.assertTrue(calls[0][0].startswith("INSERT INTO history_snapshots"))
         self.assertTrue(calls[1][0].startswith("SELECT payload_sha256"))
 
+    def test_incremental_filter_skips_unchanged_hashes(self):
+        rows = [
+            {"dataset": "war", "snapshot_key": "w.json", "payload_sha256": "new"},
+            {"dataset": "clan", "snapshot_key": "c.json", "payload_sha256": "same"},
+        ]
+        existing = {"clan:c.json": "same"}
+        changed = sync_history.changed_rows(rows, existing)
+        self.assertEqual([(r["dataset"], r["snapshot_key"]) for r in changed], [("war", "w.json")])
+
 
 if __name__ == "__main__":
     unittest.main()
