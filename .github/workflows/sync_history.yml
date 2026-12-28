@@ -1,6 +1,15 @@
 name: Sync History to D1
 
 on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_run:
+    workflows:
+      - Update Clan Data (Daily)
+      - Update War Stats (15m)
+      - Update Raid Stats (15m)
+      - Update CWL Standings (15m)
+    types: [completed]
   push:
     branches: [main]
     paths: ['data/**']
