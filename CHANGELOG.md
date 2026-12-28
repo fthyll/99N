@@ -38,10 +38,17 @@
   to `main` touching `worker/**` and on manual dispatch, using the
   `CLOUDFLARE_API_TOKEN` GitHub secret.
 
+### Fixed
+
+- Player Profile no longer falls back to the limited "Detailed player profile was not
+  archived" view when the newest roster snapshot date is newer than the archived
+  player profiles. The newest roster uses the latest available profiles/careers;
+  older historical dates still require an exact date match.
+
 ### Validation
 
-- `cd worker && npm test` — Worker proxy/history suite (pure `handle()` with a fake fetch, no network): 7 tests, 7 pass, 0 fail.
-- `npm test` — 260 tests, 0 fail.
+- `cd worker && npm test` — Worker proxy/history suite (pure `handle()` with a fake fetch, no network): 13 tests, 13 pass, 0 fail.
+- `npm test` — 262 tests, 0 fail.
 - `python3 scripts/sync_history_test.py` — 2 tests, OK.
 - `npm run check` — exit 0.
 - `python3 scripts/check_html.py` — `OK: div nesting is balanced and all sections are siblings.`

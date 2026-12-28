@@ -659,8 +659,10 @@ function updateDisplay() {
     const sortKey = document.getElementById('sortBy')?.value || 'league';
     const shownPlayers = new Set(allMembers.map(member => member.tag));
     const activeProfiles = Object.fromEntries(Object.entries(playerProfiles).filter(([tag]) => shownPlayers.has(tag)));
-    const careersMatchRoster = playerCareerSnapshotAt.slice(0, 10) === document.getElementById('memberDate')?.value;
-    const profilesMatchRoster = playerProfileSnapshotAt.slice(0, 10) === document.getElementById('memberDate')?.value;
+    const rosterDate = document.getElementById('memberDate')?.value;
+    const newestRoster = rosterDate === availableMemberDates[0];
+    const careersMatchRoster = newestRoster || playerCareerSnapshotAt.slice(0, 10) === rosterDate;
+    const profilesMatchRoster = newestRoster || playerProfileSnapshotAt.slice(0, 10) === rosterDate;
     let filtered = allMembers.filter(m => currentRoleFilter === 'all' || m.role === currentRoleFilter);
     filtered = filterMembers(filtered, {
         query: document.getElementById('memberSearch')?.value || '',
@@ -842,7 +844,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const button = event.target.closest('[data-player-tag]');
         if (!button) return;
         const tag = button.dataset.playerTag;
-        const matchingProfile = playerProfileSnapshotAt.slice(0, 10) === document.getElementById('memberDate')?.value
+        const rosterDate = document.getElementById('memberDate')?.value;
+        const newestRoster = rosterDate === availableMemberDates[0];
+        const matchingProfile = newestRoster || playerProfileSnapshotAt.slice(0, 10) === rosterDate
             ? playerProfiles[tag] : null;
         const profile = matchingProfile || memberProfileFallback(
             allMembers.find(member => member.tag === tag), playerCareers[tag],

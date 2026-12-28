@@ -50,6 +50,7 @@ test('app starts a 60s history update poll and skips hidden tabs', async () => {
     assert.match(app, /setInterval\(pollHistoryUpdates, 60000\)/);
     assert.match(app, /document\.hidden/);
     assert.match(app, /fetchHistoryUpdates/);
+    assert.match(app, /const newestRoster = rosterDate === availableMemberDates\[0\]/);
 });
 test('history reads D1 through the Worker and falls back to snapshot files', async () => {
     const real = global.fetch;
