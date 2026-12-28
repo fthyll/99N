@@ -38,6 +38,12 @@
   to `main` touching `worker/**` and on manual dispatch, using the
   `CLOUDFLARE_API_TOKEN` GitHub secret.
 
+### Changed
+
+- D1 history sync now runs on a 15-minute schedule and after each scraper workflow,
+  closing the gap where `GITHUB_TOKEN` data commits did not trigger the push-only
+  sync workflow; `fetchSync()` now reads D1 `updates` before the legacy sync files.
+
 ### Fixed
 
 - Player Profile no longer falls back to the limited "Detailed player profile was not

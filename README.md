@@ -166,6 +166,16 @@ why the war stops reading *Incomplete* without losing the only record of who
 attacked. A war still live, or older than the 50-entry warlog window, is left
 untouched — an unarchived war is never given a guessed result.
 
+## Data freshness
+
+| Dataset | Producer | D1 refresh |
+|---|---|---|
+| clan, war, raid, warlog | Worker `captureLive()` cron | every 15 minutes |
+| players, player_profile, player_trends, meta, rankings | GitHub Actions scrapers + `scripts/sync_history.py` | workflow_run + every 15 minutes schedule |
+| cwl | GitHub Actions `update_cwl.yml` | workflow_run + every 15 minutes schedule |
+
+The frontend reads `/api/history/*` first and falls back to `data/` only when D1 is unavailable.
+
 ## Discord notifications
 
 Two ways to reach the clan Discord, both driven by one secret:
@@ -280,7 +290,7 @@ they commit back, and `tests.yml` and `health.yml` declare `contents: read`.
 | `update_war.yml` | every 15 min | live war snapshots; finalises each war once |
 | `update_raid.yml` | every 15 min | current raid weekend; new file each weekend |
 | `update_cwl.yml` | every 15 min | league group + standings, during a season |
-| `update_clan.yml` | daily 09:00 UTC | roster snapshot for the Members history |
+| `update_clan.yml` | every 3 h | roster snapshot for the Members history |
 | `tests.yml` | on push / PR | Node + Python suites, HTML structure check |
 | `health.yml` | every 2 h | alerts if snapshots or scheduled runs go stale |
 

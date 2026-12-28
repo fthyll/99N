@@ -1,11 +1,11 @@
 name: Update Clan Data (Daily)
 on:
   schedule:
-    - cron: '0 9 * * *' # Runs once a day at 9am UTC
+    - cron: '0 */3 * * *' # every 3 hours: clan + players + profiles + rankings + meta
   workflow_dispatch:
 
 # All three scrapers commit to the same branch; serialise them so a 15-minute
-# war run and the daily clan run cannot collide on `git push`.
+# war run and the clan run cannot collide on `git push`.
 concurrency:
   group: scrapers-commit
   cancel-in-progress: false
