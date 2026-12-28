@@ -170,8 +170,12 @@ export async function fetchRankings() {
 }
 
 export async function fetchSync(name) {
-    // Heartbeat files written by the 15m war/raid jobs (spec §10). Absent until
-    // the first data-changing run, so a miss is normal, not an error.
+    // D1 is the source of truth; legacy heartbeat files written by the 15m
+    // war/raid jobs remain as an offline fallback. Absent until the first
+    // data-changing run, so a miss is normal, not an error.
+    const updates = await fetchHistoryUpdates();
+    const latest = updates?.datasets?.[name]?.latest;
+    if (latest) return { fetchedAt: latest };
     try { return await fetchData(`data/sync_${name}.json`); }
     catch (e) { return null; }
 }

@@ -2,7 +2,7 @@
 // Live Worker first, committed snapshots as fallback; history stays snapshot-only.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { API_BASE, liveUrl, fetchClanData, fetchWarData, fetchMembersIndex, fetchLive, fetchHistoryUpdates } from './api.js';
+import { API_BASE, liveUrl, fetchClanData, fetchWarData, fetchMembersIndex, fetchLive, fetchHistoryUpdates, fetchSync } from './api.js';
 
 test('liveUrl builds the Worker URL from the deployed API_BASE', () => {
     assert.equal(API_BASE, 'https://ninety9n-live.m-fatihyumna20.workers.dev/api');
@@ -74,5 +74,29 @@ test('history reads D1 through the Worker and falls back to snapshot files', asy
         await fetchWarData('war_20261211T001436.000Z.json');
         assert.ok(seen.some(u => u.includes('/history/war/')), 'live history requested first');
         assert.ok(seen.some(u => u.startsWith('data/war_stats/war_20261211T001436.000Z.json')), 'snapshot fallback used');
+    } finally { global.fetch = real; }
+});
+
+test('fetchSync reads the latest war/raid timestamp from D1 updates', async () => {
+    const real = global.fetch;
+    try {
+        global.fetch = async url => url.includes('/history/updates')
+            ? { ok: true, status: 200, json: async () => ({ datasets: {
+                war: { n: 17, key: '20261228T100000.000Z', latest: '2026-12-28T10:00:00Z' },
+                raid: { n: 12, key: '20261225T070000.000Z', latest: '2026-12-28T10:05:00Z' },
+            } }) }
+            : { ok: false, status: 404, json: async () => ({}) };
+        assert.equal((await fetchSync('war')).fetchedAt, '2026-12-28T10:00:00Z');
+        assert.equal((await fetchSync('raid')).fetchedAt, '2026-12-28T10:05:00Z');
+    } finally { global.fetch = real; }
+});
+
+test('fetchSync falls back to the legacy sync file when D1 is unavailable', async () => {
+    const real = global.fetch;
+    try {
+        global.fetch = async url => url.includes('/history/updates')
+            ? { ok: false, status: 503, json: async () => ({ error: 'history unavailable' }) }
+            : { ok: true, status: 200, json: async () => ({ fetchedAt: '2026-12-28T09:00:00Z' }) };
+        assert.equal((await fetchSync('war')).fetchedAt, '2026-12-28T09:00:00Z');
     } finally { global.fetch = real; }
 });
