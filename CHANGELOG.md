@@ -33,15 +33,19 @@
 
 ### Validation
 
-- `cd worker && npm test` — Worker proxy suite (pure `handle()` with a fake fetch, no network): 4 tests, 4 pass, 0 fail.
-- `npm test` — 260 tests, 0 fail (adds `js/api-live.test.mjs`, 4 tests).
+- `cd worker && npm test` — Worker proxy/history suite (pure `handle()` with a fake fetch, no network): 7 tests, 7 pass, 0 fail.
+- `npm test` — 260 tests, 0 fail.
+- `python3 scripts/sync_history_test.py` — 2 tests, OK.
 - `npm run check` — exit 0.
 - `python3 scripts/check_html.py` — `OK: div nesting is balanced and all sections are siblings.`
 - `COC_API_TOKEN=test-token-not-used CLAN_TAG='#2J0YP2LQL' sh -c 'for t in scrapers/*_test.py; do python3 "$t" || exit 1; done'` — all pass.
-
-Not run (manual, needs the owner's Cloudflare account): deploying the Worker, setting
-`COC_API_TOKEN` / `CLOUDFLARE_API_TOKEN`, and the live smoke check against
-`<worker>/api/health` and `/api/clan`.
+- Live Worker: `/api/health` returned `{"ok":true,"clan":true,"history":true}`;
+  `/api/clan` returned 99N, level 5, 50 members; `/api/history/members/index`
+  returned 99 snapshots and `/api/history/war/index` returned 17.
+- D1 archive: migration applied and 367 history rows synced
+  (99 clan, 99 players, 17 war, 12 raid, 1 warlog, 1 rankings, plus profile/trend rows).
+- GitHub Actions: Deploy Live Worker, Sync History to D1, Tests and Pages deploy all
+  succeeded for `4490e1c`.
 
 ## 2026-12-24
 
