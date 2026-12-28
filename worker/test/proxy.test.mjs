@@ -51,3 +51,48 @@ test('allowed browser origins get CORS headers and preflight; unknown origins do
     const unknown = await handle(new Request('https://w.example/api/health', { headers: { Origin: 'https://evil.example' } }), env, fake(200, '{}'));
     assert.equal(unknown.headers.get('Access-Control-Allow-Origin'), null);
 });
+
+test('D1 history routes preserve index order and raw snapshot shapes', async () => {
+    const rows = {
+        clan: [{ snapshot_key: 'members_20261227.json' }, { snapshot_key: 'members_20261226.json' }],
+        war: [{ snapshot_key: 'war_20260916T041524.000Z.json' }],
+        raid: [{ snapshot_key: 'raid_20261225T070000.000Z.json' }],
+        players: [{ snapshot_key: 'players_20261227.json' }],
+    };
+    const payloads = {
+        'war:war_20260916T041524.000Z.json': { payload_json: '{"state":"warEnded","startTime":"20260916T041524.000Z"}' },
+        'raid:raid_20261225T070000.000Z.json': { payload_json: '{"state":"ongoing","startTime":"20261225T070000.000Z"}' },
+    };
+    const db = fakeD1(rows, payloads);
+    const options = { COC_API_TOKEN: 'tok', CLAN_TAG: '#2J0YP2LQL', DB: db };
+    assert.deepEqual(await (await handle(req('/api/history/members/index'), options)).json(), rows.clan.map(x => x.snapshot_key));
+    assert.deepEqual(await (await handle(req('/api/history/war/index'), options)).json(), rows.war.map(x => x.snapshot_key));
+    assert.deepEqual(await (await handle(req('/api/history/war/war_20260916T041524.000Z.json'), options)).json(), JSON.parse(payloads['war:war_20260916T041524.000Z.json'].payload_json));
+    assert.deepEqual(await (await handle(req('/api/history/raid/raid_20261225T070000.000Z.json'), options)).json(), JSON.parse(payloads['raid:raid_20261225T070000.000Z.json'].payload_json));
+});
+
+test('D1 history missing rows return 404 and player profiles reconstruct the legacy shape', async () => {
+    const db = fakeD1({}, {}, {
+        'player_profile': [{ snapshot_key: 'profile:#A', fetched_at: '2026-12-27T00:00:00Z', payload_json: '{"tag":"#A","name":"A"}' }],
+        'player_trends': [{ snapshot_key: 'trend:#A', fetched_at: '2026-12-27T00:00:00Z', payload_json: '[{"date":"2026-12-27","trophies":1}]' }],
+    });
+    const options = { DB: db };
+    assert.equal((await handle(req('/api/history/war/missing.json'), options)).status, 404);
+    assert.deepEqual(await (await handle(req('/api/history/player-profiles'), options)).json(), { fetchedAt: '2026-12-27T00:00:00Z', players: { '#A': { tag: '#A', name: 'A' } } });
+    assert.deepEqual(await (await handle(req('/api/history/player-trends'), options)).json(), { fetchedAt: '2026-12-27T00:00:00Z', players: { '#A': [{ date: '2026-12-27', trophies: 1 }] } });
+});
+
+function fakeD1(index = {}, payloads = {}, lists = {}) {
+    return { prepare(sql) {
+        return { bind(...args) {
+            return {
+                all: async () => {
+                    if (args[0] === 'player_profile' || args[0] === 'player_trends') return { results: lists[args[0] || 'player_profile'] || [] };
+                    if (sql.includes('snapshot_key') && sql.includes('ORDER BY')) return { results: index[args[0]] || [] };
+                    return { results: lists[args[0]] || [] };
+                },
+                first: async () => payloads[`${args[0]}:${args[1]}`] || null,
+            };
+        } };
+    } };
+}

@@ -34,12 +34,27 @@ test('fetchLive returns null on failure and never throws', async () => {
     } finally { global.fetch = real; }
 });
 
-test('history index and dated snapshots keep reading the snapshot files', async () => {
-    const real = global.fetch; const seen = [];
+test('history reads D1 through the Worker and falls back to snapshot files', async () => {
+    const real = global.fetch;
+    const seen = [];
     try {
-        global.fetch = async url => { seen.push(url); return { ok: true, status: 200, json: async () => [] }; };
+        global.fetch = async url => {
+            seen.push(url);
+            if (url.includes('/history/')) return { ok: true, status: 200, json: async () => ['members_20261223.json'] };
+            return { ok: true, status: 200, json: async () => [] };
+        };
         await fetchMembersIndex();
+        assert.ok(seen.some(u => u.endsWith('/history/members/index')), 'live history index requested');
+        assert.ok(!seen.some(u => u.startsWith('data/')), 'no snapshot fetch when live history answers');
+
+        seen.length = 0;
+        global.fetch = async url => {
+            seen.push(url);
+            if (url.includes('/history/')) return { ok: false, status: 503, json: async () => ({ error: 'history unavailable' }) };
+            return { ok: true, status: 200, json: async () => [] };
+        };
         await fetchWarData('war_20261211T001436.000Z.json');
-        assert.ok(seen.every(u => u.startsWith('data/')));
+        assert.ok(seen.some(u => u.includes('/history/war/')), 'live history requested first');
+        assert.ok(seen.some(u => u.startsWith('data/war_stats/war_20261211T001436.000Z.json')), 'snapshot fallback used');
     } finally { global.fetch = real; }
 });

@@ -27,6 +27,26 @@ export async function fetchLive(route, seg) {
 
 export const fetchLivePlayer = tag => fetchLive('player', tag);
 
+/** Live history JSON or null; the caller supplies the legacy static fallback. */
+export async function fetchHistory(route) {
+    try {
+        const res = await fetch(`${API_BASE}/history/${route}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const body = await res.json();
+        if (body && body.error) throw new Error(body.error);
+        return body;
+    } catch (e) {
+        console.warn(`Live history ${route} unavailable, using snapshot.`, e);
+        return null;
+    }
+}
+
+const historyOrSnapshot = async (route, path, valid = value => value !== null && value !== undefined) => {
+    const live = await fetchHistory(route);
+    if (valid(live)) return live;
+    return fetchData(path);
+};
+
 /**
  * Generic fetcher with cache-busting
  */
@@ -56,34 +76,40 @@ export async function fetchClanData() {
 }
 
 export async function fetchMembersIndex() {
-    return await fetchData('data/clan_stats_index.json');
+    return await historyOrSnapshot('members/index', 'data/clan_stats_index.json', Array.isArray);
 }
 
 export async function fetchHistoricalMembers(filename) {
-    return await fetchData(`data/clan_stats/${filename}`);
+    const key = encodeURIComponent(filename);
+    return await historyOrSnapshot(`members/${key}`, `data/clan_stats/${filename}`, body => body && typeof body === 'object' && !Array.isArray(body));
 }
 
 export async function fetchWarIndex() {
-    return await fetchData('data/war_stats_index.json');
+    return await historyOrSnapshot('war/index', 'data/war_stats_index.json', Array.isArray);
 }
 
 export async function fetchWarData(filename) {
-    return await fetchData(`data/war_stats/${filename}`);
+    const key = encodeURIComponent(filename);
+    return await historyOrSnapshot(`war/${key}`, `data/war_stats/${filename}`, body => body && typeof body === 'object' && !Array.isArray(body));
 }
 
 export async function fetchRaidIndex() {
-    return await fetchData('data/raid_stats_index.json');
+    return await historyOrSnapshot('raids/index', 'data/raid_stats_index.json', Array.isArray);
 }
 
 export async function fetchRaidData(filename) {
-    return await fetchData(`data/raid_stats/${filename}`);
+    const key = encodeURIComponent(filename);
+    return await historyOrSnapshot(`raids/${key}`, `data/raid_stats/${filename}`, body => body && typeof body === 'object' && !Array.isArray(body));
 }
 
 // New sources are strictly optional: an absent file means an older archive,
 // not a broken dashboard. Callers must handle null.
 export async function fetchWarLog() {
-    try { return await fetchData('data/warlog_stats/warlog.json'); }
-    catch (e) { console.warn('No war log available.', e); return null; }
+    try {
+        const live = await fetchHistory('warlog');
+        if (live && Array.isArray(live.items)) return live;
+        return await fetchData('data/warlog_stats/warlog.json');
+    } catch (e) { console.warn('No war log available.', e); return null; }
 }
 
 // Fetch a specific dated player snapshot (players_YYYYMMDD.json). Falls back
@@ -93,13 +119,15 @@ export async function fetchWarLog() {
 // roster.
 export async function fetchPlayerCareers(filename) {
     try {
-        const index = await fetchData('data/player_stats_index.json');
+        const index = await historyOrSnapshot('players/index', 'data/player_stats_index.json', Array.isArray);
         if (!index || index.length === 0) return null;
         if (filename) {
             if (!index.includes(filename)) return null;
-            return await fetchData(`data/player_stats/${filename}`);
+            const key = encodeURIComponent(filename);
+            return await historyOrSnapshot(`players/${key}`, `data/player_stats/${filename}`, body => body && typeof body === 'object' && !Array.isArray(body));
         }
-        return await fetchData(`data/player_stats/${index[0]}`);
+        const key = encodeURIComponent(index[0]);
+        return await historyOrSnapshot(`players/${key}`, `data/player_stats/${index[0]}`, body => body && typeof body === 'object' && !Array.isArray(body));
     } catch (e) { console.warn('No player career data.', e); return null; }
 }
 
@@ -114,20 +142,28 @@ export async function fetchPlayerCareersForDate(dateYmd) {
 }
 
 export async function fetchPlayerProfiles() {
-    try { return await fetchData('data/player_profiles.json'); }
-    catch (e) { console.warn('No detailed player profiles.', e); return null; }
+    try {
+        const live = await fetchHistory('player-profiles');
+        if (live && live.players) return live;
+        return await fetchData('data/player_profiles.json');
+    } catch (e) { console.warn('No detailed player profiles.', e); return null; }
 }
 
 export async function fetchPlayerTrend(tag) {
     try {
+        const live = await fetchHistory('player-trends');
+        if (live && live.players) return live.players[tag] || [];
         const snapshot = await fetchData('data/player_trends.json');
         return snapshot?.players?.[tag] || [];
     } catch (e) { console.warn('No player trend data.', e); return null; }  // null = failed, [] = no history
 }
 
 export async function fetchRankings() {
-    try { return await fetchData('data/rankings.json'); }
-    catch (e) { console.warn('No ranking snapshots.', e); return null; }
+    try {
+        const live = await fetchHistory('rankings');
+        if (live && live.rankings) return live;
+        return await fetchData('data/rankings.json');
+    } catch (e) { console.warn('No ranking snapshots.', e); return null; }
 }
 
 export async function fetchSync(name) {
@@ -138,6 +174,9 @@ export async function fetchSync(name) {
 }
 
 export async function fetchMeta() {
-    try { return await fetchData('data/meta.json'); }
-    catch (e) { console.warn('No meta data.', e); return null; }
+    try {
+        const live = await fetchHistory('meta');
+        if (live && typeof live === 'object') return live;
+        return await fetchData('data/meta.json');
+    } catch (e) { console.warn('No meta data.', e); return null; }
 }

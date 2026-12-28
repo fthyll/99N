@@ -15,7 +15,19 @@ All routes are `GET` and return JSON. Anything else is `405`; unknown paths are 
 | `/api/raid` | `GET /clans/{CLAN_TAG}/capitalraidseasons?limit=1` | Latest raid weekend |
 | `/api/warlog` | `GET /clans/{CLAN_TAG}/warlog` | War log |
 | `/api/player/<tag>` | `GET /players/<tag>` | Player by tag; the tag is URL-encoded, e.g. `/api/player/%239090VYJLJ` |
-| `/api/health` | none | `{"ok":true,"clan":true}` when `CLAN_TAG` is set |
+| `/api/health` | none | `{"ok":true,"clan":true,"history":true}` when `CLAN_TAG` and the D1 binding are set |
+| `/api/history/members/index` | D1 `history_snapshots` (dataset `clan`) | Snapshot filenames, newest first |
+| `/api/history/war/index` | D1 `history_snapshots` (dataset `war`) | War snapshot filenames, oldest first |
+| `/api/history/raids/index` | D1 `history_snapshots` (dataset `raid`) | Raid snapshot filenames, oldest first |
+| `/api/history/members/<file>`, `/api/history/war/<file>`, `/api/history/raids/<file>`, `/api/history/players/<file>` | D1 `history_snapshots` | One original snapshot JSON |
+| `/api/history/warlog`, `/api/history/rankings`, `/api/history/meta` | D1 `history_snapshots` | Fixed archive documents |
+| `/api/history/player-profiles`, `/api/history/player-trends` | D1 `history_snapshots` | Legacy aggregate shapes rebuilt from per-player rows |
+
+The Worker's D1 binding is `DB` (`worker/wrangler.toml`), with the schema in
+`worker/migrations/0001_history.sql`. `scripts/sync_history.py` upserts the committed
+`data/` snapshots into `history_snapshots` and verifies the stored SHA-256 after each
+row. `.github/workflows/sync_history.yml` runs it after data commits; the deploy
+workflow applies pending migrations before deploying.
 
 Upstream `404` is passed through as `404`. Other upstream errors (including a bad
 token, which the CoC API answers with `403`) become `502` with

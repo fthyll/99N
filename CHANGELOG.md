@@ -18,9 +18,13 @@
   `window.API_BASE`); `fetchClanData()` returns the live clan when the Worker answers
   200 with a clan object and falls back to the newest `data/clan_stats` snapshot on any
   network error, non-200, or invalid JSON (logging
-  `Live <route> unavailable, using snapshot.`). History-based functions keep reading
-  snapshots because the CoC API returns only the current state. The token never reaches
-  the browser.
+  `Live <route> unavailable, using snapshot.`). History functions read
+  `/api/history/*` from D1 first, then fall back to the same `data/` snapshots.
+  The token never reaches the browser.
+- **D1 history archive.** `worker/migrations/0001_history.sql` defines
+  `history_snapshots`; `scripts/sync_history.py` upserts the committed snapshots and
+  verifies each SHA-256. The Worker exposes `/api/history/*` indices and documents
+  from D1. GitHub workflows deploy migrations and sync data commits into D1.
 - **CI:** `.github/workflows/tests.yml` runs the Worker tests (`cd worker && npm test`)
   after the Node test suites, and `.github/workflows/deploy_worker.yml` deploys the
   Worker with `cloudflare/wrangler-action@v3` (`workingDirectory: worker`) on pushes
