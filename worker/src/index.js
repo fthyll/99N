@@ -3,7 +3,10 @@ export default {
     async fetch(request, env, ctx) {
         if (request.method !== 'GET') return handle(request, env, fetch);
         const cache = caches.default;
-        const key = new Request(new URL(request.url).toString(), { method: 'GET' });
+        const cacheUrl = new URL(request.url);
+        const origin = request.headers.get('Origin');
+        if (origin) cacheUrl.searchParams.set('__cors_origin', origin);
+        const key = new Request(cacheUrl.toString(), { method: 'GET' });
         const hit = await cache.match(key);
         if (hit) return hit;
         const res = await handle(request, env, fetch);
