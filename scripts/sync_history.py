@@ -74,6 +74,11 @@ def collect_rows(root=ROOT, source_revision=None):
     return rows
 
 
+def changed_rows(rows, existing):
+    """Only write rows whose payload hash differs from D1."""
+    return [r for r in rows if existing.get(f"{r['dataset']}:{r['snapshot_key']}") != r['payload_sha256']]
+
+
 def sync_rows(rows, post):
     sql = ('INSERT INTO history_snapshots '
            '(dataset, snapshot_key, order_key, fetched_at, payload_json, payload_sha256, source_revision) '
@@ -108,8 +113,14 @@ def main():
     database = os.environ.get('CLOUDFLARE_D1_DATABASE_ID')
     if not all((token, account, database)):
         raise SystemExit('CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_D1_DATABASE_ID and CLOUDFLARE_D1_WRITE_TOKEN are required')
-    n = sync_rows(collect_rows(), lambda sql, params: d1_post(sql, params, token, account, database))
-    print(f'Synced {n} history rows')
+    existing_rows = d1_post(
+        'SELECT dataset, snapshot_key, payload_sha256 FROM history_snapshots',
+        [], token, account, database,
+    )
+    existing = {f"{r['dataset']}:{r['snapshot_key']}": r['payload_sha256'] for r in existing_rows}
+    rows = changed_rows(collect_rows(), existing)
+    n = sync_rows(rows, lambda sql, params: d1_post(sql, params, token, account, database)) if rows else 0
+    print(f"Synced {n} history rows")
 
 
 if __name__ == '__main__':
