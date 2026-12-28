@@ -20,6 +20,7 @@ import {
     fetchRankings,
     fetchSync,
     fetchMeta,
+    fetchHistoryUpdates,
 } from './api.js';
 import { 
     renderMembers, 
@@ -59,6 +60,29 @@ import { openCardStudio } from './card-studio.js';
 // in a tab left open, without any extra network or commits.
 let freshnessAt = null;   // newest sync timestamp across sources
 let freshTimer = null;    // one 60s tick for the tab's life; init() reruns on every Reload
+let autoRefreshTimer = null;
+let historyFingerprint = null;
+let autoRefreshBusy = false;
+
+async function pollHistoryUpdates() {
+    if (document.hidden || autoRefreshBusy) return;
+    const updates = await fetchHistoryUpdates();
+    if (!updates?.datasets) return;
+    const fp = JSON.stringify(updates.datasets);
+    if (historyFingerprint === null) { historyFingerprint = fp; return; }
+    if (fp === historyFingerprint) return;
+    autoRefreshBusy = true;
+    try {
+        await init();
+        historyFingerprint = fp;
+        if (activeWarFilename) {
+            const warData = fullWarHistory.find(w => w.filename === activeWarFilename);
+            if (warData) renderWarDetail(warData, fullWarHistory);
+        }
+    } catch (e) {
+        console.warn('Auto refresh failed', e);
+    } finally { autoRefreshBusy = false; }
+}
 function paintFreshness() {
     const el = document.getElementById('freshness');
     if (!el) return;
@@ -311,6 +335,7 @@ window.syncData = async () => {
     const previous = freshnessAt;
     try {
         await init();
+        historyFingerprint = null;
         if (activeWarFilename) {
             const warData = fullWarHistory.find(w => w.filename === activeWarFilename);
             if (warData) renderWarDetail(warData, fullWarHistory);
@@ -715,7 +740,10 @@ async function loadPlayerTrend(tag) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    preRoute(); init();
+    preRoute();
+    init().then(pollHistoryUpdates).catch(e => console.warn('Initial load failed', e));
+    autoRefreshTimer ||= setInterval(pollHistoryUpdates, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) pollHistoryUpdates(); });
     document.getElementById('tab-about')?.addEventListener('click', () => { switchView('about'); if (latestClanData) { renderAbout(latestClanData, clanMeta); renderKpis(latestClanData); } bindAboutPageEvents(); });
     document.getElementById('tab-members')?.addEventListener('click', () => {
         switchView('members');

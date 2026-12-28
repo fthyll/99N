@@ -2,7 +2,7 @@
 // Live Worker first, committed snapshots as fallback; history stays snapshot-only.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { API_BASE, liveUrl, fetchClanData, fetchWarData, fetchMembersIndex, fetchLive } from './api.js';
+import { API_BASE, liveUrl, fetchClanData, fetchWarData, fetchMembersIndex, fetchLive, fetchHistoryUpdates } from './api.js';
 
 test('liveUrl builds the Worker URL from the deployed API_BASE', () => {
     assert.equal(API_BASE, 'https://ninety9n-live.m-fatihyumna20.workers.dev/api');
@@ -34,6 +34,23 @@ test('fetchLive returns null on failure and never throws', async () => {
     } finally { global.fetch = real; }
 });
 
+test('fetchHistoryUpdates reads the lightweight updates route and returns null on failure', async () => {
+    const real = global.fetch;
+    try {
+        global.fetch = async url => ({ ok: true, status: 200, json: async () => ({ datasets: { clan: { n: 2, key: '20261228', latest: '2026-12-28T10:00:00Z' } } }) });
+        assert.deepEqual(await fetchHistoryUpdates(), { datasets: { clan: { n: 2, key: '20261228', latest: '2026-12-28T10:00:00Z' } } });
+        global.fetch = async () => ({ ok: false, status: 503, json: async () => ({ error: 'history unavailable' }) });
+        assert.equal(await fetchHistoryUpdates(), null);
+    } finally { global.fetch = real; }
+});
+
+test('app starts a 60s history update poll and skips hidden tabs', async () => {
+    const { readFileSync } = await import('node:fs');
+    const app = readFileSync(new URL('./app.js', import.meta.url), 'utf8');
+    assert.match(app, /setInterval\(pollHistoryUpdates, 60000\)/);
+    assert.match(app, /document\.hidden/);
+    assert.match(app, /fetchHistoryUpdates/);
+});
 test('history reads D1 through the Worker and falls back to snapshot files', async () => {
     const real = global.fetch;
     const seen = [];

@@ -82,6 +82,19 @@ test('D1 history missing rows return 404 and player profiles reconstruct the leg
     assert.deepEqual(await (await handle(req('/api/history/player-trends'), options)).json(), { fetchedAt: '2026-12-27T00:00:00Z', players: { '#A': [{ date: '2026-12-27', trophies: 1 }] } });
 });
 
+test('history updates route reports per-dataset counts and latest keys', async () => {
+    const db = { prepare() { return { async all() { return { results: [
+        { dataset: 'clan', n: 2, key: '20261228', latest: '2026-12-28T10:00:00Z' },
+        { dataset: 'war', n: 1, key: '20261228T100000.000Z', latest: '2026-12-28T10:00:00Z' },
+    ] }; } }; } };
+    const res = await handle(req('/api/history/updates'), { DB: db });
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { datasets: {
+        clan: { n: 2, key: '20261228', latest: '2026-12-28T10:00:00Z' },
+        war: { n: 1, key: '20261228T100000.000Z', latest: '2026-12-28T10:00:00Z' },
+    } });
+});
+
 function fakeD1(index = {}, payloads = {}, lists = {}) {
     return { prepare(sql) {
         return { bind(...args) {

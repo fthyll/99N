@@ -29,6 +29,9 @@
   pulling live clan, war, raid-season and warlog data from the CoC API and upserting
   the same snapshot shapes into D1 (source revision `worker-cron`). This makes the
   history archive refresh without waiting for a GitHub Actions data commit.
+- **Auto-refresh in the browser.** `js/app.js` polls `/api/history/updates` every
+  60 seconds (and when a hidden tab becomes visible) and reloads the dashboard in
+  place when the D1 fingerprint changes.
 - **CI:** `.github/workflows/tests.yml` runs the Worker tests (`cd worker && npm test`)
   after the Node test suites, and `.github/workflows/deploy_worker.yml` deploys the
   Worker with `cloudflare/wrangler-action@v3` (`workingDirectory: worker`) on pushes

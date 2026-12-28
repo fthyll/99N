@@ -41,6 +41,9 @@ export async function fetchHistory(route) {
     }
 }
 
+/** Lightweight change fingerprint for D1 history; null when unavailable. */
+export const fetchHistoryUpdates = () => fetchHistory('updates');
+
 const historyOrSnapshot = async (route, path, valid = value => value !== null && value !== undefined) => {
     const live = await fetchHistory(route);
     if (valid(live)) return live;

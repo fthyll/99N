@@ -43,6 +43,16 @@ async function historyResponse(url, env, request) {
         const body = row && dbJson(row.payload_json);
         return body ? json(body, 200, request) : json({ error: 'not found' }, 404, request);
     }
+    if (route === 'updates') {
+        const result = await env.DB.prepare(
+            'SELECT dataset, COUNT(*) AS n, MAX(order_key) AS key, MAX(fetched_at) AS latest FROM history_snapshots GROUP BY dataset ORDER BY dataset'
+        ).all();
+        const datasets = {};
+        for (const row of result.results || []) {
+            datasets[row.dataset] = { n: Number(row.n), key: row.key, latest: row.latest };
+        }
+        return json({ datasets }, 200, request);
+    }
     if (route === 'player-trends') {
         const result = await env.DB.prepare(
             'SELECT snapshot_key, fetched_at, payload_json FROM history_snapshots WHERE dataset = ? ORDER BY snapshot_key'

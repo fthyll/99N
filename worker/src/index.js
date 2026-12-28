@@ -7,7 +7,9 @@ export default {
         if (stats.errors.length) console.warn('capture errors', stats.errors.join('; '));
     },
     async fetch(request, env, ctx) {
-        if (request.method !== 'GET') return handle(request, env, fetch);
+        if (request.method !== 'GET' || new URL(request.url).pathname === '/api/history/updates') {
+            return handle(request, env, fetch);
+        }
         const cache = caches.default;
         const cacheUrl = new URL(request.url);
         const origin = request.headers.get('Origin');

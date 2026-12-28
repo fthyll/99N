@@ -22,6 +22,7 @@ All routes are `GET` and return JSON. Anything else is `405`; unknown paths are 
 | `/api/history/members/<file>`, `/api/history/war/<file>`, `/api/history/raids/<file>`, `/api/history/players/<file>` | D1 `history_snapshots` | One original snapshot JSON |
 | `/api/history/warlog`, `/api/history/rankings`, `/api/history/meta` | D1 `history_snapshots` | Fixed archive documents |
 | `/api/history/player-profiles`, `/api/history/player-trends` | D1 `history_snapshots` | Legacy aggregate shapes rebuilt from per-player rows |
+| `/api/history/updates` | D1 `history_snapshots` | Per-dataset count / latest key / latest fetch for lightweight polling |
 
 The Worker's D1 binding is `DB` (`worker/wrangler.toml`), with the schema in
 `worker/migrations/0001_history.sql`. `scripts/sync_history.py` upserts the committed
