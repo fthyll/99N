@@ -10,8 +10,10 @@ const ROUTES = {
 const enc = tag => encodeURIComponent(String(tag || ''));
 const allowedOrigins = new Set([
     'https://fthyll.github.io',
+    'https://vey99n-xp.m-fatihyumna20.workers.dev',
     'http://127.0.0.1:8790',
     'http://localhost:8790',
+    'http://127.0.0.1:8765',
 ]);
 const corsHeaders = request => {
     const origin = request.headers.get('Origin');

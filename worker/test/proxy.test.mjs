@@ -45,6 +45,8 @@ test('COC_API_BASE_URL overrides the proxy base', () => {
 test('allowed browser origins get CORS headers and preflight; unknown origins do not', async () => {
     const allowed = await handle(new Request('https://w.example/api/health', { headers: { Origin: 'https://fthyll.github.io' } }), env, fake(200, '{}'));
     assert.equal(allowed.headers.get('Access-Control-Allow-Origin'), 'https://fthyll.github.io');
+    const xp = await handle(new Request('https://w.example/api/player/%239090VYJLJ', { headers: { Origin: 'https://vey99n-xp.m-fatihyumna20.workers.dev' } }), env, fake(200, '{"name":"VEYx99N"}'));
+    assert.equal(xp.headers.get('Access-Control-Allow-Origin'), 'https://vey99n-xp.m-fatihyumna20.workers.dev');
     const preflight = await handle(new Request('https://w.example/api/clan', { method: 'OPTIONS', headers: { Origin: 'http://127.0.0.1:8790' } }), env, fake(200, '{}'));
     assert.equal(preflight.status, 204);
     assert.equal(preflight.headers.get('Access-Control-Allow-Methods'), 'GET, OPTIONS');
