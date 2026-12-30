@@ -9,7 +9,8 @@ export const PLAYER_LABELS = {
     "Clan Wars": "assets/labels/57000000.webp",
     "Farming": "assets/labels/57000007.webp",
     "Friendly": "assets/labels/57000011.webp",
-    "Trophy Pushing": "assets/labels/57000002.webp"
+    "Trophy Pushing": "assets/labels/57000002.webp",
+    "Veteran": "assets/labels/57000015.webp"
 };
 export const HOUSE_PARTS = {
     "82000000": {

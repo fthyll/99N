@@ -21,6 +21,7 @@ RE-RUN when members pick new labels or house parts (CI does not):
 """
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -69,6 +70,16 @@ def main():
                 labels[label["name"]] = label
         for el in (p.get("playerHouse") or {}).get("elements") or []:
             parts[str(int(el["id"]))] = el.get("type")
+    # Keep parts already shipped: a snapshot can drop a player (or a part) and
+    # "Latest profiles" would otherwise lose the art for a part still shown on
+    # Cards/profile history. The catalog is the source of names/types.
+    existing_map = {}
+    m = re.search(r"export const HOUSE_PARTS = (\{.*?\});", OUT_MODULE.read_text(), re.S)
+    if m:
+        try: existing_map = json.loads(m.group(1))
+        except json.JSONDecodeError: existing_map = {}
+    for pid, meta in existing_map.items():
+        parts.setdefault(str(pid), meta.get("type"))
     LABEL_DIR.mkdir(parents=True, exist_ok=True)
     HOUSE_DIR.mkdir(parents=True, exist_ok=True)
     label_map, part_map, missing = {}, {}, []
@@ -92,10 +103,13 @@ def main():
                 continue
             if api_type and api_type != meta["type"]:
                 raise ValueError(f"{pid}: API says {api_type}, catalog says {meta['type']}")
+            dest = HOUSE_DIR / f"{pid}.webp"
+            if pid in existing_map and dest.exists() and existing_map[pid].get("name") == meta["name"] and existing_map[pid].get("type") == meta["type"]:
+                part_map[pid] = {**existing_map[pid], "path": dest.relative_to(ROOT).as_posix()}
+                continue
             raw, png = tmp / f"{pid}.webp", tmp / f"{pid}.png"
             download(HOUSE_URL.format(pid), raw)
             subprocess.run([MAGICK, f"{raw}[0]", "-trim", "+repage", str(png)], check=True)
-            dest = HOUSE_DIR / f"{pid}.webp"
             subprocess.run([CWEBP, "-quiet", "-q", "88", "-alpha_q", "100", str(png), "-o", str(dest)], check=True)
             w, h = size_of(png)
             part_map[pid] = {"name": meta["name"], "type": meta["type"],
