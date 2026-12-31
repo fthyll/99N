@@ -152,6 +152,8 @@ export async function fetchPlayerProfiles() {
     } catch (e) { console.warn('No detailed player profiles.', e); return null; }
 }
 
+export const fetchPlayerProfile = tag => fetchHistory(`player-profiles/${encodeURIComponent(tag)}`);
+
 export async function fetchPlayerTrend(tag) {
     try {
         const live = await fetchHistory('player-trends');

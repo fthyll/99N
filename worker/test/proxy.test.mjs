@@ -97,6 +97,37 @@ test('history updates route reports per-dataset counts and latest keys', async (
     } });
 });
 
+test('history responses send Cache-Control public 120s, updates is no-store, CORS stays on', async () => {
+    const db = fakeD1({}, { 'warlog:warlog.json': { payload_json: '{"items":[]}' } });
+    const res = await handle(req('/api/history/warlog'), { DB: db });
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('Cache-Control'), `public, max-age=${CACHE_SECONDS}`);
+    const updates = await handle(req('/api/history/updates'), { DB: { prepare() { return { async all() { return { results: [] }; } }; } } });
+    assert.equal(updates.headers.get('Cache-Control'), 'no-store');
+    const cors = await handle(new Request('https://w.example/api/history/warlog', { headers: { Origin: 'https://fthyll.github.io' } }), { DB: db });
+    assert.equal(cors.headers.get('Cache-Control'), `public, max-age=${CACHE_SECONDS}`);
+    assert.equal(cors.headers.get('Access-Control-Allow-Origin'), 'https://fthyll.github.io');
+});
+
+test('per-tag player profile route decodes the tag, serves the stored object, 404/503 otherwise', async () => {
+    const rows = { 'profile:#9090VYJLJ': { fetched_at: '2026-12-27T00:00:00Z', payload_json: '{"tag":"#9090VYJLJ","name":"VEYx99N"}' } };
+    const seen = [];
+    const db = { prepare(sql) {
+        assert.match(sql, /dataset = 'player_profile'/);
+        assert.match(sql, /snapshot_key = \?/);
+        return { bind(...args) { seen.push(args); return { first: async () => rows[args[0]] || null }; } };
+    } };
+    const res = await handle(req('/api/history/player-profiles/%239090VYJLJ'), { DB: db });
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('Cache-Control'), `public, max-age=${CACHE_SECONDS}`);
+    assert.deepEqual(await res.json(), { tag: '#9090VYJLJ', name: 'VEYx99N' });
+    assert.deepEqual(seen[0], ['profile:#9090VYJLJ']);
+    const miss = await handle(req('/api/history/player-profiles/%23NOPE'), { DB: db });
+    assert.equal(miss.status, 404);
+    assert.deepEqual(await miss.json(), { error: 'not found' });
+    assert.equal((await handle(req('/api/history/player-profiles/%239090VYJLJ'), {})).status, 503);
+});
+
 function fakeD1(index = {}, payloads = {}, lists = {}) {
     return { prepare(sql) {
         return { bind(...args) {

@@ -2,7 +2,7 @@
 // Live Worker first, committed snapshots as fallback; history stays snapshot-only.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { API_BASE, liveUrl, fetchClanData, fetchWarData, fetchMembersIndex, fetchLive, fetchHistoryUpdates, fetchSync } from './api.js';
+import { API_BASE, liveUrl, fetchClanData, fetchWarData, fetchMembersIndex, fetchLive, fetchHistoryUpdates, fetchSync, fetchPlayerProfile } from './api.js';
 
 test('liveUrl builds the Worker URL from the deployed API_BASE', () => {
     assert.equal(API_BASE, 'https://ninety9n-live.m-fatihyumna20.workers.dev/api');
@@ -74,6 +74,20 @@ test('history reads D1 through the Worker and falls back to snapshot files', asy
         await fetchWarData('war_20261211T001436.000Z.json');
         assert.ok(seen.some(u => u.includes('/history/war/')), 'live history requested first');
         assert.ok(seen.some(u => u.startsWith('data/war_stats/war_20261211T001436.000Z.json')), 'snapshot fallback used');
+    } finally { global.fetch = real; }
+});
+
+test('fetchPlayerProfile requests the per-tag history route and returns null on failure', async () => {
+    const real = global.fetch;
+    const seen = [];
+    try {
+        global.fetch = async url => { seen.push(url); return { ok: true, status: 200, json: async () => ({ tag: '#9090VYJLJ', name: 'VEYx99N' }) }; };
+        assert.deepEqual(await fetchPlayerProfile('#9090VYJLJ'), { tag: '#9090VYJLJ', name: 'VEYx99N' });
+        assert.equal(seen[0], `${API_BASE}/history/player-profiles/%239090VYJLJ`);
+        global.fetch = async () => ({ ok: false, status: 404, json: async () => ({ error: 'not found' }) });
+        assert.equal(await fetchPlayerProfile('#9090VYJLJ'), null);
+        global.fetch = async () => { throw new Error('offline'); };
+        assert.equal(await fetchPlayerProfile('#9090VYJLJ'), null);
     } finally { global.fetch = real; }
 });
 
