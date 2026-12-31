@@ -21,6 +21,7 @@ All routes are `GET` and return JSON. Anything else is `405`; unknown paths are 
 | `/api/history/raids/index` | D1 `history_snapshots` (dataset `raid`) | Raid snapshot filenames, oldest first |
 | `/api/history/members/<file>`, `/api/history/war/<file>`, `/api/history/raids/<file>`, `/api/history/players/<file>` | D1 `history_snapshots` | One original snapshot JSON |
 | `/api/history/warlog`, `/api/history/rankings`, `/api/history/meta` | D1 `history_snapshots` | Fixed archive documents |
+| `/api/history/player-profiles/<tag>` | D1 `history_snapshots` (dataset `player_profile`, key `profile:<tag>`) | One player's profile object (the `players[tag]` entry of `data/player_profiles.json`); tag URL-encoded, e.g. `/api/history/player-profiles/%239090VYJLJ`. `404` when the tag has no row |
 | `/api/history/player-profiles`, `/api/history/player-trends` | D1 `history_snapshots` | Legacy aggregate shapes rebuilt from per-player rows |
 | `/api/history/updates` | D1 `history_snapshots` | Per-dataset count / latest key / latest fetch for lightweight polling |
 
@@ -85,7 +86,10 @@ curl -s https://ninety9n-live.<subaccount>.workers.dev/api/clan
 `worker/src/index.js` uses the Workers Cache API (`caches.default`) and looks up each
 request URL before calling the CoC API. Successful (`200`) responses are stored with
 `Cache-Control: public, max-age=120`, so each route is fetched from the CoC API at
-most once per 120 seconds per Cloudflare colo. Non-200 responses are never cached.
+most once per 120 seconds per Cloudflare colo. Every `200` JSON response also carries
+`Cache-Control: public, max-age=120` (the same `CACHE_SECONDS`), while
+`/api/history/updates` and non-`200` responses send `Cache-Control: no-store` so the
+60-second poll sees fresh data. Non-200 responses are never cached.
 This keeps the dashboard well inside the Cloudflare Workers free tier
 (100,000 requests/day) and the CoC API rate limit.
 

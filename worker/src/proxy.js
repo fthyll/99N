@@ -21,8 +21,13 @@ const corsHeaders = request => {
         ? { 'Access-Control-Allow-Origin': origin, 'Vary': 'Origin' }
         : {};
 };
-const json = (body, status = 200, request) => new Response(JSON.stringify(body), {
-    status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...corsHeaders(request) } });
+const PUBLIC_CACHE = `public, max-age=${CACHE_SECONDS}`;
+const json = (body, status = 200, request, cacheControl = status === 200 ? PUBLIC_CACHE : 'no-store') => new Response(JSON.stringify(body), {
+    status, headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': cacheControl,
+        ...corsHeaders(request),
+    } });
 const dbJson = value => {
     try { return JSON.parse(value); } catch { return null; }
 };
@@ -53,7 +58,7 @@ async function historyResponse(url, env, request) {
         for (const row of result.results || []) {
             datasets[row.dataset] = { n: Number(row.n), key: row.key, latest: row.latest };
         }
-        return json({ datasets }, 200, request);
+        return json({ datasets }, 200, request, 'no-store');
     }
     if (route === 'player-trends') {
         const result = await env.DB.prepare(
@@ -77,6 +82,14 @@ async function historyResponse(url, env, request) {
         return body ? json(body, 200, request) : json({ error: 'not found' }, 404, request);
     }
     if (route === 'player-profiles') {
+        if (parts[1]) {
+            const tag = decodeURIComponent(parts.slice(1).join('/'));
+            const row = await env.DB.prepare(
+                "SELECT fetched_at, payload_json FROM history_snapshots WHERE dataset = 'player_profile' AND snapshot_key = ? LIMIT 1"
+            ).bind(`profile:${tag}`).first();
+            const body = row && dbJson(row.payload_json);
+            return body ? json(body, 200, request) : json({ error: 'not found' }, 404, request);
+        }
         const result = await env.DB.prepare(
             'SELECT snapshot_key, fetched_at, payload_json FROM history_snapshots WHERE dataset = ? ORDER BY snapshot_key'
         ).bind('player_profile').all();
