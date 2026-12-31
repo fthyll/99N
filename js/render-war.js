@@ -1,4 +1,4 @@
-import { getTHImage, parseCoCDate, esc, errorState } from './constants.js';
+import { getTHThumb, parseCoCDate, esc, errorState } from './constants.js';
 import { clanBadge } from './clan-badges.js';
 import { warResult, warType, warOverview, sortWars } from './war-history.js';
 import { uiIcon } from './ui-icons.js';
@@ -18,7 +18,7 @@ function getDifficultyLabel(targetTH, actorTH) {
 function thIcon(th, cls = 'wd-th') {
     const n = Number(th);
     return Number.isInteger(n) && n > 0
-        ? `<img src="${getTHImage(n)}" alt="" class="${cls}" loading="lazy" decoding="async">`
+        ? `<img src="${getTHThumb(n)}" alt="" class="${cls}" loading="lazy" decoding="async">`
         : `<span class="${cls} wd-th-none" aria-hidden="true">?</span>`;
 }
 

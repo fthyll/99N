@@ -56,7 +56,7 @@ test('minimum requirements pills, TH image, one View War History button', () => 
     const html = render(clan);
     const c = card(html);
     assert.match(c, /Minimum Requirements:/);
-    assert.match(c, new RegExp(`src="assets/Town_Hall${clan.requiredTownhallLevel}\\.webp"`));
+    assert.match(c, new RegExp(`src="assets/th/Town_Hall${clan.requiredTownhallLevel}\\.webp"`));
     assert.equal((c.match(/class="ci-pill"/g) || []).length, 3);
     assert.equal((html.match(/id="viewWarHistoryBtn"/g) || []).length, 1);
     assert.match(c, /id="viewWarHistoryBtn"/, 'button lives in the clan card');

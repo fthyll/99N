@@ -46,7 +46,14 @@ export const TH_FALLBACK = 'assets/village/army-crest.webp';
 // ponytail: highest assets/Town_Hall<N>.webp shipped; bump with the new art.
 export const TH_MAX = 19;
 
-// Local path for a Town Hall image.
+// Small (<=96px) thumbnails for 20-44px icons; same file names under assets/th/.
+// ponytail: regenerate assets/th/ with magick -resize 96x96 whenever TH_MAX art changes.
+export const getTHThumb = (lv) => {
+    const n = Number(lv);
+    return Number.isInteger(n) && n >= 1 && n <= TH_MAX ? `assets/th/Town_Hall${n}.webp` : TH_FALLBACK;
+};
+
+// Full-size art, kept for the 140px player-profile figure.
 export const getTHImage = (lv) => {
     const n = Number(lv);
     return Number.isInteger(n) && n >= 1 && n <= TH_MAX ? `assets/Town_Hall${n}.webp` : TH_FALLBACK;
