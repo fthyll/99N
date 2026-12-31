@@ -1,4 +1,4 @@
-import { roleMap, getTHImage, esc, errorState } from './constants.js';
+import { roleMap, getTHThumb, esc, errorState } from './constants.js';
 import { leagueIcon } from './league-icons.js';
 import { uiIcon } from './ui-icons.js';
 
@@ -18,7 +18,7 @@ const leagueImg = m => {
     const src = leagueIcon(leagueName(m));
     return src ? `<img class="league-icon" src="${esc(src)}" alt="" width="36" height="36" loading="lazy" title="${esc(leagueName(m))}">` : '';
 };
-const thImg = lv => `<img class="th-icon" src="${esc(getTHImage(lv))}" alt="" width="44" height="44" loading="lazy">`;
+const thImg = lv => `<img class="th-icon" src="${esc(getTHThumb(lv))}" alt="" width="44" height="44" loading="lazy">`;
 const profileBtn = m => `<button type="button" class="member-profile-trigger" data-player-tag="${esc(m.tag)}" aria-haspopup="dialog" aria-label="Open profile for ${esc(m.name)}">Profile</button>`;
 
 // Header/stat icons are decorative (alt=""); the text label stays.

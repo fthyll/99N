@@ -1,4 +1,4 @@
-import { getTHImage, getCapitalHallImage, getDistrictHallImage, esc, parseCoCDate, errorState } from './constants.js';
+import { getTHThumb, getCapitalHallImage, getDistrictHallImage, esc, parseCoCDate, errorState } from './constants.js';
 import { clanBadge } from './clan-badges.js';
 import { raidParticipation, raidAbsentees, raidAttendanceSummary, splitAbsentees } from './raidstats.js';
 // Raid sorting state
@@ -175,7 +175,7 @@ export function renderRaidSummary(raidData, membersLookup = []) {
         const full = member.attacks >= totalPossible;
 
         return `<tr>
-${td('Player', `<div class="raid-player"><img src="${esc(getTHImage(thLevel))}" class="raid-th" alt="" width="32" height="32" loading="lazy"><div class="mt-id"><span class="mt-name" dir="auto" title="${esc(member.name)}">${esc(member.name)}</span><span class="mt-tag">TH${esc(thLevel)}</span></div></div>`, 'raid-cell-player')}
+${td('Player', `<div class="raid-player"><img src="${esc(getTHThumb(thLevel))}" class="raid-th" alt="" width="32" height="32" loading="lazy"><div class="mt-id"><span class="mt-name" dir="auto" title="${esc(member.name)}">${esc(member.name)}</span><span class="mt-tag">TH${esc(thLevel)}</span></div></div>`, 'raid-cell-player')}
 ${td('Attacks', `<span class="${full ? '' : 'raid-short'}">${esc(member.attacks)}/${esc(totalPossible)}</span>`, 'num')}
 ${td('Capital gold', `<span class="raid-loot">${esc(num(member.capitalResourcesLooted || 0))}</span><span class="raid-bar" role="img" aria-label="${pct}% of clan loot"><i style="width:${share.ofTop.toFixed(1)}%"></i></span>`, 'num raid-cell-loot')}
 ${td('Stars', esc(member.stars), 'num')}
@@ -356,7 +356,7 @@ export function renderRaidAttendance(raids, roster = []) {
 
     const absentRow = (m, tone) => `
         <div class="flex items-center gap-2 bg-inset border b-edge rounded-lg px-2.5 py-1.5">
-            <img src="${esc(getTHImage(m.townHallLevel))}" alt="${tone ? `Town Hall ${esc(m.townHallLevel || '?')}` : ''}" class="w-5 h-5 object-contain ${tone || ''}">
+            <img src="${esc(getTHThumb(m.townHallLevel))}" alt="${tone ? `Town Hall ${esc(m.townHallLevel || '?')}` : ''}" class="w-5 h-5 object-contain ${tone || ''}">
             <span class="text-[11px] font-bold ${tone ? 't-mute' : 'text-white'} truncate">${esc(m.name)}</span>
             <span class="ml-auto text-[9px] uppercase tracking-wider t-mute">${tone ? 'inactive' : `TH${m.townHallLevel || '?'}`}</span>
         </div>`;

@@ -100,7 +100,7 @@ test('war card crests: local clan badges, letter plate only when no local badge'
 test('attack row: local TH icon, star glyphs with label, destruction bar, no transition-all', () => {
     const out = renderAtkSmall({ defenderTag: '#D', stars: 2, destructionPercentage: 87, order: 3 },
         { '#D': { name: PAYLOAD, th: 17, pos: 4 } }, false, 16);
-    assert.match(out, /assets\/Town_Hall17\.webp/);
+    assert.match(out, /assets\/th\/Town_Hall17\.webp/);
     assert.match(out, /aria-label="2 of 3 stars"/);
     assert.equal((out.match(/class="star on"/g) || []).length, 2);
     assert.match(out, /style="width: 87%"/);

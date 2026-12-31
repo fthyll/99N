@@ -16,14 +16,14 @@ global.document = {
 global.window = {};
 const member = { tag: '#A', name: 'TH19', townHallLevel: 19, trophies: 100, donations: 1 };
 R.renderMembers([member]);
-assert.match(els.memberList.innerHTML, /assets\/Town_Hall19.webp/);
+assert.match(els.memberList.innerHTML, /assets\/th\/Town_Hall19.webp/);
 R.renderRaidSummary({ members: [{ ...member, attacks: 1, attackLimit: 5, bonusAttackLimit: 1 }] }, [member]);
-assert.match(els.raidSummaryTableBody.innerHTML, /assets\/Town_Hall19.webp/);
+assert.match(els.raidSummaryTableBody.innerHTML, /assets\/th\/Town_Hall19.webp/);
 R.renderRaidAttendance([{ members: [{ tag: '#B', attacks: 6, attackLimit: 5, bonusAttackLimit: 1 }] }], [member]);
-assert.match(els.raidAbsentList.innerHTML, /assets\/Town_Hall19.webp/);
+assert.match(els.raidAbsentList.innerHTML, /assets\/th\/Town_Hall19.webp/);
 assert.match(R.renderAtkSmall({ defenderTag: '#A', stars: 3, destructionPercentage: 100 }, {
     '#A': { name: 'TH19', th: 19, pos: 1 },
-}), /assets\/Town_Hall19.webp/);
+}), /assets\/th\/Town_Hall19.webp/);
 
 // Oldest archived war: retention prunes files, so read the name from the index.
 const [oldestWar] = JSON.parse(readFileSync(new URL('../data/war_stats_index.json', import.meta.url))).slice().sort();

@@ -31,7 +31,7 @@ test('table and cards both render, numbers right-aligned, active header has aria
     assert.equal((out.match(/aria-sort=/g) || []).length, 1);
     assert.match(out, /732/);
     assert.match(out, /role-chip role-coLeader">Co-Leader/);
-    assert.match(out, /assets\/Town_Hall18\.webp/);
+    assert.match(out, /assets\/th\/Town_Hall18\.webp/);
 });
 
 test('no header is marked sorted for a sort without a column', () => {

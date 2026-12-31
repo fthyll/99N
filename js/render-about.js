@@ -1,4 +1,4 @@
-import { esc, errorState, getTHImage, getCapitalHallImage } from './constants.js';
+import { esc, errorState, getTHThumb, getCapitalHallImage } from './constants.js';
 import { uiIcon } from './ui-icons.js';
 import { renderCwlPanel } from './cwl.js';
 import { leagueIcon, warLeagueIcon, capitalLeagueIcon } from './league-icons.js';
@@ -90,7 +90,7 @@ function clanCard(c) {
                 <ul class="ci-pills">
                     ${pill('Home Village trophies:', uiIcon('trophy', 28, 'ci-pill-icon'), (c.requiredTrophies ?? 0).toLocaleString())}
                     ${pill('Builder Base trophies:', '<img class="ci-pill-icon" src="assets/fankit/league/icon-bb-league-wood.webp" alt="" width="26" height="26" decoding="async">', (c.requiredBuilderBaseTrophies ?? 0).toLocaleString())}
-                    ${pill('Town Hall level:', th ? `<img class="ci-pill-icon ci-th" src="${esc(getTHImage(th))}" alt="" width="40" height="40">` : '', th ? th : 'Any')}
+                    ${pill('Town Hall level:', th ? `<img class="ci-pill-icon ci-th" src="${esc(getTHThumb(th))}" alt="" width="40" height="40">` : '', th ? th : 'Any')}
                 </ul>
                 <div class="ci-actions"><button id="viewWarHistoryBtn" type="button" class="ci-btn">View War History</button></div>
             </div>
