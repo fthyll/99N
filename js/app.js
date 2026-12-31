@@ -18,10 +18,14 @@ import {
     fetchPlayerProfiles,
     fetchPlayerTrend,
     fetchRankings,
+    fetchHistory,
     fetchSync,
     fetchMeta,
     fetchHistoryUpdates,
 } from './api.js';
+// Namespace import for the per-tag profile route (added by the worker change):
+// a plain named import would fail to link against an older api.js.
+import * as api from './api.js';
 import { 
     renderMembers, 
     renderWarHistory, 
@@ -75,6 +79,7 @@ async function pollHistoryUpdates() {
     try {
         await init();
         historyFingerprint = fp;
+        await refreshLazyViews();
         if (activeWarFilename) {
             const warData = fullWarHistory.find(w => w.filename === activeWarFilename);
             if (warData) renderWarDetail(warData, fullWarHistory);
@@ -129,6 +134,11 @@ let playerProfiles = {};       // tag -> rich profile plus current-only battle/r
 let playerProfileSnapshotAt = '';
 let latestProfiles = { players: {}, at: '' };  // kept so the newest date can restore them (B7)
 let playerTrendCache = new Map();
+// Lazy data: profiles and rankings are ~550KB gzipped and only needed when the
+// profile dialog or Rankings view opens. See .hermes/plans/2026-12-31_web-perf-audit.md.
+let profilePromises = new Map();   // tag -> in-flight ensurePlayerProfile()
+let allProfilesPromise = null;     // aggregate fetch (war-preference filter), once per init
+let rankingPromise = null;         // rankings fetch, once per init
 let rankingSnapshots;          // data/rankings.json: undefined = loading, null = failed
 let currentRankingType = 'players';
 let currentRankingScope = 'global';
@@ -336,6 +346,7 @@ window.syncData = async () => {
     try {
         await init();
         historyFingerprint = null;
+        await refreshLazyViews();
         if (activeWarFilename) {
             const warData = fullWarHistory.find(w => w.filename === activeWarFilename);
             if (warData) renderWarDetail(warData, fullWarHistory);
@@ -352,6 +363,113 @@ function showRefreshToast(msg) {
     toast(msg.retry ? { ...msg, action: { label: 'Retry', onClick: () => window.syncData() } } : msg);
 }
 
+// --- Lazy profile / rankings loading ------------------------------------
+// Profiles (~4.6MB decoded) and rankings (~960KB) are fetched only when the
+// profile dialog or the Rankings view needs them.
+
+function resetLazyData() {
+    playerProfiles = {};
+    playerProfileSnapshotAt = '';
+    latestProfiles = { players: playerProfiles, at: '' };
+    profilePromises = new Map();
+    allProfilesPromise = null;
+    rankingSnapshots = undefined;
+    rankingPromise = null;
+}
+
+// Merge an aggregate `{fetchedAt, players}` payload into the lazy profile
+// state; null when the payload has no players map.
+function adoptProfiles(payload) {
+    if (!payload?.players) return null;
+    const at = payload.fetchedAt || '';
+    playerProfiles = { ...playerProfiles, ...payload.players };
+    latestProfiles = { players: playerProfiles, at: at || latestProfiles.at || playerProfileSnapshotAt };
+    if (at) playerProfileSnapshotAt = at;
+    return playerProfiles;
+}
+
+// One aggregate profiles fetch (war-preference filter / per-tag fallback),
+// cached for this init().
+async function ensureAllProfiles() {
+    if (allProfilesPromise) return allProfilesPromise;
+    allProfilesPromise = (async () => {
+        let profiles = null;
+        try { profiles = await fetchPlayerProfiles(); } catch (e) { console.warn('Could not load player profiles.', e); }
+        return adoptProfiles(profiles);
+    })();
+    return allProfilesPromise;
+}
+
+// Per-tag profile for the dialog: the single-tag history route first, the
+// aggregate file as fallback (older Worker, or static snapshot). Never throws.
+export async function ensurePlayerProfile(tag) {
+    if (!tag) return null;
+    if (playerProfiles[tag]) return playerProfiles[tag];
+    if (profilePromises.has(tag)) return profilePromises.get(tag);
+    const pending = (async () => {
+        let profile = null;
+        try {
+            profile = typeof api.fetchPlayerProfile === 'function'
+                ? await api.fetchPlayerProfile(tag)
+                : await fetchHistory(`player-profiles/${encodeURIComponent(tag)}`);
+        } catch (e) { console.warn('Could not load player profile.', e); }
+        // A Worker without the per-tag route answers with the whole aggregate;
+        // that already is the fallback, so adopt it instead of fetching twice.
+        if (profile?.players && !profile.tag) {
+            adoptProfiles(profile);
+            allProfilesPromise ||= Promise.resolve(playerProfiles);
+            profile = playerProfiles[tag] || null;
+        }
+        if (!profile) profile = (await ensureAllProfiles())?.[tag] || null;
+        if (profile) {
+            playerProfiles[tag] = profile;
+            latestProfiles.players[tag] = profile;
+            latestProfiles.at ||= playerProfileSnapshotAt;
+        }
+        return profile || null;
+    })().catch(() => null).finally(() => profilePromises.delete(tag));
+    profilePromises.set(tag, pending);
+    return pending;
+}
+
+// Rankings snapshot, fetched once per init(); undefined = loading, null = failed.
+export async function ensureRankings() {
+    if (rankingPromise) return rankingPromise;
+    rankingPromise = (async () => {
+        let snap = null;
+        try { snap = await fetchRankings(); } catch (e) { console.warn('Could not load rankings.', e); }
+        rankingSnapshots = snap;
+        if (snap === null && !loadFailures.includes('leaderboards')) loadFailures.push('leaderboards');
+        currentRankingType = document.getElementById('rankingType')?.value || currentRankingType;
+        currentRankingScope = document.getElementById('rankingScope')?.value || currentRankingScope;
+        renderRankings(rankingSnapshots, currentRankingType, currentRankingScope, rankingShowAll ? 200 : 50);
+        return snap;
+    })();
+    return rankingPromise;
+}
+
+async function handleWarPreferenceChange() {
+    // Profiles are lazy: the filter needs them for every member before it can
+    // match anything. Load the aggregate once, then redraw.
+    if (document.getElementById('memberWarPreferenceFilter')?.value) await ensureAllProfiles();
+    updateDisplay();
+}
+
+// Re-init (sync button / poll): refetch the lazy data the screen is showing.
+async function refreshLazyViews() {
+    if (document.getElementById('memberWarPreferenceFilter')?.value) {
+        await ensureAllProfiles();
+        updateDisplay();
+    }
+    if (parseRoute(window.location.hash).view === 'rankings') await ensureRankings();
+    const dialog = document.getElementById('playerProfileDialog');
+    if (!dialog?.open) return;
+    const tag = dialog.dataset.playerTag;
+    const profile = tag ? await ensurePlayerProfile(tag) : null;
+    const content = document.getElementById('playerProfileContent');
+    if (profile && content && dialog.dataset.playerTag === tag) content.innerHTML = renderPlayerProfile(profile, {fetchedAt: playerProfileSnapshotAt});
+}
+
 function preRoute() {
     const hash = window.location.hash.replace('#', '');
     const names = ['about', 'members', 'war', 'stats', 'raids', 'rankings', 'cards'];
@@ -366,6 +484,7 @@ function preRoute() {
 
 async function init() {
     loadFailures = [];
+    resetLazyData();
     try {
         const clanData = await fetchClanData();
         latestClanData = clanData;
@@ -394,13 +513,11 @@ async function init() {
 
     // Optional enrichments, independent of the war archive. Each fetch
     // resolves null on failure; a null meta renders as a CWL error state.
-    const [careers, profiles, meta] = await Promise.all([
-        fetchPlayerCareers(), fetchPlayerProfiles(), fetchMeta()]);
+    // Profiles are lazy (profile dialog / war-preference filter): see ensurePlayerProfile.
+    const [careers, meta] = await Promise.all([
+        fetchPlayerCareers(), fetchMeta()]);
     playerCareers = careers?.players || {};
     playerCareerSnapshotAt = careers?.fetchedAt || '';
-    playerProfiles = profiles?.players || {};
-    playerProfileSnapshotAt = profiles?.fetchedAt || '';
-    latestProfiles = { players: playerProfiles, at: playerProfileSnapshotAt };
     clanMeta = meta;
     initFreshness(meta);
     updateDisplay();
@@ -434,9 +551,10 @@ async function init() {
         setupWarHistoryPickers();
     } catch (e) { loadFailures.push("war history"); console.error("Could not load war history.", e); warsFailed = true; filterWarHistory(); renderWarRaidAnalytics(null, undefined); }
 
-    // Independent of the war archive: fetchRankings() resolves null on failure.
-    rankingSnapshots = await fetchRankings();
-    if (rankingSnapshots === null) loadFailures.push("leaderboards");
+    // The Rankings view renders its skeleton; the fetch itself happens in
+    // ensureRankings() the first time the view is opened (undefined = loading).
+    rankingSnapshots = undefined;
+    rankingPromise = null;
     renderRankings(rankingSnapshots,
         document.getElementById('rankingType')?.value || 'players',
         document.getElementById('rankingScope')?.value || 'global', rankingShowAll ? 200 : 50);
@@ -549,6 +667,7 @@ function handleInitialRoute() {
         renderCharts(warsFailed ? null : fullWarHistory, document.getElementById('statsTimeRange')?.value || 'month');
         renderRaidAttendance(raidsFailed ? null : fullRaidHistory, allMembers);
     } else if (route.view === 'raids') switchRaidSubView(route.sub, false);
+    else if (route.view === 'rankings') ensureRankings();
     else if (route.view === 'cards') openCardStudio(latestClanData, route.query, toast);
     else if (route.view === 'war') {
         if (route.detail) loadWarDetail(route.detail, false);
@@ -768,13 +887,16 @@ document.addEventListener('DOMContentLoaded', () => {
         switchView('rankings');
         currentRankingType = document.getElementById('rankingType')?.value || 'players';
         currentRankingScope = document.getElementById('rankingScope')?.value || 'global';
+        // Skeleton stays until the lazy fetch resolves; ensureRankings caches.
         renderRankings(rankingSnapshots, currentRankingType, currentRankingScope, rankingShowAll ? 200 : 50);
+        ensureRankings();
     });
     if (!rankingsControlBound) {
         const redrawRankings = () => {
             currentRankingType = document.getElementById('rankingType')?.value || 'players';
             currentRankingScope = document.getElementById('rankingScope')?.value || 'global';
             renderRankings(rankingSnapshots, currentRankingType, currentRankingScope, rankingShowAll ? 200 : 50);
+            ensureRankings();
         };
         document.getElementById('rankingType')?.addEventListener('change', redrawRankings);
         document.getElementById('rankingScope')?.addEventListener('change', redrawRankings);
@@ -815,7 +937,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('sortBy')?.addEventListener('change', updateDisplay);
     document.getElementById('memberSearch')?.addEventListener('input', updateDisplay);
     document.getElementById('memberTownHallFilter')?.addEventListener('change', updateDisplay);
-    document.getElementById('memberWarPreferenceFilter')?.addEventListener('change', updateDisplay);
+    document.getElementById('memberWarPreferenceFilter')?.addEventListener('change', handleWarPreferenceChange);
     document.getElementById('playerProfileDialog')?.addEventListener('click', event => {
         if (event.target === event.currentTarget || event.target.closest('[data-profile-close]')) event.currentTarget.close();
         if (event.target.closest('[data-trend-retry]')) loadPlayerTrend(event.currentTarget.dataset.playerTag);
@@ -846,15 +968,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const tag = button.dataset.playerTag;
         const rosterDate = document.getElementById('memberDate')?.value;
         const newestRoster = rosterDate === availableMemberDates[0];
-        const matchingProfile = newestRoster || playerProfileSnapshotAt.slice(0, 10) === rosterDate
-            ? playerProfiles[tag] : null;
-        const profile = matchingProfile || memberProfileFallback(
-            allMembers.find(member => member.tag === tag), playerCareers[tag],
-            latestClanData ? { tag: latestClanData.tag, name: latestClanData.name } : null);
         const dialog = document.getElementById('playerProfileDialog');
         const content = document.getElementById('playerProfileContent');
         if (!dialog || !content) return;
         button.disabled = true;
+        // Profiles are lazy: the newest roster loads just this one player; older
+        // dates never have full profiles and use the limited fallback.
+        let matchingProfile = null;
+        if (newestRoster || playerProfileSnapshotAt.slice(0, 10) === rosterDate) {
+            matchingProfile = await ensurePlayerProfile(tag);
+        }
+        const profile = matchingProfile || memberProfileFallback(
+            allMembers.find(member => member.tag === tag), playerCareers[tag],
+            latestClanData ? { tag: latestClanData.tag, name: latestClanData.name } : null);
         dialog.dataset.playerTag = tag;
         content.innerHTML = renderPlayerProfile(profile, {fetchedAt: playerProfileSnapshotAt});
         dialog.showModal();
