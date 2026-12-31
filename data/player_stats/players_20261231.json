@@ -1,19 +1,19 @@
 {
-    "fetchedAt": "2026-12-31T05:50:24.519711Z",
+    "fetchedAt": "2026-12-31T14:13:03.814744Z",
     "players": {
         "#9090VYJLJ": {
             "tag": "#9090VYJLJ",
             "name": "VEYx99N",
             "townHallLevel": 18,
-            "expLevel": 319,
-            "trophies": 567,
+            "expLevel": 321,
+            "trophies": 583,
             "bestTrophies": 4810,
             "warStars": 737,
             "attackWins": 0,
             "defenseWins": 0,
             "builderBaseTrophies": 2737,
             "bestBuilderBaseTrophies": 3011,
-            "donations": 885933,
+            "donations": 1004054,
             "donationsReceived": 0,
             "clanCapitalContributions": 1260685,
             "role": "leader",
@@ -31,8 +31,8 @@
             "defenseWins": 0,
             "builderBaseTrophies": 2364,
             "bestBuilderBaseTrophies": 3033,
-            "donations": 1584,
-            "donationsReceived": 3467,
+            "donations": 5549,
+            "donationsReceived": 3672,
             "clanCapitalContributions": 246759,
             "role": "coLeader",
             "currentLeagueGroupTag": "#9LRRYLU"
@@ -60,15 +60,15 @@
             "name": "Pikiii",
             "townHallLevel": 15,
             "expLevel": 178,
-            "trophies": 130,
+            "trophies": 266,
             "bestTrophies": 5012,
             "warStars": 587,
             "attackWins": 0,
             "defenseWins": 0,
             "builderBaseTrophies": 2043,
             "bestBuilderBaseTrophies": 2975,
-            "donations": 0,
-            "donationsReceived": 0,
+            "donations": 432,
+            "donationsReceived": 83,
             "clanCapitalContributions": 496317,
             "role": "member",
             "currentLeagueGroupTag": "#9L2QQUP"
@@ -86,7 +86,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19872,
+            "donationsReceived": 22608,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -104,7 +104,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19296,
+            "donationsReceived": 21960,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -122,7 +122,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 18792,
+            "donationsReceived": 21456,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -140,7 +140,7 @@
             "builderBaseTrophies": 77,
             "bestBuilderBaseTrophies": 78,
             "donations": 0,
-            "donationsReceived": 18648,
+            "donationsReceived": 21384,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -158,7 +158,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 18864,
+            "donationsReceived": 21528,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -176,7 +176,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19224,
+            "donationsReceived": 21744,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -194,7 +194,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 18648,
+            "donationsReceived": 21168,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -212,7 +212,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19512,
+            "donationsReceived": 22248,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -230,7 +230,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 18936,
+            "donationsReceived": 21384,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -248,7 +248,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 18864,
+            "donationsReceived": 21456,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -266,7 +266,7 @@
             "builderBaseTrophies": 40,
             "bestBuilderBaseTrophies": 40,
             "donations": 0,
-            "donationsReceived": 19512,
+            "donationsReceived": 22104,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -284,7 +284,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 18504,
+            "donationsReceived": 21096,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -302,7 +302,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19224,
+            "donationsReceived": 22032,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -320,7 +320,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 18936,
+            "donationsReceived": 21672,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -338,7 +338,7 @@
             "builderBaseTrophies": 40,
             "bestBuilderBaseTrophies": 40,
             "donations": 0,
-            "donationsReceived": 19368,
+            "donationsReceived": 21960,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -356,7 +356,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 20482,
+            "donationsReceived": 23408,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -374,7 +374,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19008,
+            "donationsReceived": 21528,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -392,7 +392,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19440,
+            "donationsReceived": 22104,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -410,7 +410,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 18936,
+            "donationsReceived": 21672,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -428,7 +428,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19152,
+            "donationsReceived": 21888,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -446,7 +446,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19008,
+            "donationsReceived": 21672,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -464,7 +464,7 @@
             "builderBaseTrophies": 40,
             "bestBuilderBaseTrophies": 40,
             "donations": 0,
-            "donationsReceived": 19656,
+            "donationsReceived": 22248,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -482,7 +482,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19584,
+            "donationsReceived": 22248,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -500,7 +500,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19440,
+            "donationsReceived": 22104,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -518,7 +518,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19152,
+            "donationsReceived": 21816,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -536,7 +536,7 @@
             "builderBaseTrophies": 40,
             "bestBuilderBaseTrophies": 40,
             "donations": 0,
-            "donationsReceived": 18576,
+            "donationsReceived": 21240,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -554,7 +554,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19296,
+            "donationsReceived": 22032,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -572,7 +572,7 @@
             "builderBaseTrophies": 40,
             "bestBuilderBaseTrophies": 40,
             "donations": 0,
-            "donationsReceived": 19440,
+            "donationsReceived": 22104,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -590,7 +590,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19440,
+            "donationsReceived": 22104,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -608,7 +608,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19584,
+            "donationsReceived": 22248,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -626,7 +626,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19440,
+            "donationsReceived": 21960,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -644,7 +644,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 18648,
+            "donationsReceived": 21240,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -662,7 +662,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19152,
+            "donationsReceived": 21816,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -680,7 +680,7 @@
             "builderBaseTrophies": 40,
             "bestBuilderBaseTrophies": 40,
             "donations": 0,
-            "donationsReceived": 19872,
+            "donationsReceived": 22536,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -698,7 +698,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19656,
+            "donationsReceived": 22248,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -716,7 +716,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19296,
+            "donationsReceived": 22104,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -734,7 +734,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19584,
+            "donationsReceived": 22176,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -752,7 +752,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19080,
+            "donationsReceived": 21744,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -770,7 +770,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19224,
+            "donationsReceived": 21960,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -788,7 +788,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19008,
+            "donationsReceived": 21672,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -806,7 +806,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19584,
+            "donationsReceived": 22104,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -824,7 +824,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19152,
+            "donationsReceived": 21672,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -842,7 +842,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 19296,
+            "donationsReceived": 21960,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -860,7 +860,7 @@
             "builderBaseTrophies": 40,
             "bestBuilderBaseTrophies": 40,
             "donations": 0,
-            "donationsReceived": 19440,
+            "donationsReceived": 22104,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -878,7 +878,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 18576,
+            "donationsReceived": 21384,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
@@ -896,7 +896,7 @@
             "builderBaseTrophies": 0,
             "bestBuilderBaseTrophies": 0,
             "donations": 0,
-            "donationsReceived": 18720,
+            "donationsReceived": 21384,
             "clanCapitalContributions": 0,
             "role": "member",
             "currentLeagueGroupTag": null
