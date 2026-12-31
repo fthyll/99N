@@ -32,3 +32,18 @@ test('Tailwind is a local build: no Play CDN, config + built css shipped', () =>
     assert.ok(pkg.devDependencies?.tailwindcss, 'tailwindcss devDependency missing');
     assert.match(read('css/tailwind.src.css'), /@tailwind base;[\s\S]*@tailwind components;[\s\S]*@tailwind utilities;/);
 });
+
+test('Clash fonts are preloaded before the stylesheets', () => {
+    for (const f of ['assets/fonts/Clash-Regular.woff2', 'assets/fonts/Clash-Bold.woff2']) {
+        const tag = `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`;
+        assert.ok(html.includes(tag), `missing preload for ${f}`);
+        assert.ok(html.indexOf(tag) < html.indexOf('css/tailwind.css'), `${f} preload must precede the stylesheets`);
+    }
+});
+
+test('vendored flatpickr and chart scripts are deferred', () => {
+    assert.match(html, /<script src="assets\/vendor\/flatpickr\.min\.js" defer><\/script>/);
+    assert.match(html, /<script src="assets\/vendor\/chart\.umd\.min\.js" defer><\/script>/);
+    // defer scripts run before any type=module script (modules are deferred too, in order).
+    assert.ok(html.indexOf('assets/vendor/chart.umd.min.js') < html.indexOf('type="module"'));
+});
