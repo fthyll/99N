@@ -40,6 +40,27 @@
 
 ### Changed
 
+- **Frontend performance (web-perf audit).**
+  - Tailwind is a local build (`tailwind.config.cjs`, `css/tailwind.src.css` ->
+    `css/tailwind.css`, `npm run build:css`, linked after `css/style.css`)
+    instead of the 407KB Play CDN runtime. `index.html` no longer loads
+    `cdn.tailwindcss.com`.
+  - Clash fonts are preloaded (`<link rel="preload" as="font">`); flatpickr
+    and Chart.js scripts are `defer`red.
+  - 96px Town Hall thumbnails in `assets/th/` (`getTHThumb`) are used for the
+    20-44px icons; the full-size art stays for the profile. A 64px
+    `assets/favicon.webp` replaces the 85KB badge as the favicon.
+  - Player profiles are fetched lazily per tag
+    (`/api/history/player-profiles/<tag>`, `fetchPlayerProfile`) when the
+    profile dialog opens; Rankings loads on first view (tab, deep link or
+    controls). The war-preference filter still loads the aggregate once. Initial
+    load no longer transfers the ~4.6MB profile aggregate or ~1MB rankings JSON.
+  - Worker history responses send `Cache-Control: public, max-age=120`;
+    `/api/history/updates` sends `Cache-Control: no-store`.
+  - Measured on the local gzip server with the live Worker: desktop 1440 cold
+    LCP 1192ms -> 920ms; mobile 390 Slow 4G FCP 2008ms -> 1292-1340ms, LCP
+    2940ms -> 2264-2376ms, initial transfer 656KB -> 523KB, zero Tailwind CDN,
+    profile or rankings requests on boot.
 - D1 history sync now runs on a 15-minute schedule and after each scraper workflow,
   closing the gap where `GITHUB_TOKEN` data commits did not trigger the push-only
   sync workflow; `fetchSync()` now reads D1 `updates` before the legacy sync files.

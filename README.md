@@ -60,8 +60,7 @@ up.
 
 ## Local assets — nothing is hotlinked
 
-The browser loads only files from this repo (plus `cdn.tailwindcss.com`, see
-below). Every remote image the API hands out is downloaded once into
+The browser loads only files from this repo. Every remote image the API hands out is downloaded once into
 `assets/` by a script and mapped by a generated module:
 
 | Folder | What | Source | Regenerate |
@@ -82,6 +81,8 @@ below). Every remote image the API hands out is downloaded once into
 | `assets/war-league/` | per-tier Clan War League trophies | [Clash of Clans Wiki](https://clashofclans.fandom.com/wiki/Clan_War_Leagues) | `README.md` + `manifest.json` there |
 | `assets/xp/` | Experience level badge | Clash of Clans Wiki (`File:XP.png`) | `README.md` there |
 | `assets/village/` | Fan Kit crest plates, village art (TH fallback crest) | official Supercell Fan Kit | `PROVENANCE.md` there |
+| `assets/th/` | 96px Town Hall thumbnails (`getTHThumb`, used for 20-44px icons; the full-size `assets/Town_HallN.webp` remains for the profile) | resized from `assets/Town_HallN.webp` | `README.md` there |
+| `assets/favicon.webp` | 64px favicon | resized from `assets/Town_Hall18.webp` | replace by hand |
 
 Re-run the matching script when the roster brings a new item, label, badge or
 house part; the generated module stops a name from rendering as a broken
@@ -93,8 +94,18 @@ Game art is used under the
 [Supercell Fan Content Policy](https://supercell.com/en/fan-content-policy/):
 *This material is unofficial and is not endorsed by Supercell.* Non-commercial.
 
-Tailwind is still the CDN runtime (`cdn.tailwindcss.com`). Self-hosting it
-needs a build step, which this repo deliberately does not have.
+Tailwind is a local build (`tailwind.config.cjs` + `css/tailwind.src.css` ->
+`css/tailwind.css`, committed). Re-run it after adding utility classes to
+`index.html` or `js/**/*.js`:
+
+```bash
+npm install
+npm run build:css
+```
+
+`css/tailwind.css` is linked after `css/style.css` (the Play CDN used to inject
+its style last, so utilities win equal-specificity rules). `js/perf-shell.test.mjs`
+fails if the committed output differs from a fresh build.
 
 ## Player profile item icons
 
@@ -216,7 +227,7 @@ The skin is Clash wood (header) + parchment panels + gold accents,
 one palette contract with two value sets selected by `<html data-theme="night|day">`:
 
 - Every color is a CSS custom property in `css/style.css`. Token *names* are stable; only values swap, so no `dark:` variants exist anywhere in the markup. `js/shell.test.mjs` pins the wood/parchment values and fails on any purple token.
-- Tailwind utilities resolve to those vars through `tailwind.config` in `index.html`; Chart.js resolves them at draw time via `chartTheme()` in `js/charts.js` and re-renders on toggle.
+- Tailwind utilities resolve to those vars through `tailwind.config.cjs` (build output `css/tailwind.css`); Chart.js resolves them at draw time via `chartTheme()` in `js/charts.js` and re-renders on toggle.
 - Text color goes through six semantic roles (`.t-ink`, `.t-soft`, `.t-mute`, `.t-dim`, `.b-line`, `.b-edge`), never raw `gray-*` classes — `js/semantic-tokens.test.mjs` enforces it.
 - The player profile dialog has its own scoped `--pp-*` tokens: the in-game periwinkle "My Profile" look, darkened where the game's colors fail contrast.
 - The theme follows the OS (`prefers-color-scheme`, live) until the user picks one; the choice persists in `localStorage.coc-theme`. A boot script in `<head>` applies it before first paint, so there is no flash.
@@ -359,6 +370,9 @@ node --test js/loading-screens.test.mjs # clan card banner loading screen: 97 lo
 node --test js/semantic-tokens.test.mjs # six semantic text/border roles exist; no gray-* classes in js/ or live in style.css
 node --test js/panel-head.test.mjs # every section header uses the single .panel-head pattern
 node --test js/leftovers.test.mjs # TH spread bars, OS theme follow, no hotlinked clan art, one refresh per view on mobile, role filter row
+node --test js/p18-bugs.test.mjs # P18 bug fixes: one freshness timer, CWL sort order, unknown war detail fallback, International location, clipped-name titles, Stats reload label
+node --test js/perf-shell.test.mjs # local Tailwind build (no CDN), font preload, deferred vendor scripts, TH thumbnails + favicon
+node --test js/perf-lazy.test.mjs # profiles fetched per tag on dialog open, rankings fetched on first view, war filter loads all profiles once
 node js/importsmoke.test.mjs    # all modules parse without a DOM
 node js/notifier.test.mjs       # embed shapes + state transitions
 python3 scrapers/war_scraper_test.py    # 9 scenarios against a stubbed HTTP layer
