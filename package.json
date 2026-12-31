@@ -6,6 +6,10 @@
   "description": "CoC-Stats War Room dashboard",
   "scripts": {
     "test": "node --test js/*.test.mjs",
-    "check": "for f in js/*.js; do node --check \"$f\" || exit 1; done"
+    "check": "for f in js/*.js; do node --check \"$f\" || exit 1; done",
+    "build:css": "tailwindcss -i css/tailwind.src.css -o css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
   }
 }

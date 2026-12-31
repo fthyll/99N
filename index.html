@@ -20,43 +20,6 @@
             : (matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night');
     })();
     </script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-    // "War Room" palette: navy night + Clash gold. All colors are theme tokens
-    // in css/style.css keyed off <html data-theme>, so no dark: variants are
-    // needed — one attribute flips the app, Chart.js included (js/charts.js
-    // reads the same vars). 'white' is a token on purpose: day mode renders
-    // it as ink, not #fff.
-    tailwind.config = {
-        theme: { extend: {
-            colors: {
-                white: 'rgb(var(--t-white) / <alpha-value>)',
-                gold: {
-                    DEFAULT: 'rgb(var(--gold) / <alpha-value>)',
-                    bright: 'rgb(var(--gold-bright) / <alpha-value>)',
-                    deep: 'rgb(var(--gold-deep) / <alpha-value>)',
-                },
-                gray: {
-                    300: 'rgb(var(--g300) / <alpha-value>)',
-                    400: 'rgb(var(--g400) / <alpha-value>)',
-                    500: 'rgb(var(--g500) / <alpha-value>)',
-                    600: 'rgb(var(--g600) / <alpha-value>)',
-                    700: 'rgb(var(--g700) / <alpha-value>)',
-                    800: 'rgb(var(--g800) / <alpha-value>)',
-                    900: 'rgb(var(--g900) / <alpha-value>)',
-                },
-                inset: 'rgb(var(--s-inset))',
-                card: 'rgb(var(--s-card))',
-                raise: 'rgb(var(--s-hover))',
-            },
-            fontFamily: {
-                sans: ['Clash', 'system-ui', 'sans-serif'],
-                body: ['Clash', 'system-ui', 'sans-serif'],
-                display: ['Clash', 'system-ui', 'sans-serif'],
-            },
-        } }
-    };
-    </script>
     <link rel="stylesheet" href="assets/vendor/flatpickr.min.css">
     <link rel="stylesheet" href="assets/vendor/flatpickr-dark.css">
     <script src="assets/vendor/flatpickr.min.js"></script>
@@ -64,6 +27,8 @@
     
     <!-- Custom Styles -->
     <link rel="stylesheet" href="css/style.css">
+    <!-- Tailwind utilities last, matching the Play CDN's injected <style> order -->
+    <link rel="stylesheet" href="css/tailwind.css">
 </head>
 <body>
 <div class="app-shell">
