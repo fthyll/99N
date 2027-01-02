@@ -1,7 +1,7 @@
 {
     "tag": "#2J0YP2LQL",
     "name": "99N",
-    "type": "open",
+    "type": "closed",
     "description": "\u265b WELCOME TO 99N \u265b\n\u26a1 Free Troops & Fast Donation!\n\ud83d\udd25 Request Pasukan Sesukamu!\n\u2694\ufe0f No War | No Rules | No Drama",
     "location": {
         "id": 32000006,
@@ -16,7 +16,7 @@
     },
     "clanLevel": 5,
     "clanPoints": 12050,
-    "clanBuilderBasePoints": 5425,
+    "clanBuilderBasePoints": 4824,
     "clanCapitalPoints": 1582,
     "capitalLeague": {
         "id": 85000007,
@@ -33,12 +33,12 @@
         "id": 48000005,
         "name": "Silver League II"
     },
-    "members": 49,
+    "members": 48,
     "memberList": [
         {
             "tag": "#9090VYJLJ",
             "name": "VEYx99N",
-            "role": "leader",
+            "role": "coLeader",
             "townHallLevel": 18,
             "expLevel": 328,
             "league": {
@@ -61,7 +61,7 @@
             "builderBaseTrophies": 2737,
             "clanRank": 1,
             "previousClanRank": 0,
-            "donations": 62481,
+            "donations": 18405,
             "donationsReceived": 0,
             "playerHouse": {
                 "elements": [
@@ -91,7 +91,7 @@
         {
             "tag": "#88GLRP9LQ",
             "name": "NOBIT",
-            "role": "coLeader",
+            "role": "leader",
             "townHallLevel": 18,
             "expLevel": 238,
             "league": {
@@ -168,7 +168,7 @@
             "clanRank": 3,
             "previousClanRank": 3,
             "donations": 3391,
-            "donationsReceived": 384,
+            "donationsReceived": 394,
             "playerHouse": {
                 "elements": [
                     {
@@ -216,7 +216,7 @@
                     "large": "https://api-assets.clashofclans.com/leaguetiers/326/0eDMQmsiZ0gs8xzViGfVETnYjwzgELTKwYhH3izevT4.png"
                 }
             },
-            "trophies": 546,
+            "trophies": 586,
             "builderBaseTrophies": 2043,
             "clanRank": 4,
             "previousClanRank": 4,
@@ -274,7 +274,7 @@
             "clanRank": 5,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 34416,
+            "donationsReceived": 36072,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -307,7 +307,7 @@
             "clanRank": 6,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33552,
+            "donationsReceived": 34920,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -340,7 +340,7 @@
             "clanRank": 7,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33192,
+            "donationsReceived": 34848,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -373,7 +373,7 @@
             "clanRank": 8,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33696,
+            "donationsReceived": 35424,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -406,7 +406,7 @@
             "clanRank": 9,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 32904,
+            "donationsReceived": 34128,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -472,7 +472,7 @@
             "clanRank": 11,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 31896,
+            "donationsReceived": 33192,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -505,7 +505,7 @@
             "clanRank": 12,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33768,
+            "donationsReceived": 35136,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -538,7 +538,7 @@
             "clanRank": 13,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33480,
+            "donationsReceived": 35208,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -571,7 +571,7 @@
             "clanRank": 14,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33048,
+            "donationsReceived": 34344,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -637,7 +637,7 @@
             "clanRank": 16,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 32256,
+            "donationsReceived": 33552,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -703,7 +703,7 @@
             "clanRank": 18,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33480,
+            "donationsReceived": 35064,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -736,7 +736,7 @@
             "clanRank": 19,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33768,
+            "donationsReceived": 35424,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -769,7 +769,7 @@
             "clanRank": 20,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 35728,
+            "donationsReceived": 37114,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -802,7 +802,7 @@
             "clanRank": 21,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33120,
+            "donationsReceived": 34704,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -835,7 +835,7 @@
             "clanRank": 22,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 32976,
+            "donationsReceived": 34272,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -967,7 +967,7 @@
             "clanRank": 26,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33624,
+            "donationsReceived": 34992,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -1033,7 +1033,7 @@
             "clanRank": 28,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33984,
+            "donationsReceived": 35712,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -1099,7 +1099,7 @@
             "clanRank": 30,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33696,
+            "donationsReceived": 34992,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -1198,7 +1198,7 @@
             "clanRank": 33,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33984,
+            "donationsReceived": 35640,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -1231,7 +1231,7 @@
             "clanRank": 34,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33912,
+            "donationsReceived": 35568,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -1297,7 +1297,7 @@
             "clanRank": 36,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 34488,
+            "donationsReceived": 36144,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -1396,7 +1396,7 @@
             "clanRank": 39,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33624,
+            "donationsReceived": 34992,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -1462,7 +1462,7 @@
             "clanRank": 41,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33264,
+            "donationsReceived": 34416,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -1495,7 +1495,7 @@
             "clanRank": 42,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33120,
+            "donationsReceived": 34416,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -1528,7 +1528,7 @@
             "clanRank": 43,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33912,
+            "donationsReceived": 35640,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -1561,7 +1561,7 @@
             "clanRank": 44,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33120,
+            "donationsReceived": 34344,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
@@ -1627,63 +1627,10 @@
             "clanRank": 46,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33624,
+            "donationsReceived": 34848,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
-            }
-        },
-        {
-            "tag": "#99C2U8QUP",
-            "name": "lexus",
-            "role": "member",
-            "townHallLevel": 13,
-            "expLevel": 129,
-            "league": {
-                "id": 29000000,
-                "name": "Unranked",
-                "iconUrls": {
-                    "small": "https://api-assets.clashofclans.com/leagues/72/e--YMyIexEQQhE4imLoJcwhYn6Uy8KqlgyY3_kFV6t4.png",
-                    "tiny": "https://api-assets.clashofclans.com/leagues/36/e--YMyIexEQQhE4imLoJcwhYn6Uy8KqlgyY3_kFV6t4.png"
-                }
-            },
-            "leagueTier": {
-                "id": 105000000,
-                "name": "Unranked",
-                "iconUrls": {
-                    "small": "https://api-assets.clashofclans.com/leaguetiers/125/yyYo5DUFeFBZvmMEQh0ZxvG-1sUOZ_S3kDMB7RllXX0.png",
-                    "large": "https://api-assets.clashofclans.com/leaguetiers/326/yyYo5DUFeFBZvmMEQh0ZxvG-1sUOZ_S3kDMB7RllXX0.png"
-                }
-            },
-            "trophies": 0,
-            "builderBaseTrophies": 1222,
-            "clanRank": 47,
-            "previousClanRank": 0,
-            "donations": 0,
-            "donationsReceived": 184,
-            "playerHouse": {
-                "elements": [
-                    {
-                        "type": "ground",
-                        "id": 82000000
-                    },
-                    {
-                        "type": "walls",
-                        "id": 82000048
-                    },
-                    {
-                        "type": "roof",
-                        "id": 82000009
-                    },
-                    {
-                        "type": "decoration",
-                        "id": 82000058
-                    }
-                ]
-            },
-            "builderBaseLeague": {
-                "id": 44000012,
-                "name": "Stone League III"
             }
         },
         {
@@ -1710,7 +1657,7 @@
             },
             "trophies": 0,
             "builderBaseTrophies": 0,
-            "clanRank": 48,
+            "clanRank": 47,
             "previousClanRank": 0,
             "donations": 0,
             "donationsReceived": 31896,
@@ -1743,10 +1690,10 @@
             },
             "trophies": 0,
             "builderBaseTrophies": 0,
-            "clanRank": 49,
+            "clanRank": 48,
             "previousClanRank": 0,
             "donations": 0,
-            "donationsReceived": 33480,
+            "donationsReceived": 35064,
             "builderBaseLeague": {
                 "id": 44000000,
                 "name": "Wood League V"
